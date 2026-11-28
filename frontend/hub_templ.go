@@ -710,11 +710,15 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "<style>\r\n\t\t\t.hub-page {\r\n\t\t\t\tpadding-bottom: var(--space-10);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-admin-back {\r\n\t\t\t\tmargin: 0 0 var(--space-4);\r\n\t\t\t\tfont-size: 0.875rem;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-admin-back a {\r\n\t\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\t\ttext-decoration: none;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-admin-back a:hover {\r\n\t\t\t\tcolor: var(--color-primary);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-hero {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-wrap: wrap;\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tjustify-content: space-between;\r\n\t\t\t\tgap: var(--space-4);\r\n\t\t\t\tpadding: var(--space-5) var(--space-6);\r\n\t\t\t\tmargin-bottom: var(--space-6);\r\n\t\t\t\tborder: 1px solid var(--color-border);\r\n\t\t\t\tborder-radius: var(--radius-lg);\r\n\t\t\t\tbackground: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-surface) 55%, var(--color-surface) 100%);\r\n\t\t\t\tbox-shadow: var(--shadow-sm);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-hero__copy {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-direction: column;\r\n\t\t\t\tgap: var(--space-2);\r\n\t\t\t\tmin-width: 0;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-hero__eyebrow {\r\n\t\t\t\tmargin: 0;\r\n\t\t\t\tfont-size: 0.75rem;\r\n\t\t\t\tfont-weight: 600;\r\n\t\t\t\tletter-spacing: 0.06em;\r\n\t\t\t\ttext-transform: uppercase;\r\n\t\t\t\tcolor: var(--color-primary);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-hero__title {\r\n\t\t\t\tmargin: 0;\r\n\t\t\t\tfont-size: 1.75rem;\r\n\t\t\t\tline-height: 1.2;\r\n\t\t\t\tfont-weight: 700;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-hero__subtitle {\r\n\t\t\t\tmargin: 0;\r\n\t\t\t\tmax-width: 36rem;\r\n\t\t\t\tfont-size: 0.9375rem;\r\n\t\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\t\tline-height: 1.5;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-hero__identity {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-wrap: wrap;\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tgap: var(--space-3);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-nav-grid {\r\n\t\t\t\tdisplay: grid;\r\n\t\t\t\tgrid-template-columns: repeat(auto-fill, minmax(140px, 1fr));\r\n\t\t\t\tgap: var(--space-3);\r\n\t\t\t\tmargin-bottom: var(--space-8);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-nav-tile {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-direction: column;\r\n\t\t\t\tgap: var(--space-1);\r\n\t\t\t\tpadding: var(--space-3) var(--space-4);\r\n\t\t\t\tborder: 1px solid var(--color-border);\r\n\t\t\t\tborder-radius: var(--radius-lg);\r\n\t\t\t\tbackground: var(--color-surface);\r\n\t\t\t\ttext-decoration: none;\r\n\t\t\t\tcolor: inherit;\r\n\t\t\t\tbox-shadow: var(--shadow-sm);\r\n\t\t\t\ttransition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-nav-tile:hover {\r\n\t\t\t\tborder-color: var(--color-primary);\r\n\t\t\t\tbox-shadow: var(--shadow-md);\r\n\t\t\t\ttransform: translateY(-2px);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-nav-tile:focus-visible {\r\n\t\t\t\toutline: 2px solid var(--color-primary);\r\n\t\t\t\toutline-offset: 2px;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-nav-tile__title {\r\n\t\t\t\tfont-size: 0.875rem;\r\n\t\t\t\tfont-weight: 600;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-nav-tile__hint {\r\n\t\t\t\tfont-size: 0.75rem;\r\n\t\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\t\tline-height: 1.35;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-panel {\r\n\t\t\t\tmargin-bottom: var(--space-6);\r\n\t\t\t\tpadding: var(--space-5);\r\n\t\t\t\tborder: 1px solid var(--color-border);\r\n\t\t\t\tborder-radius: var(--radius-lg);\r\n\t\t\t\tbackground: var(--color-surface);\r\n\t\t\t\tbox-shadow: var(--shadow-sm);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-panel-header {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-wrap: wrap;\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tjustify-content: space-between;\r\n\t\t\t\tgap: var(--space-3);\r\n\t\t\t\tmargin-bottom: var(--space-4);\r\n\t\t\t\tpadding-bottom: var(--space-3);\r\n\t\t\t\tborder-bottom: 1px solid var(--color-border-subtle);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-panel-title {\r\n\t\t\t\tmargin: 0;\r\n\t\t\t\tpadding-left: var(--space-3);\r\n\t\t\t\tborder-left: 4px solid var(--color-primary);\r\n\t\t\t\tfont-size: 1.125rem;\r\n\t\t\t\tfont-weight: 600;\r\n\t\t\t\tline-height: 1.3;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-open-full.btn.btn-secondary {\r\n\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tjustify-content: center;\r\n\t\t\t\tbox-sizing: border-box;\r\n\t\t\t\tmargin-top: 0;\r\n\t\t\t\theight: 36px;\r\n\t\t\t\tpadding: 0 var(--space-3);\r\n\t\t\t\tfont-size: 0.8125rem;\r\n\t\t\t\tline-height: 1;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-time-off-reason {\r\n\t\t\t\tmax-width: 14rem;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resources-block {\r\n\t\t\t\tmargin-bottom: var(--space-5);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resources-block:last-child {\r\n\t\t\t\tmargin-bottom: 0;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resources-block__title {\r\n\t\t\t\tmargin: 0 0 var(--space-3);\r\n\t\t\t\tfont-size: 0.875rem;\r\n\t\t\t\tfont-weight: 600;\r\n\t\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resources-grid {\r\n\t\t\t\tdisplay: grid;\r\n\t\t\t\tgrid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\r\n\t\t\t\tgap: var(--space-3);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-direction: column;\r\n\t\t\t\tmin-width: 0;\r\n\t\t\t\tborder: 1px solid var(--color-border-subtle);\r\n\t\t\t\tborder-radius: var(--radius-md);\r\n\t\t\t\tbackground: var(--color-surface);\r\n\t\t\t\toverflow: hidden;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__media {\r\n\t\t\t\tdisplay: block;\r\n\t\t\t\tposition: relative;\r\n\t\t\t\taspect-ratio: 4 / 3;\r\n\t\t\t\tbackground: var(--color-muted);\r\n\t\t\t\tborder-bottom: 1px solid var(--color-border-subtle);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__media img,\r\n\t\t\t.hub-resource-card__media video {\r\n\t\t\t\tdisplay: block;\r\n\t\t\t\twidth: 100%;\r\n\t\t\t\theight: 100%;\r\n\t\t\t\tobject-fit: cover;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__media--icon {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tjustify-content: center;\r\n\t\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\t\ttext-decoration: none;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__media--icon:hover {\r\n\t\t\t\tcolor: var(--color-primary);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__media--learning {\r\n\t\t\t\tcolor: var(--color-primary);\r\n\t\t\t\tbackground: var(--color-primary-light);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__media--empty {\r\n\t\t\t\tpointer-events: none;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-file-type-icon {\r\n\t\t\t\tflex-shrink: 0;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__body {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-direction: column;\r\n\t\t\t\tgap: var(--space-2);\r\n\t\t\t\tpadding: var(--space-3);\r\n\t\t\t\tflex: 1;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__badges {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-wrap: wrap;\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tgap: var(--space-2);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__filename,\r\n\t\t\t.hub-resource-card__title {\r\n\t\t\t\tmargin: 0;\r\n\t\t\t\tfont-size: 0.8125rem;\r\n\t\t\t\tfont-weight: 500;\r\n\t\t\t\tline-height: 1.35;\r\n\t\t\t\toverflow: hidden;\r\n\t\t\t\ttext-overflow: ellipsis;\r\n\t\t\t\twhite-space: nowrap;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__title {\r\n\t\t\t\tfont-size: 0.875rem;\r\n\t\t\t\twhite-space: normal;\r\n\t\t\t\tdisplay: -webkit-box;\r\n\t\t\t\t-webkit-line-clamp: 2;\r\n\t\t\t\t-webkit-box-orient: vertical;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__meta {\r\n\t\t\t\tmargin: 0;\r\n\t\t\t\tfont-size: 0.75rem;\r\n\t\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__link {\r\n\t\t\t\tmargin-top: auto;\r\n\t\t\t\tfont-size: 0.8125rem;\r\n\t\t\t\tfont-weight: 500;\r\n\t\t\t\ttext-decoration: none;\r\n\t\t\t\tcolor: var(--color-primary);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-resource-card__link:hover {\r\n\t\t\t\ttext-decoration: underline;\r\n\t\t\t}\r\n\r\n\t\t\t.list-toolbar.hub-toolbar {\r\n\t\t\t\tmargin-bottom: var(--space-4);\r\n\t\t\t\tpadding: var(--space-3);\r\n\t\t\t\tbackground: var(--color-background);\r\n\t\t\t\tborder: none;\r\n\t\t\t}\r\n\r\n\t\t\t.hub-schedule-list {\r\n\t\t\t\tmargin-top: var(--space-2);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-page .analytics-embed .analytics-summary {\r\n\t\t\t\tdisplay: grid;\r\n\t\t\t\tgrid-template-columns: repeat(auto-fill, minmax(160px, 1fr));\r\n\t\t\t\tgap: var(--space-4);\r\n\t\t\t\tmargin-bottom: var(--space-4);\r\n\t\t\t}\r\n\r\n\t\t\t.hub-page .analytics-embed .analytics-chart-wrap {\r\n\t\t\t\tposition: relative;\r\n\t\t\t\theight: 280px;\r\n\t\t\t}\r\n\r\n\t\t\t@media (max-width: 640px) {\r\n\t\t\t\t.hub-hero {\r\n\t\t\t\t\tpadding: var(--space-4);\r\n\t\t\t\t}\r\n\r\n\t\t\t\t.hub-hero__title {\r\n\t\t\t\t\tfont-size: 1.375rem;\r\n\t\t\t\t}\r\n\r\n\t\t\t\t.hub-nav-grid {\r\n\t\t\t\t\tgrid-template-columns: repeat(2, minmax(0, 1fr));\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t</style></head><body><div class=\"container hub-page\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "<style>\n\t\t\t.hub-page {\n\t\t\t\tpadding-bottom: var(--space-10);\n\t\t\t}\n\n\t\t\t.hub-admin-back {\n\t\t\t\tmargin: 0 0 var(--space-4);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t}\n\n\t\t\t.hub-admin-back a {\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\ttext-decoration: none;\n\t\t\t}\n\n\t\t\t.hub-admin-back a:hover {\n\t\t\t\tcolor: var(--color-primary);\n\t\t\t}\n\n\t\t\t.hub-hero {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: space-between;\n\t\t\t\tgap: var(--space-4);\n\t\t\t\tpadding: var(--space-5) var(--space-6);\n\t\t\t\tmargin-bottom: var(--space-6);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-lg);\n\t\t\t\tbackground: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-surface) 55%, var(--color-surface) 100%);\n\t\t\t\tbox-shadow: var(--shadow-sm);\n\t\t\t}\n\n\t\t\t.hub-hero__copy {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tmin-width: 0;\n\t\t\t}\n\n\t\t\t.hub-hero__eyebrow {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 0.75rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tletter-spacing: 0.06em;\n\t\t\t\ttext-transform: uppercase;\n\t\t\t\tcolor: var(--color-primary);\n\t\t\t}\n\n\t\t\t.hub-hero__title {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 1.75rem;\n\t\t\t\tline-height: 1.2;\n\t\t\t\tfont-weight: 700;\n\t\t\t}\n\n\t\t\t.hub-hero__subtitle {\n\t\t\t\tmargin: 0;\n\t\t\t\tmax-width: 36rem;\n\t\t\t\tfont-size: 0.9375rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tline-height: 1.5;\n\t\t\t}\n\n\t\t\t.hub-hero__identity {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-3);\n\t\t\t}\n\n\t\t\t.hub-nav-grid {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-columns: repeat(auto-fill, minmax(140px, 1fr));\n\t\t\t\tgap: var(--space-3);\n\t\t\t\tmargin-bottom: var(--space-8);\n\t\t\t}\n\n\t\t\t.hub-nav-tile {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-1);\n\t\t\t\tpadding: var(--space-3) var(--space-4);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-lg);\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\ttext-decoration: none;\n\t\t\t\tcolor: inherit;\n\t\t\t\tbox-shadow: var(--shadow-sm);\n\t\t\t\ttransition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;\n\t\t\t}\n\n\t\t\t.hub-nav-tile:hover {\n\t\t\t\tborder-color: var(--color-primary);\n\t\t\t\tbox-shadow: var(--shadow-md);\n\t\t\t\ttransform: translateY(-2px);\n\t\t\t}\n\n\t\t\t.hub-nav-tile:focus-visible {\n\t\t\t\toutline: 2px solid var(--color-primary);\n\t\t\t\toutline-offset: 2px;\n\t\t\t}\n\n\t\t\t.hub-nav-tile__title {\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t}\n\n\t\t\t.hub-nav-tile__hint {\n\t\t\t\tfont-size: 0.75rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tline-height: 1.35;\n\t\t\t}\n\n\t\t\t.hub-panel {\n\t\t\t\tmargin-bottom: var(--space-6);\n\t\t\t\tpadding: var(--space-5);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-lg);\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tbox-shadow: var(--shadow-sm);\n\t\t\t}\n\n\t\t\t.hub-panel-header {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: space-between;\n\t\t\t\tgap: var(--space-3);\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t\tpadding-bottom: var(--space-3);\n\t\t\t\tborder-bottom: 1px solid var(--color-border-subtle);\n\t\t\t}\n\n\t\t\t.hub-panel-title {\n\t\t\t\tmargin: 0;\n\t\t\t\tpadding-left: var(--space-3);\n\t\t\t\tborder-left: 4px solid var(--color-primary);\n\t\t\t\tfont-size: 1.125rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tline-height: 1.3;\n\t\t\t}\n\n\t\t\t.hub-open-full.btn.btn-secondary {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\tbox-sizing: border-box;\n\t\t\t\tmargin-top: 0;\n\t\t\t\theight: 36px;\n\t\t\t\tpadding: 0 var(--space-3);\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tline-height: 1;\n\t\t\t}\n\n\t\t\t.hub-time-off-reason {\n\t\t\t\tmax-width: 14rem;\n\t\t\t}\n\n\t\t\t.hub-resources-block {\n\t\t\t\tmargin-bottom: var(--space-5);\n\t\t\t}\n\n\t\t\t.hub-resources-block:last-child {\n\t\t\t\tmargin-bottom: 0;\n\t\t\t}\n\n\t\t\t.hub-resources-block__title {\n\t\t\t\tmargin: 0 0 var(--space-3);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t.hub-resources-grid {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n\t\t\t\tgap: var(--space-3);\n\t\t\t}\n\n\t\t\t.hub-resource-card {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tmin-width: 0;\n\t\t\t\tborder: 1px solid var(--color-border-subtle);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\toverflow: hidden;\n\t\t\t}\n\n\t\t\t.hub-resource-card__media {\n\t\t\t\tdisplay: block;\n\t\t\t\tposition: relative;\n\t\t\t\taspect-ratio: 4 / 3;\n\t\t\t\tbackground: var(--color-muted);\n\t\t\t\tborder-bottom: 1px solid var(--color-border-subtle);\n\t\t\t}\n\n\t\t\t.hub-resource-card__media img,\n\t\t\t.hub-resource-card__media video {\n\t\t\t\tdisplay: block;\n\t\t\t\twidth: 100%;\n\t\t\t\theight: 100%;\n\t\t\t\tobject-fit: cover;\n\t\t\t}\n\n\t\t\t.hub-resource-card__media--icon {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\ttext-decoration: none;\n\t\t\t}\n\n\t\t\t.hub-resource-card__media--icon:hover {\n\t\t\t\tcolor: var(--color-primary);\n\t\t\t}\n\n\t\t\t.hub-resource-card__media--learning {\n\t\t\t\tcolor: var(--color-primary);\n\t\t\t\tbackground: var(--color-primary-light);\n\t\t\t}\n\n\t\t\t.hub-resource-card__media--empty {\n\t\t\t\tpointer-events: none;\n\t\t\t}\n\n\t\t\t.hub-file-type-icon {\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.hub-resource-card__body {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tpadding: var(--space-3);\n\t\t\t\tflex: 1;\n\t\t\t}\n\n\t\t\t.hub-resource-card__badges {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t}\n\n\t\t\t.hub-resource-card__filename,\n\t\t\t.hub-resource-card__title {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tfont-weight: 500;\n\t\t\t\tline-height: 1.35;\n\t\t\t\toverflow: hidden;\n\t\t\t\ttext-overflow: ellipsis;\n\t\t\t\twhite-space: nowrap;\n\t\t\t}\n\n\t\t\t.hub-resource-card__title {\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\twhite-space: normal;\n\t\t\t\tdisplay: -webkit-box;\n\t\t\t\t-webkit-line-clamp: 2;\n\t\t\t\t-webkit-box-orient: vertical;\n\t\t\t}\n\n\t\t\t.hub-resource-card__meta {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 0.75rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t.hub-resource-card__link {\n\t\t\t\tmargin-top: auto;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tfont-weight: 500;\n\t\t\t\ttext-decoration: none;\n\t\t\t\tcolor: var(--color-primary);\n\t\t\t}\n\n\t\t\t.hub-resource-card__link:hover {\n\t\t\t\ttext-decoration: underline;\n\t\t\t}\n\n\t\t\t.list-toolbar.hub-toolbar {\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t\tpadding: var(--space-3);\n\t\t\t\tbackground: var(--color-background);\n\t\t\t\tborder: none;\n\t\t\t}\n\n\t\t\t.hub-schedule-list {\n\t\t\t\tmargin-top: var(--space-2);\n\t\t\t}\n\n\t\t\t.hub-page .analytics-embed .analytics-summary {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-columns: repeat(auto-fill, minmax(160px, 1fr));\n\t\t\t\tgap: var(--space-4);\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t}\n\n\t\t\t.hub-page .analytics-embed .analytics-chart-wrap {\n\t\t\t\tposition: relative;\n\t\t\t\theight: 280px;\n\t\t\t}\n\n\t\t\t@media (max-width: 640px) {\n\t\t\t\t.hub-hero {\n\t\t\t\t\tpadding: var(--space-4);\n\t\t\t\t}\n\n\t\t\t\t.hub-hero__title {\n\t\t\t\t\tfont-size: 1.375rem;\n\t\t\t\t}\n\n\t\t\t\t.hub-nav-grid {\n\t\t\t\t\tgrid-template-columns: repeat(2, minmax(0, 1fr));\n\t\t\t\t}\n\t\t\t}\n\t\t</style></head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		templ_7745c5c3_Err = HeaderSimple().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "<div class=\"app-page__body hub-page\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -727,7 +731,7 @@ func Hub(data HubData) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		if data.ViewAsAdmin {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "<p class=\"hub-admin-back\"><a href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "<p class=\"hub-admin-back\"><a href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -740,27 +744,27 @@ func Hub(data HubData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "\">Back to Teachers</a></p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "\">Back to Teachers</a></p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "<header class=\"hub-hero\"><div class=\"hub-hero__copy\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "<header class=\"hub-hero\"><div class=\"hub-hero__copy\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if data.ViewAsAdmin {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "<p class=\"hub-hero__eyebrow\">Teacher hub</p><h1 class=\"hub-hero__title\">Hub</h1><p class=\"hub-hero__subtitle\">Everything for this teacher in one place: resources, students, classes, payroll, schedule, and analytics.</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 47, "<p class=\"hub-hero__eyebrow\">Teacher hub</p><h1 class=\"hub-hero__title\">Hub</h1><p class=\"hub-hero__subtitle\">Everything for this teacher in one place: resources, students, classes, payroll, schedule, and analytics.</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 47, "<p class=\"hub-hero__eyebrow\">Command center</p><h1 class=\"hub-hero__title\">My Hub</h1><p class=\"hub-hero__subtitle\">Jump to any area: your documents, students, this cutoff&apos;s classes, payments, earnings, schedule, and analytics.</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "<p class=\"hub-hero__eyebrow\">Command center</p><h1 class=\"hub-hero__title\">My Hub</h1><p class=\"hub-hero__subtitle\">Jump to any area: your documents, students, this cutoff&apos;s classes, payments, earnings, schedule, and analytics.</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "</div><div class=\"hub-hero__identity\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, "</div><div class=\"hub-hero__identity\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -772,7 +776,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, "</div></header><nav class=\"hub-nav-grid\" aria-label=\"Hub sections\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, "</div></header><nav class=\"hub-nav-grid\" aria-label=\"Hub sections\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -812,7 +816,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, "</nav><section class=\"hub-panel\" id=\"hub-time-off\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, "</nav><section class=\"hub-panel\" id=\"hub-time-off\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -820,12 +824,12 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, "<div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile hub-time-off-table\"><thead><tr><th>Type</th><th>Start</th><th>End</th><th>Reason</th><th>Status</th><th>Submitted</th></tr></thead> <tbody>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 52, "<div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile hub-time-off-table\"><thead><tr><th>Type</th><th>Start</th><th>End</th><th>Reason</th><th>Status</th><th>Submitted</th></tr></thead> <tbody>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if len(data.TimeOffs) == 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 52, "<tr><td colspan=\"6\" class=\"empty-state\">No time-off requests yet. Open the full page to submit one.</td></tr>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, "<tr><td colspan=\"6\" class=\"empty-state\">No time-off requests yet. Open the full page to submit one.</td></tr>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -835,7 +839,7 @@ func Hub(data HubData) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, "</tbody></table></div></section><section class=\"hub-panel\" id=\"hub-resources\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 54, "</tbody></table></div></section><section class=\"hub-panel\" id=\"hub-resources\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -843,17 +847,17 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 54, "<div class=\"hub-resources-block\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, "<div class=\"hub-resources-block\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if len(data.Resources.Documents) == 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, "<p class=\"empty-state\">No documents uploaded yet.</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 56, "<p class=\"empty-state\">No documents uploaded yet.</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 56, "<div class=\"hub-resources-grid\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 57, "<div class=\"hub-resources-grid\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -863,17 +867,17 @@ func Hub(data HubData) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 57, "</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 58, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 58, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if data.Resources.IntroVideo.Status != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, "<div class=\"hub-resources-block\"><h3 class=\"hub-resources-block__title\">Intro video</h3><div class=\"hub-resources-grid\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 60, "<div class=\"hub-resources-block\"><h3 class=\"hub-resources-block__title\">Intro video</h3><div class=\"hub-resources-grid\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -881,13 +885,13 @@ func Hub(data HubData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 60, "</div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 61, "</div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
 		if len(data.Resources.LearningMaterials) > 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 61, "<div class=\"hub-resources-block\"><h3 class=\"hub-resources-block__title\">Learning materials created</h3><div class=\"hub-resources-grid\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 62, "<div class=\"hub-resources-block\"><h3 class=\"hub-resources-block__title\">Learning materials created</h3><div class=\"hub-resources-grid\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -897,12 +901,12 @@ func Hub(data HubData) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 62, "</div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 63, "</div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 63, "</section><section class=\"hub-panel\" id=\"hub-students\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 64, "</section><section class=\"hub-panel\" id=\"hub-students\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -910,7 +914,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 64, "<div class=\"list-toolbar hub-toolbar\" id=\"hubStudentsToolbar\"><input type=\"hidden\" name=\"teacherId\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 65, "<div class=\"list-toolbar hub-toolbar\" id=\"hubStudentsToolbar\"><input type=\"hidden\" name=\"teacherId\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -923,12 +927,12 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 65, "\"><div class=\"form-group\"><label for=\"hubStudentsQ\">Search</label> <input type=\"text\" id=\"hubStudentsQ\" name=\"q\" placeholder=\"Search student name...\"></div><div class=\"form-group\"><label for=\"hubStudentsStatus\">Status</label> <select id=\"hubStudentsStatus\" name=\"status\"><option value=\"\">All</option> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 66, "\"><div class=\"form-group\"><label for=\"hubStudentsQ\">Search</label> <input type=\"text\" id=\"hubStudentsQ\" name=\"q\" placeholder=\"Search student name...\"></div><div class=\"form-group\"><label for=\"hubStudentsStatus\">Status</label> <select id=\"hubStudentsStatus\" name=\"status\"><option value=\"\">All</option> ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, opt := range StudentFilterStatusOptions {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 66, "<option value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 67, "<option value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -941,7 +945,7 @@ func Hub(data HubData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 67, "\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 68, "\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -954,12 +958,12 @@ func Hub(data HubData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 68, "</option>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 69, "</option>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 69, "</select></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 70, "</select></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -967,7 +971,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 70, "<input type=\"hidden\" id=\"hubStudentsPage\" name=\"page\" value=\"1\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 71, "<input type=\"hidden\" id=\"hubStudentsPage\" name=\"page\" value=\"1\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -975,7 +979,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 71, "<div class=\"form-group list-toolbar-action\"><label for=\"hubStudentsFilterBtn\">&nbsp;</label> <button type=\"button\" id=\"hubStudentsFilterBtn\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 72, "<div class=\"form-group list-toolbar-action\"><label for=\"hubStudentsFilterBtn\">&nbsp;</label> <button type=\"button\" id=\"hubStudentsFilterBtn\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -988,7 +992,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 72, "\" hx-include=\"#hubStudentsToolbar\" hx-target=\"#hubStudentsTableBody\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 73, "\" hx-include=\"#hubStudentsToolbar\" hx-target=\"#hubStudentsTableBody\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1001,7 +1005,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 73, "\">Filter</button></div></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Name</th><th>Contact</th><th>Parent</th><th>Rate</th><th>Status</th><th>Actions</th></tr></thead> <tbody id=\"hubStudentsTableBody\" data-loading-label=\"Loading students...\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 74, "\">Filter</button></div></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Name</th><th>Contact</th><th>Parent</th><th>Rate</th><th>Status</th><th>Actions</th></tr></thead> <tbody id=\"hubStudentsTableBody\" data-loading-label=\"Loading students...\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1014,7 +1018,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 74, "\" hx-include=\"#hubStudentsToolbar\" hx-trigger=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 75, "\" hx-include=\"#hubStudentsToolbar\" hx-trigger=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1027,7 +1031,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 75, "\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 76, "\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1040,7 +1044,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 76, "\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 77, "\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1048,7 +1052,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 77, "</tbody></table></div><div id=\"hubStudentsPagination\" class=\"pagination-bar\"></div></section><section class=\"hub-panel\" id=\"hub-classes\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 78, "</tbody></table></div><div id=\"hubStudentsPagination\" class=\"pagination-bar\"></div></section><section class=\"hub-panel\" id=\"hub-classes\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1056,7 +1060,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 78, "<div class=\"list-toolbar hub-toolbar\" id=\"hubClassesToolbar\"><input type=\"hidden\" id=\"hubTeacherId\" name=\"teacherId\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 79, "<div class=\"list-toolbar hub-toolbar\" id=\"hubClassesToolbar\"><input type=\"hidden\" id=\"hubTeacherId\" name=\"teacherId\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1069,7 +1073,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 79, "\"> <input type=\"hidden\" name=\"paginationOOBID\" value=\"hubClassesPagination\"> <input type=\"hidden\" name=\"hxTarget\" value=\"#hubClassesTableBody\"> <input type=\"hidden\" name=\"hideTeacherColumn\" value=\"1\"><div class=\"form-group\"><label>Teacher</label> <input type=\"text\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 80, "\"> <input type=\"hidden\" name=\"paginationOOBID\" value=\"hubClassesPagination\"> <input type=\"hidden\" name=\"hxTarget\" value=\"#hubClassesTableBody\"> <input type=\"hidden\" name=\"hideTeacherColumn\" value=\"1\"><div class=\"form-group\"><label>Teacher</label> <input type=\"text\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1082,7 +1086,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 80, "\" disabled></div><div class=\"form-group\"><label for=\"hubStudentSearch\">Student</label> <input type=\"text\" id=\"hubStudentSearch\" name=\"studentQ\" placeholder=\"Search student name...\"></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 81, "\" disabled></div><div class=\"form-group\"><label for=\"hubStudentSearch\">Student</label> <input type=\"text\" id=\"hubStudentSearch\" name=\"studentQ\" placeholder=\"Search student name...\"></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1094,7 +1098,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 81, "<input type=\"hidden\" id=\"hubClassesStartDate\" name=\"startDate\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 82, "<input type=\"hidden\" id=\"hubClassesStartDate\" name=\"startDate\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1107,7 +1111,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 82, "\"> <input type=\"hidden\" id=\"hubClassesEndDate\" name=\"endDate\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 83, "\"> <input type=\"hidden\" id=\"hubClassesEndDate\" name=\"endDate\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1120,7 +1124,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 83, "\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 84, "\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1128,12 +1132,12 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 84, "<div class=\"form-group\"><label for=\"hubTestSeedFilter\">Test/seed</label> <select id=\"hubTestSeedFilter\" name=\"testSeedFilter\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 85, "<div class=\"form-group\"><label for=\"hubTestSeedFilter\">Test/seed</label> <select id=\"hubTestSeedFilter\" name=\"testSeedFilter\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, opt := range StudentTestSeedFilterOptions {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 85, "<option value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 86, "<option value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1146,7 +1150,7 @@ func Hub(data HubData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 86, "\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 87, "\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1159,12 +1163,12 @@ func Hub(data HubData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 87, "</option>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 88, "</option>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 88, "</select></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 89, "</select></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1172,7 +1176,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 89, "<input type=\"hidden\" id=\"hubClassesPage\" name=\"page\" value=\"1\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 90, "<input type=\"hidden\" id=\"hubClassesPage\" name=\"page\" value=\"1\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1180,7 +1184,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 90, "<div class=\"form-group list-toolbar-action\"><label for=\"hubClassesFilterBtn\">&nbsp;</label> <button type=\"button\" id=\"hubClassesFilterBtn\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 91, "<div class=\"form-group list-toolbar-action\"><label for=\"hubClassesFilterBtn\">&nbsp;</label> <button type=\"button\" id=\"hubClassesFilterBtn\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1193,7 +1197,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 91, "\" hx-include=\"#hubClassesToolbar\" hx-target=\"#hubClassesTableBody\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 92, "\" hx-include=\"#hubClassesToolbar\" hx-target=\"#hubClassesTableBody\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1206,7 +1210,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 92, "\">Filter</button></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 93, "\">Filter</button></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1214,7 +1218,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 93, "</div><div class=\"table-wrapper data-list-view-root\"><table id=\"hubClassesTable\" class=\"table-stack-mobile\"><thead><tr><th class=\"class-record-status-col\" scope=\"col\"><span class=\"sr-only\">Status</span></th><th>Date</th><th>Time</th><th>Student</th><th>Rate</th><th>Note / Reason</th><th>Actions</th></tr></thead> <tbody id=\"hubClassesTableBody\" data-loading-label=\"Loading classes...\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 94, "</div><div class=\"table-wrapper data-list-view-root\"><table id=\"hubClassesTable\" class=\"table-stack-mobile\"><thead><tr><th class=\"class-record-status-col\" scope=\"col\"><span class=\"sr-only\">Status</span></th><th>Date</th><th>Time</th><th>Student</th><th>Rate</th><th>Note / Reason</th><th>Actions</th></tr></thead> <tbody id=\"hubClassesTableBody\" data-loading-label=\"Loading classes...\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1227,7 +1231,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 94, "\" hx-include=\"#hubClassesToolbar\" hx-trigger=\"load, classesRefresh from:body\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 95, "\" hx-include=\"#hubClassesToolbar\" hx-trigger=\"load, classesRefresh from:body\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1240,7 +1244,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 95, "\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 96, "\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1248,7 +1252,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 96, "</tbody></table></div><div id=\"hubClassesPagination\" class=\"pagination-bar\"></div></section><section class=\"hub-panel\" id=\"hub-payments\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 97, "</tbody></table></div><div id=\"hubClassesPagination\" class=\"pagination-bar\"></div></section><section class=\"hub-panel\" id=\"hub-payments\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1256,7 +1260,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 97, "<div class=\"list-toolbar hub-toolbar\" id=\"hubPaymentsToolbar\"><div id=\"hubPaymentsFilters\" class=\"payments-filters\" style=\"display: contents;\"><input type=\"hidden\" name=\"teacherId\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 98, "<div class=\"list-toolbar hub-toolbar\" id=\"hubPaymentsToolbar\"><div id=\"hubPaymentsFilters\" class=\"payments-filters\" style=\"display: contents;\"><input type=\"hidden\" name=\"teacherId\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1269,7 +1273,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 98, "\"> <input type=\"hidden\" name=\"paginationOOBID\" value=\"hubPaymentsPagination\"> <input type=\"hidden\" name=\"hxTarget\" value=\"#hubPaymentsTableBody\"> <input type=\"hidden\" name=\"hxInclude\" value=\"#hubPaymentsFilters\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 99, "\"> <input type=\"hidden\" name=\"paginationOOBID\" value=\"hubPaymentsPagination\"> <input type=\"hidden\" name=\"hxTarget\" value=\"#hubPaymentsTableBody\"> <input type=\"hidden\" name=\"hxInclude\" value=\"#hubPaymentsFilters\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1281,12 +1285,12 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 99, "<div class=\"form-group\"><label for=\"hubPaymentStatusFilter\">Status</label> <select id=\"hubPaymentStatusFilter\" name=\"status\"><option value=\"\">All</option> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 100, "<div class=\"form-group\"><label for=\"hubPaymentStatusFilter\">Status</label> <select id=\"hubPaymentStatusFilter\" name=\"status\"><option value=\"\">All</option> ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, opt := range PaymentStatusFilterOptions {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 100, "<option value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 101, "<option value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1299,7 +1303,7 @@ func Hub(data HubData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 101, "\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 102, "\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1312,12 +1316,12 @@ func Hub(data HubData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 102, "</option>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 103, "</option>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 103, "</select></div><input type=\"hidden\" id=\"hubPaymentsPage\" name=\"page\" value=\"1\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 104, "</select></div><input type=\"hidden\" id=\"hubPaymentsPage\" name=\"page\" value=\"1\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1325,7 +1329,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 104, "<div class=\"form-group list-toolbar-action\"><label for=\"hubPaymentsFilterBtn\">&nbsp;</label> <button type=\"button\" id=\"hubPaymentsFilterBtn\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 105, "<div class=\"form-group list-toolbar-action\"><label for=\"hubPaymentsFilterBtn\">&nbsp;</label> <button type=\"button\" id=\"hubPaymentsFilterBtn\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1338,7 +1342,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 105, "\" hx-include=\"#hubPaymentsFilters\" hx-target=\"#hubPaymentsTableBody\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 106, "\" hx-include=\"#hubPaymentsFilters\" hx-target=\"#hubPaymentsTableBody\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1351,7 +1355,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 106, "\">Filter</button></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 107, "\">Filter</button></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1359,7 +1363,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 107, "</div></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Period</th><th>Method</th><th>Reference #</th><th>Amount</th><th>Status</th><th>Sent by</th><th>Sent at</th><th>Received at</th><th>Actions</th></tr></thead> <tbody id=\"hubPaymentsTableBody\" data-loading-label=\"Loading payments...\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 108, "</div></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Period</th><th>Method</th><th>Reference #</th><th>Amount</th><th>Status</th><th>Sent by</th><th>Sent at</th><th>Received at</th><th>Actions</th></tr></thead> <tbody id=\"hubPaymentsTableBody\" data-loading-label=\"Loading payments...\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1372,7 +1376,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 108, "\" hx-include=\"#hubPaymentsFilters\" hx-trigger=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 109, "\" hx-include=\"#hubPaymentsFilters\" hx-trigger=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1385,7 +1389,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 109, "\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 110, "\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1398,7 +1402,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 110, "\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 111, "\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1406,7 +1410,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 111, "</tbody></table></div><div id=\"hubPaymentsPagination\" class=\"pagination-bar\"></div></section><section class=\"hub-panel\" id=\"hub-earnings\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 112, "</tbody></table></div><div id=\"hubPaymentsPagination\" class=\"pagination-bar\"></div></section><section class=\"hub-panel\" id=\"hub-earnings\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1414,7 +1418,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 112, "<input type=\"hidden\" id=\"hubEarningsTeacherId\" name=\"teacherId\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 113, "<input type=\"hidden\" id=\"hubEarningsTeacherId\" name=\"teacherId\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1427,7 +1431,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 113, "\"><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile earnings-cutoff-table\"><thead><tr><th>Month</th><th>Cutoff</th><th>Period</th><th>Earnings</th><th>Conducted</th></tr></thead> <tbody id=\"hubEarningsTableBody\" data-loading-label=\"Loading earnings...\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 114, "\"><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile earnings-cutoff-table\"><thead><tr><th>Month</th><th>Cutoff</th><th>Period</th><th>Earnings</th><th>Conducted</th></tr></thead> <tbody id=\"hubEarningsTableBody\" data-loading-label=\"Loading earnings...\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1440,7 +1444,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 114, "\" hx-include=\"#hubEarningsTeacherId\" hx-trigger=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 115, "\" hx-include=\"#hubEarningsTeacherId\" hx-trigger=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1453,7 +1457,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 115, "\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 116, "\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1466,7 +1470,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 116, "\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 117, "\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1474,7 +1478,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 117, "</tbody></table></div></section><section class=\"hub-panel\" id=\"hub-schedule\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 118, "</tbody></table></div></section><section class=\"hub-panel\" id=\"hub-schedule\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1482,7 +1486,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 118, "<div class=\"list-toolbar hub-toolbar\" id=\"hubScheduleToolbar\"><input type=\"hidden\" id=\"hubScheduleTeacherId\" name=\"teacherId\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 119, "<div class=\"list-toolbar hub-toolbar\" id=\"hubScheduleToolbar\"><input type=\"hidden\" id=\"hubScheduleTeacherId\" name=\"teacherId\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1495,7 +1499,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 119, "\"><div class=\"form-group\"><label for=\"hubScheduleDate\">Date</label> <input type=\"date\" id=\"hubScheduleDate\" name=\"startDate\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 120, "\"><div class=\"form-group\"><label for=\"hubScheduleDate\">Date</label> <input type=\"date\" id=\"hubScheduleDate\" name=\"startDate\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1508,7 +1512,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 120, "\"></div><input type=\"hidden\" name=\"endDate\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 121, "\"></div><input type=\"hidden\" name=\"endDate\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1521,7 +1525,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 121, "\" id=\"hubScheduleEndDate\"><div class=\"form-group list-toolbar-action\"><label for=\"hubScheduleFilterBtn\">&nbsp;</label> <button type=\"button\" id=\"hubScheduleFilterBtn\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 122, "\" id=\"hubScheduleEndDate\"><div class=\"form-group list-toolbar-action\"><label for=\"hubScheduleFilterBtn\">&nbsp;</label> <button type=\"button\" id=\"hubScheduleFilterBtn\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1534,7 +1538,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 122, "\" hx-include=\"#hubScheduleToolbar\" hx-target=\"#hubScheduleList\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 123, "\" hx-include=\"#hubScheduleToolbar\" hx-target=\"#hubScheduleList\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1547,7 +1551,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 123, "\">Filter</button></div></div><div id=\"hubScheduleList\" class=\"hub-schedule-list\" data-loading-label=\"Loading schedule...\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 124, "\">Filter</button></div></div><div id=\"hubScheduleList\" class=\"hub-schedule-list\" data-loading-label=\"Loading schedule...\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1560,7 +1564,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 124, "\" hx-include=\"#hubScheduleToolbar\" hx-trigger=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 125, "\" hx-include=\"#hubScheduleToolbar\" hx-trigger=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1573,7 +1577,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 125, "\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 126, "\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1586,7 +1590,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 126, "\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 127, "\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1594,7 +1598,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 127, "</div></section><section class=\"hub-panel\" id=\"hub-upload-logs\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 128, "</div></section><section class=\"hub-panel\" id=\"hub-upload-logs\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1602,7 +1606,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 128, "<div class=\"list-toolbar hub-toolbar\" id=\"hubUploadLogsToolbar\"><input type=\"hidden\" name=\"teacherId\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 129, "<div class=\"list-toolbar hub-toolbar\" id=\"hubUploadLogsToolbar\"><input type=\"hidden\" name=\"teacherId\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1615,7 +1619,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 129, "\"><div class=\"form-group\"><label for=\"hubUploadLogsQ\">Search</label> <input type=\"text\" id=\"hubUploadLogsQ\" name=\"q\" placeholder=\"Search message...\"></div><div class=\"form-group\"><label for=\"hubUploadLogsModule\">Module</label> <input type=\"text\" id=\"hubUploadLogsModule\" name=\"module\" placeholder=\"Module\"></div><div class=\"form-group\"><label for=\"hubUploadLogsStart\">Start date</label> <input type=\"date\" id=\"hubUploadLogsStart\" name=\"startDate\"></div><div class=\"form-group\"><label for=\"hubUploadLogsEnd\">End date</label> <input type=\"date\" id=\"hubUploadLogsEnd\" name=\"endDate\"></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 130, "\"><div class=\"form-group\"><label for=\"hubUploadLogsQ\">Search</label> <input type=\"text\" id=\"hubUploadLogsQ\" name=\"q\" placeholder=\"Search message...\"></div><div class=\"form-group\"><label for=\"hubUploadLogsModule\">Module</label> <input type=\"text\" id=\"hubUploadLogsModule\" name=\"module\" placeholder=\"Module\"></div><div class=\"form-group\"><label for=\"hubUploadLogsStart\">Start date</label> <input type=\"date\" id=\"hubUploadLogsStart\" name=\"startDate\"></div><div class=\"form-group\"><label for=\"hubUploadLogsEnd\">End date</label> <input type=\"date\" id=\"hubUploadLogsEnd\" name=\"endDate\"></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1623,7 +1627,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 130, "<input type=\"hidden\" id=\"hubUploadLogsPage\" name=\"page\" value=\"1\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 131, "<input type=\"hidden\" id=\"hubUploadLogsPage\" name=\"page\" value=\"1\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1631,7 +1635,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 131, "<div class=\"form-group list-toolbar-action\"><label for=\"hubUploadLogsFilterBtn\">&nbsp;</label> <button type=\"button\" id=\"hubUploadLogsFilterBtn\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 132, "<div class=\"form-group list-toolbar-action\"><label for=\"hubUploadLogsFilterBtn\">&nbsp;</label> <button type=\"button\" id=\"hubUploadLogsFilterBtn\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1644,7 +1648,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 132, "\" hx-include=\"#hubUploadLogsToolbar\" hx-target=\"#hubUploadLogsTableBody\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 133, "\" hx-include=\"#hubUploadLogsToolbar\" hx-target=\"#hubUploadLogsTableBody\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1657,7 +1661,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 133, "\">Filter</button></div></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>ID</th><th>Module</th><th>Status</th><th>Type</th><th>Details</th><th>Created At</th><th>Actions</th></tr></thead> <tbody id=\"hubUploadLogsTableBody\" data-loading-label=\"Loading upload logs...\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 134, "\">Filter</button></div></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>ID</th><th>Module</th><th>Status</th><th>Type</th><th>Details</th><th>Created At</th><th>Actions</th></tr></thead> <tbody id=\"hubUploadLogsTableBody\" data-loading-label=\"Loading upload logs...\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1670,7 +1674,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 134, "\" hx-include=\"#hubUploadLogsToolbar\" hx-trigger=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 135, "\" hx-include=\"#hubUploadLogsToolbar\" hx-trigger=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1683,7 +1687,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 135, "\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 136, "\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1696,7 +1700,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 136, "\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 137, "\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1704,7 +1708,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 137, "</tbody></table></div><div id=\"hubUploadLogsPagination\" class=\"pagination-bar\"></div></section><section class=\"hub-panel\" id=\"hub-analytics\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 138, "</tbody></table></div><div id=\"hubUploadLogsPagination\" class=\"pagination-bar\"></div></section><section class=\"hub-panel\" id=\"hub-analytics\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1712,7 +1716,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 138, "</section>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 139, "</section>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1724,7 +1728,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 139, "<div id=\"classViewModalHost\"></div><div id=\"lmViewModalHost\"></div><div id=\"paymentReceiptModalHost\"></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 140, "<div id=\"classViewModalHost\"></div><div id=\"lmViewModalHost\"></div><div id=\"paymentReceiptModalHost\"></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1736,7 +1740,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 140, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 141, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1752,7 +1756,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 141, "</body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 142, "</body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1781,7 +1785,7 @@ func HubPageScripts() templ.Component {
 			templ_7745c5c3_Var79 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 142, "<script>\r\n\t\t(function () {\r\n\t\t\tfunction bindDatePresetInToolbar(toolbarId, selectId, startInputId, endInputId, onChange) {\r\n\t\t\t\tconst toolbar = document.getElementById(toolbarId);\r\n\t\t\t\tif (!toolbar) return;\r\n\t\t\t\tconst select = toolbar.querySelector('#' + selectId) || document.getElementById(selectId);\r\n\t\t\t\tif (!select) return;\r\n\t\t\t\tfunction apply() {\r\n\t\t\t\t\tif (!select.value) return;\r\n\t\t\t\t\tconst parts = select.value.split('|');\r\n\t\t\t\t\tif (parts.length !== 2) return;\r\n\t\t\t\t\tselect.dataset.startDate = parts[0];\r\n\t\t\t\t\tselect.dataset.endDate = parts[1];\r\n\t\t\t\t\tconst startEl = startInputId ? document.getElementById(startInputId) : null;\r\n\t\t\t\t\tconst endEl = endInputId ? document.getElementById(endInputId) : null;\r\n\t\t\t\t\tif (startEl) startEl.value = parts[0];\r\n\t\t\t\t\tif (endEl) endEl.value = parts[1];\r\n\t\t\t\t\tif (onChange) onChange();\r\n\t\t\t\t}\r\n\t\t\t\tapply();\r\n\t\t\t\tselect.addEventListener('change', apply);\r\n\t\t\t}\r\n\r\n\t\t\tbindDatePresetInToolbar('hubClassesToolbar', 'hubClassesDatePreset', 'hubClassesStartDate', 'hubClassesEndDate', function () {\r\n\t\t\t\tconst page = document.getElementById('hubClassesPage');\r\n\t\t\t\tif (page) page.value = '1';\r\n\t\t\t\tif (typeof htmx !== 'undefined') htmx.trigger('#hubClassesTableBody', 'load');\r\n\t\t\t});\r\n\r\n\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\r\n\t\t\t\tif (evt.detail.target.id === 'hubClassesDatePresetGroup') {\r\n\t\t\t\t\tbindDatePresetInToolbar('hubClassesToolbar', 'hubClassesDatePreset', 'hubClassesStartDate', 'hubClassesEndDate', function () {\r\n\t\t\t\t\t\tif (typeof htmx !== 'undefined') htmx.trigger('#hubClassesTableBody', 'load');\r\n\t\t\t\t\t});\r\n\t\t\t\t}\r\n\t\t\t\tif (evt.detail.target.id === 'hubPaymentsDatePresetGroup') {\r\n\t\t\t\t\tbindDatePresetInToolbar('hubPaymentsToolbar', 'hubPaymentsDatePreset', null, null, function () {\r\n\t\t\t\t\t\tif (typeof htmx !== 'undefined') htmx.trigger('#hubPaymentsTableBody', 'load');\r\n\t\t\t\t\t});\r\n\t\t\t\t}\r\n\t\t\t});\r\n\r\n\t\t\tdocument.getElementById('hubScheduleDate')?.addEventListener('change', function (e) {\r\n\t\t\t\tconst end = document.getElementById('hubScheduleEndDate');\r\n\t\t\t\tif (end) end.value = e.target.value;\r\n\t\t\t});\r\n\r\n\t\t\tfunction wirePagination(pageInputId, paginationId) {\r\n\t\t\t\tdocument.body.addEventListener('click', function (e) {\r\n\t\t\t\t\tconst pageBtn = e.target.closest('#' + paginationId + ' .pagination-btn[hx-get]');\r\n\t\t\t\t\tif (!pageBtn) return;\r\n\t\t\t\t\tconst pageInput = document.getElementById(pageInputId);\r\n\t\t\t\t\tif (!pageInput) return;\r\n\t\t\t\t\tconst vals = pageBtn.getAttribute('hx-vals');\r\n\t\t\t\t\tif (!vals) return;\r\n\t\t\t\t\ttry {\r\n\t\t\t\t\t\tconst parsed = JSON.parse(vals.replace(/'/g, '\"'));\r\n\t\t\t\t\t\tif (parsed.page) pageInput.value = String(parsed.page);\r\n\t\t\t\t\t} catch (err) { /* ignore */ }\r\n\t\t\t\t});\r\n\t\t\t}\r\n\t\t\twirePagination('hubStudentsPage', 'hubStudentsPagination');\r\n\t\t\twirePagination('hubClassesPage', 'hubClassesPagination');\r\n\t\t\twirePagination('hubPaymentsPage', 'hubPaymentsPagination');\r\n\t\t\twirePagination('hubUploadLogsPage', 'hubUploadLogsPagination');\r\n\r\n\t\t\tdocument.getElementById('hubStudentsFilterBtn')?.addEventListener('click', function () {\r\n\t\t\t\tconst p = document.getElementById('hubStudentsPage');\r\n\t\t\t\tif (p) p.value = '1';\r\n\t\t\t});\r\n\t\t\tdocument.getElementById('hubClassesFilterBtn')?.addEventListener('click', function () {\r\n\t\t\t\tconst p = document.getElementById('hubClassesPage');\r\n\t\t\t\tif (p) p.value = '1';\r\n\t\t\t});\r\n\t\t\tdocument.getElementById('hubPaymentsFilterBtn')?.addEventListener('click', function () {\r\n\t\t\t\tconst p = document.getElementById('hubPaymentsPage');\r\n\t\t\t\tif (p) p.value = '1';\r\n\t\t\t});\r\n\t\t\tdocument.getElementById('hubUploadLogsFilterBtn')?.addEventListener('click', function () {\r\n\t\t\t\tconst p = document.getElementById('hubUploadLogsPage');\r\n\t\t\t\tif (p) p.value = '1';\r\n\t\t\t});\r\n\t\t})();\r\n\t</script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 143, "<script>\n\t\t(function () {\n\t\t\tfunction bindDatePresetInToolbar(toolbarId, selectId, startInputId, endInputId, onChange) {\n\t\t\t\tconst toolbar = document.getElementById(toolbarId);\n\t\t\t\tif (!toolbar) return;\n\t\t\t\tconst select = toolbar.querySelector('#' + selectId) || document.getElementById(selectId);\n\t\t\t\tif (!select) return;\n\t\t\t\tfunction apply() {\n\t\t\t\t\tif (!select.value) return;\n\t\t\t\t\tconst parts = select.value.split('|');\n\t\t\t\t\tif (parts.length !== 2) return;\n\t\t\t\t\tselect.dataset.startDate = parts[0];\n\t\t\t\t\tselect.dataset.endDate = parts[1];\n\t\t\t\t\tconst startEl = startInputId ? document.getElementById(startInputId) : null;\n\t\t\t\t\tconst endEl = endInputId ? document.getElementById(endInputId) : null;\n\t\t\t\t\tif (startEl) startEl.value = parts[0];\n\t\t\t\t\tif (endEl) endEl.value = parts[1];\n\t\t\t\t\tif (onChange) onChange();\n\t\t\t\t}\n\t\t\t\tapply();\n\t\t\t\tselect.addEventListener('change', apply);\n\t\t\t}\n\n\t\t\tbindDatePresetInToolbar('hubClassesToolbar', 'hubClassesDatePreset', 'hubClassesStartDate', 'hubClassesEndDate', function () {\n\t\t\t\tconst page = document.getElementById('hubClassesPage');\n\t\t\t\tif (page) page.value = '1';\n\t\t\t\tif (typeof htmx !== 'undefined') htmx.trigger('#hubClassesTableBody', 'load');\n\t\t\t});\n\n\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\n\t\t\t\tif (evt.detail.target.id === 'hubClassesDatePresetGroup') {\n\t\t\t\t\tbindDatePresetInToolbar('hubClassesToolbar', 'hubClassesDatePreset', 'hubClassesStartDate', 'hubClassesEndDate', function () {\n\t\t\t\t\t\tif (typeof htmx !== 'undefined') htmx.trigger('#hubClassesTableBody', 'load');\n\t\t\t\t\t});\n\t\t\t\t}\n\t\t\t\tif (evt.detail.target.id === 'hubPaymentsDatePresetGroup') {\n\t\t\t\t\tbindDatePresetInToolbar('hubPaymentsToolbar', 'hubPaymentsDatePreset', null, null, function () {\n\t\t\t\t\t\tif (typeof htmx !== 'undefined') htmx.trigger('#hubPaymentsTableBody', 'load');\n\t\t\t\t\t});\n\t\t\t\t}\n\t\t\t});\n\n\t\t\tdocument.getElementById('hubScheduleDate')?.addEventListener('change', function (e) {\n\t\t\t\tconst end = document.getElementById('hubScheduleEndDate');\n\t\t\t\tif (end) end.value = e.target.value;\n\t\t\t});\n\n\t\t\tfunction wirePagination(pageInputId, paginationId) {\n\t\t\t\tdocument.body.addEventListener('click', function (e) {\n\t\t\t\t\tconst pageBtn = e.target.closest('#' + paginationId + ' .pagination-btn[hx-get]');\n\t\t\t\t\tif (!pageBtn) return;\n\t\t\t\t\tconst pageInput = document.getElementById(pageInputId);\n\t\t\t\t\tif (!pageInput) return;\n\t\t\t\t\tconst vals = pageBtn.getAttribute('hx-vals');\n\t\t\t\t\tif (!vals) return;\n\t\t\t\t\ttry {\n\t\t\t\t\t\tconst parsed = JSON.parse(vals.replace(/'/g, '\"'));\n\t\t\t\t\t\tif (parsed.page) pageInput.value = String(parsed.page);\n\t\t\t\t\t} catch (err) { /* ignore */ }\n\t\t\t\t});\n\t\t\t}\n\t\t\twirePagination('hubStudentsPage', 'hubStudentsPagination');\n\t\t\twirePagination('hubClassesPage', 'hubClassesPagination');\n\t\t\twirePagination('hubPaymentsPage', 'hubPaymentsPagination');\n\t\t\twirePagination('hubUploadLogsPage', 'hubUploadLogsPagination');\n\n\t\t\tdocument.getElementById('hubStudentsFilterBtn')?.addEventListener('click', function () {\n\t\t\t\tconst p = document.getElementById('hubStudentsPage');\n\t\t\t\tif (p) p.value = '1';\n\t\t\t});\n\t\t\tdocument.getElementById('hubClassesFilterBtn')?.addEventListener('click', function () {\n\t\t\t\tconst p = document.getElementById('hubClassesPage');\n\t\t\t\tif (p) p.value = '1';\n\t\t\t});\n\t\t\tdocument.getElementById('hubPaymentsFilterBtn')?.addEventListener('click', function () {\n\t\t\t\tconst p = document.getElementById('hubPaymentsPage');\n\t\t\t\tif (p) p.value = '1';\n\t\t\t});\n\t\t\tdocument.getElementById('hubUploadLogsFilterBtn')?.addEventListener('click', function () {\n\t\t\t\tconst p = document.getElementById('hubUploadLogsPage');\n\t\t\t\tif (p) p.value = '1';\n\t\t\t});\n\t\t})();\n\t</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

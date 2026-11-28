@@ -39,8 +39,8 @@ templ EditTeacher(data EditTeacherData) {
 		@AdminPageHead("Edit Teacher - Zion English Admin")
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			@SuccessBanner()
 			@ErrorBanner()
 
@@ -124,21 +124,12 @@ templ EditTeacher(data EditTeacherData) {
 					@RateDurationSelect("rateDurationMinutes", "rateDurationMinutes", data.RateDurationMinutes)
 					<div class="form-group">
 						<label for="assignedColor">Assigned Color *</label>
-						<div class="color-group">
-							<input
-								type="color"
-								id="assignedColor"
-								name="assignedColor"
-								required
-								value={ data.AssignedColor }
-								_="
-									on input
-										set #colorPreview.style.backgroundColor to me.value
-									end
-								"
-							/>
-							<div class="color-preview" id="colorPreview" style={ "background-color: " + data.AssignedColor }></div>
-						</div>
+						@AssignedColorField(AssignedColorFieldParams{
+							ID: "assignedColor",
+							Name: "assignedColor",
+							Value: data.AssignedColor,
+							Required: true,
+						})
 					</div>
 				</div>
 				if data.CanManageStatus {

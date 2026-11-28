@@ -4,65 +4,68 @@ import "zion-english/internal/utils"
 
 templ Login(successMessage string) {
 	<!DOCTYPE html>
-	<html lang="en">
+	<html lang="en" class="landing-html">
 		<head>
-			@AdminPageHead("Login - Zion English Admin")
+			@PublicPageHead("Login - Zion English Admin")
 			@HeadMetaTagsForScopes(MetaTagScopesLoginPublic())
 			@SuccessBanner()
 			@ErrorBanner()
 		</head>
 
-		<body class="auth-page">
-			<div class="auth-card">
-				<img src={ utils.URL("/static/logo.png") } alt="Zion English" class="auth-logo"/>
-				<h1 class="auth-title">Login</h1>
-				<div id="loginError" class="login-error" role="alert"></div>
-				<div id="loginSuccess" class="login-success"></div>
-				<form>
-					<div class="form-group">
-						<label for="email">Email</label>
-						<input
-							type="email"
-							id="email"
-							name="email"
-							required
-							placeholder="Enter your email"
-							autocomplete="email"
-						/>
-					</div>
-					<div class="form-group">
-						<label for="password">Password</label>
-						<div class="password-wrapper">
+		<body class="landing-page landing-page--v3 public-auth-page">
+			@PublicSiteNav()
+			<main class="public-auth-main">
+				@PublicAuthAside("Sign in to the admin portal", "Teachers and administrators use this workspace for schedules, class records, materials, and payroll-related reports.")
+				<div class="public-auth-card">
+					<h2>Login</h2>
+					<div id="loginError" class="login-error" role="alert"></div>
+					<div id="loginSuccess" class="login-success"></div>
+					<form class="public-form">
+						<div class="form-group">
+							<label for="email">Email</label>
 							<input
-								type="password"
-								id="password"
-								name="password"
+								type="email"
+								id="email"
+								name="email"
 								required
-								placeholder="Enter your password"
-								autocomplete="current-password"
+								placeholder="Enter your email"
+								autocomplete="email"
 							/>
-							@ShowPassword("password")
 						</div>
-					</div>
-					<div class="form-group">
-						<button
-							hx-post={ utils.URL("/auth/login") }
-							hx-target="#loginError"
-							hx-swap={ HxSwapInnerHTML }
-						>
-							Login
-						</button>
-					</div>
-				</form>
-				<p class="auth-links">
-					<a href={ utils.URL("/teachers/register") }>Register as a teacher</a>
-					<br/>
-					<a href={ utils.URL("/auth/forgot-password") }>Forgot password?</a>
-				</p>
-				<div class="auth-footer">
-					@Flam()
+						<div class="form-group">
+							<label for="password">Password</label>
+							<div class="password-wrapper">
+								<input
+									type="password"
+									id="password"
+									name="password"
+									required
+									placeholder="Enter your password"
+									autocomplete="current-password"
+								/>
+								@ShowPassword("password")
+							</div>
+						</div>
+						<div class="form-group">
+							<button
+								type="button"
+								class="landing-btn landing-btn--primary"
+								style="width: 100%;"
+								hx-post={ utils.URL("/auth/login") }
+								hx-target="#loginError"
+								hx-swap={ HxSwapInnerHTML }
+							>
+								Login
+							</button>
+						</div>
+					</form>
+					<p class="auth-links">
+						<a href={ utils.URL("/teachers/register") }>Register as a teacher</a>
+						<br/>
+						<a href={ utils.URL("/auth/forgot-password") }>Forgot password?</a>
+					</p>
 				</div>
-			</div>
+			</main>
 			if successMessage != "" {
 				@SuccessBannerScript(successMessage)
 			}

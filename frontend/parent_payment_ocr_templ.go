@@ -48,7 +48,7 @@ func ParentPaymentOCRTool(data ParentPaymentOCRToolData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body><div class=\"container\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -56,7 +56,7 @@ func ParentPaymentOCRTool(data ParentPaymentOCRToolData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"page-header\"><h1>Parent payment OCR</h1><p class=\"page-subtitle\">Test Tesseract scan and payment parsing on screenshots. Production verification with expected totals stays in Reports payroll wizard.</p></div><div class=\"ppo-callout\" role=\"note\"><p>PNG or JPEG, up to 5 MB. Works with mobile banking transaction lists: payer name on one line and a credit amount such as +59,360원 on the next.</p></div><div class=\"ppo-status-card\"><h2 class=\"ppo-status-title\">Environment</h2><dl class=\"ppo-status-dl\"><div><dt>Tesseract</dt>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"app-page__body\"><div class=\"page-header\"><h1>Parent payment OCR</h1><p class=\"page-subtitle\">Test Tesseract scan and payment parsing on screenshots. Production verification with expected totals stays in Reports payroll wizard.</p></div><div class=\"ppo-callout\" role=\"note\"><p>PNG or JPEG, up to 5 MB. Works with mobile banking transaction lists: payer name on one line and a credit amount such as +59,360원 on the next.</p></div><div class=\"ppo-status-card\"><h2 class=\"ppo-status-title\">Environment</h2><dl class=\"ppo-status-dl\"><div><dt>Tesseract</dt>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

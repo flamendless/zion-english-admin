@@ -120,14 +120,14 @@ templ Classes(data ClassesData) {
 		@LearningMaterialViewModalStyles()
 	</head>
 	<body>
-		<div class="container" data-show-all-teachers={ fmt.Sprintf("%t", data.ShowAllTeachers) }>
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body" data-show-all-teachers={ fmt.Sprintf("%t", data.ShowAllTeachers) }>
 			@SuccessBanner()
 			@ErrorBanner()
 			if data.LockTeacher {
-				@HubHeaderModalAction("My Classes", "New Class")
+				@HubHeaderModalAction("My Classes", "Filter, record, and review class sessions for payroll and attendance.", "Record class")
 			} else {
-				@HubHeaderModalAction("Classes", "New Class")
+				@HubHeaderModalAction("Classes", "Filter, record, and review class sessions for payroll and attendance.", "Record class")
 			}
 
 			<div class="toolbar" id="classesToolbar">

@@ -24,133 +24,90 @@ templ Landing() {
 		<link rel="icon" type="image/x-icon" href={ utils.URL("/static/favicon.ico") }/>
 		<link rel="preconnect" href="https://fonts.googleapis.com"/>
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"/>
+		<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet"/>
 		@LandingStyles()
 	</head>
-	<body class="landing-page">
-		<div class="landing-bg" aria-hidden="true">
-			<div class="landing-orb landing-orb--green"></div>
-			<div class="landing-orb landing-orb--blue"></div>
-			<div class="landing-orb landing-orb--coral"></div>
-			<div class="landing-orb landing-orb--amber"></div>
-		</div>
-
-		<header class="landing-nav reveal" data-reveal="fade-down">
-			<a href={ utils.URL("/") } class="landing-nav__brand">
+	<body class="landing-page landing-page--v3">
+		<header class="landing-nav">
+			<a href={ utils.URL("/") } class="landing-nav__brand" aria-label="Zion English">
 				<img src={ utils.URL("/static/logo.png") } alt="Zion English" class="landing-nav__logo"/>
-				<span>Zion English</span>
 			</a>
 			<nav class="landing-nav__links" aria-label="Primary">
-				<a href="#features" class="landing-nav__link">Features</a>
+				<a href="#portal-tools" class="landing-nav__link">Portal tools</a>
+				<a href={ utils.URL("/support") } class="landing-nav__link">Support</a>
 				<a href={ utils.URL("/auth/login") } class="landing-btn landing-btn--primary landing-btn--sm">Sign in</a>
 			</nav>
 		</header>
 
 		<main>
 			<section class="landing-hero">
-				<div class="landing-hero__content">
-					<h1 class="landing-hero__brand reveal" data-reveal="fade-up" data-delay="0">Zion English</h1>
-					<p class="landing-eyebrow reveal" data-reveal="fade-up" data-delay="40">Admin portal</p>
-					<h2 class="landing-hero__title reveal" data-reveal="fade-up" data-delay="80">
-						Run your English classes with clarity and confidence
-					</h2>
-					<p class="landing-hero__subtitle reveal" data-reveal="fade-up" data-delay="160">
-						Schedule classes with Zoom, attach learning materials, track analytics, and process payroll. Everything your teaching team needs in one dedicated workspace for Zion English.
+				<div class="landing-hero__copy">
+					<p class="landing-kicker">Admin portal</p>
+					<h1 class="landing-hero__title">
+						Run classes, schedules, and payroll in <span class="landing-mark">one workspace</span>
+					</h1>
+					<p class="landing-hero__lede">
+						Zion English Admin is the operations hub for teachers and administrators: student records, Zoom-backed scheduling, learning materials, analytics, and cutoff-based payroll exports.
 					</p>
-					<div class="landing-hero__actions reveal" data-reveal="fade-up" data-delay="240">
+					<div class="landing-hero__actions">
 						<a href={ utils.URL("/auth/login") } class="landing-btn landing-btn--primary">Sign in to dashboard</a>
+						<a href={ utils.URL("/teachers/register") } class="landing-btn landing-btn--outline">Teacher registration</a>
 					</div>
 				</div>
-				<div class="landing-hero__panel reveal" data-reveal="fade-left" data-delay="320">
-					<div class="landing-glass landing-glass--hero">
-						<div class="landing-stat landing-stat--accent">
-							<span class="landing-stat__value">Learning Library</span>
-							<span class="landing-stat__label">Share resources and attach materials to classes</span>
-						</div>
-						<div class="landing-stat">
-							<span class="landing-stat__value">Class schedule</span>
-							<span class="landing-stat__label">Plan lessons with Zoom links and material attachments</span>
-						</div>
-						<div class="landing-stat">
-							<span class="landing-stat__value">Analytics</span>
-							<span class="landing-stat__label">Utilization, attendance, and retention insights</span>
-						</div>
-						<div class="landing-stat">
-							<span class="landing-stat__value">Reports</span>
-							<span class="landing-stat__label">Payroll summaries and XLSX exports by cutoff</span>
-						</div>
-					</div>
+				<aside class="landing-hero__aside" aria-label="What you can do in the portal">
+					<p class="landing-hero__aside-label">Inside the portal</p>
+					<ul class="landing-checklist">
+						<li><strong>Schedule</strong> Plan lessons, attach materials, and open Zoom when connected.</li>
+						<li><strong>Record</strong> Log conducted, cancelled, or rescheduled classes for payroll.</li>
+						<li><strong>Report</strong> Generate teacher payroll XLSX by cutoff with quick-view summaries.</li>
+						<li><strong>Notify</strong> In-app alerts and optional org-wide announcement banners.</li>
+					</ul>
+				</aside>
+			</section>
+
+			<section id="portal-tools" class="landing-tools">
+				<div class="landing-tools__intro">
+					<h2>Built for day-to-day teaching ops</h2>
+					<p>Not a generic dashboard: each area maps to work Zion English teams already do every week.</p>
+				</div>
+				<div class="landing-tools__list">
+					@LandingToolRow("01", "Students & assignments", "Register students, set rates and status, and let teachers maintain their assigned roster.", true)
+					@LandingToolRow("02", "Scheduling & classes", "Calendar planning, repeating series, Zoom links, and class outcomes tied to payroll.", false)
+					@LandingToolRow("03", "Learning library", "Tagged resources with previews; attach materials when scheduling or recording a class.", true)
+					@LandingToolRow("04", "Analytics & reports", "Utilization, cancellations, retention views, plus admin payroll report generation.", false)
+					@LandingToolRow("05", "Roles & audit", "Teachers see their scope; superusers and admins run the org with processing and audit logs.", true)
 				</div>
 			</section>
 
-			<section id="features" class="landing-features">
-				<div class="landing-section-header reveal" data-reveal="fade-up">
-					<p class="landing-eyebrow">Built for teachers &amp; admins</p>
-					<h2>Everything you need to stay on top of teaching ops</h2>
-					<p class="landing-section-header__desc">
-						From lesson planning to payroll, a focused toolkit for day-to-day teaching operations.
-					</p>
-				</div>
-				<div class="landing-features__grid">
-					@LandingFeatureCard(
-						"students",
-						"Student management",
-						"Register students, assign teachers, track active and inactive status, and let teachers update their assigned students.",
-						0,
-					)
-					@LandingFeatureCard(
-						"calendar",
-						"Scheduling & classes",
-						"Plan upcoming classes, connect Zoom for automatic meeting links, record outcomes, and attach learning materials.",
-						80,
-					)
-					@LandingFeatureCard(
-						"library",
-						"Learning library",
-						"Browse and share tagged teaching resources with link previews. Attach materials when scheduling, recording, or editing a class.",
-						160,
-					)
-					@LandingFeatureCard(
-						"chart",
-						"Analytics & reports",
-						"Track utilization, cancellations, and retention. Generate teacher payroll XLSX reports by cutoff period with quick-view summaries.",
-						240,
-					)
-					@LandingFeatureCard(
-						"bell",
-						"Notifications & announcements",
-						"In-app alerts for schedule changes and document reviews. Superusers publish banners for all or selected teachers.",
-						320,
-					)
-					@LandingFeatureCard(
-						"shield",
-						"Role-based access",
-						"Teachers manage their students and classes. Superusers and assigned Admins get full organization tools with audit logs.",
-						400,
-					)
-				</div>
-			</section>
-
-			<section class="landing-cta reveal" data-reveal="scale-up">
-				<div class="landing-glass landing-glass--cta">
-					<h2>Ready to get started?</h2>
-					<p>Sign in to your dashboard to manage students, classes, learning materials, and more.</p>
-					<div class="landing-cta__actions">
+			<section class="landing-cta-band">
+				<div class="landing-cta-band__inner">
+					<h2>Already have an account?</h2>
+					<p>Sign in to manage students, classes, materials, and reports. New teachers can submit a registration request first.</p>
+					<div class="landing-cta-band__actions">
 						<a href={ utils.URL("/auth/login") } class="landing-btn landing-btn--primary">Sign in</a>
+						<a href={ utils.URL("/support") } class="landing-btn landing-btn--outline">Get support</a>
 					</div>
 				</div>
 			</section>
 		</main>
 
 		@LandingFooter()
-
-		@LandingRevealScript()
 	</body>
 	</html>
 }
 
+templ LandingToolRow(num string, title string, desc string, accent bool) {
+	<article class={ "landing-tool-row", templ.KV("landing-tool-row--accent", accent) }>
+		<span class="landing-tool-row__num" aria-hidden="true">{ num }</span>
+		<div class="landing-tool-row__body">
+			<h3>{ title }</h3>
+			<p>{ desc }</p>
+		</div>
+	</article>
+}
+
 templ LandingFooter() {
-	<footer class="landing-footer reveal" data-reveal="fade-up">
+	<footer class="landing-footer">
 		<div class="landing-footer__inner">
 			<a href={ utils.URL("/") } class="landing-footer__brand">
 				<img src={ utils.URL("/static/logo.png") } alt="Zion English" class="landing-footer__logo"/>
@@ -168,15 +125,9 @@ templ LandingFooter() {
 					</p>
 					<div class="landing-footer__links">
 						<a href="https://innova-tech.services" target="_blank" rel="noopener noreferrer" class="landing-footer__link">
-							<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-								<path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A8.966 8.966 0 0 1 3 12c0-1.264.26-2.47.732-3.565"/>
-							</svg>
 							Website
 						</a>
 						<a href="https://www.facebook.com/profile.php?id=61584134420643" target="_blank" rel="noopener noreferrer" class="landing-footer__link">
-							<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-								<path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
-							</svg>
 							Facebook
 						</a>
 					</div>
@@ -189,158 +140,86 @@ templ LandingFooter() {
 	</footer>
 }
 
-templ LandingFeatureCard(icon string, title string, desc string, delay int) {
-	<article class="landing-feature reveal" data-reveal="fade-up" data-delay={ delay }>
-		<div class="landing-feature__icon" aria-hidden="true">
-			switch icon {
-				case "students":
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/>
-					</svg>
-				case "calendar":
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/>
-					</svg>
-				case "sheet":
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
-					</svg>
-				case "library":
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/>
-					</svg>
-				case "chart":
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>
-					</svg>
-				case "bell":
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/>
-					</svg>
-				default:
-					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
-					</svg>
-			}
-		</div>
-		<h3>{ title }</h3>
-		<p>{ desc }</p>
-	</article>
-}
-
 templ LandingStyles() {
 	<style>
 		.landing-html {
 			scroll-behavior: smooth;
+			overflow-x: clip;
+			max-width: 100%;
 		}
 
 		.landing-page {
-			--lp-primary: #90C020;
-			--lp-primary-dark: #7A9F18;
-			--lp-secondary: #20A0E0;
-			--lp-tertiary: #F06060;
+			--lp-green: #90C020;
+			--lp-green-dark: #7A9F18;
+			--lp-green-tint: #EEF8E0;
+			--lp-coral: #F06060;
+			--lp-sky: #20A0E0;
 			--lp-amber: #F0B030;
-			--lp-bg: #FAFAF7;
-			--lp-fg: #2D2D2D;
-			--lp-muted: #6B6560;
-			--lp-glass: rgba(255, 255, 255, 0.55);
-			--lp-glass-border: rgba(255, 255, 255, 0.65);
-			--lp-shadow: 0 8px 32px rgba(45, 45, 45, 0.08);
+			--lp-ink: #1a1f24;
+			--lp-muted: #5c646c;
+			--lp-line: #e4e8ec;
+			--lp-bg: #f6f7f4;
+			--lp-surface: #ffffff;
 
 			min-height: 100vh;
-			font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-			color: var(--lp-fg);
+			font-family: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			font-size: 1rem;
+			line-height: 1.55;
+			color: var(--lp-ink);
 			background: var(--lp-bg);
-			overflow-x: hidden;
-			position: relative;
+			overflow-x: clip;
+			max-width: 100%;
+			box-sizing: border-box;
 		}
 
-		/* Landing page always plays reveal animations, regardless of OS motion settings. */
-		@media (prefers-reduced-motion: reduce) {
-			.landing-page *,
-			.landing-page *::before,
-			.landing-page *::after {
-				animation-duration: revert !important;
-				animation-iteration-count: revert !important;
-				transition-duration: revert !important;
-			}
+		.landing-page--v3 {
+			padding-left: 12px;
+		}
+
+		.landing-page--v3::before {
+			content: '';
+			position: fixed;
+			left: 0;
+			top: 0;
+			bottom: 0;
+			width: 8px;
+			z-index: 30;
+			background: linear-gradient(180deg, var(--lp-green) 0%, var(--lp-sky) 38%, var(--lp-coral) 72%, var(--lp-amber) 100%);
+		}
+
+		.landing-page--v3::after {
+			content: '';
+			position: fixed;
+			inset: 0;
+			z-index: -1;
+			pointer-events: none;
+			background-image:
+				linear-gradient(var(--lp-line) 1px, transparent 1px),
+				linear-gradient(90deg, var(--lp-line) 1px, transparent 1px);
+			background-size: 48px 48px;
+			opacity: 0.35;
 		}
 
 		.landing-page h1,
 		.landing-page h2,
 		.landing-page h3 {
-			font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+			font-family: 'Literata', Georgia, 'Times New Roman', serif;
 			font-weight: 600;
 			line-height: 1.2;
 		}
 
-		.landing-bg {
-			position: fixed;
-			inset: 0;
-			z-index: 0;
-			pointer-events: none;
-			overflow: hidden;
-		}
-
-		.landing-orb {
-			position: absolute;
-			border-radius: 50%;
-			filter: blur(80px);
-			opacity: 0.45;
-			animation: landing-float 18s ease-in-out infinite;
-		}
-
-		.landing-orb--green {
-			width: 420px;
-			height: 420px;
-			background: var(--lp-primary);
-			top: -120px;
-			right: -80px;
-		}
-
-		.landing-orb--blue {
-			width: 360px;
-			height: 360px;
-			background: var(--lp-secondary);
-			bottom: 10%;
-			left: -100px;
-			animation-delay: -6s;
-		}
-
-		.landing-orb--coral {
-			width: 280px;
-			height: 280px;
-			background: var(--lp-tertiary);
-			top: 40%;
-			right: 15%;
-			animation-delay: -12s;
-		}
-
-		.landing-orb--amber {
-			width: 200px;
-			height: 200px;
-			background: var(--lp-amber);
-			bottom: -60px;
-			right: 30%;
-			animation-delay: -3s;
-		}
-
-		@keyframes landing-float {
-			0%, 100% { transform: translate(0, 0) scale(1); }
-			33% { transform: translate(24px, -18px) scale(1.04); }
-			66% { transform: translate(-16px, 12px) scale(0.96); }
-		}
-
 		.landing-nav {
-			position: relative;
-			z-index: 10;
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			gap: 24px;
-			max-width: 1120px;
-			margin: 0 auto;
-			padding: 24px 24px 0;
+			gap: 16px;
+			width: 100%;
+			max-width: 100%;
+			margin: 0;
+			padding: 20px 20px 20px 12px;
+			border-bottom: 1px solid var(--lp-line);
+			background: var(--lp-surface);
+			box-sizing: border-box;
 		}
 
 		.landing-nav__brand {
@@ -348,308 +227,279 @@ templ LandingStyles() {
 			align-items: center;
 			gap: 12px;
 			text-decoration: none;
-			color: var(--lp-fg);
-			font-family: 'Poppins', sans-serif;
+			color: var(--lp-ink);
 			font-weight: 600;
-			font-size: 1.05rem;
+			font-size: 1rem;
+			min-width: 0;
+			flex-shrink: 1;
 		}
 
 		.landing-nav__logo {
-			height: 40px;
+			height: 38px;
 			width: auto;
 		}
 
 		.landing-nav__links {
 			display: flex;
 			align-items: center;
-			gap: 20px;
+			gap: 12px;
+			flex-shrink: 0;
 		}
 
 		.landing-nav__link {
 			color: var(--lp-muted);
 			text-decoration: none;
-			font-size: 0.95rem;
+			font-size: 0.9375rem;
 			font-weight: 500;
-			transition: color 200ms ease;
 		}
 
 		.landing-nav__link:hover {
-			color: var(--lp-fg);
+			color: var(--lp-ink);
 		}
 
 		.landing-btn {
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			padding: 14px 28px;
-			border-radius: 10px;
-			font-family: 'Poppins', sans-serif;
+			padding: 0 22px;
+			min-height: 42px;
+			border-radius: 8px;
 			font-weight: 600;
-			font-size: 0.95rem;
+			font-size: 0.9375rem;
+			line-height: 1;
 			text-decoration: none;
 			cursor: pointer;
 			border: 1px solid transparent;
-			transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease, color 200ms ease, border-color 200ms ease;
-		}
-
-		.landing-btn:hover {
-			transform: translateY(-2px);
+			box-sizing: border-box;
+			transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
 		}
 
 		.landing-btn--sm {
-			padding: 10px 20px;
+			min-height: 36px;
+			padding: 0 16px;
 			font-size: 0.875rem;
 		}
 
 		.landing-btn--primary {
-			background: var(--lp-primary);
+			background: var(--lp-green);
 			color: #fff;
-			box-shadow: 0 4px 14px rgba(144, 192, 32, 0.35);
 		}
 
 		.landing-btn--primary:hover {
-			background: var(--lp-primary-dark);
-			box-shadow: 0 6px 20px rgba(144, 192, 32, 0.4);
-		}
-
-		.landing-btn--ghost {
-			background: var(--lp-glass);
-			backdrop-filter: blur(12px);
-			-webkit-backdrop-filter: blur(12px);
-			border-color: var(--lp-glass-border);
-			color: var(--lp-fg);
-		}
-
-		.landing-btn--ghost:hover {
-			background: rgba(255, 255, 255, 0.75);
+			background: var(--lp-green-dark);
 		}
 
 		.landing-btn--outline {
-			background: transparent;
-			border-color: rgba(45, 45, 45, 0.2);
-			color: var(--lp-fg);
+			background: var(--lp-surface);
+			border-color: var(--lp-line);
+			color: var(--lp-ink);
 		}
 
 		.landing-btn--outline:hover {
-			border-color: var(--lp-primary);
-			color: var(--lp-primary-dark);
+			border-color: var(--lp-green);
+			color: var(--lp-green-dark);
 		}
 
 		.landing-hero {
-			position: relative;
-			z-index: 1;
 			display: grid;
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: 1.15fr 0.85fr;
 			gap: 48px;
-			align-items: center;
-			max-width: 1120px;
+			align-items: start;
+			max-width: 1080px;
 			margin: 0 auto;
-			padding: 72px 24px 96px;
+			padding: 56px 24px 72px;
 		}
 
-		.landing-eyebrow {
-			display: inline-block;
-			font-size: 0.8rem;
-			font-weight: 600;
-			letter-spacing: 0.08em;
+		.landing-kicker {
+			margin: 0 0 12px;
+			font-size: 0.8125rem;
+			font-weight: 700;
 			text-transform: uppercase;
-			color: var(--lp-primary-dark);
-			margin-bottom: 16px;
-		}
-
-		.landing-hero__brand {
-			font-size: clamp(2.75rem, 7vw, 4rem);
-			margin: 0 0 8px;
-			letter-spacing: -0.03em;
-			line-height: 1.05;
+			letter-spacing: 0.06em;
+			color: var(--lp-green-dark);
 		}
 
 		.landing-hero__title {
-			font-size: clamp(1.75rem, 4vw, 2.5rem);
-			margin-bottom: 20px;
-			letter-spacing: -0.02em;
+			margin: 0 0 20px;
+			font-size: clamp(2rem, 4.5vw, 2.85rem);
+			max-width: 14ch;
 		}
 
-		.landing-hero__subtitle {
-			font-size: 1.125rem;
-			line-height: 1.7;
+		.landing-mark {
+			position: relative;
+			white-space: nowrap;
+		}
+
+		.landing-mark::after {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0.12em;
+			height: 0.35em;
+			background: linear-gradient(90deg, var(--lp-green-tint), rgba(32, 160, 224, 0.15));
+			border-radius: 2px;
+			z-index: -1;
+		}
+
+		.landing-hero__lede {
+			margin: 0 0 28px;
+			font-size: 1.0625rem;
 			color: var(--lp-muted);
-			max-width: 520px;
-			margin-bottom: 32px;
+			max-width: 36rem;
 		}
 
 		.landing-hero__actions {
 			display: flex;
 			flex-wrap: wrap;
+			gap: 12px;
+		}
+
+		.landing-hero__aside {
+			background: var(--lp-surface);
+			border: 1px solid var(--lp-line);
+			border-radius: 12px;
+			padding: 28px 24px;
+			box-shadow: 0 12px 40px rgba(26, 31, 36, 0.06);
+		}
+
+		.landing-hero__aside::before {
+			content: '';
+			display: block;
+			width: 48px;
+			height: 4px;
+			background: linear-gradient(90deg, var(--lp-green), var(--lp-sky), var(--lp-coral));
+			border-radius: 2px;
+			margin-bottom: 16px;
+		}
+
+		.landing-hero__aside-label {
+			margin: 0 0 16px;
+			font-size: 0.75rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--lp-muted);
+		}
+
+		.landing-checklist {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+			display: flex;
+			flex-direction: column;
 			gap: 14px;
 		}
 
-		.landing-glass {
-			background: var(--lp-glass);
-			backdrop-filter: blur(16px);
-			-webkit-backdrop-filter: blur(16px);
-			border: 1px solid var(--lp-glass-border);
-			border-radius: 20px;
-			box-shadow: var(--lp-shadow);
+		.landing-checklist li {
+			font-size: 0.9375rem;
+			color: var(--lp-muted);
+			padding-left: 14px;
+			border-left: 2px solid var(--lp-green-tint);
 		}
 
-		.landing-glass--hero {
-			padding: 28px;
-			display: grid;
-			gap: 16px;
-		}
-
-		.landing-stat {
-			padding: 18px 20px;
-			border-radius: 12px;
-			background: rgba(255, 255, 255, 0.5);
-			border: 1px solid rgba(255, 255, 255, 0.6);
-		}
-
-		.landing-stat--accent {
-			background: rgba(144, 192, 32, 0.12);
-			border-color: rgba(144, 192, 32, 0.25);
-		}
-
-		.landing-stat__value {
-			display: block;
-			font-family: 'Poppins', sans-serif;
+		.landing-checklist strong {
+			color: var(--lp-ink);
 			font-weight: 600;
-			font-size: 1.05rem;
-			margin-bottom: 4px;
 		}
 
-		.landing-stat__label {
-			font-size: 0.875rem;
-			color: var(--lp-muted);
-			line-height: 1.5;
-		}
-
-		.landing-features {
-			position: relative;
-			z-index: 1;
-			max-width: 1120px;
+		.landing-tools {
+			max-width: 1080px;
 			margin: 0 auto;
-			padding: 0 24px 96px;
+			padding: 0 24px 80px;
 		}
 
-		.landing-section-header {
-			text-align: center;
-			max-width: 640px;
-			margin: 0 auto 56px;
+		.landing-tools__intro {
+			max-width: 32rem;
+			margin-bottom: 40px;
 		}
 
-		.landing-section-header h2 {
-			font-size: clamp(1.75rem, 4vw, 2.5rem);
-			margin-bottom: 16px;
-			letter-spacing: -0.02em;
-		}
-
-		.landing-section-header__desc {
-			color: var(--lp-muted);
-			font-size: 1.05rem;
-			line-height: 1.6;
-		}
-
-		.landing-features__grid {
-			display: grid;
-			grid-template-columns: 1fr;
-			gap: 24px;
-		}
-
-		@media (min-width: 640px) {
-			.landing-features__grid {
-				grid-template-columns: repeat(2, 1fr);
-			}
-		}
-
-		@media (min-width: 1024px) {
-			.landing-features__grid {
-				grid-template-columns: repeat(3, 1fr);
-			}
-		}
-
-		.landing-feature {
-			padding: 32px;
-			border-radius: 16px;
-			background: var(--lp-glass);
-			backdrop-filter: blur(14px);
-			-webkit-backdrop-filter: blur(14px);
-			border: 1px solid var(--lp-glass-border);
-			box-shadow: var(--lp-shadow);
-			transition: transform 250ms ease, box-shadow 250ms ease;
-		}
-
-		.landing-feature:hover {
-			transform: translateY(-4px);
-			box-shadow: 0 12px 40px rgba(45, 45, 45, 0.1);
-		}
-
-		.landing-feature__icon {
-			width: 48px;
-			height: 48px;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			border-radius: 12px;
-			background: rgba(144, 192, 32, 0.15);
-			color: var(--lp-primary-dark);
-			margin-bottom: 20px;
-		}
-
-		.landing-feature__icon svg {
-			width: 24px;
-			height: 24px;
-		}
-
-		.landing-feature h3 {
-			font-size: 1.15rem;
-			margin-bottom: 10px;
-		}
-
-		.landing-feature p {
-			color: var(--lp-muted);
-			line-height: 1.65;
-			font-size: 0.95rem;
-		}
-
-		.landing-cta {
-			position: relative;
-			z-index: 1;
-			max-width: 800px;
-			margin: 0 auto;
-			padding: 0 24px 96px;
-		}
-
-		.landing-glass--cta {
-			padding: 56px 48px;
-			text-align: center;
-		}
-
-		.landing-glass--cta h2 {
+		.landing-tools__intro h2 {
+			margin: 0 0 10px;
 			font-size: clamp(1.5rem, 3vw, 2rem);
-			margin-bottom: 12px;
 		}
 
-		.landing-glass--cta p {
+		.landing-tools__intro p {
+			margin: 0;
 			color: var(--lp-muted);
-			line-height: 1.65;
-			max-width: 520px;
-			margin: 0 auto 28px;
 		}
 
-		.landing-cta__actions {
+		.landing-tools__list {
+			display: flex;
+			flex-direction: column;
+			gap: 0;
+			border-top: 1px solid var(--lp-line);
+		}
+
+		.landing-tool-row {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			gap: 20px 28px;
+			padding: 28px 0;
+			border-bottom: 1px solid var(--lp-line);
+		}
+
+		.landing-tool-row--accent {
+			background: linear-gradient(90deg, var(--lp-green-tint) 0%, transparent 55%);
+			margin: 0 -24px;
+			padding-left: 24px;
+			padding-right: 24px;
+		}
+
+		.landing-tool-row__num {
+			font-family: 'Fira Sans', sans-serif;
+			font-size: 0.8125rem;
+			font-weight: 700;
+			color: var(--lp-green-dark);
+			padding-top: 4px;
+		}
+
+		.landing-tool-row h3 {
+			margin: 0 0 6px;
+			font-size: 1.125rem;
+		}
+
+		.landing-tool-row p {
+			margin: 0;
+			color: var(--lp-muted);
+			font-size: 0.96875rem;
+			max-width: 40rem;
+		}
+
+		.landing-cta-band {
+			border-top: 1px solid var(--lp-line);
+			background: var(--lp-surface);
+		}
+
+		.landing-cta-band__inner {
+			max-width: 1080px;
+			margin: 0 auto;
+			padding: 48px 24px 64px;
+			border-left: 4px solid var(--lp-green);
+			padding-left: 28px;
+		}
+
+		.landing-cta-band h2 {
+			margin: 0 0 8px;
+			font-size: 1.5rem;
+		}
+
+		.landing-cta-band p {
+			margin: 0 0 20px;
+			color: var(--lp-muted);
+			max-width: 36rem;
+		}
+
+		.landing-cta-band__actions {
 			display: flex;
 			flex-wrap: wrap;
-			gap: 14px;
-			justify-content: center;
+			gap: 12px;
 		}
 
 		.landing-footer {
-			position: relative;
-			z-index: 1;
 			padding: 32px 24px 40px;
-			border-top: 1px solid rgba(45, 45, 45, 0.08);
+			border-top: 1px solid var(--lp-line);
+			background: var(--lp-surface);
 		}
 
 		.landing-footer__inner {
@@ -657,19 +507,31 @@ templ LandingStyles() {
 			align-items: center;
 			justify-content: space-between;
 			gap: 24px;
-			max-width: 1120px;
+			max-width: 1080px;
 			margin: 0 auto;
-		}
-
-		.landing-footer__brand {
-			display: flex;
-			align-items: center;
-			flex-shrink: 0;
+			flex-wrap: wrap;
 		}
 
 		.landing-footer__logo {
 			height: 36px;
 			width: auto;
+		}
+
+		.landing-footer__legal {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px 16px;
+		}
+
+		.landing-footer__legal-link {
+			color: var(--lp-muted);
+			font-size: 0.8125rem;
+			font-weight: 500;
+			text-decoration: none;
+		}
+
+		.landing-footer__legal-link:hover {
+			color: var(--lp-ink);
 		}
 
 		.landing-footer__partner {
@@ -682,155 +544,116 @@ templ LandingStyles() {
 			display: flex;
 			flex-direction: column;
 			align-items: flex-end;
-			gap: 10px;
+			gap: 8px;
 		}
 
 		.landing-footer__credit {
-			color: var(--lp-muted);
-			font-size: 0.875rem;
 			margin: 0;
+			font-size: 0.875rem;
+			color: var(--lp-muted);
 		}
 
 		.landing-footer__credit a {
-			color: var(--lp-fg);
+			color: var(--lp-ink);
 			font-weight: 600;
 			text-decoration: none;
-			transition: color 200ms ease;
-		}
-
-		.landing-footer__credit a:hover {
-			color: var(--lp-primary-dark);
-		}
-
-		.landing-footer__legal {
-			display: flex;
-			align-items: center;
-			flex-wrap: wrap;
-			gap: 8px 16px;
-		}
-
-		.landing-footer__legal-link {
-			color: var(--lp-muted);
-			font-size: 0.8125rem;
-			font-weight: 500;
-			text-decoration: none;
-			transition: color 200ms ease;
-		}
-
-		.landing-footer__legal-link:hover {
-			color: var(--lp-fg);
 		}
 
 		.landing-footer__links {
 			display: flex;
-			align-items: center;
-			gap: 16px;
+			gap: 12px;
 		}
 
 		.landing-footer__link {
-			display: inline-flex;
-			align-items: center;
-			gap: 6px;
 			color: var(--lp-muted);
 			font-size: 0.8125rem;
-			font-weight: 500;
 			text-decoration: none;
-			transition: color 200ms ease;
-		}
-
-		.landing-footer__link svg {
-			width: 16px;
-			height: 16px;
-			flex-shrink: 0;
 		}
 
 		.landing-footer__link:hover {
-			color: var(--lp-primary-dark);
-		}
-
-		.landing-footer__partner-logo {
-			display: flex;
-			align-items: center;
-			flex-shrink: 0;
-			opacity: 0.92;
-			transition: opacity 200ms ease;
-		}
-
-		.landing-footer__partner-logo:hover {
-			opacity: 1;
+			color: var(--lp-green-dark);
 		}
 
 		.landing-footer__partner-logo-img {
-			height: 40px;
+			height: 36px;
 			width: auto;
-			display: block;
 		}
 
-		/* Reveal animations */
-		.reveal {
-			opacity: 0;
-			transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-			            transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-			will-change: opacity, transform;
+		.landing-btn:focus-visible,
+		.landing-nav__link:focus-visible,
+		.landing-footer__legal-link:focus-visible {
+			outline: 2px solid var(--lp-green);
+			outline-offset: 2px;
 		}
 
-		.reveal[data-reveal="fade-up"] {
-			transform: translateY(32px);
-		}
-
-		.reveal[data-reveal="fade-down"] {
-			transform: translateY(-24px);
-		}
-
-		.reveal[data-reveal="fade-left"] {
-			transform: translateX(40px);
-		}
-
-		.reveal[data-reveal="scale-up"] {
-			transform: scale(0.94);
-		}
-
-		.reveal.is-visible {
-			opacity: 1;
-			transform: none;
-		}
-
-		@media (max-width: 900px) {
+		@media (max-width: 860px) {
 			.landing-hero {
 				grid-template-columns: 1fr;
-				padding-top: 48px;
+				padding-top: 40px;
 			}
 
-			.landing-hero__panel {
-				order: -1;
+			.landing-hero__title {
+				max-width: none;
 			}
 
-			.landing-nav__links .landing-nav__link:first-child {
+			.landing-nav__links .landing-nav__link {
 				display: none;
+			}
+
+			.landing-tool-row--accent {
+				margin: 0;
+				padding-left: 0;
+				padding-right: 0;
 			}
 		}
 
-		@media (max-width: 480px) {
+		@media (max-width: 640px) {
 			.landing-nav {
-				padding-top: 16px;
+				padding: 14px 16px 14px 8px;
+				gap: 10px;
 			}
 
-			.landing-nav__brand span {
-				display: none;
+			.landing-hero,
+			.landing-tools,
+			.landing-footer {
+				padding-left: 16px;
+				padding-right: 16px;
+				box-sizing: border-box;
 			}
 
+			.landing-hero {
+				padding-top: 40px;
+			}
+
+			.landing-cta-band__inner {
+				padding-left: 20px;
+				padding-right: 16px;
+			}
+
+			.landing-hero__title {
+				max-width: none;
+			}
+
+			.landing-mark {
+				white-space: normal;
+			}
+
+			.landing-tool-row--accent {
+				margin-left: 0;
+				margin-right: 0;
+				padding-left: 0;
+				padding-right: 0;
+			}
+		}
+
+		@media (max-width: 520px) {
 			.landing-hero__actions,
-			.landing-cta__actions {
+			.landing-cta-band__actions {
 				flex-direction: column;
-				width: 100%;
 			}
 
 			.landing-btn {
 				width: 100%;
-			}
-
-			.landing-glass--cta {
-				padding: 40px 24px;
 			}
 
 			.landing-footer__inner {
@@ -838,42 +661,9 @@ templ LandingStyles() {
 				align-items: flex-start;
 			}
 
-			.landing-footer__legal {
-				order: 2;
-			}
-
-			.landing-footer__partner {
-				flex-direction: column;
-				align-items: flex-start;
-				width: 100%;
-			}
-
 			.landing-footer__meta {
 				align-items: flex-start;
 			}
 		}
 	</style>
-}
-
-templ LandingRevealScript() {
-	<script>
-		(function () {
-			var reveals = document.querySelectorAll('.reveal');
-			if (!reveals.length) return;
-
-			var observer = new IntersectionObserver(function (entries) {
-				entries.forEach(function (entry) {
-					if (!entry.isIntersecting) return;
-					var el = entry.target;
-					var delay = parseInt(el.getAttribute('data-delay') || '0', 10);
-					setTimeout(function () {
-						el.classList.add('is-visible');
-					}, delay);
-					observer.unobserve(el);
-				});
-			}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-			reveals.forEach(function (el) { observer.observe(el); });
-		})();
-	</script>
 }

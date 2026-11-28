@@ -40,12 +40,12 @@ templ SystemLogs(data SystemLogData) {
 		@AvatarStyles()
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			if data.HideCreatedBy {
-				@HubHeader("My Activity", "", "", false)
+				@HubHeaderWithDesc("My Activity", "Audit trail of actions performed under your account.", "", "", false)
 			} else {
-				@HubHeader("Audit Logs", "", "", false)
+				@HubHeaderWithDesc("Audit Logs", "Organization-wide audit events and accountability history.", "", "", false)
 			}
 
 			@ListFilterForm(data.FilterPath, data.Query, "", "", "", "", "", data.Module, data.StartDate, data.EndDate, false, false, true, true, false, "", false, "", false, false, false, false, data.SortBy, data.SortOrder, ListSortKindSystemLog, false, "", "", "", "", "", false)

@@ -24,11 +24,11 @@ templ ScheduleSeries(data ScheduleSeriesData) {
 		@AvatarStyles()
 	</head>
 	<body>
-		<div class="container schedule-series-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body schedule-series-page">
 			@SuccessBanner()
 			@ErrorBanner()
-			@HubHeader("Repeating Scheduled Classes", "Schedule repeating classes", utils.URL("/schedule/repeat"), true)
+			@HubHeaderWithDesc("Repeating Scheduled Classes", "View and manage linked repeating class series.", "Schedule repeating classes", utils.URL("/schedule/repeat"), true)
 
 			if len(data.Series) == 0 {
 				<div class="empty-state">

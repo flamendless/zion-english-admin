@@ -76,8 +76,8 @@ templ ScheduleRepeat(data ScheduleRepeatData) {
 		@ScrScheduleRepeatCalendarJS()
 	</head>
 	<body>
-		<div class="container schedule-repeat-page" data-lock-teacher={ fmt.Sprintf("%t", data.LockTeacher) } data-today-pht={ data.TodayPHT }>
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body schedule-repeat-page" data-lock-teacher={ fmt.Sprintf("%t", data.LockTeacher) } data-today-pht={ data.TodayPHT }>
 			@SuccessBanner()
 			@ErrorBanner()
 

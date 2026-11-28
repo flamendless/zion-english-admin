@@ -180,7 +180,7 @@ func AffiliatesPage(data AffiliatesPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body><div class=\"container affiliates-page\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -188,7 +188,7 @@ func AffiliatesPage(data AffiliatesPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"hub-header affiliates-hub-header\"><div class=\"affiliates-page-heading\"><h2 class=\"hub-title\">Affiliates</h2><p class=\"affiliates-page-subtitle\">Import Shopee product link batches or Impact display ad exports. Shopee thumbnails come from Product Link; Impact preview images use ProgramId and AdId.</p></div><div class=\"affiliates-header-actions\"><button type=\"button\" class=\"add-btn\" id=\"openAffiliateUploadModalBtn\">Upload CSV</button></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"app-page__body affiliates-page\"><div class=\"hub-header affiliates-hub-header\"><div class=\"affiliates-page-heading\"><h2 class=\"hub-title\">Affiliates</h2><p class=\"affiliates-page-subtitle\">Import Shopee product link batches or Impact display ad exports. Shopee thumbnails come from Product Link; Impact preview images use ProgramId and AdId.</p></div><div class=\"affiliates-header-actions\"><button type=\"button\" class=\"add-btn\" id=\"openAffiliateUploadModalBtn\">Upload CSV</button></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

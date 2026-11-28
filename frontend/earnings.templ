@@ -15,9 +15,9 @@ templ MyEarnings(rows []EarningsCutoffRow, emptyMsg string) {
 		</style>
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
-			@HubHeader("My Earnings", "", "Conducted-class totals for each payroll cutoff from your first class through today.", false)
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc("My Earnings", "Conducted-class totals for each payroll cutoff from your first class through today.", "", "", false)
 			<div class="list-toolbar">
 				@DataListViewToggle()
 			</div>
@@ -57,9 +57,9 @@ templ TeachersEarnings() {
 		</style>
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
-			@HubHeader("Teachers Earnings", "", "Choose a teacher to view payroll cutoff earnings history.", false)
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc("Teachers Earnings", "Choose a teacher to view payroll cutoff earnings history.", "", "", false)
 			<div class="earnings-toolbar" id="teachersEarningsFilters">
 				@ClassesTeacherFilterSearch()
 				@DataListViewToggle()

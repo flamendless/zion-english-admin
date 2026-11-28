@@ -254,9 +254,9 @@ templ Settings(data SettingsData) {
 		</style>
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
-			@HubHeader(data.Title, "", data.Subtitle, false)
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc(data.Title, data.Subtitle, "", "", false)
 
 			<div class="settings-layout">
 				for _, section := range data.Sections {

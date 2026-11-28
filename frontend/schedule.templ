@@ -311,18 +311,18 @@ templ Schedule(data ScheduleData) {
 		</style>
 	</head>
 	<body>
+		@HeaderSimple()
 		<div
-			class="container schedule-page"
+			class="app-page__body schedule-page"
 			data-show-all-teachers={ fmt.Sprintf("%t", data.ShowAllTeachers) }
 			data-lock-teacher={ fmt.Sprintf("%t", data.LockTeacher) }
 			data-teacher-id={ data.TeacherID }
 			data-teacher-name={ data.TeacherName }
 			data-zoom-logo-url={ utils.URL("/static/zoom-logo.svg") }
 		>
-			@HeaderSimple()
 			@SuccessBanner()
 			@ErrorBanner()
-			@HubHeaderModalAction("Class Schedule", "New Class")
+			@HubHeaderModalAction("Class Schedule", "Browse the calendar, see scheduled lessons by day, and manage upcoming classes.", "New Class")
 
 			<div class="schedule-toolbar">
 				if data.ShowAllTeachers {

@@ -152,20 +152,23 @@ templ LearningMaterials(data LearningMaterialsData) {
 		@LearningMaterialsStyles()
 	</head>
 	<body>
-		<div class="container lm-page">
-			@HeaderSimple()
-			<div class="hub-header">
-				<div class="lm-page-heading">
-					<h2 class="hub-title">Learning Library</h2>
-					<p class="lm-page-subtitle">Teaching and learning resources shared across the team.</p>
+		@HeaderSimple()
+		<div class="app-page__body lm-page">
+			<header class="page-hero">
+				<div class="page-hero__content">
+					<p class="page-hero__eyebrow">Zion English Admin</p>
+					<h1 class="page-hero__title">Learning Library</h1>
+					<p class="page-hero__description">Teaching and learning resources shared across the team.</p>
 				</div>
 				if data.CanCreate {
-					<button type="button" class="add-btn lm-add-btn" id="openCreateMaterialBtn">
-						@LearningMaterialPlusIcon()
-						Add material
-					</button>
+					<div class="page-hero__actions">
+						<button type="button" class="btn lm-add-btn" id="openCreateMaterialBtn">
+							@LearningMaterialPlusIcon()
+							Add material
+						</button>
+					</div>
 				}
-			</div>
+			</header>
 			@SuccessBanner()
 			@ErrorBanner()
 			@MaterialLibraryFilterStyles()

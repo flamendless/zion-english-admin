@@ -1,0 +1,662 @@
+package frontend
+
+import "zion-english/internal/utils"
+
+templ PublicPageHead(title string) {
+	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<link rel="icon" type="image/x-icon" href={ utils.URL("/static/favicon.ico") }/>
+	<link rel="preconnect" href="https://fonts.googleapis.com"/>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+	<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet"/>
+	@LandingStyles()
+	@PublicAuthStyles()
+	@PublicFormStyles()
+	<title>{ title }</title>
+	@ScrSyncDocumentTitle()
+	@ScrHTMX()
+	@ScrHyperscript()
+	@CsrfHandlers()
+	@ErrorBannerHandlers()
+	@SuccessBannerHandlers()
+	@ScrPublicForm()
+}
+
+templ PublicSiteNav() {
+	<header class="landing-nav">
+		<a href={ utils.URL("/") } class="landing-nav__brand" aria-label="Zion English">
+			<img src={ utils.URL("/static/logo.png") } alt="Zion English" class="landing-nav__logo"/>
+		</a>
+		<nav class="landing-nav__links" aria-label="Primary">
+			<a href={ utils.URL("/support") } class="landing-nav__link">Support</a>
+			<a href={ utils.URL("/auth/login") } class="landing-btn landing-btn--primary landing-btn--sm">Sign in</a>
+		</nav>
+	</header>
+}
+
+templ PublicAuthAside(title string, lead string) {
+	<aside class="public-auth-aside" aria-label="About Zion English Admin">
+		<img src={ utils.URL("/static/logo.png") } alt="" class="public-auth-aside__logo"/>
+		<h1 class="public-auth-aside__title">{ title }</h1>
+		<p class="public-auth-aside__lead">{ lead }</p>
+		<ul class="public-auth-aside__list">
+			<li>Class schedule, Zoom links, and learning materials in one place.</li>
+			<li>Payroll cutoff reports and teacher earnings history.</li>
+			<li>Role-based access for teachers, admins, and superusers.</li>
+		</ul>
+		<p class="public-auth-aside__back">
+			<a href={ utils.URL("/") }>← Back to portal home</a>
+		</p>
+	</aside>
+}
+
+templ PublicAuthStyles() {
+	<style>
+		.public-auth-page {
+			min-height: 100vh;
+			min-height: 100dvh;
+			display: flex;
+			flex-direction: column;
+			overflow-x: clip;
+			max-width: 100%;
+			--public-nav-h: 4.875rem;
+		}
+
+		.public-auth-page main.public-auth-main {
+			flex: 1;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, min(100%, 480px));
+			max-width: 1080px;
+			width: 100%;
+			min-width: 0;
+			min-height: calc(100dvh - var(--public-nav-h));
+			margin: 0 auto;
+			padding: 24px 20px 32px 12px;
+			gap: 48px;
+			align-items: center;
+			align-content: center;
+			box-sizing: border-box;
+		}
+
+		.public-auth-aside {
+			padding: 24px 0;
+		}
+
+		.public-auth-aside__logo {
+			width: 120px;
+			height: auto;
+			margin-bottom: 24px;
+		}
+
+		.public-auth-aside__title {
+			font-family: 'Literata', Georgia, serif;
+			font-size: clamp(1.5rem, 3vw, 2rem);
+			margin: 0 0 12px;
+			line-height: 1.2;
+		}
+
+		.public-auth-aside__lead {
+			margin: 0 0 20px;
+			color: var(--lp-muted);
+			font-size: 1rem;
+			line-height: 1.55;
+			max-width: 28rem;
+		}
+
+		.public-auth-aside__list {
+			margin: 0 0 24px;
+			padding-left: 1.1rem;
+			color: var(--lp-muted);
+			font-size: 0.9375rem;
+			line-height: 1.55;
+		}
+
+		.public-auth-aside__list li {
+			margin-bottom: 8px;
+		}
+
+		.public-auth-aside__back a {
+			font-weight: 600;
+			color: var(--lp-green-dark);
+			text-decoration: none;
+		}
+
+		.public-auth-aside__back a:hover {
+			text-decoration: underline;
+		}
+
+		.public-auth-card {
+			background: var(--lp-surface);
+			border: 1px solid var(--lp-line);
+			border-radius: 12px;
+			padding: 32px 28px;
+			box-shadow: 0 16px 40px rgba(26, 31, 36, 0.08);
+			width: 100%;
+			max-width: 100%;
+			min-width: 0;
+			box-sizing: border-box;
+		}
+
+		.public-auth-card h2 {
+			font-family: 'Literata', Georgia, serif;
+			font-size: 1.5rem;
+			margin: 0 0 24px;
+		}
+
+		.public-auth-card .form-group {
+			margin-bottom: 16px;
+		}
+
+		.public-auth-card label {
+			display: block;
+			font-size: 0.875rem;
+			font-weight: 600;
+			margin-bottom: 6px;
+		}
+
+		.public-auth-card input[type="email"],
+		.public-auth-card input[type="password"],
+		.public-auth-card input[type="text"],
+		.public-auth-card input[type="number"] {
+			width: 100%;
+			padding: 10px 12px;
+			border: 1px solid var(--lp-line);
+			border-radius: 8px;
+			font: inherit;
+			box-sizing: border-box;
+		}
+
+		.public-auth-card input:focus {
+			outline: 2px solid var(--lp-green);
+			outline-offset: 1px;
+		}
+
+		.public-auth-card button,
+		.public-auth-card .landing-btn {
+			margin-top: 0;
+		}
+
+		.public-auth-card .auth-links {
+			margin-top: 20px;
+			font-size: 0.875rem;
+			text-align: center;
+		}
+
+		.public-auth-card .auth-links a {
+			color: var(--lp-green-dark);
+			font-weight: 600;
+		}
+
+		.public-auth-card .password-wrapper {
+			position: relative;
+			max-width: 100%;
+		}
+
+		.public-auth-card .password-wrapper input {
+			width: 100%;
+			padding-right: 2.75rem;
+		}
+
+		.public-auth-card .login-error,
+		.public-auth-card .forgot-error {
+			color: #b91c1c;
+			font-size: 0.875rem;
+			margin-bottom: 12px;
+		}
+
+		.public-register-main {
+			max-width: 720px;
+			width: 100%;
+			margin: 0 auto;
+			padding: 24px 20px 64px 12px;
+			box-sizing: border-box;
+			min-width: 0;
+		}
+
+		.public-register-title {
+			font-family: 'Fira Sans', system-ui, sans-serif;
+			font-weight: 700;
+			font-size: clamp(1.75rem, 4vw, 2.25rem);
+			margin: 0 0 8px;
+			letter-spacing: -0.02em;
+		}
+
+		.public-register-lead {
+			margin: 0 0 24px;
+			color: var(--lp-muted);
+			max-width: 36rem;
+		}
+
+		.public-register-main .public-auth-card {
+			margin-top: 0;
+		}
+
+		.password-toggle {
+			position: absolute;
+			right: 8px;
+			top: 50%;
+			transform: translateY(-50%);
+			margin-top: 0;
+			padding: 4px 8px;
+			min-height: auto;
+			font-size: 0.75rem;
+			background: transparent;
+			color: var(--lp-muted);
+			border: none;
+		}
+
+		.public-register-main .form-row-3 {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 12px;
+		}
+
+		.public-register-page {
+			flex: 1;
+			max-width: 800px;
+			width: 100%;
+			margin: 0 auto;
+			padding: 24px 20px 64px 12px;
+			box-sizing: border-box;
+			min-width: 0;
+		}
+
+		.public-register-header {
+			margin-bottom: 20px;
+		}
+
+		.public-register-form.public-auth-card {
+			padding: 28px 24px 32px;
+		}
+
+		@media (max-width: 640px) {
+			.public-auth-page {
+				--public-nav-h: 4.25rem;
+			}
+		}
+
+		@media (max-width: 780px) {
+			.public-auth-page main.public-auth-main {
+				grid-template-columns: minmax(0, 1fr);
+				padding: 20px 16px 28px 8px;
+				gap: 0;
+				justify-items: stretch;
+			}
+
+			.public-auth-aside {
+				display: none;
+			}
+
+			.public-auth-card {
+				padding: 24px 18px;
+			}
+
+			.public-register-main {
+				padding: 16px 16px 48px 8px;
+			}
+
+			.public-register-main .form-row-3 {
+				grid-template-columns: 1fr;
+			}
+
+			.public-register-page {
+				padding: 16px 16px 48px 8px;
+			}
+		}
+	</style>
+}
+
+templ PublicFormStyles() {
+	<style>
+		.public-form {
+			--pf-control-h: 2.75rem;
+			--pf-radius: 8px;
+			--pf-border: var(--lp-line, #d1d9e0);
+			--pf-focus: var(--lp-green, #90c020);
+			--pf-invalid: #b91c1c;
+			--pf-hint: var(--lp-muted, #5c6570);
+			--pf-label-gap: 7px;
+			--pf-field-gap: 18px;
+			--pf-before-submit: 22px;
+		}
+
+		.public-form .form-group {
+			margin: 0 0 var(--pf-field-gap);
+			min-width: 0;
+		}
+
+		.public-form .form-group:last-child {
+			margin-bottom: 0;
+		}
+
+		.public-form .form-group:has(+ .form-group .landing-btn),
+		.public-form .form-group:has(+ .form-group button.landing-btn),
+		.public-form .form-group:has(+ .form-group button[type="submit"]) {
+			margin-bottom: var(--pf-before-submit);
+		}
+
+		.public-form label {
+			display: block;
+			font-size: 0.8125rem;
+			font-weight: 600;
+			margin-bottom: var(--pf-label-gap);
+			color: var(--lp-ink, #1a1f24);
+		}
+
+		.public-form .pf-required {
+			color: var(--pf-invalid);
+			font-weight: 600;
+		}
+
+		.public-form .pf-hint {
+			margin: 0 0 6px;
+			font-size: 0.75rem;
+			line-height: 1.4;
+			color: var(--pf-hint);
+		}
+
+		.public-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="color"]):not(.assigned-color-field__hex),
+		.public-form select,
+		.public-form textarea {
+			display: block;
+			width: 100%;
+			min-height: var(--pf-control-h);
+			padding: 0 12px;
+			border: 1px solid var(--pf-border);
+			border-radius: var(--pf-radius);
+			background: var(--lp-surface, #fff);
+			color: inherit;
+			font: inherit;
+			font-size: 0.9375rem;
+			line-height: 1.25;
+			box-sizing: border-box;
+			transition: border-color 0.15s ease, box-shadow 0.15s ease;
+		}
+
+		.public-form input[type="date"] {
+			-webkit-appearance: none;
+			appearance: none;
+			min-height: var(--pf-control-h);
+			padding-right: 8px;
+		}
+
+		.public-form input[type="number"] {
+			-moz-appearance: textfield;
+		}
+
+		.public-form .assigned-color-field {
+			display: inline-flex;
+			flex-direction: row;
+			flex-wrap: nowrap;
+			align-items: center;
+			gap: 8px;
+			width: fit-content;
+			max-width: 100%;
+		}
+
+		.public-form .assigned-color-field input[type="color"] {
+			width: var(--pf-control-h);
+			height: var(--pf-control-h);
+			min-width: var(--pf-control-h);
+			padding: 0;
+			border: 1px solid var(--pf-border);
+			border-radius: var(--pf-radius);
+			background: var(--lp-surface, #fff);
+			cursor: pointer;
+			flex: 0 0 auto;
+			overflow: hidden;
+		}
+
+		.public-form .assigned-color-field input[type="color"]::-webkit-color-swatch-wrapper {
+			padding: 0;
+		}
+
+		.public-form .assigned-color-field input[type="color"]::-webkit-color-swatch {
+			border: none;
+			border-radius: inherit;
+		}
+
+		.public-form .assigned-color-field input[type="color"]::-moz-color-swatch {
+			border: none;
+			border-radius: inherit;
+		}
+
+		.public-form .assigned-color-field__hex {
+			display: block;
+			width: 8.75rem;
+			max-width: 8.75rem;
+			height: var(--pf-control-h);
+			min-height: var(--pf-control-h);
+			flex: 0 0 auto;
+			padding: 0 12px;
+			border: 1px solid var(--pf-border);
+			border-radius: var(--pf-radius);
+			background: var(--lp-surface, #fff);
+			font-family: 'Fira Code', ui-monospace, monospace;
+			font-size: 0.8125rem;
+			text-transform: uppercase;
+			box-sizing: border-box;
+		}
+
+		.public-form select {
+			-webkit-appearance: none;
+			appearance: none;
+			cursor: pointer;
+			padding-right: 2.5rem;
+		}
+
+		.public-form .pf-select-wrap select,
+		.public-form select {
+			background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+			background-position: calc(100% - 18px) calc(50% + 2px), calc(100% - 12px) calc(50% + 2px);
+			background-size: 6px 6px, 6px 6px;
+			background-repeat: no-repeat;
+		}
+
+		.public-form input:focus,
+		.public-form select:focus,
+		.public-form textarea:focus {
+			outline: none;
+			border-color: var(--pf-focus);
+			box-shadow: 0 0 0 3px rgba(144, 192, 32, 0.25);
+		}
+
+		.public-form .password-wrapper {
+			position: relative;
+			width: 100%;
+		}
+
+		.public-form .password-wrapper input {
+			padding-right: 2.75rem;
+		}
+
+		.public-form .password-toggle {
+			position: absolute;
+			right: 6px;
+			top: 50%;
+			transform: translateY(-50%);
+			margin-top: 0;
+			padding: 4px 8px;
+			min-height: auto;
+			font-size: 0.75rem;
+			background: transparent;
+			color: var(--pf-hint);
+			border: none;
+		}
+
+		.public-form .pf-error {
+			display: none;
+			align-items: flex-start;
+			gap: 6px;
+			margin-top: 6px;
+			font-size: 0.75rem;
+			line-height: 1.35;
+			color: var(--pf-invalid);
+		}
+
+		.public-form .pf-error::before {
+			content: "!";
+			flex-shrink: 0;
+			width: 1rem;
+			height: 1rem;
+			border-radius: 50%;
+			background: var(--pf-invalid);
+			color: #fff;
+			font-size: 0.625rem;
+			font-weight: 700;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			margin-top: 1px;
+		}
+
+		.public-form:not(.was-validated) .pf-error {
+			display: none;
+		}
+
+		.public-form.was-validated .form-group:has(:invalid) .pf-error,
+		.public-form.was-validated .form-group.pf-invalid .pf-error {
+			display: flex;
+		}
+
+		.public-form.was-validated .form-group:has(:invalid) input,
+		.public-form.was-validated .form-group:has(:invalid) select,
+		.public-form.was-validated .form-group.pf-invalid input {
+			border-color: var(--pf-invalid);
+			box-shadow: 0 0 0 1px rgba(185, 28, 28, 0.15);
+		}
+
+		.public-form .pf-section {
+			margin-bottom: 28px;
+			padding-bottom: 4px;
+			border-bottom: 1px solid var(--lp-line-subtle, rgba(26, 31, 36, 0.08));
+		}
+
+		.public-form .pf-section:last-of-type {
+			border-bottom: none;
+			margin-bottom: 8px;
+		}
+
+		.public-form .pf-section__title {
+			font-family: 'Fira Sans', system-ui, sans-serif;
+			font-size: 0.8125rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--pf-hint);
+			margin: 0 0 16px;
+		}
+
+		.public-form .pf-grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--pf-field-gap) 14px;
+		}
+
+		.public-form .pf-grid--3 {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.public-form .pf-span-full {
+			grid-column: 1 / -1;
+		}
+
+		.public-form .pf-form-footer {
+			margin-top: var(--pf-before-submit);
+			padding-top: 0;
+		}
+
+		.public-form .pf-submit {
+			width: 100%;
+			margin-top: 0;
+		}
+
+		.public-form .pf-back-link {
+			margin: 16px 0 0;
+			text-align: center;
+			font-size: 0.875rem;
+			color: var(--pf-hint);
+		}
+
+		.public-form .pf-back-link a {
+			color: var(--lp-green-dark);
+			font-weight: 600;
+			text-decoration: none;
+		}
+
+		.public-form .pf-back-link a:hover {
+			text-decoration: underline;
+		}
+
+		.public-form button.landing-btn,
+		.public-form .landing-btn {
+			margin-top: 0;
+		}
+
+		@media (max-width: 720px) {
+			.public-form .pf-grid,
+			.public-form .pf-grid--3 {
+				grid-template-columns: minmax(0, 1fr);
+			}
+		}
+	</style>
+}
+
+templ ScrPublicForm() {
+	<script>
+		(function () {
+			function wireForm(form) {
+				if (!form || form.dataset.pfWired === '1') {
+					return;
+				}
+				form.dataset.pfWired = '1';
+				var password = form.querySelector('#password');
+				var confirm = form.querySelector('#retypePassword');
+				function syncPasswordGroup() {
+					if (!password || !confirm) {
+						return;
+					}
+					var group = confirm.closest('.form-group');
+					if (!group) {
+						return;
+					}
+					var mismatch = confirm.value !== '' && password.value !== confirm.value;
+					group.classList.toggle('pf-invalid', mismatch);
+					if (mismatch) {
+						confirm.setCustomValidity('Passwords must match');
+					} else {
+						confirm.setCustomValidity('');
+					}
+				}
+				if (password && confirm) {
+					password.addEventListener('input', syncPasswordGroup);
+					confirm.addEventListener('input', syncPasswordGroup);
+				}
+				form.addEventListener('submit', function (evt) {
+					syncPasswordGroup();
+					form.classList.add('was-validated');
+					if (!form.checkValidity()) {
+						evt.preventDefault();
+						evt.stopPropagation();
+						var firstInvalid = form.querySelector(':invalid');
+						if (firstInvalid && typeof firstInvalid.focus === 'function') {
+							firstInvalid.focus();
+						}
+					}
+				}, true);
+				form.addEventListener('invalid', function (evt) {
+					form.classList.add('was-validated');
+				}, true);
+			}
+			function init() {
+				document.querySelectorAll('form.public-form').forEach(wireForm);
+			}
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', init);
+			} else {
+				init();
+			}
+			document.body.addEventListener('htmx:load', init);
+		})();
+	</script>
+}

@@ -43,7 +43,7 @@ func Exports(data ExportsPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body><div class=\"container\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -51,21 +51,25 @@ func Exports(data ExportsPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"app-page__body\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
 		templ_7745c5c3_Err = SuccessBanner().Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = HubHeader("My data export", "Download your class history, students, and schedule for personal use.", "", false).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = HubHeaderWithDesc("My data export", "Download your class history, students, and schedule for personal use.", "", "", false).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if !data.IsPro {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"panel\" style=\"padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-muted);\"><h3 style=\"margin-top: 0;\">Teacher Pro required</h3><p style=\"color: var(--color-muted-foreground);\">Data export is available on Teacher Pro. Contact your administrator to upgrade your plan.</p></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<div class=\"panel\" style=\"padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-muted);\"><h3 style=\"margin-top: 0;\">Teacher Pro required</h3><p style=\"color: var(--color-muted-foreground);\">Data export is available on Teacher Pro. Contact your administrator to upgrade your plan.</p></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<div class=\"panel\" style=\"padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg);\"><h3 style=\"margin-top: 0;\">Class records</h3><p style=\"color: var(--color-muted-foreground);\">CSV export of your conducted and scheduled class records.</p><form method=\"GET\" action=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<div class=\"panel\" style=\"padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg);\"><h3 style=\"margin-top: 0;\">Class records</h3><p style=\"color: var(--color-muted-foreground);\">CSV export of your conducted and scheduled class records.</p><form method=\"GET\" action=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -78,7 +82,7 @@ func Exports(data ExportsPageData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" class=\"form-row\"><div class=\"form-group\"><label for=\"classStart\">Start date</label> <input type=\"date\" id=\"classStart\" name=\"startDate\" required></div><div class=\"form-group\"><label for=\"classEnd\">End date</label> <input type=\"date\" id=\"classEnd\" name=\"endDate\" required></div><div class=\"form-group\" style=\"align-self: end;\"><button type=\"submit\" class=\"btn\" style=\"margin-top: 0;\">Download CSV</button></div></form></div><div class=\"panel\" style=\"margin-top: var(--space-4); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg);\"><h3 style=\"margin-top: 0;\">My students</h3><p style=\"color: var(--color-muted-foreground);\">CSV export of students assigned to you.</p><a href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\" class=\"form-row\"><div class=\"form-group\"><label for=\"classStart\">Start date</label> <input type=\"date\" id=\"classStart\" name=\"startDate\" required></div><div class=\"form-group\"><label for=\"classEnd\">End date</label> <input type=\"date\" id=\"classEnd\" name=\"endDate\" required></div><div class=\"form-group\" style=\"align-self: end;\"><button type=\"submit\" class=\"btn\" style=\"margin-top: 0;\">Download CSV</button></div></form></div><div class=\"panel\" style=\"margin-top: var(--space-4); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg);\"><h3 style=\"margin-top: 0;\">My students</h3><p style=\"color: var(--color-muted-foreground);\">CSV export of students assigned to you.</p><a href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -91,7 +95,7 @@ func Exports(data ExportsPageData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\" class=\"btn\" style=\"margin-top: 0; width: auto; display: inline-block;\">Download CSV</a></div><div class=\"panel\" style=\"margin-top: var(--space-4); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg);\"><h3 style=\"margin-top: 0;\">Schedule</h3><p style=\"color: var(--color-muted-foreground);\">CSV export of upcoming scheduled classes (next 90 days).</p><a href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" class=\"btn\" style=\"margin-top: 0; width: auto; display: inline-block;\">Download CSV</a></div><div class=\"panel\" style=\"margin-top: var(--space-4); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg);\"><h3 style=\"margin-top: 0;\">Schedule</h3><p style=\"color: var(--color-muted-foreground);\">CSV export of upcoming scheduled classes (next 90 days).</p><a href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -104,12 +108,12 @@ func Exports(data ExportsPageData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" class=\"btn\" style=\"margin-top: 0; width: auto; display: inline-block;\">Download CSV</a></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\" class=\"btn\" style=\"margin-top: 0; width: auto; display: inline-block;\">Download CSV</a></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</div></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

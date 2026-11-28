@@ -135,7 +135,7 @@ func AffiliateAdsReportsPage(data AffiliateAdsReportsPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body><div class=\"container affiliate-ads-reports-page\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -143,7 +143,7 @@ func AffiliateAdsReportsPage(data AffiliateAdsReportsPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"hub-header affiliate-ads-reports-header\"><div class=\"affiliate-ads-reports-heading\"><h2 class=\"hub-title\">Ads/Affiliates reports</h2><p class=\"affiliate-ads-reports-subtitle\">Lifetime click totals per affiliate product, plus per-click attribution when teachers open tracked links from ad placements (teacher and screen zone).</p></div><div class=\"affiliate-ads-reports-header-actions\"><a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"app-page__body affiliate-ads-reports-page\"><div class=\"hub-header affiliate-ads-reports-header\"><div class=\"affiliate-ads-reports-heading\"><h2 class=\"hub-title\">Ads/Affiliates reports</h2><p class=\"affiliate-ads-reports-subtitle\">Lifetime click totals per affiliate product, plus per-click attribution when teachers open tracked links from ad placements (teacher and screen zone).</p></div><div class=\"affiliate-ads-reports-header-actions\"><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

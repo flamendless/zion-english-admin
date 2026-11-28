@@ -176,9 +176,9 @@ templ Teachers(data TeacherData) {
 		</script>
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
-			@HubHeader("Teachers", "New Teacher", utils.URL("/teachers/register"), true)
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc("Teachers", "Approve teachers, review documents, and manage payroll-related profile data.", "New Teacher", utils.URL("/teachers/register"), true)
 
 			@ListFilterForm(data.FilterPath, data.Query, string(data.Status), ListFilterKindTeacher, "", "", "", "", "", "", false, false, false, false, true, data.DocsStatusFilter, true, data.ResumeStatusFilter, true, data.ConnectionZoomFilter, data.ConnectionGoogleFilter, true, data.SortBy, data.SortOrder, ListSortKindTeacher, true, "", "", data.ConnectionFilter, data.ProfilePictureFilter, "", false)
 

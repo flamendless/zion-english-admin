@@ -138,7 +138,7 @@ func AdsPage(data AdsPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body><div class=\"container ads-page\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -146,7 +146,7 @@ func AdsPage(data AdsPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"hub-header ads-hub-header\"><div class=\"ads-page-heading\"><h2 class=\"hub-title\">Ads</h2><p class=\"ads-page-subtitle\">Configure affiliate ad placements shown across portal pages. Only published ads appear on the site.</p></div><div class=\"ads-header-actions\"><button type=\"button\" class=\"add-btn\" id=\"openAdCreateModalBtn\">Create ad</button></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"app-page__body ads-page\"><div class=\"hub-header ads-hub-header\"><div class=\"ads-page-heading\"><h2 class=\"hub-title\">Ads</h2><p class=\"ads-page-subtitle\">Configure affiliate ad placements shown across portal pages. Only published ads appear on the site.</p></div><div class=\"ads-header-actions\"><button type=\"button\" class=\"add-btn\" id=\"openAdCreateModalBtn\">Create ad</button></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

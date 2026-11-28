@@ -39,7 +39,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body><div class=\"container\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -47,11 +47,15 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"app-page__body\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
 		templ_7745c5c3_Err = DeprecatedFeatureBanner().Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"button-group\"><a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<div class=\"button-group\"><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -64,7 +68,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" class=\"add-btn\">View Processing Logs</a></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" class=\"add-btn\">View Processing Logs</a></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -76,7 +80,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<form hx-post=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<form hx-post=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -89,7 +93,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\" hx-target=\"#results\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" hx-target=\"#results\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -102,7 +106,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\" hx-indicator=\"#submitBtn\"><input type=\"hidden\" id=\"teacherID\" name=\"teacherID\"><div _=\"\n\t\t\t\t\t\t\ton change from #teacher\n\t\t\t\t\t\t\t\tset #teacherID.value to #teacher.value\n\t\t\t\t\t\t\t\tset #name.value to #teacher.dataset.name\n\t\t\t\t\t\t\t\tset #driveUrl.value to #teacher.dataset.driveurl\n\t\t\t\t\t\t\t\tset templateAttr to #teacher.dataset.template\n\t\t\t\t\t\t\t\tif templateAttr != ''\n\t\t\t\t\t\t\t\t\tset #templateSelect.value to templateAttr\n\t\t\t\t\t\t\t\t\tset cols to templateAttr.split(',')\n\t\t\t\t\t\t\t\t\tset #nameCol.value to cols[0]\n\t\t\t\t\t\t\t\t\tset #durationCol.value to cols[1]\n\t\t\t\t\t\t\t\t\tset #rateCol.value to cols[2]\n\t\t\t\t\t\t\t\t\tset #statusCol.value to cols[3]\n\t\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\" hx-indicator=\"#submitBtn\"><input type=\"hidden\" id=\"teacherID\" name=\"teacherID\"><div _=\"\n\t\t\t\t\t\t\ton change from #teacher\n\t\t\t\t\t\t\t\tset #teacherID.value to #teacher.value\n\t\t\t\t\t\t\t\tset #name.value to #teacher.dataset.name\n\t\t\t\t\t\t\t\tset #driveUrl.value to #teacher.dataset.driveurl\n\t\t\t\t\t\t\t\tset templateAttr to #teacher.dataset.template\n\t\t\t\t\t\t\t\tif templateAttr != ''\n\t\t\t\t\t\t\t\t\tset #templateSelect.value to templateAttr\n\t\t\t\t\t\t\t\t\tset cols to templateAttr.split(',')\n\t\t\t\t\t\t\t\t\tset #nameCol.value to cols[0]\n\t\t\t\t\t\t\t\t\tset #durationCol.value to cols[1]\n\t\t\t\t\t\t\t\t\tset #rateCol.value to cols[2]\n\t\t\t\t\t\t\t\t\tset #statusCol.value to cols[3]\n\t\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -110,7 +114,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -118,7 +122,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<div class=\"form-group\"><label for=\"name\">Name *</label> <input type=\"text\" id=\"name\" name=\"name\" required pattern=\"[a-zA-Z.\\s-]+\" placeholder=\"teacher-name\"><div class=\"error-message\" id=\"nameError\">Name must contain only letters, periods, dashes, and spaces</div></div><div class=\"form-group\"><label for=\"templateSelect\">Template</label> <select id=\"templateSelect\" name=\"templateSelect\" _=\"on change\n\t\t\t\t\t\t\tif me.value == ''\n\t\t\t\t\t\t\t\thalt\n\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\tset cols to me.value.split(',')\n\t\t\t\t\t\t\tset #nameCol.value to cols[0]\n\t\t\t\t\t\t\tset #durationCol.value to cols[1]\n\t\t\t\t\t\t\tset #rateCol.value to cols[2]\n\t\t\t\t\t\t\tset #statusCol.value to cols[3]\n\t\t\t\t\t\t\"><option value=\"\">-- Select Template --</option> <option value=\"A,B,C,G\">A,B,C,G</option> <option value=\"A,C,D,H\">A,C,D,H</option></select></div><div class=\"column-mapping\"><h3>Date Range</h3><div _=\"\n\t\t\t\t\t\t\t\ton change from #datePreset\n\t\t\t\t\t\t\t\t\tset parts to #datePreset.value.split('|')\n\t\t\t\t\t\t\t\t\tset #startDate.value to parts[0]\n\t\t\t\t\t\t\t\t\tset #endDate.value to parts[1]\n\t\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\t\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"form-group\"><label for=\"name\">Name *</label> <input type=\"text\" id=\"name\" name=\"name\" required pattern=\"[a-zA-Z.\\s-]+\" placeholder=\"teacher-name\"><div class=\"error-message\" id=\"nameError\">Name must contain only letters, periods, dashes, and spaces</div></div><div class=\"form-group\"><label for=\"templateSelect\">Template</label> <select id=\"templateSelect\" name=\"templateSelect\" _=\"on change\n\t\t\t\t\t\t\tif me.value == ''\n\t\t\t\t\t\t\t\thalt\n\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\tset cols to me.value.split(',')\n\t\t\t\t\t\t\tset #nameCol.value to cols[0]\n\t\t\t\t\t\t\tset #durationCol.value to cols[1]\n\t\t\t\t\t\t\tset #rateCol.value to cols[2]\n\t\t\t\t\t\t\tset #statusCol.value to cols[3]\n\t\t\t\t\t\t\"><option value=\"\">-- Select Template --</option> <option value=\"A,B,C,G\">A,B,C,G</option> <option value=\"A,C,D,H\">A,C,D,H</option></select></div><div class=\"column-mapping\"><h3>Date Range</h3><div _=\"\n\t\t\t\t\t\t\t\ton change from #datePreset\n\t\t\t\t\t\t\t\t\tset parts to #datePreset.value.split('|')\n\t\t\t\t\t\t\t\t\tset #startDate.value to parts[0]\n\t\t\t\t\t\t\t\t\tset #endDate.value to parts[1]\n\t\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\t\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -126,7 +130,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</div><div class=\"column-row\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</div><div class=\"column-row\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -146,7 +150,7 @@ func Process() templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<div class=\"error-message\" id=\"endDateError\">End date must be after start date</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<div class=\"error-message\" id=\"endDateError\">End date must be after start date</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -156,7 +160,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</div><h3>Options</h3><div class=\"form-group\"><label for=\"excludedRows\">Exclude Rows (comma-separated)</label> <input type=\"text\" id=\"excludedRows\" name=\"excludedRows\" placeholder=\"e.g., 5, 10, 15\"><div class=\"error-message\" id=\"excludedRowsError\">Enter valid row numbers separated by commas (for excluding row with total)</div></div><h3>Column Mapping</h3><div class=\"column-row\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</div><h3>Options</h3><div class=\"form-group\"><label for=\"excludedRows\">Exclude Rows (comma-separated)</label> <input type=\"text\" id=\"excludedRows\" name=\"excludedRows\" placeholder=\"e.g., 5, 10, 15\"><div class=\"error-message\" id=\"excludedRowsError\">Enter valid row numbers separated by commas (for excluding row with total)</div></div><h3>Column Mapping</h3><div class=\"column-row\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -172,7 +176,7 @@ func Process() templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<div class=\"column-error\" id=\"nameColError\"></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<div class=\"column-error\" id=\"nameColError\"></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -194,7 +198,7 @@ func Process() templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<div class=\"column-error\" id=\"durationColError\"></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<div class=\"column-error\" id=\"durationColError\"></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -204,7 +208,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</div><div class=\"column-row\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</div><div class=\"column-row\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -220,7 +224,7 @@ func Process() templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<div class=\"column-error\" id=\"rateColError\"></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<div class=\"column-error\" id=\"rateColError\"></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -242,7 +246,7 @@ func Process() templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<div class=\"column-error\" id=\"rateColError\"></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<div class=\"column-error\" id=\"rateColError\"></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -252,7 +256,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</div></div><button type=\"submit\" id=\"submitBtn\">Process CSV</button></form><div id=\"results\"></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</div></div><button type=\"submit\" id=\"submitBtn\">Process CSV</button></form><div id=\"results\"></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -260,7 +264,7 @@ func Process() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

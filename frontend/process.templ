@@ -9,8 +9,8 @@ templ Process() {
 			@AdminPageHead("Zion English Admin Tool")
 		</head>
 		<body>
-			<div class="container">
-				@HeaderSimple()
+			@HeaderSimple()
+		<div class="app-page__body">
 				@DeprecatedFeatureBanner()
 				<div class="button-group">
 					<a href={ utils.URL("/process-logs") } class="add-btn">View Processing Logs</a>

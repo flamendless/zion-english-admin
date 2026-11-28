@@ -442,8 +442,8 @@ templ DocumentsPage(data DocumentsPageData) {
 		@DocumentsStyles()
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			@SuccessBanner()
 			@ErrorBanner()
 			@HubHeader(data.Title, "", "", false)

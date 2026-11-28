@@ -112,7 +112,7 @@ func UploadLogs(data UploadLogData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body><div class=\"container\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -120,13 +120,17 @@ func UploadLogs(data UploadLogData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"app-page__body\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
 		if data.HideTeacher {
-			templ_7745c5c3_Err = HubHeader("My Upload Logs", "Success and failure for your intro video, documents, and profile picture uploads.", "", false).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = HubHeaderWithDesc("My Upload Logs", "Success and failure for your intro video, documents, and profile picture uploads.", "", "", false).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = HubHeader("Upload Logs", "Teacher file uploads (intro video, documents, profile picture).", "", false).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = HubHeaderWithDesc("Upload Logs", "Teacher file uploads (intro video, documents, profile picture).", "", "", false).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -136,7 +140,7 @@ func UploadLogs(data UploadLogData) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		if len(data.Logs) > 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"table-wrapper data-list-view-root\"><table id=\"uploadLogsTable\" class=\"table-stack-mobile\"><thead><tr><th>ID</th><th>Module</th><th>Status</th><th>Type</th><th>Details</th>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<div class=\"table-wrapper data-list-view-root\"><table id=\"uploadLogsTable\" class=\"table-stack-mobile\"><thead><tr><th>ID</th><th>Module</th><th>Status</th><th>Type</th><th>Details</th>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -146,12 +150,12 @@ func UploadLogs(data UploadLogData) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<th>Created At</th><th>Actions</th></tr></thead> <tbody>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<th>Created At</th><th>Actions</th></tr></thead> <tbody>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			for _, log := range data.Logs {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<tr><td data-label=\"ID\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<tr><td data-label=\"ID\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -164,7 +168,7 @@ func UploadLogs(data UploadLogData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</td><td data-label=\"Module\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</td><td data-label=\"Module\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -177,7 +181,7 @@ func UploadLogs(data UploadLogData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</td>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</td>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -186,7 +190,7 @@ func UploadLogs(data UploadLogData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<td class=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<td class=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -199,7 +203,7 @@ func UploadLogs(data UploadLogData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "\" data-label=\"Status\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "\" data-label=\"Status\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -212,7 +216,7 @@ func UploadLogs(data UploadLogData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</td><td data-label=\"Type\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</td><td data-label=\"Type\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -220,7 +224,7 @@ func UploadLogs(data UploadLogData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</td><td data-label=\"Details\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</td><td data-label=\"Details\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -233,12 +237,12 @@ func UploadLogs(data UploadLogData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</td>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</td>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if !data.HideTeacher {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<td data-label=\"Teacher\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<td data-label=\"Teacher\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -246,12 +250,12 @@ func UploadLogs(data UploadLogData) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</td>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</td>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<td class=\"date-cell\" data-label=\"Created\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<td class=\"date-cell\" data-label=\"Created\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -264,7 +268,7 @@ func UploadLogs(data UploadLogData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</td><td data-label=\"Actions\"><div class=\"table-actions upload-log-row-actions\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</td><td data-label=\"Actions\"><div class=\"table-actions upload-log-row-actions\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -281,12 +285,12 @@ func UploadLogs(data UploadLogData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</div></td></tr>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</div></td></tr>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</tbody></table></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</tbody></table></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -295,12 +299,12 @@ func UploadLogs(data UploadLogData) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<div class=\"empty-state\"><p>No upload logs recorded yet.</p></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "<div class=\"empty-state\"><p>No upload logs recorded yet.</p></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -312,7 +316,7 @@ func UploadLogs(data UploadLogData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -341,7 +345,7 @@ func UploadLogDetailModal() templ.Component {
 			templ_7745c5c3_Var9 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<div class=\"modal-overlay\" id=\"uploadLogDetailModal\" hidden role=\"presentation\"><div class=\"modal-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"uploadLogDetailModalTitle\"><div class=\"modal-header\"><h2 id=\"uploadLogDetailModalTitle\">Upload details</h2><button type=\"button\" class=\"modal-close upload-log-detail-modal-close\" data-tooltip=\"Close\" aria-label=\"Close\">&times;</button></div><div class=\"modal-body\"><dl class=\"upload-log-detail-meta\"><div><dt>Type</dt><dd id=\"uploadLogDetailType\">-</dd></div><div><dt>Status</dt><dd id=\"uploadLogDetailStatus\">-</dd></div><div><dt>Filename</dt><dd id=\"uploadLogDetailFilename\">-</dd></div><div><dt>File size</dt><dd id=\"uploadLogDetailFilesize\">-</dd></div><div><dt>Preset</dt><dd id=\"uploadLogDetailPreset\">-</dd></div></dl><div class=\"upload-log-detail-summary\"><span class=\"upload-log-detail-summary-label\">Details</span><p id=\"uploadLogDetailSummary\" class=\"upload-log-detail-summary-text\">-</p></div></div><div class=\"modal-footer\"><button type=\"button\" class=\"btn btn-secondary upload-log-detail-modal-close\">Close</button></div></div></div><style>\n\t\t.upload-log-row-actions [data-tooltip]::after {\n\t\t\tleft: auto;\n\t\t\tright: 0;\n\t\t\ttransform: none;\n\t\t}\n\n\t\t.upload-log-detail-meta {\n\t\t\tdisplay: grid;\n\t\t\tgrid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n\t\t\tgap: var(--space-3) var(--space-4);\n\t\t\tmargin: 0;\n\t\t}\n\n\t\t.upload-log-detail-meta dt {\n\t\t\tmargin: 0 0 var(--space-1);\n\t\t\tfont-size: 0.75rem;\n\t\t\tfont-weight: 600;\n\t\t\ttext-transform: uppercase;\n\t\t\tletter-spacing: 0.04em;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\n\t\t.upload-log-detail-meta dd {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.875rem;\n\t\t\tcolor: var(--color-foreground);\n\t\t\tword-break: break-word;\n\t\t}\n\n\t\t.upload-log-detail-summary {\n\t\t\tmargin-top: var(--space-4);\n\t\t\tpadding-top: var(--space-4);\n\t\t\tborder-top: 1px solid var(--color-border-subtle);\n\t\t}\n\n\t\t.upload-log-detail-summary-label {\n\t\t\tdisplay: block;\n\t\t\tmargin-bottom: var(--space-2);\n\t\t\tfont-size: 0.75rem;\n\t\t\tfont-weight: 600;\n\t\t\ttext-transform: uppercase;\n\t\t\tletter-spacing: 0.04em;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\n\t\t.upload-log-detail-summary-text {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.875rem;\n\t\t\tcolor: var(--color-foreground);\n\t\t\tword-break: break-word;\n\t\t}\n\n\t\t.upload-log-row-actions .icon-action-btn {\n\t\t\tmargin-top: 0;\n\t\t}\n\t</style><script>\n\t\t(function () {\n\t\t\tconst modal = document.getElementById('uploadLogDetailModal');\n\t\t\tconst typeEl = document.getElementById('uploadLogDetailType');\n\t\t\tconst statusEl = document.getElementById('uploadLogDetailStatus');\n\t\t\tconst filenameEl = document.getElementById('uploadLogDetailFilename');\n\t\t\tconst filesizeEl = document.getElementById('uploadLogDetailFilesize');\n\t\t\tconst presetEl = document.getElementById('uploadLogDetailPreset');\n\t\t\tconst summaryEl = document.getElementById('uploadLogDetailSummary');\n\t\t\tif (!modal || !typeEl || !statusEl || !filenameEl || !filesizeEl || !presetEl || !summaryEl) return;\n\n\t\t\tfunction setText(el, value) {\n\t\t\t\tel.textContent = value && value.trim() ? value.trim() : '-';\n\t\t\t}\n\n\t\t\twindow.openUploadLogDetailModal = function (btn) {\n\t\t\t\tif (!btn) return;\n\t\t\t\tsetText(typeEl, btn.getAttribute('data-upload-log-type'));\n\t\t\t\tsetText(statusEl, btn.getAttribute('data-upload-log-status'));\n\t\t\t\tsetText(filenameEl, btn.getAttribute('data-upload-log-filename'));\n\t\t\t\tsetText(filesizeEl, btn.getAttribute('data-upload-log-filesize'));\n\t\t\t\tsetText(presetEl, btn.getAttribute('data-upload-log-preset'));\n\t\t\t\tsetText(summaryEl, btn.getAttribute('data-upload-log-summary'));\n\t\t\t\tmodal.hidden = false;\n\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t};\n\n\t\t\twindow.closeUploadLogDetailModal = function () {\n\t\t\t\tmodal.hidden = true;\n\t\t\t\tdocument.body.classList.remove('modal-open');\n\t\t\t};\n\n\t\t\tdocument.body.addEventListener('click', function (e) {\n\t\t\t\tconst viewBtn = e.target.closest('[data-upload-log-view]');\n\t\t\t\tif (viewBtn) {\n\t\t\t\t\twindow.openUploadLogDetailModal(viewBtn);\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tif (e.target.closest('.upload-log-detail-modal-close')) {\n\t\t\t\t\twindow.closeUploadLogDetailModal();\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tif (e.target === modal) {\n\t\t\t\t\twindow.closeUploadLogDetailModal();\n\t\t\t\t}\n\t\t\t});\n\n\t\t\tdocument.addEventListener('keydown', function (e) {\n\t\t\t\tif (e.key === 'Escape' && modal && !modal.hidden) {\n\t\t\t\t\twindow.closeUploadLogDetailModal();\n\t\t\t\t}\n\t\t\t});\n\t\t})();\n\t</script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<div class=\"modal-overlay\" id=\"uploadLogDetailModal\" hidden role=\"presentation\"><div class=\"modal-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"uploadLogDetailModalTitle\"><div class=\"modal-header\"><h2 id=\"uploadLogDetailModalTitle\">Upload details</h2><button type=\"button\" class=\"modal-close upload-log-detail-modal-close\" data-tooltip=\"Close\" aria-label=\"Close\">&times;</button></div><div class=\"modal-body\"><dl class=\"upload-log-detail-meta\"><div><dt>Type</dt><dd id=\"uploadLogDetailType\">-</dd></div><div><dt>Status</dt><dd id=\"uploadLogDetailStatus\">-</dd></div><div><dt>Filename</dt><dd id=\"uploadLogDetailFilename\">-</dd></div><div><dt>File size</dt><dd id=\"uploadLogDetailFilesize\">-</dd></div><div><dt>Preset</dt><dd id=\"uploadLogDetailPreset\">-</dd></div></dl><div class=\"upload-log-detail-summary\"><span class=\"upload-log-detail-summary-label\">Details</span><p id=\"uploadLogDetailSummary\" class=\"upload-log-detail-summary-text\">-</p></div></div><div class=\"modal-footer\"><button type=\"button\" class=\"btn btn-secondary upload-log-detail-modal-close\">Close</button></div></div></div><style>\n\t\t.upload-log-row-actions [data-tooltip]::after {\n\t\t\tleft: auto;\n\t\t\tright: 0;\n\t\t\ttransform: none;\n\t\t}\n\n\t\t.upload-log-detail-meta {\n\t\t\tdisplay: grid;\n\t\t\tgrid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n\t\t\tgap: var(--space-3) var(--space-4);\n\t\t\tmargin: 0;\n\t\t}\n\n\t\t.upload-log-detail-meta dt {\n\t\t\tmargin: 0 0 var(--space-1);\n\t\t\tfont-size: 0.75rem;\n\t\t\tfont-weight: 600;\n\t\t\ttext-transform: uppercase;\n\t\t\tletter-spacing: 0.04em;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\n\t\t.upload-log-detail-meta dd {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.875rem;\n\t\t\tcolor: var(--color-foreground);\n\t\t\tword-break: break-word;\n\t\t}\n\n\t\t.upload-log-detail-summary {\n\t\t\tmargin-top: var(--space-4);\n\t\t\tpadding-top: var(--space-4);\n\t\t\tborder-top: 1px solid var(--color-border-subtle);\n\t\t}\n\n\t\t.upload-log-detail-summary-label {\n\t\t\tdisplay: block;\n\t\t\tmargin-bottom: var(--space-2);\n\t\t\tfont-size: 0.75rem;\n\t\t\tfont-weight: 600;\n\t\t\ttext-transform: uppercase;\n\t\t\tletter-spacing: 0.04em;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\n\t\t.upload-log-detail-summary-text {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.875rem;\n\t\t\tcolor: var(--color-foreground);\n\t\t\tword-break: break-word;\n\t\t}\n\n\t\t.upload-log-row-actions .icon-action-btn {\n\t\t\tmargin-top: 0;\n\t\t}\n\t</style><script>\n\t\t(function () {\n\t\t\tconst modal = document.getElementById('uploadLogDetailModal');\n\t\t\tconst typeEl = document.getElementById('uploadLogDetailType');\n\t\t\tconst statusEl = document.getElementById('uploadLogDetailStatus');\n\t\t\tconst filenameEl = document.getElementById('uploadLogDetailFilename');\n\t\t\tconst filesizeEl = document.getElementById('uploadLogDetailFilesize');\n\t\t\tconst presetEl = document.getElementById('uploadLogDetailPreset');\n\t\t\tconst summaryEl = document.getElementById('uploadLogDetailSummary');\n\t\t\tif (!modal || !typeEl || !statusEl || !filenameEl || !filesizeEl || !presetEl || !summaryEl) return;\n\n\t\t\tfunction setText(el, value) {\n\t\t\t\tel.textContent = value && value.trim() ? value.trim() : '-';\n\t\t\t}\n\n\t\t\twindow.openUploadLogDetailModal = function (btn) {\n\t\t\t\tif (!btn) return;\n\t\t\t\tsetText(typeEl, btn.getAttribute('data-upload-log-type'));\n\t\t\t\tsetText(statusEl, btn.getAttribute('data-upload-log-status'));\n\t\t\t\tsetText(filenameEl, btn.getAttribute('data-upload-log-filename'));\n\t\t\t\tsetText(filesizeEl, btn.getAttribute('data-upload-log-filesize'));\n\t\t\t\tsetText(presetEl, btn.getAttribute('data-upload-log-preset'));\n\t\t\t\tsetText(summaryEl, btn.getAttribute('data-upload-log-summary'));\n\t\t\t\tmodal.hidden = false;\n\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t};\n\n\t\t\twindow.closeUploadLogDetailModal = function () {\n\t\t\t\tmodal.hidden = true;\n\t\t\t\tdocument.body.classList.remove('modal-open');\n\t\t\t};\n\n\t\t\tdocument.body.addEventListener('click', function (e) {\n\t\t\t\tconst viewBtn = e.target.closest('[data-upload-log-view]');\n\t\t\t\tif (viewBtn) {\n\t\t\t\t\twindow.openUploadLogDetailModal(viewBtn);\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tif (e.target.closest('.upload-log-detail-modal-close')) {\n\t\t\t\t\twindow.closeUploadLogDetailModal();\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tif (e.target === modal) {\n\t\t\t\t\twindow.closeUploadLogDetailModal();\n\t\t\t\t}\n\t\t\t});\n\n\t\t\tdocument.addEventListener('keydown', function (e) {\n\t\t\t\tif (e.key === 'Escape' && modal && !modal.hidden) {\n\t\t\t\t\twindow.closeUploadLogDetailModal();\n\t\t\t\t}\n\t\t\t});\n\t\t})();\n\t</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

@@ -675,7 +675,8 @@ func contentSecurityPolicy(r *http.Request) string {
 	return strings.Join([]string{
 		"default-src 'self'",
 		"script-src 'self' 'unsafe-inline'",
-		"style-src 'self' 'unsafe-inline'",
+		"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+		"font-src 'self' https://fonts.gstatic.com data:",
 		"img-src 'self' data: https://down-ph.img.susercontent.com https://cf.shopee.ph https://a.impactradius-go.com",
 		"media-src 'self' blob:",
 	}, "; ")

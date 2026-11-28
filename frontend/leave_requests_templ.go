@@ -385,7 +385,7 @@ func LeaveRequestsPage(data LeaveRequestsPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</head><body><div class=\"container\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -393,7 +393,7 @@ func LeaveRequestsPage(data LeaveRequestsPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<div class=\"page-header leave-requests-header\"><div class=\"leave-requests-heading\"><h1>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<div class=\"app-page__body\"><div class=\"page-header leave-requests-header\"><div class=\"leave-requests-heading\"><h1>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -628,7 +628,7 @@ func LeaveRequestsStyles() templ.Component {
 			templ_7745c5c3_Var20 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, "<style>\r\n\t\t.leave-requests-header {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-wrap: wrap;\r\n\t\t\talign-items: flex-start;\r\n\t\t\tjustify-content: space-between;\r\n\t\t\tgap: var(--space-3);\r\n\t\t}\r\n\t\t.leave-requests-heading {\r\n\t\t\tmin-width: 0;\r\n\t\t}\r\n\t\t.leave-requests-header-actions {\r\n\t\t\tdisplay: flex;\r\n\t\t\talign-items: center;\r\n\t\t\tgap: var(--space-2);\r\n\t\t\tflex-shrink: 0;\r\n\t\t}\r\n\t\t.leave-requests-header-actions .add-btn {\r\n\t\t\tmargin-top: 0;\r\n\t\t}\r\n\t\t.leave-reason-cell {\r\n\t\t\tmax-width: 16rem;\r\n\t\t}\r\n\t\t#leaveRequestsToolbar.filter-btn,\r\n\t\t#leaveRequestsToolbar .btn.filter-btn {\r\n\t\t\tmargin-top: 0;\r\n\t\t}\r\n\t\t.leave-wizard-review {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-direction: column;\r\n\t\t\tgap: var(--space-2);\r\n\t\t\tfont-size: 0.9375rem;\r\n\t\t}\r\n\t\t.leave-wizard-review dt {\r\n\t\t\tfont-weight: 600;\r\n\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\tfont-size: 0.8125rem;\r\n\t\t}\r\n\t\t.leave-wizard-review dd {\r\n\t\t\tmargin: 0 0 var(--space-2);\r\n\t\t}\r\n\t</style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, "<style>\n\t\t.leave-requests-header {\n\t\t\tdisplay: flex;\n\t\t\tflex-wrap: wrap;\n\t\t\talign-items: flex-start;\n\t\t\tjustify-content: space-between;\n\t\t\tgap: var(--space-3);\n\t\t}\n\t\t.leave-requests-heading {\n\t\t\tmin-width: 0;\n\t\t}\n\t\t.leave-requests-header-actions {\n\t\t\tdisplay: flex;\n\t\t\talign-items: center;\n\t\t\tgap: var(--space-2);\n\t\t\tflex-shrink: 0;\n\t\t}\n\t\t.leave-requests-header-actions .add-btn {\n\t\t\tmargin-top: 0;\n\t\t}\n\t\t.leave-reason-cell {\n\t\t\tmax-width: 16rem;\n\t\t}\n\t\t#leaveRequestsToolbar.filter-btn,\n\t\t#leaveRequestsToolbar .btn.filter-btn {\n\t\t\tmargin-top: 0;\n\t\t}\n\t\t.leave-wizard-review {\n\t\t\tdisplay: flex;\n\t\t\tflex-direction: column;\n\t\t\tgap: var(--space-2);\n\t\t\tfont-size: 0.9375rem;\n\t\t}\n\t\t.leave-wizard-review dt {\n\t\t\tfont-weight: 600;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t\tfont-size: 0.8125rem;\n\t\t}\n\t\t.leave-wizard-review dd {\n\t\t\tmargin: 0 0 var(--space-2);\n\t\t}\n\t</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

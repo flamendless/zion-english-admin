@@ -285,9 +285,9 @@ templ StudentRelationships(data StudentRelationshipsData) {
 		</style>
 	</head>
 	<body>
-		<div class="container student-relationships-page">
-			@HeaderSimple()
-			@HubHeader("Students Relationship Diagram", "", "", false)
+		@HeaderSimple()
+		<div class="app-page__body student-relationships-page">
+			@HubHeaderWithDesc("Students Relationship Diagram", "Visualize family links and related student groups.", "", "", false)
 			<p class="student-relationships-hint">
 				Parent names group students into families. Explicit relationships appear as labeled lines between student boxes.
 			</p>

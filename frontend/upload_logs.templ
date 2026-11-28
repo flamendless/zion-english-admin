@@ -76,12 +76,12 @@ templ UploadLogs(data UploadLogData) {
 		@AvatarStyles()
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			if data.HideTeacher {
-				@HubHeader("My Upload Logs", "Success and failure for your intro video, documents, and profile picture uploads.", "", false)
+				@HubHeaderWithDesc("My Upload Logs", "Success and failure for your intro video, documents, and profile picture uploads.", "", "", false)
 			} else {
-				@HubHeader("Upload Logs", "Teacher file uploads (intro video, documents, profile picture).", "", false)
+				@HubHeaderWithDesc("Upload Logs", "Teacher file uploads (intro video, documents, profile picture).", "", "", false)
 			}
 
 			@ListFilterForm(data.FilterPath, data.Query, "", "", "", "", "", data.Module, data.StartDate, data.EndDate, false, false, true, true, false, "", false, "", false, false, false, false, data.SortBy, data.SortOrder, ListSortKindUploadLog, false, "", "", "", "", "", false)

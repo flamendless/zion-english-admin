@@ -108,8 +108,8 @@ templ PayrollSession(data PayrollSessionData) {
 		</script>
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			@SuccessBanner()
 			@ErrorBanner()
 			<p class="payroll-session-back"><a href={ utils.URL("/payroll") }>Back to payroll sessions</a></p>

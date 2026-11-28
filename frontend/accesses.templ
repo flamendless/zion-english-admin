@@ -61,9 +61,9 @@ templ Accesses(data AccessesData) {
 		</style>
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
-			@HubHeader("Accesses", "", "Who sees each portal module in the nav and dashboard", false)
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc("Accesses", "Who sees each portal module in the nav and dashboard", "", "", false)
 			<div class="accesses-layout">
 				<div class="accesses-panel">
 					<p class="accesses-intro">
