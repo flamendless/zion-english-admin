@@ -61,10 +61,10 @@ templ ProcessingLogs(data ProcessingLogData) {
 		@AdminPageHead("Processing Logs - Zion English Admin Tool")
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			@DeprecatedFeatureBanner()
-			@HubHeader("Processing Logs", "", "", false)
+			@HubHeaderWithDesc("Processing Logs", "History of spreadsheet imports and payroll processing runs.", "", "", false)
 
 			<div class="button-group">
 				<a href={ utils.URL("/process") } class="add-btn">Back to Process</a>

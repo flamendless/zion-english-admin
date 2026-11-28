@@ -61,9 +61,9 @@ templ MyStudents(data MyStudentsData) {
 		@AvatarStyles()
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
-			@HubHeader("My Students", "Register Student", utils.URL("/students/register"), true)
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc("My Students", "Students assigned to you with rates, status, and quick links.", "Register Student", utils.URL("/students/register"), true)
 
 			@ListFilterForm(data.FilterPath, data.Query, string(data.Status), ListFilterKindStudent, "", "", "", "", "", "", false, false, false, false, true, "", false, "", false, false, false, false, data.SortBy, data.SortOrder, ListSortKindMyStudent, false, "", "", "", "", "", false)
 

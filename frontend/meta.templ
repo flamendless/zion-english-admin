@@ -81,9 +81,9 @@ templ MetaTagsPage(data MetaTagsListData) {
 		@MetaTagsPageStyles()
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
-			@HubHeader("Meta", "", "", false)
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc("Meta", "HTML meta tags for SEO and social previews on public pages.", "", "", false)
 			@SuccessBanner()
 			@ErrorBanner()
 
@@ -152,8 +152,8 @@ templ MetaTagEditPage(data MetaTagFormData) {
 		@MetaTagsPageStyles()
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			@HubHeader("Edit meta tag", "", "", false)
 			@SuccessBanner()
 			@ErrorBanner()

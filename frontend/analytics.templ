@@ -102,13 +102,13 @@ templ Analytics(data AnalyticsData) {
 		@ScrCutoffRowClass()
 	</head>
 	<body>
-		<div class="container analytics-page" data-is-superuser={ fmt.Sprintf("%t", data.IsSuperuser) } data-is-pro={ fmt.Sprintf("%t", data.IsSuperuser || data.IsPro) }>
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body analytics-page" data-is-superuser={ fmt.Sprintf("%t", data.IsSuperuser) } data-is-pro={ fmt.Sprintf("%t", data.IsSuperuser || data.IsPro) }>
 			@SuccessBanner()
 			if data.IsSuperuser {
-				@HubHeader("Analytics", "", "", false)
+				@HubHeaderWithDesc("Analytics", "Attendance, utilization, and retention insights across teachers and students.", "", "", false)
 			} else {
-				@HubHeader("My Analytics", "", "", false)
+				@HubHeaderWithDesc("My Analytics", "See how your classes, students, and schedule utilization trend over time.", "", "", false)
 			}
 			if !data.IsSuperuser && !data.IsPro {
 				<div class="panel" style="margin-bottom: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface);">

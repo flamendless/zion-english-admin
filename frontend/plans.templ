@@ -158,10 +158,10 @@ templ PlansPage(data PlansPageData) {
 		</style>
 	</head>
 	<body>
-		<div class="container plans-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body plans-page">
 			@SuccessBanner()
-			@HubHeader("Plans", "Grant Teacher Pro and review plan transaction history.", "", false)
+			@HubHeaderWithDesc("Plans", "Grant Teacher Pro and review plan transaction history.", "", "", false)
 
 			<div class="list-toolbar plans-list-toolbar">
 				@DataListViewToggle()

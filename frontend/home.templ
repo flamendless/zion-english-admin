@@ -139,28 +139,13 @@ templ Home(data DashboardData) {
 			}
 		</style>
 	</head>
-	<body>
-		@AdPlacementChrome()
-		<div class="home-container">
-			<div class="home-title">
-				<img src={utils.URL("/static/logo.png")} alt="Zion English" class="home-logo">
-			</div>
-			<div class="home-top-bar">
-				<div class="home-top-bar-left">
-					@HeaderAvatar(data.Avatar)
-					@NotificationBell()
-				</div>
-				@Logout()
-			</div>
-
-			<div class="home-welcome">
-				@WelcomeRole()
-				@DigitalClock("hero")
-				@AnnouncementBanners()
-				if data.ShowPayrollDailyLogs {
-					@PayrollDailyLogsDashboardReminder(data.PayrollDailyLogs)
-				}
-			</div>
+	<body class="dashboard-page">
+		@HeaderSimple()
+		<div class="app-page__body dashboard-page__body">
+		@PageHero("Dashboard", "Key metrics, alerts, and shortcuts for your role in one place.", "", "", false)
+		if data.ShowPayrollDailyLogs {
+			@PayrollDailyLogsDashboardReminder(data.PayrollDailyLogs)
+		}
 
 			@DashboardStats(data)
 
@@ -227,7 +212,7 @@ templ DashboardStatLinkRow(label string, href string, count int64, tooltip strin
 }
 
 templ DashboardSectionedCurrencyStatCard(label string, adminOnly bool, sections []DashboardCurrencySection) {
-	<div class="stat-card">
+	<div class="kpi-card kpi-card--accent">
 		if adminOnly {
 			@AdminOnlyStatLabel(label)
 		} else {
@@ -253,9 +238,9 @@ templ DashboardSectionedCurrencyStatCard(label string, adminOnly bool, sections 
 }
 
 templ DashboardPendingStatCard(data DashboardData) {
-	<div class="stat-card">
+	<div class="kpi-card kpi-card--warning">
 		@AdminOnlyStatLabel("Pending Review")
-		<div class="stat-link-rows">
+		<div class="kpi-card__metrics stat-link-rows">
 			@DashboardStatLinkRow(
 				"Teachers",
 				utils.URL("/teachers?status=pending"),
@@ -293,15 +278,10 @@ templ DashboardPendingStatCard(data DashboardData) {
 }
 
 templ DashboardTeachersStatCard(total int64, withoutZoom int64, withoutGoogleCal int64, withoutCV int64, withoutValidDocuments int64, withoutProfileAvatar int64) {
-	<div class="stat-card">
+	<div class="kpi-card">
 		@AdminOnlyStatLabel("Teachers")
-		<div class="stat-link-rows">
-			@DashboardStatLinkRow(
-				"Total teachers",
-				utils.URL("/teachers"),
-				total,
-				"View all teachers",
-			)
+		<span class="kpi-card__value">{ fmt.Sprintf("%d", total) }</span>
+		<div class="kpi-card__metrics stat-link-rows">
 			@DashboardStatLinkRow(
 				"Without Zoom",
 				utils.URL("/teachers?connectionFilter=missing_zoom"),
@@ -348,9 +328,9 @@ func dashboardStudentsOverviewSub(active, inactive, testSeed, deleted int64) str
 }
 
 templ DashboardParentGapStatCard(withoutParent int64, withoutParentRate int64) {
-	<div class="stat-card">
+	<div class="kpi-card kpi-card--warning">
 		@AdminOnlyStatLabel("Students Missing Parent Info")
-		<div class="stat-link-rows">
+		<div class="kpi-card__metrics stat-link-rows">
 			@DashboardStatLinkRow(
 				"Without parent name",
 				utils.URL("/students?status=active&parentFilter=missing_name"),
@@ -368,13 +348,13 @@ templ DashboardParentGapStatCard(withoutParent int64, withoutParentRate int64) {
 }
 
 templ DashboardStats(data DashboardData) {
-	<h2 class="dashboard-section-title">Overview</h2>
-	<div class="dashboard-stats">
+	<h2 class="dashboard-section-title">Key metrics</h2>
+	<div class="kpi-grid dashboard-stats">
 		if auth.HasAdminAccess(data.Role) {
-			<div class="stat-card">
+			<div class="kpi-card">
 				@AdminOnlyStatLabel("Students")
-				<span class="stat-value">{ fmt.Sprintf("%d", data.TotalStudentsAll) }</span>
-				<span class="stat-sub">{ dashboardStudentsOverviewSub(data.ActiveStudents, data.InactiveStudents, data.TestSeedStudents, data.DeletedStudents) }</span>
+				<span class="kpi-card__value">{ fmt.Sprintf("%d", data.TotalStudentsAll) }</span>
+				<span class="kpi-card__sub">{ dashboardStudentsOverviewSub(data.ActiveStudents, data.InactiveStudents, data.TestSeedStudents, data.DeletedStudents) }</span>
 				<div class="stat-link-rows">
 					@DashboardStatLinkRow(
 						"Without valid teacher",
@@ -395,14 +375,14 @@ templ DashboardStats(data DashboardData) {
 			@DashboardParentGapStatCard(data.StudentsWithoutParent, data.StudentsWithoutParentRate)
 		}
 		if data.Role == auth.RoleTeacher {
-			<a href={ utils.URL("/my-students") } class="stat-card stat-card-link">
-				<span class="stat-label">My Students</span>
-				<span class="stat-value">{ fmt.Sprintf("%d", data.MyStudentCount) }</span>
+			<a href={ utils.URL("/my-students") } class="kpi-card">
+				<span class="kpi-card__label">My Students</span>
+				<span class="kpi-card__value">{ fmt.Sprintf("%d", data.MyStudentCount) }</span>
 			</a>
 			if data.MySubmittedLeaveRequests > 0 {
-				<div class="stat-card">
-					<span class="stat-label">Time-off</span>
-					<div class="stat-link-rows">
+				<div class="kpi-card kpi-card--warning">
+					<span class="kpi-card__label">Time-off</span>
+					<div class="kpi-card__metrics stat-link-rows">
 						@DashboardStatLinkRow(
 							"Awaiting review",
 							utils.URL("/leave-requests?status=submitted"),
@@ -414,20 +394,20 @@ templ DashboardStats(data DashboardData) {
 			}
 		}
 		if data.Role == auth.RoleTeacher || data.Role == auth.RoleTester {
-			<div class="stat-card stat-card-accent">
-				<span class="stat-label">Scheduled Today</span>
-				<span class="stat-value">{ fmt.Sprintf("%d", data.ScheduledToday) }</span>
+			<div class="kpi-card kpi-card--accent">
+				<span class="kpi-card__label">Scheduled Today</span>
+				<span class="kpi-card__value">{ fmt.Sprintf("%d", data.ScheduledToday) }</span>
 			</div>
 		}
-		<div class="stat-card">
+		<div class="kpi-card">
 			if auth.HasAdminAccess(data.Role) {
 				@AdminOnlyStatLabel("Classes This Week")
 			} else {
-				<span class="stat-label">Classes This Week</span>
+				<span class="kpi-card__label">Classes This Week</span>
 			}
-			<span class="stat-value">{ fmt.Sprintf("%d total", data.ClassesConductedWeek + data.ClassesCancelledWeek + data.ClassesRescheduledWeek) }</span>
-			<span class="stat-sub">{ fmt.Sprintf("%d conducted, %d cancelled, %d rescheduled", data.ClassesConductedWeek, data.ClassesCancelledWeek, data.ClassesRescheduledWeek) }</span>
-			<div class="stat-link-rows">
+			<span class="kpi-card__value">{ fmt.Sprintf("%d", data.ClassesConductedWeek + data.ClassesCancelledWeek + data.ClassesRescheduledWeek) }</span>
+			<span class="kpi-card__sub">{ fmt.Sprintf("%d conducted, %d cancelled, %d rescheduled", data.ClassesConductedWeek, data.ClassesCancelledWeek, data.ClassesRescheduledWeek) }</span>
+			<div class="kpi-card__metrics stat-link-rows">
 				@DashboardStatLinkRow(
 					"Overdue",
 					utils.URL(fmt.Sprintf("/classes?status=overdue&startDate=%s&endDate=%s", data.ClassesWeekStart, data.ClassesWeekEnd)),

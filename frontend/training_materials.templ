@@ -242,25 +242,26 @@ templ TrainingMaterials(data TrainingMaterialsData) {
 		@TrainingMaterialsStyles()
 	</head>
 	<body>
-		<div class="container tm-page">
-			@HeaderSimple()
-			<div class="hub-header">
-				<div class="tm-page-heading">
-					<h2 class="hub-title">Training Materials</h2>
-					<p class="tm-page-subtitle">Admin-curated training videos for teachers.</p>
+		@HeaderSimple()
+		<div class="app-page__body tm-page">
+			<header class="page-hero">
+				<div class="page-hero__content">
+					<p class="page-hero__eyebrow">Zion English Admin</p>
+					<h1 class="page-hero__title">Training Materials</h1>
+					<p class="page-hero__description">Admin-curated training videos for teachers.</p>
 				</div>
-				<div class="tm-header-actions">
+				<div class="page-hero__actions tm-header-actions">
 					if data.CanViewReport {
 						<a href={ utils.URL("/training-materials/progress") } class="btn btn-secondary">View progress</a>
 					}
 					if data.CanCreate {
-						<button type="button" class="add-btn tm-add-btn" id="openCreateTrainingBtn">
+						<button type="button" class="btn tm-add-btn" id="openCreateTrainingBtn">
 							@TrainingMaterialPlusIcon()
 							Add material
 						</button>
 					}
 				</div>
-			</div>
+			</header>
 			@SuccessBanner()
 			@ErrorBanner()
 			@MaterialLibraryFilterStyles()
@@ -563,8 +564,8 @@ templ TrainingMaterialWatch(data TrainingMaterialWatchData) {
 		@TrainingMaterialsStyles()
 	</head>
 	<body>
-		<div class="container tm-watch-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body tm-watch-page">
 			<div class="tm-watch-header">
 				<a href={ data.BackURL } class="btn btn-secondary">Back to library</a>
 				<h2 class="hub-title">{ data.Title }</h2>
@@ -616,8 +617,8 @@ templ TrainingMaterialsProgressReport(data TrainingMaterialsProgressData) {
 		@TrainingMaterialsStyles()
 	</head>
 	<body>
-		<div class="container tm-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body tm-page">
 			<div class="hub-header">
 				<div class="tm-page-heading">
 					<h2 class="hub-title">Training Progress</h2>

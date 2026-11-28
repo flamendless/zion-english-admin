@@ -134,9 +134,9 @@ templ Notifications(data NotificationListData) {
 		@AvatarStyles()
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
-			@HubHeader("Notifications", "", "", false)
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc("Notifications", "Inbox of alerts sent to your account.", "", "", false)
 
 			@NotificationListToolbar(data)
 

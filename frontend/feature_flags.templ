@@ -313,11 +313,11 @@ templ FeatureFlags(data FeatureFlagsData) {
 		</style>
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			@SuccessBanner()
 			@ErrorBanner()
-			@HubHeader("Feature Flags", "", "", false)
+			@HubHeaderWithDesc("Feature Flags", "Enable or disable integrations and experimental portal features by role.", "", "", false)
 
 			<div class="feature-flags-hero">
 				<p class="feature-flags-subtitle">

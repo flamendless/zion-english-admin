@@ -6,20 +6,46 @@ import (
 	"zion-english/internal/constants"
 )
 
-templ HubHeader(title string, actionLabel string, actionHref string, showAction bool) {
-	<div class="hub-header">
-		<h2 class="hub-title">{ title }</h2>
-		if showAction && actionLabel != "" && actionHref != "" {
-			<a href={ actionHref } class="add-btn">{ actionLabel }</a>
+templ PageHero(title string, description string, actionLabel string, actionHref string, showAction bool) {
+	<header class="page-hero">
+		<div class="page-hero__content">
+			<p class="page-hero__eyebrow">Zion English Admin</p>
+			<h1 class="page-hero__title">{ title }</h1>
+			if description != "" {
+				<p class="page-hero__description">{ description }</p>
+			}
+		</div>
+		if showAction && actionLabel != "" {
+			if actionHref != "" {
+				<div class="page-hero__actions">
+					<a href={ actionHref } class="btn">{ actionLabel }</a>
+				</div>
+			}
 		}
-	</div>
+	</header>
 }
 
-templ HubHeaderModalAction(title string, actionLabel string) {
-	<div class="hub-header">
-		<h2 class="hub-title">{ title }</h2>
-		<button type="button" class="add-btn" data-open-record-classes-modal>{ actionLabel }</button>
-	</div>
+templ HubHeader(title string, actionLabel string, actionHref string, showAction bool) {
+	@PageHero(title, "", actionLabel, actionHref, showAction)
+}
+
+templ HubHeaderWithDesc(title string, description string, actionLabel string, actionHref string, showAction bool) {
+	@PageHero(title, description, actionLabel, actionHref, showAction)
+}
+
+templ HubHeaderModalAction(title string, description string, actionLabel string) {
+	<header class="page-hero">
+		<div class="page-hero__content">
+			<p class="page-hero__eyebrow">Zion English Admin</p>
+			<h1 class="page-hero__title">{ title }</h1>
+			if description != "" {
+				<p class="page-hero__description">{ description }</p>
+			}
+		</div>
+		<div class="page-hero__actions">
+			<button type="button" class="btn" data-open-record-classes-modal>{ actionLabel }</button>
+		</div>
+	</header>
 }
 
 templ PaginationBar(hasPrev bool, prevURL string, hasNext bool, nextURL string, pageNum int, totalPages int, total int64) {

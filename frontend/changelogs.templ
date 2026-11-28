@@ -98,9 +98,9 @@ templ Changelogs(data ChangelogsData) {
 		</style>
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
-			@HubHeader("Changelogs", "", "", false)
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc("Changelogs", "Release notes and portal updates by version.", "", "", false)
 
 			<div class="changelogs-hero">
 				<p class="changelogs-subtitle">{ data.Subtitle }</p>

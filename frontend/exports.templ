@@ -13,10 +13,10 @@ templ Exports(data ExportsPageData) {
 		@AdminPageHead("My data export - Zion English Admin Tool")
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			@SuccessBanner()
-			@HubHeader("My data export", "Download your class history, students, and schedule for personal use.", "", false)
+			@HubHeaderWithDesc("My data export", "Download your class history, students, and schedule for personal use.", "", "", false)
 			if !data.IsPro {
 				<div class="panel" style="padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-muted);">
 					<h3 style="margin-top: 0;">Teacher Pro required</h3>

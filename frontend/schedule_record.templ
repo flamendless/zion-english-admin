@@ -21,8 +21,8 @@ templ ScheduleRecord(data ScheduleRecordData) {
 		@ScrTimeRangeJS()
 	</head>
 	<body>
-		<div class="container schedule-record-page" data-lock-teacher={ fmt.Sprintf("%t", data.LockTeacher) }>
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body schedule-record-page" data-lock-teacher={ fmt.Sprintf("%t", data.LockTeacher) }>
 			@SuccessBanner()
 			@ErrorBanner()
 

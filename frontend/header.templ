@@ -14,7 +14,7 @@ templ WelcomeRole() {
 }
 
 templ Header(loggedIn bool, role auth.Role) {
-	<div class="header-section">
+	<div class="header-section" id="appHeader">
 		<div class="header-top">
 			<h1>
 				<a href={ utils.URL("/dashboard") }>
@@ -35,8 +35,17 @@ templ Header(loggedIn bool, role auth.Role) {
 						@HeaderAvatarPlaceholder()
 						@NotificationBell()
 					</div>
+					<button
+						type="button"
+						class="nav-mobile-toggle btn btn-secondary"
+						id="navMobileToggle"
+						aria-expanded="false"
+						aria-controls="primaryNav"
+					>
+						Navigation menu
+					</button>
 				}
-				<div class="nav-links">
+				<nav class="nav-links" id="primaryNav" aria-label="Main navigation">
 					for _, entry := range NavBarEntries(role) {
 						switch entry.Kind {
 						case NavBarEntryLink:
@@ -45,7 +54,7 @@ templ Header(loggedIn bool, role auth.Role) {
 							@NavDropdown(entry.Group)
 						}
 					}
-				</div>
+				</nav>
 			</div>
 			<div class="header-right">
 				if loggedIn {
@@ -64,13 +73,16 @@ templ HeaderSimple() {
 		loggedIn := role != ""
 		classWizard := ClassWizardPageDataForContext(ctx)
 	}}
-	@Header(loggedIn, role)
-	@AdPlacementChrome()
 	if loggedIn {
+		@AppShellStart(role)
+		@AdPlacementChrome()
 		@RecordClassFlowModals(classWizard)
-	}
-	if role == auth.RoleTeacher {
-		@PersistentPanelStack()
+		if role == auth.RoleTeacher {
+			@PersistentPanelStack()
+		}
+	} else {
+		@Header(loggedIn, role)
+		@AdPlacementChrome()
 	}
 }
 

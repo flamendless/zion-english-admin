@@ -208,9 +208,9 @@ templ Announcements(data AnnouncementListData) {
 		@AnnouncementPageStyles()
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
-			@HubHeader("Announcements", "New Announcement", utils.URL("/announcements/register"), true)
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc("Announcements", "Broadcast messages shown on login and across the portal.", "New Announcement", utils.URL("/announcements/register"), true)
 			@SuccessBanner()
 			@ErrorBanner()
 
@@ -297,8 +297,8 @@ templ AnnouncementForm(data AnnouncementFormData) {
 		@AnnouncementPageStyles()
 	</head>
 	<body>
-		<div class="container announcement-form-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body announcement-form-page">
 			@SuccessBanner()
 			@ErrorBanner()
 

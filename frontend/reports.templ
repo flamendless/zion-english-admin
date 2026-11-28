@@ -133,18 +133,22 @@ templ Reports() {
 		</script>
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			@SuccessBanner()
-			<div class="hub-header">
-				<h2 class="hub-title">Reports</h2>
-				<div class="reports-header-actions">
+			<header class="page-hero">
+				<div class="page-hero__content">
+					<p class="page-hero__eyebrow">Zion English Admin</p>
+					<h1 class="page-hero__title">Reports</h1>
+					<p class="page-hero__description">Generate payroll reports, preview cutoff totals, and export teacher earnings.</p>
+				</div>
+				<div class="page-hero__actions reports-header-actions">
 					<a href={ utils.URL("/reports/history") } class="btn btn-secondary">View History</a>
 					<a href={ utils.URL("/payments") } class="btn btn-secondary">View Payment History</a>
 					<button type="button" class="btn btn-secondary" data-open-payroll-wizard>Payroll wizard</button>
 					<button type="button" class="btn" data-open-report-summary-modal>Generate Report</button>
 				</div>
-			</div>
+			</header>
 
 			<div id="reportsSummaryCards" class="dashboard-stats reports-summary">
 				<div class="stat-card">

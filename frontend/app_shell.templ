@@ -1,0 +1,234 @@
+package frontend
+
+import "zion-english/internal/auth"
+import "zion-english/internal/utils"
+
+templ ScrSidebarCollapseEarly() {
+	<script>
+		(function () {
+			try {
+				if (window.matchMedia('(min-width: 1025px)').matches && localStorage.getItem('zion-app-sidebar-collapsed') === '1') {
+					document.documentElement.classList.add('app-sidebar-collapsed');
+				}
+			} catch (e) {}
+		})();
+	</script>
+}
+
+templ SidebarLink(item NavItem) {
+	<a
+		href={ utils.URL(item.Path) }
+		id={ item.LinkID + "Sidebar" }
+		class="app-sidebar__link"
+		data-nav-path={ item.Path }
+		data-tooltip={ item.Title }
+		aria-label={ item.Title }
+	>
+		@NavIconBadge(item.Icon)
+		<span class="app-sidebar__link-text">{ item.Title }</span>
+	</a>
+}
+
+templ AppSidebar(role auth.Role) {
+	<aside class="app-sidebar" id="appSidebar" aria-label="Primary navigation">
+		<div class="app-sidebar__head">
+			<a
+				href={ utils.URL("/dashboard") }
+				class="app-sidebar__brand"
+				aria-label="Zion English"
+				data-tooltip="Zion English"
+			>
+				<img src={ utils.URL("/static/logo.png") } alt="" class="app-sidebar__logo"/>
+			</a>
+			<button
+				type="button"
+				class="app-sidebar__collapse-btn"
+				id="appSidebarCollapseBtn"
+				aria-controls="appSidebar"
+				aria-expanded="true"
+				aria-label="Collapse navigation"
+			>
+				<span class="app-sidebar__collapse-icon" aria-hidden="true">&lsaquo;</span>
+			</button>
+		</div>
+		<nav class="app-sidebar__nav" id="appSidebarNav">
+			for _, entry := range NavBarEntries(role) {
+				switch entry.Kind {
+				case NavBarEntryLink:
+					@SidebarLink(entry.Item)
+				case NavBarEntryGroup:
+					<div class="app-sidebar__group">
+						<p class="app-sidebar__group-label">{ entry.Group.Label }</p>
+						for _, item := range entry.Group.Items {
+							@SidebarLink(item)
+						}
+					</div>
+				}
+			}
+		</nav>
+	</aside>
+}
+
+templ AppTopBar(role auth.Role) {
+	<header class="app-topbar">
+		<div class="app-topbar__left">
+			@WelcomeRole()
+			@DigitalClock("compact")
+		</div>
+		<div class="app-topbar__right">
+			<div class="app-topbar__tools">
+				@HeaderAvatarPlaceholder()
+				@NotificationBell()
+			</div>
+			@Logout()
+		</div>
+	</header>
+}
+
+templ AppMobileDock(role auth.Role) {
+	<nav class="app-mobile-dock" id="appMobileDock" aria-label="Quick navigation">
+		<a href={ utils.URL("/dashboard") } class="app-mobile-dock__item" data-nav-path="/dashboard">
+			@NavIconBadge(NavIconDefault)
+			<span>Home</span>
+		</a>
+		if role == auth.RoleTeacher {
+			<a href={ utils.URL("/hub") } class="app-mobile-dock__item" data-nav-path="/hub">
+				@NavIconBadge(NavIconForPath("/hub"))
+				<span>Hub</span>
+			</a>
+		}
+		<a href={ utils.URL("/schedule") } class="app-mobile-dock__item" data-nav-path="/schedule">
+			@NavIconBadge(NavIconForPath("/schedule"))
+			<span>Schedule</span>
+		</a>
+		<a href={ utils.URL("/classes") } class="app-mobile-dock__item" data-nav-path="/classes">
+			@NavIconBadge(NavIconForPath("/classes"))
+			<span>Classes</span>
+		</a>
+		<button type="button" class="app-mobile-dock__item" id="appMobileMenuBtn" aria-controls="appMobileDrawer" aria-expanded="false">
+			@NavIconBadge(NavIconSettings)
+			<span>Menu</span>
+		</button>
+	</nav>
+	<div class="app-mobile-drawer" id="appMobileDrawer" hidden>
+		<div class="app-mobile-drawer__scrim" id="appMobileDrawerScrim"></div>
+		<div class="app-mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Navigation menu">
+			<div class="app-mobile-drawer__header">
+				<strong>Navigate</strong>
+				<button type="button" class="modal-close" id="appMobileDrawerClose" aria-label="Close">&times;</button>
+			</div>
+			<div class="app-mobile-drawer__body">
+				for _, entry := range NavBarEntries(role) {
+					switch entry.Kind {
+					case NavBarEntryLink:
+						@SidebarLink(entry.Item)
+					case NavBarEntryGroup:
+						<div class="app-sidebar__group">
+							<p class="app-sidebar__group-label">{ entry.Group.Label }</p>
+							for _, item := range entry.Group.Items {
+								@SidebarLink(item)
+							}
+						</div>
+					}
+				}
+			</div>
+		</div>
+	</div>
+}
+
+templ AppShellStart(role auth.Role) {
+	<script>
+		document.body.classList.add('has-app-shell');
+	</script>
+	@AppSidebar(role)
+	@AppTopBar(role)
+	@AnnouncementBanners()
+	@PayrollSessionBanner()
+}
+
+templ AppShellEnd(role auth.Role) {
+	@AppMobileDock(role)
+}
+
+templ ScrAppShell() {
+	<script>
+		(function () {
+			if (window._appShellBound) return;
+			window._appShellBound = true;
+
+			function normalizePath(path) {
+				var base = document.getElementById('errorBanner');
+				var prefix = (base && base.dataset.basePath) || '';
+				if (prefix && path.indexOf(prefix) === 0) {
+					path = path.slice(prefix.length) || '/';
+				}
+				if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+				return path;
+			}
+
+			function markActiveNav() {
+				var path = normalizePath(window.location.pathname);
+				document.querySelectorAll('[data-nav-path]').forEach(function (el) {
+					var target = el.getAttribute('data-nav-path') || '';
+					var active = target === path || (target !== '/' && path.indexOf(target + '/') === 0);
+					el.classList.toggle('is-active', active);
+				});
+			}
+
+			function setDrawerOpen(open) {
+				var drawer = document.getElementById('appMobileDrawer');
+				var btn = document.getElementById('appMobileMenuBtn');
+				if (!drawer || !btn) return;
+				drawer.hidden = !open;
+				btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+				document.body.classList.toggle('app-mobile-drawer-open', open);
+			}
+
+			document.addEventListener('click', function (e) {
+				if (e.target.closest && e.target.closest('#appMobileMenuBtn')) {
+					setDrawerOpen(true);
+					return;
+				}
+				if (e.target.closest && e.target.closest('#appMobileDrawerClose') || e.target.closest('#appMobileDrawerScrim')) {
+					setDrawerOpen(false);
+				}
+			});
+
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape') setDrawerOpen(false);
+			});
+
+			function setSidebarCollapsed(collapsed) {
+				var root = document.documentElement;
+				root.classList.toggle('app-sidebar-collapsed', collapsed);
+				try {
+					localStorage.setItem('zion-app-sidebar-collapsed', collapsed ? '1' : '0');
+				} catch (e) {}
+				var btn = document.getElementById('appSidebarCollapseBtn');
+				if (btn) {
+					btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+					btn.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');
+				}
+			}
+
+			function initSidebarCollapse() {
+				var btn = document.getElementById('appSidebarCollapseBtn');
+				if (!btn || !window.matchMedia('(min-width: 1025px)').matches) return;
+				var collapsed = document.documentElement.classList.contains('app-sidebar-collapsed');
+				btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+				btn.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');
+				btn.addEventListener('click', function () {
+					var next = !document.documentElement.classList.contains('app-sidebar-collapsed');
+					setSidebarCollapsed(next);
+				});
+			}
+
+			markActiveNav();
+			window.addEventListener('popstate', markActiveNav);
+			if (!document.body.classList.contains('has-app-shell')) {
+				document.body.classList.add('has-app-shell');
+			}
+			initSidebarCollapse();
+		})();
+	</script>
+}

@@ -14,21 +14,16 @@ templ LegalPage(title string, effectiveDate string) {
 		<link rel="icon" type="image/x-icon" href={ utils.URL("/static/favicon.ico") }/>
 		<link rel="preconnect" href="https://fonts.googleapis.com"/>
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"/>
+		<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet"/>
 		@LandingStyles()
 		@LegalStyles()
 	</head>
-	<body class="landing-page legal-page">
+	<body class="landing-page landing-page--v3 legal-page">
 		@AdPlacementChrome()
-		<div class="landing-bg" aria-hidden="true">
-			<div class="landing-orb landing-orb--green"></div>
-			<div class="landing-orb landing-orb--blue"></div>
-		</div>
 
 		<header class="landing-nav">
-			<a href={ utils.URL("/") } class="landing-nav__brand">
+			<a href={ utils.URL("/") } class="landing-nav__brand" aria-label="Zion English">
 				<img src={ utils.URL("/static/logo.png") } alt="Zion English" class="landing-nav__logo"/>
-				<span>Zion English</span>
 			</a>
 			<nav class="landing-nav__links" aria-label="Primary">
 				<a href={ utils.URL("/auth/login") } class="landing-btn landing-btn--primary landing-btn--sm">Sign in</a>
@@ -61,21 +56,16 @@ templ LegalInfoPage(title string) {
 		<link rel="icon" type="image/x-icon" href={ utils.URL("/static/favicon.ico") }/>
 		<link rel="preconnect" href="https://fonts.googleapis.com"/>
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"/>
+		<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet"/>
 		@LandingStyles()
 		@LegalStyles()
 	</head>
-	<body class="landing-page legal-page">
+	<body class="landing-page landing-page--v3 legal-page">
 		@AdPlacementChrome()
-		<div class="landing-bg" aria-hidden="true">
-			<div class="landing-orb landing-orb--green"></div>
-			<div class="landing-orb landing-orb--blue"></div>
-		</div>
 
 		<header class="landing-nav">
-			<a href={ utils.URL("/") } class="landing-nav__brand">
+			<a href={ utils.URL("/") } class="landing-nav__brand" aria-label="Zion English">
 				<img src={ utils.URL("/static/logo.png") } alt="Zion English" class="landing-nav__logo"/>
-				<span>Zion English</span>
 			</a>
 			<nav class="landing-nav__links" aria-label="Primary">
 				<a href={ utils.URL("/auth/login") } class="landing-btn landing-btn--primary landing-btn--sm">Sign in</a>
@@ -107,23 +97,18 @@ templ LegalDocPage(title string, subtitle string) {
 		<link rel="icon" type="image/x-icon" href={ utils.URL("/static/favicon.ico") }/>
 		<link rel="preconnect" href="https://fonts.googleapis.com"/>
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet"/>
+		<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap" rel="stylesheet"/>
 		@LandingStyles()
 		@LegalStyles()
 		@GuideThemeVars()
 		@GuideStyles()
 	</head>
-	<body class="landing-page legal-page">
+	<body class="landing-page landing-page--v3 legal-page">
 		@AdPlacementChrome()
-		<div class="landing-bg" aria-hidden="true">
-			<div class="landing-orb landing-orb--green"></div>
-			<div class="landing-orb landing-orb--blue"></div>
-		</div>
 
 		<header class="landing-nav">
-			<a href={ utils.URL("/") } class="landing-nav__brand">
+			<a href={ utils.URL("/") } class="landing-nav__brand" aria-label="Zion English">
 				<img src={ utils.URL("/static/logo.png") } alt="Zion English" class="landing-nav__logo"/>
-				<span>Zion English</span>
 			</a>
 			<nav class="landing-nav__links" aria-label="Primary">
 				<a href={ utils.URL("/auth/login") } class="landing-btn landing-btn--primary landing-btn--sm">Sign in</a>
@@ -367,12 +352,16 @@ templ LegalStyles() {
 			position: relative;
 			z-index: 1;
 			flex: 1;
-			padding: 32px 24px 48px;
+			padding: 32px 24px 48px 12px;
+			box-sizing: border-box;
+			min-width: 0;
 		}
 
 		.legal-content {
 			max-width: 720px;
 			margin: 0 auto;
+			min-width: 0;
+			overflow-wrap: anywhere;
 		}
 
 		.legal-content h1 {
@@ -403,7 +392,7 @@ templ LegalStyles() {
 		.legal-content p {
 			margin: 0 0 12px;
 			line-height: 1.65;
-			color: var(--lp-fg);
+			color: var(--lp-ink);
 		}
 
 		.legal-content ul {
@@ -441,6 +430,17 @@ templ LegalStyles() {
 			font-size: 1rem;
 			line-height: 1.65;
 			margin: 0 0 28px;
+		}
+
+		.guide-content {
+			max-width: 100%;
+			overflow-x: auto;
+		}
+
+		@media (max-width: 640px) {
+			.legal-main {
+				padding: 24px 16px 40px 8px;
+			}
 		}
 	</style>
 }

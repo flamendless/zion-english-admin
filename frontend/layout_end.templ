@@ -1,6 +1,15 @@
 package frontend
 
+import "zion-english/internal/auth"
+
 templ LayoutEnd() {
+	{{
+		role := auth.GetRole(ctx)
+		loggedIn := role != ""
+	}}
+	if loggedIn {
+		@AppShellEnd(role)
+	}
 	@AnnouncementModals()
 	@AdPlacementBottom()
 }

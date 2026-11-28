@@ -82,8 +82,8 @@ templ EditStudent(data EditStudentData) {
 		</style>
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			@SuccessBanner()
 			@ErrorBanner()
 
@@ -176,7 +176,11 @@ templ EditStudent(data EditStudentData) {
 					</div>
 					<div class="form-group">
 						<label for="assignedColor">Assigned Color</label>
-						<input type="color" id="assignedColor" value={ data.AssignedColor } disabled/>
+						@AssignedColorField(AssignedColorFieldParams{
+							ID: "assignedColor",
+							Value: data.AssignedColor,
+							Disabled: true,
+						})
 					</div>
 					if data.IsTestSeed {
 						<div class="form-group">
@@ -248,7 +252,12 @@ templ EditStudent(data EditStudentData) {
 					@TeacherAssignRows(data.TeacherIDs, data.TeacherNames)
 					<div class="form-group">
 						<label for="assignedColor">Assigned Color *</label>
-						<input type="color" id="assignedColor" name="assignedColor" required value={ data.AssignedColor }/>
+						@AssignedColorField(AssignedColorFieldParams{
+							ID: "assignedColor",
+							Name: "assignedColor",
+							Value: data.AssignedColor,
+							Required: true,
+						})
 					</div>
 					if data.CanEditTestSeed {
 						<div class="form-group">
@@ -348,7 +357,12 @@ templ EditStudent(data EditStudentData) {
 					</div>
 					<div class="form-group">
 						<label for="assignedColor">Assigned Color *</label>
-						<input type="color" id="assignedColor" name="assignedColor" required value={ data.AssignedColor }/>
+						@AssignedColorField(AssignedColorFieldParams{
+							ID: "assignedColor",
+							Name: "assignedColor",
+							Value: data.AssignedColor,
+							Required: true,
+						})
 					</div>
 					<div class="edit-student-form-actions">
 						<button type="submit">Save Changes</button>

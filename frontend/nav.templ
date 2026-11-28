@@ -28,6 +28,44 @@ templ NavDropdownItem(item NavItem) {
 	}
 }
 
+templ NavMobileScript() {
+	<script>
+		(function () {
+			if (window._navMobileBound) return;
+			window._navMobileBound = true;
+
+			function setNavOpen(open) {
+				const header = document.getElementById('appHeader');
+				const toggle = document.getElementById('navMobileToggle');
+				const panel = document.getElementById('primaryNav');
+				if (!header || !toggle || !panel) return;
+				header.classList.toggle('is-nav-open', open);
+				toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+				toggle.textContent = open ? 'Close menu' : 'Navigation menu';
+			}
+
+			document.addEventListener('click', function (e) {
+				const toggle = e.target.closest && e.target.closest('#navMobileToggle');
+				if (toggle) {
+					const header = document.getElementById('appHeader');
+					setNavOpen(!(header && header.classList.contains('is-nav-open')));
+					return;
+				}
+				const navLink = e.target.closest && e.target.closest('#primaryNav a.nav-link, #primaryNav .nav-dropdown-link');
+				if (navLink && window.matchMedia('(max-width: 768px)').matches) {
+					setNavOpen(false);
+				}
+			});
+
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape') {
+					setNavOpen(false);
+				}
+			});
+		})();
+	</script>
+}
+
 templ NavDropdownScript() {
 	<script>
 		(function () {

@@ -24,13 +24,13 @@ templ Payments(data PaymentsData) {
 		</style>
 	</head>
 	<body>
-		<div class="container">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body">
 			@SuccessBanner()
 			if data.ShowTeacherColumn {
-				@HubHeader("Payment History", "", "", false)
+				@HubHeaderWithDesc("Payment History", "Review teacher payment records, receipts, and payout status across cutoffs.", "", "", false)
 			} else {
-				@HubHeader("My Payment History", "", "", false)
+				@HubHeaderWithDesc("My Payment History", "Track your payroll payments and upload receipts when requested.", "", "", false)
 			}
 
 			<div class="toolbar" id="paymentsToolbar">

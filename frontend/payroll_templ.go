@@ -120,11 +120,15 @@ func PayrollList(data PayrollListData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<style>\r\n\t\t\t.payroll-header-actions {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-wrap: wrap;\r\n\t\t\t\tgap: var(--space-2);\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tjustify-content: flex-end;\r\n\t\t\t\tflex-shrink: 0;\r\n\t\t\t}\r\n\t\t\t.payroll-header-actions .btn {\r\n\t\t\t\tmargin-top: 0;\r\n\t\t\t\theight: 36px;\r\n\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tpadding: 0 var(--space-4);\r\n\t\t\t\tfont-size: 0.875rem;\r\n\t\t\t}\r\n\t\t\t.payroll-continue-callout {\r\n\t\t\t\tmargin-bottom: var(--space-4);\r\n\t\t\t\tpadding: var(--space-3) var(--space-4);\r\n\t\t\t\tborder: 1px solid var(--color-border);\r\n\t\t\t\tborder-radius: var(--radius-md);\r\n\t\t\t\tbackground: var(--color-primary-light);\r\n\t\t\t}\r\n\t\t\t.payroll-continue-callout a {\r\n\t\t\t\tfont-weight: 600;\r\n\t\t\t}\r\n\t\t\t.payroll-start-modal-body {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-direction: column;\r\n\t\t\t\tgap: var(--space-4);\r\n\t\t\t}\r\n\t\t\t.payroll-start-modal-footer {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-wrap: wrap;\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tgap: var(--space-2);\r\n\t\t\t}\r\n\t\t\t.payroll-start-modal-footer .btn {\r\n\t\t\t\tmargin-top: 0;\r\n\t\t\t}\r\n\t\t\ttr.payroll-session-active td {\r\n\t\t\t\tbackground: var(--color-primary-light);\r\n\t\t\t}\r\n\t\t</style></head><body><div class=\"container\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<style>\n\t\t\t.payroll-header-actions {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: flex-end;\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\t\t\t.payroll-header-actions .btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t\theight: 36px;\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tpadding: 0 var(--space-4);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t}\n\t\t\t.payroll-continue-callout {\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t\tpadding: var(--space-3) var(--space-4);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-primary-light);\n\t\t\t}\n\t\t\t.payroll-continue-callout a {\n\t\t\t\tfont-weight: 600;\n\t\t\t}\n\t\t\t.payroll-start-modal-body {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-4);\n\t\t\t}\n\t\t\t.payroll-start-modal-footer {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t}\n\t\t\t.payroll-start-modal-footer .btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\t\t\ttr.payroll-session-active td {\n\t\t\t\tbackground: var(--color-primary-light);\n\t\t\t}\n\t\t</style></head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		templ_7745c5c3_Err = HeaderSimple().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<div class=\"app-page__body\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -136,27 +140,27 @@ func PayrollList(data PayrollListData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<div class=\"hub-header\"><h2 class=\"hub-title\">Payroll</h2><div class=\"payroll-header-actions\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"hub-header\"><h2 class=\"hub-title\">Payroll</h2><div class=\"payroll-header-actions\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if data.HasActiveSession {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<span data-tooltip=\"Finish the active payroll session before starting another\"><button type=\"button\" class=\"btn\" disabled>Start Payroll</button></span>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<span data-tooltip=\"Finish the active payroll session before starting another\"><button type=\"button\" class=\"btn\" disabled>Start Payroll</button></span>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<button type=\"button\" class=\"btn\" id=\"openPayrollStartModal\">Start Payroll</button>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<button type=\"button\" class=\"btn\" id=\"openPayrollStartModal\">Start Payroll</button>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if data.HasActiveSession {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<div class=\"payroll-continue-callout\"><p>Active payroll: ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<div class=\"payroll-continue-callout\"><p>Active payroll: ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -169,7 +173,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, ". <a href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, ". <a href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -182,17 +186,17 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\">Continue payroll</a></p></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "\">Continue payroll</a></p></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Cutoff period</th><th>Status</th><th>Roles</th><th>Teachers</th><th>Progress</th><th>Started</th><th>Finished</th><th>Started by</th><th>Actions</th></tr></thead> <tbody>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Cutoff period</th><th>Status</th><th>Roles</th><th>Teachers</th><th>Progress</th><th>Started</th><th>Finished</th><th>Started by</th><th>Actions</th></tr></thead> <tbody>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if len(data.Sessions) == 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<tr><td colspan=\"9\" class=\"empty-state\">No payroll sessions yet.</td></tr>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<tr><td colspan=\"9\" class=\"empty-state\">No payroll sessions yet.</td></tr>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -203,7 +207,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<tr class=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<tr class=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -216,7 +220,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "\"><td data-label=\"Cutoff period\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "\"><td data-label=\"Cutoff period\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -229,7 +233,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</td><td data-label=\"Status\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</td><td data-label=\"Status\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -237,7 +241,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</td><td data-label=\"Roles\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</td><td data-label=\"Roles\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -250,7 +254,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</td><td data-label=\"Teachers\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</td><td data-label=\"Teachers\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -263,7 +267,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</td><td data-label=\"Progress\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</td><td data-label=\"Progress\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -276,7 +280,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</td><td data-label=\"Started\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</td><td data-label=\"Started\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -289,7 +293,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</td><td data-label=\"Finished\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</td><td data-label=\"Finished\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -302,7 +306,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</td><td data-label=\"Started by\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "</td><td data-label=\"Started by\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -315,7 +319,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "</td><td data-label=\"Actions\"><a class=\"btn btn-secondary\" href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</td><td data-label=\"Actions\"><a class=\"btn btn-secondary\" href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -328,7 +332,7 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -341,12 +345,12 @@ func PayrollList(data PayrollListData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "</a></td></tr>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "</a></td></tr>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "</tbody></table></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</tbody></table></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -358,7 +362,7 @@ func PayrollList(data PayrollListData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</div><script>\r\n\t\t\t(function () {\r\n\t\t\t\tconst openBtn = document.getElementById('openPayrollStartModal');\r\n\t\t\t\tconst overlay = document.getElementById('payrollStartModal');\r\n\t\t\t\tif (!openBtn || !overlay) return;\r\n\t\t\t\tconst closeEls = overlay.querySelectorAll('.payroll-start-close');\r\n\t\t\t\tconst startBtn = document.getElementById('payrollStartSubmit');\r\n\t\t\t\tconst preset = document.getElementById('payrollDatePreset');\r\n\t\t\t\tfunction syncStartDisabled() {\r\n\t\t\t\t\tif (!startBtn || !preset) return;\r\n\t\t\t\t\tstartBtn.disabled = !preset.value;\r\n\t\t\t\t}\r\n\t\t\t\topenBtn.addEventListener('click', () => {\r\n\t\t\t\t\toverlay.hidden = false;\r\n\t\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t\t\tsyncStartDisabled();\r\n\t\t\t\t});\r\n\t\t\t\tcloseEls.forEach((el) => el.addEventListener('click', () => {\r\n\t\t\t\t\toverlay.hidden = true;\r\n\t\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t\t}));\r\n\t\t\t\tif (preset) {\r\n\t\t\t\t\tpreset.addEventListener('change', syncStartDisabled);\r\n\t\t\t\t}\r\n\t\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\r\n\t\t\t\t\tconst target = evt.detail.target;\r\n\t\t\t\t\tif (!target || target.id !== 'payrollDatePresetGroup') return;\r\n\t\t\t\t\tconst nextPreset = document.getElementById('payrollDatePreset');\r\n\t\t\t\t\tif (nextPreset) {\r\n\t\t\t\t\t\tnextPreset.addEventListener('change', syncStartDisabled);\r\n\t\t\t\t\t\tsyncStartDisabled();\r\n\t\t\t\t\t}\r\n\t\t\t\t});\r\n\t\t\t})();\r\n\t\t</script></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "</div><script>\n\t\t\t(function () {\n\t\t\t\tconst openBtn = document.getElementById('openPayrollStartModal');\n\t\t\t\tconst overlay = document.getElementById('payrollStartModal');\n\t\t\t\tif (!openBtn || !overlay) return;\n\t\t\t\tconst closeEls = overlay.querySelectorAll('.payroll-start-close');\n\t\t\t\tconst startBtn = document.getElementById('payrollStartSubmit');\n\t\t\t\tconst preset = document.getElementById('payrollDatePreset');\n\t\t\t\tfunction syncStartDisabled() {\n\t\t\t\t\tif (!startBtn || !preset) return;\n\t\t\t\t\tstartBtn.disabled = !preset.value;\n\t\t\t\t}\n\t\t\t\topenBtn.addEventListener('click', () => {\n\t\t\t\t\toverlay.hidden = false;\n\t\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t\t\tsyncStartDisabled();\n\t\t\t\t});\n\t\t\t\tcloseEls.forEach((el) => el.addEventListener('click', () => {\n\t\t\t\t\toverlay.hidden = true;\n\t\t\t\t\tdocument.body.classList.remove('modal-open');\n\t\t\t\t}));\n\t\t\t\tif (preset) {\n\t\t\t\t\tpreset.addEventListener('change', syncStartDisabled);\n\t\t\t\t}\n\t\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\n\t\t\t\t\tconst target = evt.detail.target;\n\t\t\t\t\tif (!target || target.id !== 'payrollDatePresetGroup') return;\n\t\t\t\t\tconst nextPreset = document.getElementById('payrollDatePreset');\n\t\t\t\t\tif (nextPreset) {\n\t\t\t\t\t\tnextPreset.addEventListener('change', syncStartDisabled);\n\t\t\t\t\t\tsyncStartDisabled();\n\t\t\t\t\t}\n\t\t\t\t});\n\t\t\t})();\n\t\t</script></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -387,7 +391,7 @@ func PayrollStartModal() templ.Component {
 			templ_7745c5c3_Var18 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<div class=\"modal-overlay\" id=\"payrollStartModal\" hidden role=\"presentation\"><div class=\"modal-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"payrollStartTitle\"><form method=\"POST\" action=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<div class=\"modal-overlay\" id=\"payrollStartModal\" hidden role=\"presentation\"><div class=\"modal-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"payrollStartTitle\"><form method=\"POST\" action=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -400,7 +404,7 @@ func PayrollStartModal() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "\" id=\"payrollStartForm\"><div class=\"modal-header\"><h3 id=\"payrollStartTitle\">Start payroll</h3><button type=\"button\" class=\"modal-close payroll-start-close\" aria-label=\"Close\">&times;</button></div><div class=\"modal-body payroll-start-modal-body\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "\" id=\"payrollStartForm\"><div class=\"modal-header\"><h3 id=\"payrollStartTitle\">Start payroll</h3><button type=\"button\" class=\"modal-close payroll-start-close\" aria-label=\"Close\">&times;</button></div><div class=\"modal-body payroll-start-modal-body\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -416,7 +420,7 @@ func PayrollStartModal() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "</div><div class=\"modal-footer payroll-start-modal-footer\"><button type=\"button\" class=\"btn btn-secondary payroll-start-close\">Cancel</button> <button type=\"submit\" class=\"btn\" id=\"payrollStartSubmit\" disabled>Start payroll</button></div></form></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "</div><div class=\"modal-footer payroll-start-modal-footer\"><button type=\"button\" class=\"btn btn-secondary payroll-start-close\">Cancel</button> <button type=\"submit\" class=\"btn\" id=\"payrollStartSubmit\" disabled>Start payroll</button></div></form></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

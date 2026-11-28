@@ -23,9 +23,9 @@ templ Guides(data GuidesData) {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
-			@HubHeader("Guides", "", "", false)
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
+			@HubHeaderWithDesc("Guides", "Step-by-step help for everyday admin and teacher workflows.", "", "", false)
 
 			<div class="guides-hero">
 				<p class="guides-subtitle">
@@ -89,8 +89,8 @@ templ GuideGettingStarted() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -204,8 +204,8 @@ templ GuideReportsGeneration() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -317,8 +317,8 @@ templ GuideAffiliates() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -410,8 +410,8 @@ templ GuideSQLConsole() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -492,8 +492,8 @@ templ GuideAds() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -586,8 +586,8 @@ templ GuideResumeCV() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -679,8 +679,8 @@ templ GuideIntroVideos() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -830,8 +830,8 @@ templ GuidePayments() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -938,8 +938,8 @@ templ GuideLeaveRequests() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -1038,8 +1038,8 @@ templ GuideConnectZoom() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -1194,8 +1194,8 @@ templ GuideConnectGoogleCalendar() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -1341,8 +1341,8 @@ templ GuideFAQ() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
@@ -2050,8 +2050,8 @@ templ GuidePayrollWizard() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
 				<span class="guides-breadcrumb-sep" aria-hidden="true">/</span>
@@ -2126,8 +2126,8 @@ templ GuideInstallTesseract() {
 		@GuideStyles()
 	</head>
 	<body>
-		<div class="container guides-page">
-			@HeaderSimple()
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
 			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
 				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
 				<span class="guides-breadcrumb-sep" aria-hidden="true">/</span>

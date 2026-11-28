@@ -1,10 +1,19 @@
 package frontend
 
+import "strconv"
 import "zion-english/internal/constants"
 import "zion-english/internal/auth"
 import "zion-english/internal/utils"
 
 templ RegisterTeacher(loggedIn bool, role auth.Role) {
+	if loggedIn {
+		@RegisterTeacherAdmin(role)
+	} else {
+		@RegisterTeacherPublic()
+	}
+}
+
+templ RegisterTeacherAdmin(role auth.Role) {
 	<!DOCTYPE html>
 	<html lang="en">
 		<head>
@@ -12,7 +21,7 @@ templ RegisterTeacher(loggedIn bool, role auth.Role) {
 		</head>
 		<body>
 			<div class="container">
-				@Header(loggedIn, role)
+				@Header(true, role)
 				@SuccessBanner()
 				@ErrorBanner()
 				<form id="registerForm" hx-post={ utils.URL("/teachers/register") } hx-swap={ HxSwapInnerHTML } hx-target="#logOutput">
@@ -74,75 +83,33 @@ templ RegisterTeacher(loggedIn bool, role auth.Role) {
 					</div>
 					<div class="form-group">
 						<label for="address">Address *</label>
-						<input
-							type="text"
-							id="address"
-							name="address"
-							placeholder="Enter address"
-							required
-						/>
+						<input type="text" id="address" name="address" placeholder="Enter address" required/>
 					</div>
 					<div class="form-row">
 						<div class="form-group">
 							<label for="mobileNumber">Mobile Number *</label>
-							<input
-								type="tel"
-								id="mobileNumber"
-								name="mobileNumber"
-								inputmode="tel"
-								autocomplete="tel"
-								placeholder="Enter mobile number"
-								required
-							/>
+							<input type="tel" id="mobileNumber" name="mobileNumber" inputmode="tel" autocomplete="tel" placeholder="Enter mobile number" required/>
 						</div>
 						<div class="form-group">
 							<label for="email">Email *</label>
-							<input
-								type="email"
-								id="email"
-								name="email"
-								autocomplete="email"
-								placeholder="Enter email"
-								required
-							/>
+							<input type="email" id="email" name="email" autocomplete="email" placeholder="Enter email" required/>
 						</div>
 					</div>
 					<div class="form-group">
 						<label for="certifications">Certifications (comma-separated)</label>
-						<input
-							type="text"
-							id="certifications"
-							name="certifications"
-							placeholder="e.g., TESOL, CELTA, Bachelor in Education"
-						/>
+						<input type="text" id="certifications" name="certifications" placeholder="e.g., TESOL, CELTA, Bachelor in Education"/>
 					</div>
 					<div class="form-group">
 						<label for="password">Password *</label>
 						<div class="password-wrapper">
-							<input
-								type="password"
-								id="password"
-								name="password"
-								required
-								minlength="8"
-								maxlength="32"
-								placeholder="8-32 characters with uppercase, lowercase, number, and symbol (!@#%^&*?)"
-							/>
+							<input type="password" id="password" name="password" required minlength="8" maxlength="32" placeholder="8-32 characters with uppercase, lowercase, number, and symbol (!@#%^&*?)"/>
 							@ShowPassword("password")
 						</div>
 					</div>
 					<div class="form-group">
 						<label for="retypePassword">Retype Password *</label>
 						<div class="password-wrapper">
-							<input
-								type="password"
-								id="retypePassword"
-								name="retypePassword"
-								required
-								minlength="8"
-								maxlength="32"
-								placeholder="Re-enter password"
-							/>
+							<input type="password" id="retypePassword" name="retypePassword" required minlength="8" maxlength="32" placeholder="Re-enter password"/>
 							@ShowPassword("retypePassword")
 						</div>
 					</div>
@@ -150,51 +117,191 @@ templ RegisterTeacher(loggedIn bool, role auth.Role) {
 						@CurrencyDropdown()
 						<div class="form-group">
 							<label for="ratePerClass">Rate Per Class *</label>
-							<input
-								type="number"
-								id="ratePerClass"
-								name="ratePerClass"
-								required
-								step="0.01"
-								min="0"
-								placeholder="0.00"
-							/>
+							<input type="number" id="ratePerClass" name="ratePerClass" required step="0.01" min="0" placeholder="0.00"/>
 						</div>
 						@RateDurationSelect("rateDurationMinutes", "rateDurationMinutes", int64(constants.DefaultRateDurationMinutes))
 						<div class="form-group">
 							<label for="assignedColor">Assigned Color (optional)</label>
-							<div class="color-group">
-								<input
-									type="color"
-									id="assignedColor"
-									name="assignedColor"
-									value={ constants.DefaultAssignedColor }
-									_="
-										on input
-											set #colorPreview.style.backgroundColor to me.value
-										end
-									"
-								/>
-								<div class="color-preview" id="colorPreview" style={ "background-color: " + constants.DefaultAssignedColor }></div>
-							</div>
+							@AssignedColorField(AssignedColorFieldParams{
+								ID: "assignedColor",
+								Name: "assignedColor",
+								Value: constants.DefaultAssignedColor,
+							})
 						</div>
 					</div>
-					<button
-						type="submit"
-						id="submitBtn"
-						hx-indicator="Registering teacher..."
-					>Register Teacher</button>
+					<button type="submit" id="submitBtn" hx-indicator="Registering teacher...">Register Teacher</button>
 				</form>
-				if loggedIn {
-					<div class="logs-section">
-						<h3>Logs and Errors</h3>
-						<div id="logOutput">Waiting for submission...</div>
-					</div>
-				} else {
-					<div id="logOutput" style="display: none;"></div>
-				}
+				<div class="logs-section">
+					<h3>Logs and Errors</h3>
+					<div id="logOutput">Waiting for submission...</div>
+				</div>
 			</div>
-		@LayoutEnd()
+			@LayoutEnd()
+		</body>
+	</html>
+}
+
+templ RegisterTeacherPublic() {
+	<!DOCTYPE html>
+	<html lang="en" class="landing-html">
+		<head>
+			@PublicPageHead("Register Teacher - Zion English Admin")
+		</head>
+		<body class="landing-page landing-page--v3 public-auth-page">
+			@PublicSiteNav()
+			<main class="public-register-page">
+				<header class="public-register-header">
+					<h1 class="public-register-title">Teacher registration</h1>
+					<p class="public-register-lead">Submit your details for review. An administrator will approve your account before you can sign in.</p>
+				</header>
+				@SuccessBanner()
+				@ErrorBanner()
+				<form
+					id="registerForm"
+					class="public-form public-register-form public-auth-card"
+					hx-post={ utils.URL("/teachers/register") }
+					hx-swap={ HxSwapInnerHTML }
+					hx-target="#logOutput"
+				>
+					<section class="pf-section">
+						<h2 class="pf-section__title">Personal details</h2>
+						<div class="pf-grid pf-grid--3">
+							<div class="form-group">
+								<label for="firstName">First name <span class="pf-required" aria-hidden="true">*</span></label>
+								<input type="text" id="firstName" name="firstName" required pattern=".*\S.*" title="First name cannot be empty or whitespace only" placeholder="Legal first name" autocomplete="given-name"/>
+								<div class="pf-error">First name is required</div>
+							</div>
+							<div class="form-group">
+								<label for="middleName">Middle name</label>
+								<input type="text" id="middleName" name="middleName" placeholder="Optional" autocomplete="additional-name"/>
+							</div>
+							<div class="form-group">
+								<label for="lastName">Last name <span class="pf-required" aria-hidden="true">*</span></label>
+								<input type="text" id="lastName" name="lastName" required pattern=".*\S.*" title="Last name cannot be empty or whitespace only" placeholder="Legal last name" autocomplete="family-name"/>
+								<div class="pf-error">Last name is required</div>
+							</div>
+						</div>
+						<div class="pf-grid">
+							<div class="form-group pf-select-wrap">
+								<label for="sex">Sex</label>
+								<select id="sex" name="sex">
+									<option value="">Select sex</option>
+									<option value="M">M</option>
+									<option value="F">F</option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label for="birthdate">Birthdate <span class="pf-required" aria-hidden="true">*</span></label>
+								<input type="date" id="birthdate" name="birthdate" required/>
+								<div class="pf-error">Birthdate is required</div>
+							</div>
+							<div class="form-group">
+								<label for="joiningDate">Date joined</label>
+								<input type="date" id="joiningDate" name="joiningDate"/>
+							</div>
+						</div>
+					</section>
+					<section class="pf-section">
+						<h2 class="pf-section__title">Contact</h2>
+						<div class="pf-grid">
+							<div class="form-group pf-span-full">
+								<label for="address">Address <span class="pf-required" aria-hidden="true">*</span></label>
+								<input type="text" id="address" name="address" placeholder="City, region, country" required autocomplete="street-address"/>
+								<div class="pf-error">Address is required</div>
+							</div>
+							<div class="form-group">
+								<label for="mobileNumber">Mobile number <span class="pf-required" aria-hidden="true">*</span></label>
+								<input type="tel" id="mobileNumber" name="mobileNumber" inputmode="tel" autocomplete="tel" placeholder="+63 …" required/>
+								<div class="pf-error">Mobile number is required</div>
+							</div>
+							<div class="form-group">
+								<label for="email">Email <span class="pf-required" aria-hidden="true">*</span></label>
+								<input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required/>
+								<div class="pf-error">A valid email is required</div>
+							</div>
+						</div>
+					</section>
+					<section class="pf-section">
+						<h2 class="pf-section__title">Teaching and Google Sheet</h2>
+						<div class="pf-grid">
+							<div class="form-group pf-span-full">
+								<label for="driveUrl">Google Sheet URL <span class="pf-required" aria-hidden="true">*</span></label>
+								<p class="pf-hint">Spreadsheet you use to track class rows for payroll import.</p>
+								<input type="url" id="driveUrl" name="driveUrl" required placeholder="https://docs.google.com/spreadsheets/…"/>
+								<div class="pf-error" id="driveUrlError">Google Sheet URL is required</div>
+							</div>
+							<div class="form-group pf-span-full">
+								<label for="certifications">Certifications</label>
+								<p class="pf-hint">Comma-separated, e.g. TESOL, CELTA</p>
+								<input type="text" id="certifications" name="certifications" placeholder="TESOL, CELTA, Bachelor in Education"/>
+							</div>
+						</div>
+					</section>
+					<section class="pf-section">
+						<h2 class="pf-section__title">Account</h2>
+						<div class="pf-grid">
+							<div class="form-group">
+								<label for="password">Password <span class="pf-required" aria-hidden="true">*</span></label>
+								<div class="password-wrapper">
+									<input type="password" id="password" name="password" required minlength="8" maxlength="32" placeholder="8-32 chars, mixed case, digit, symbol" autocomplete="new-password"/>
+									@ShowPassword("password")
+								</div>
+								<div class="pf-error">Password must meet the requirements</div>
+							</div>
+							<div class="form-group">
+								<label for="retypePassword">Confirm password <span class="pf-required" aria-hidden="true">*</span></label>
+								<div class="password-wrapper">
+									<input type="password" id="retypePassword" name="retypePassword" required minlength="8" maxlength="32" placeholder="Re-enter password" autocomplete="new-password"/>
+									@ShowPassword("retypePassword")
+								</div>
+								<div class="pf-error">Passwords must match</div>
+							</div>
+							<div class="form-group pf-select-wrap">
+								<label for="currency">Currency <span class="pf-required" aria-hidden="true">*</span></label>
+								<select id="currency" name="currency" required>
+									<option value="">Select currency</option>
+									<option value="KRW">KRW (Korean Won)</option>
+									<option value="CAD">CAD (Canadian Dollar)</option>
+									<option value="YEN">YEN (Japanese Yen)</option>
+									<option value="PHP">PHP (Philippine Peso)</option>
+								</select>
+								<div class="pf-error">Currency is required</div>
+							</div>
+							<div class="form-group">
+								<label for="ratePerClass">Rate per class <span class="pf-required" aria-hidden="true">*</span></label>
+								<input type="number" id="ratePerClass" name="ratePerClass" required step="0.01" min="0" placeholder="0.00"/>
+								<div class="pf-error">Rate is required</div>
+							</div>
+							<div class="form-group pf-select-wrap">
+								<label for="rateDurationMinutes">Rate duration <span class="pf-required" aria-hidden="true">*</span></label>
+								<select id="rateDurationMinutes" name="rateDurationMinutes" required>
+									for _, opt := range constants.RateDurationOptions() {
+										<option value={ strconv.Itoa(opt.Value) } selected?={ int64(opt.Value) == int64(constants.DefaultRateDurationMinutes) }>{ opt.Label }</option>
+									}
+								</select>
+								<div class="pf-error">Rate duration is required</div>
+							</div>
+							<div class="form-group pf-span-full">
+								<label for="assignedColor">Calendar color</label>
+								<p class="pf-hint">Optional color on schedule views.</p>
+								@AssignedColorField(AssignedColorFieldParams{
+									ID: "assignedColor",
+									Name: "assignedColor",
+									Value: constants.DefaultAssignedColor,
+								})
+							</div>
+						</div>
+					</section>
+					<footer class="pf-form-footer">
+						<button type="submit" id="submitBtn" class="landing-btn landing-btn--primary pf-submit" hx-indicator="Registering teacher...">Submit registration</button>
+						<p class="pf-back-link">
+							Already have an account? <a href={ utils.URL("/auth/login") }>Sign in</a>
+						</p>
+					</footer>
+				</form>
+				<div id="logOutput" style="display: none;"></div>
+			</main>
+			@LayoutEnd()
 		</body>
 	</html>
 }

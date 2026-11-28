@@ -315,6 +315,49 @@ templ NavLink(url string, id string, text string) {
 	<a href={ utils.URL(url) } id={ id } class="nav-link">{ text }</a>
 }
 
+var onceScrAssignedColor = templ.NewOnceHandle()
+
+type AssignedColorFieldParams struct {
+	ID       string
+	Name     string
+	Value    string
+	Required bool
+	Disabled bool
+}
+
+templ AssignedColorField(p AssignedColorFieldParams) {
+	@onceScrAssignedColor.Once() {
+		<script>
+			document.body.addEventListener('input', function (evt) {
+				var input = evt.target;
+				if (!input || input.type !== 'color' || !input.closest('.assigned-color-field')) {
+					return;
+				}
+				var hex = document.getElementById(input.id + 'Hex');
+				if (hex) {
+					hex.value = input.value;
+				}
+			});
+		</script>
+	}
+	<div class="assigned-color-field">
+		if p.Disabled {
+			<input type="color" id={ p.ID } value={ p.Value } disabled aria-label={ "Assigned color " + p.Value }/>
+		} else {
+			<input type="color" id={ p.ID } name={ p.Name } value={ p.Value } required?={ p.Required }/>
+		}
+		<input
+			type="text"
+			class="assigned-color-field__hex"
+			id={ p.ID + "Hex" }
+			readonly
+			tabindex="-1"
+			value={ p.Value }
+			aria-hidden="true"
+		/>
+	</div>
+}
+
 templ DriveURLInput() {
 	@DriveURLInputWithValue("")
 }

@@ -133,11 +133,15 @@ func Profile(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\t\t\t.profile-page {\n\t\t\t\tmax-width: 72rem;\n\t\t\t\tmargin: 0 auto;\n\t\t\t}\n\n\t\t\t.profile-page-header {\n\t\t\t\tmargin-bottom: var(--space-6);\n\t\t\t}\n\n\t\t\t.profile-page-header h1 {\n\t\t\t\tmargin: 0;\n\t\t\t}\n\n\t\t\t.profile-page-subtitle {\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tmargin: var(--space-2) 0 0;\n\t\t\t\tfont-size: 0.9375rem;\n\t\t\t\tline-height: 1.5;\n\t\t\t\tmax-width: 40rem;\n\t\t\t}\n\n\t\t\t.profile-layout {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgap: var(--space-5);\n\t\t\t}\n\n\t\t\t@media (min-width: 900px) {\n\t\t\t\t.profile-layout {\n\t\t\t\t\tgrid-template-columns: minmax(260px, 300px) 1fr;\n\t\t\t\t\talign-items: start;\n\t\t\t\t\tgap: var(--space-6);\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t.profile-card {\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-lg);\n\t\t\t\tpadding: var(--space-5);\n\t\t\t\tbox-shadow: var(--shadow-sm, 0 1px 2px rgba(15, 23, 42, 0.05));\n\t\t\t}\n\n\t\t\t.profile-card--sidebar {\n\t\t\t\tpadding: 0;\n\t\t\t\toverflow: hidden;\n\t\t\t}\n\n\t\t\t.profile-card--sidebar .profile-sidebar-body {\n\t\t\t\tpadding: var(--space-5);\n\t\t\t}\n\n\t\t\t.profile-card--main {\n\t\t\t\tpadding: var(--space-5) var(--space-5) var(--space-6);\n\t\t\t}\n\n\t\t\t.profile-identity-band {\n\t\t\t\tpadding: var(--space-5) var(--space-5) var(--space-4);\n\t\t\t\tbackground: linear-gradient(180deg, var(--color-primary-light) 0%, var(--color-surface) 100%);\n\t\t\t\tborder-bottom: 1px solid var(--color-border-subtle);\n\t\t\t}\n\n\t\t\t.profile-card h2,\n\t\t\t.profile-panel-head h2 {\n\t\t\t\tmargin: 0 0 var(--space-1);\n\t\t\t\tfont-size: 1.0625rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t}\n\n\t\t\t.profile-panel-head {\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t}\n\n\t\t\t.profile-panel-desc {\n\t\t\t\tmargin: 0;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tline-height: 1.5;\n\t\t\t\tmax-width: 42rem;\n\t\t\t}\n\n\t\t\t.profile-sidebar-roles {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\tjustify-content: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tmargin-top: var(--space-2);\n\t\t\t}\n\n\t\t\t.profile-sidebar-status {\n\t\t\t\tmargin-top: var(--space-2);\n\t\t\t}\n\n\t\t\t.profile-identity {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\talign-items: center;\n\t\t\t\ttext-align: center;\n\t\t\t\tgap: var(--space-3);\n\t\t\t}\n\n\t\t\t.profile-identity h2 {\n\t\t\t\tmargin: 0;\n\t\t\t}\n\n\t\t\t.profile-email {\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tword-break: break-all;\n\t\t\t}\n\n\t\t\t.profile-sidebar-uploads {\n\t\t\t\tmargin-top: 0;\n\t\t\t\tpadding-top: 0;\n\t\t\t\tborder-top: none;\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-5);\n\t\t\t\twidth: 100%;\n\t\t\t}\n\n\t\t\t.profile-upload-block {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-3);\n\t\t\t}\n\n\t\t\t.profile-upload-block + .profile-upload-block {\n\t\t\t\tpadding-top: var(--space-5);\n\t\t\t\tborder-top: 1px solid var(--color-border-subtle);\n\t\t\t}\n\n\t\t\t.profile-upload-block__header {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: space-between;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tflex-wrap: wrap;\n\t\t\t}\n\n\t\t\t.profile-upload-block__actions {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.profile-upload-block__actions .icon-action-btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\n\t\t\t.profile-upload-current {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-1);\n\t\t\t}\n\n\t\t\t.profile-upload-current-label {\n\t\t\t\tfont-size: 0.75rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\ttext-transform: uppercase;\n\t\t\t\tletter-spacing: 0.04em;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t.profile-upload-current-row {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tmin-width: 0;\n\t\t\t}\n\n\t\t\t.profile-upload-current-name {\n\t\t\t\tflex: 1;\n\t\t\t\tmin-width: 0;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\toverflow: hidden;\n\t\t\t\ttext-overflow: ellipsis;\n\t\t\t\twhite-space: nowrap;\n\t\t\t}\n\n\t\t\t.profile-upload-block__title {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\ttext-transform: uppercase;\n\t\t\t\tletter-spacing: 0.04em;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t.profile-upload-limit-pill {\n\t\t\t\tfont-size: 0.6875rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tpadding: 2px 8px;\n\t\t\t\tborder-radius: var(--radius-full);\n\t\t\t\tbackground: var(--color-info-bg);\n\t\t\t\tcolor: var(--color-info);\n\t\t\t\tborder: var(--pill-border);\n\t\t\t\twhite-space: nowrap;\n\t\t\t}\n\n\t\t\t.profile-upload-form {\n\t\t\t\twidth: 100%;\n\t\t\t}\n\n\t\t\t.profile-upload-form .profile-form-actions {\n\t\t\t\tmargin-top: var(--space-3);\n\t\t\t}\n\n\t\t\t.profile-upload-form .profile-form-actions button {\n\t\t\t\tmargin-top: 0;\n\t\t\t\twidth: 100%;\n\t\t\t}\n\n\t\t\t.profile-upload-form .profile-form-actions button:disabled {\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\topacity: 1;\n\t\t\t}\n\n\t\t\t.profile-upload-hint {\n\t\t\t\tmargin-top: var(--space-2);\n\t\t\t\tfont-size: 0.75rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t.profile-details {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgap: var(--space-4);\n\t\t\t}\n\n\t\t\t@media (min-width: 640px) {\n\t\t\t\t.profile-details {\n\t\t\t\t\tgrid-template-columns: 1fr 1fr;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t.profile-detail {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-1);\n\t\t\t\tpadding: var(--space-3) var(--space-4);\n\t\t\t\tbackground: var(--color-muted);\n\t\t\t\tborder: 1px solid var(--color-border-subtle);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tmin-height: 3.25rem;\n\t\t\t}\n\n\t\t\t.profile-detail-label {\n\t\t\t\tfont-size: 0.75rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\ttext-transform: uppercase;\n\t\t\t\tletter-spacing: 0.04em;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t.profile-detail-value {\n\t\t\t\tfont-size: 0.9375rem;\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\tword-break: break-word;\n\t\t\t}\n\n\t\t\t.profile-section {\n\t\t\t\tmargin-top: var(--space-6);\n\t\t\t}\n\n\t\t\t.profile-section:first-child {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\n\t\t\t.profile-section + .profile-section {\n\t\t\t\tpadding-top: var(--space-6);\n\t\t\t\tborder-top: 1px solid var(--color-border-subtle);\n\t\t\t}\n\n\t\t\t.profile-security-block {\n\t\t\t\tpadding: var(--space-4);\n\t\t\t\tborder: 1px solid var(--color-border-subtle);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-muted);\n\t\t\t}\n\n\t\t\t.profile-security-block + .profile-security-block {\n\t\t\t\tmargin-top: var(--space-4);\n\t\t\t}\n\n\t\t\t.profile-security-block h2 {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\n\t\t\t#myProfileRoot .profile-tab-panel .profile-card {\n\t\t\t\tbackground: var(--color-muted);\n\t\t\t\tborder-color: var(--color-border-subtle);\n\t\t\t\tbox-shadow: none;\n\t\t\t}\n\n\t\t\t#myProfileRoot .profile-tab-panel .profile-section {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\n\t\t\t.profile-section-desc {\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t}\n\n\t\t\t.cooldown-notice {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: flex-start;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tpadding: var(--space-3) var(--space-4);\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-warning-bg);\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tborder: 1px solid color-mix(in srgb, var(--color-warning) 35%, transparent);\n\t\t\t}\n\n\t\t\t.cooldown-notice svg {\n\t\t\t\tflex-shrink: 0;\n\t\t\t\tmargin-top: 2px;\n\t\t\t\tcolor: var(--color-warning);\n\t\t\t}\n\n\t\t\t.profile-form-actions {\n\t\t\t\tmargin-top: var(--space-4);\n\t\t\t}\n\n\t\t\t.superuser-note {\n\t\t\t\tpadding: var(--space-4);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-info-bg);\n\t\t\t\tborder: 1px solid color-mix(in srgb, var(--color-info) 25%, transparent);\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t}\n\n\t\t\t.integration-list {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-2);\n\t\t\t}\n\n\t\t\t.integration-row {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-3);\n\t\t\t\tpadding: var(--space-3) var(--space-4);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t}\n\n\t\t\t.integration-row-brand {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: flex-start;\n\t\t\t\tgap: var(--space-3);\n\t\t\t\tflex: 1;\n\t\t\t\tmin-width: 0;\n\t\t\t}\n\n\t\t\t.integration-logo-wrap {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\twidth: 3.5rem;\n\t\t\t\theight: 3.5rem;\n\t\t\t\tpadding: var(--space-2);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: #E8F1FF;\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.integration-logo {\n\t\t\t\tdisplay: block;\n\t\t\t\twidth: 100%;\n\t\t\t\theight: 100%;\n\t\t\t\tobject-fit: contain;\n\t\t\t}\n\n\t\t\t.integration-info {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: 2px;\n\t\t\t\tmin-width: 0;\n\t\t\t}\n\n\t\t\t.integration-name {\n\t\t\t\tfont-size: 0.9375rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\tline-height: 1.3;\n\t\t\t}\n\n\t\t\t.integration-desc {\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tline-height: 1.45;\n\t\t\t}\n\n\t\t\t.integration-row-meta {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-3);\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.integration-row-action {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t}\n\n\t\t\t.integration-row-action form {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tmargin: 0;\n\t\t\t}\n\n\t\t\t.integration-row-action .btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t\twhite-space: nowrap;\n\t\t\t}\n\n\t\t\t@media (max-width: 520px) {\n\t\t\t\t.integration-row {\n\t\t\t\t\tflex-wrap: wrap;\n\t\t\t\t\talign-items: flex-start;\n\t\t\t\t}\n\n\t\t\t\t.integration-row-meta {\n\t\t\t\t\twidth: 100%;\n\t\t\t\t\tjustify-content: space-between;\n\t\t\t\t\tpadding-left: calc(80px + var(--space-3));\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t.profile-pref-toggle {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tfont-weight: 500;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tcursor: pointer;\n\t\t\t\tuser-select: none;\n\t\t\t}\n\n\t\t\t.profile-pref-switch {\n\t\t\t\tposition: relative;\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\twidth: 2.5rem;\n\t\t\t\theight: 1.375rem;\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.profile-pref-switch input {\n\t\t\t\tposition: absolute;\n\t\t\t\topacity: 0;\n\t\t\t\twidth: 100%;\n\t\t\t\theight: 100%;\n\t\t\t\tmargin: 0;\n\t\t\t\tcursor: pointer;\n\t\t\t\tz-index: 1;\n\t\t\t}\n\n\t\t\t.profile-pref-switch-track {\n\t\t\t\twidth: 100%;\n\t\t\t\theight: 100%;\n\t\t\t\tborder-radius: var(--radius-full);\n\t\t\t\tbackground: var(--color-border);\n\t\t\t\ttransition: background-color 0.15s ease;\n\t\t\t}\n\n\t\t\t.profile-pref-switch-track::after {\n\t\t\t\tcontent: \"\";\n\t\t\t\tposition: absolute;\n\t\t\t\ttop: 2px;\n\t\t\t\tleft: 2px;\n\t\t\t\twidth: 1.125rem;\n\t\t\t\theight: 1.125rem;\n\t\t\t\tborder-radius: var(--radius-full);\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tbox-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);\n\t\t\t\ttransition: transform 0.15s ease;\n\t\t\t}\n\n\t\t\t.profile-pref-switch input:checked + .profile-pref-switch-track {\n\t\t\t\tbackground: var(--color-primary);\n\t\t\t}\n\n\t\t\t.profile-pref-switch input:checked + .profile-pref-switch-track::after {\n\t\t\t\ttransform: translateX(1.125rem);\n\t\t\t}\n\n\t\t\t.profile-pref-switch input:focus-visible + .profile-pref-switch-track {\n\t\t\t\toutline: 2px solid var(--color-primary);\n\t\t\t\toutline-offset: 2px;\n\t\t\t}\n\n\t\t\t.profile-notifications-form .profile-form-actions {\n\t\t\t\tdisplay: flex;\n\t\t\t\tjustify-content: flex-end;\n\t\t\t\tpadding-top: var(--space-4);\n\t\t\t\tborder-top: 1px solid var(--color-border-subtle);\n\t\t\t\tmargin-top: var(--space-4);\n\t\t\t}\n\n\t\t\t.profile-notifications-form .profile-form-actions button {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\n\t\t\t.profile-empty-hint {\n\t\t\t\tmargin: 0;\n\t\t\t\tpadding: var(--space-4);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-muted);\n\t\t\t\tborder: 1px dashed var(--color-border);\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\ttext-align: center;\n\t\t\t}\n\t\t</style><script>\n\t\t\twindow.switchMyProfileTab = function (targetTab) {\n\t\t\t\tconst root = document.getElementById('myProfileRoot');\n\t\t\t\tif (!root || !targetTab) return;\n\t\t\t\troot.querySelectorAll('[data-profile-tab]').forEach(function (t) {\n\t\t\t\t\tconst active = t.getAttribute('data-profile-tab') === targetTab;\n\t\t\t\t\tt.classList.toggle('is-active', active);\n\t\t\t\t\tt.setAttribute('aria-selected', active ? 'true' : 'false');\n\t\t\t\t});\n\t\t\t\troot.querySelectorAll('[data-profile-panel]').forEach(function (panel) {\n\t\t\t\t\tconst active = panel.getAttribute('data-profile-panel') === targetTab;\n\t\t\t\t\tpanel.classList.toggle('is-active', active);\n\t\t\t\t});\n\t\t\t\tif (window.history && window.history.replaceState) {\n\t\t\t\t\tconst url = new URL(window.location.href);\n\t\t\t\t\turl.searchParams.set('tab', targetTab);\n\t\t\t\t\twindow.history.replaceState({}, '', url);\n\t\t\t\t}\n\t\t\t};\n\n\t\t\tdocument.addEventListener('DOMContentLoaded', function () {\n\t\t\t\tconst params = new URLSearchParams(window.location.search);\n\t\t\t\tlet tab = params.get('tab');\n\t\t\t\tif (!tab) {\n\t\t\t\t\tif (\n\t\t\t\t\t\tparams.get('zoom_error') ||\n\t\t\t\t\t\tparams.get('zoom_connected') ||\n\t\t\t\t\t\tparams.get('zoom_disconnected') ||\n\t\t\t\t\t\tparams.get('google_calendar_error') ||\n\t\t\t\t\t\tparams.get('google_calendar_connected') ||\n\t\t\t\t\t\tparams.get('google_calendar_disconnected')\n\t\t\t\t\t) {\n\t\t\t\t\t\ttab = 'integrations';\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tif (tab) {\n\t\t\t\t\twindow.switchMyProfileTab(tab);\n\t\t\t\t}\n\t\t\t});\n\t\t</script></head><body><div class=\"container profile-page\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\t\t\t.profile-page {\n\t\t\t\tmax-width: 72rem;\n\t\t\t\tmargin: 0 auto;\n\t\t\t}\n\n\t\t\t.profile-page-header {\n\t\t\t\tmargin-bottom: var(--space-6);\n\t\t\t}\n\n\t\t\t.profile-page-header h1 {\n\t\t\t\tmargin: 0;\n\t\t\t}\n\n\t\t\t.profile-page-subtitle {\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tmargin: var(--space-2) 0 0;\n\t\t\t\tfont-size: 0.9375rem;\n\t\t\t\tline-height: 1.5;\n\t\t\t\tmax-width: 40rem;\n\t\t\t}\n\n\t\t\t.profile-layout {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgap: var(--space-5);\n\t\t\t}\n\n\t\t\t@media (min-width: 900px) {\n\t\t\t\t.profile-layout {\n\t\t\t\t\tgrid-template-columns: minmax(260px, 300px) 1fr;\n\t\t\t\t\talign-items: start;\n\t\t\t\t\tgap: var(--space-6);\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t.profile-card {\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-lg);\n\t\t\t\tpadding: var(--space-5);\n\t\t\t\tbox-shadow: var(--shadow-sm, 0 1px 2px rgba(15, 23, 42, 0.05));\n\t\t\t}\n\n\t\t\t.profile-card--sidebar {\n\t\t\t\tpadding: 0;\n\t\t\t\toverflow: hidden;\n\t\t\t}\n\n\t\t\t.profile-card--sidebar .profile-sidebar-body {\n\t\t\t\tpadding: var(--space-5);\n\t\t\t}\n\n\t\t\t.profile-card--main {\n\t\t\t\tpadding: var(--space-5) var(--space-5) var(--space-6);\n\t\t\t}\n\n\t\t\t.profile-identity-band {\n\t\t\t\tpadding: var(--space-5) var(--space-5) var(--space-4);\n\t\t\t\tbackground: linear-gradient(180deg, var(--color-primary-light) 0%, var(--color-surface) 100%);\n\t\t\t\tborder-bottom: 1px solid var(--color-border-subtle);\n\t\t\t}\n\n\t\t\t.profile-card h2,\n\t\t\t.profile-panel-head h2 {\n\t\t\t\tmargin: 0 0 var(--space-1);\n\t\t\t\tfont-size: 1.0625rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t}\n\n\t\t\t.profile-panel-head {\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t}\n\n\t\t\t.profile-panel-desc {\n\t\t\t\tmargin: 0;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tline-height: 1.5;\n\t\t\t\tmax-width: 42rem;\n\t\t\t}\n\n\t\t\t.profile-sidebar-roles {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\tjustify-content: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tmargin-top: var(--space-2);\n\t\t\t}\n\n\t\t\t.profile-sidebar-status {\n\t\t\t\tmargin-top: var(--space-2);\n\t\t\t}\n\n\t\t\t.profile-identity {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\talign-items: center;\n\t\t\t\ttext-align: center;\n\t\t\t\tgap: var(--space-3);\n\t\t\t}\n\n\t\t\t.profile-identity h2 {\n\t\t\t\tmargin: 0;\n\t\t\t}\n\n\t\t\t.profile-email {\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tword-break: break-all;\n\t\t\t}\n\n\t\t\t.profile-sidebar-uploads {\n\t\t\t\tmargin-top: 0;\n\t\t\t\tpadding-top: 0;\n\t\t\t\tborder-top: none;\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-5);\n\t\t\t\twidth: 100%;\n\t\t\t}\n\n\t\t\t.profile-upload-block {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-3);\n\t\t\t}\n\n\t\t\t.profile-upload-block + .profile-upload-block {\n\t\t\t\tpadding-top: var(--space-5);\n\t\t\t\tborder-top: 1px solid var(--color-border-subtle);\n\t\t\t}\n\n\t\t\t.profile-upload-block__header {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: space-between;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tflex-wrap: wrap;\n\t\t\t}\n\n\t\t\t.profile-upload-block__actions {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.profile-upload-block__actions .icon-action-btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\n\t\t\t.profile-upload-current {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-1);\n\t\t\t}\n\n\t\t\t.profile-upload-current-label {\n\t\t\t\tfont-size: 0.75rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\ttext-transform: uppercase;\n\t\t\t\tletter-spacing: 0.04em;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t.profile-upload-current-row {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tmin-width: 0;\n\t\t\t}\n\n\t\t\t.profile-upload-current-name {\n\t\t\t\tflex: 1;\n\t\t\t\tmin-width: 0;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\toverflow: hidden;\n\t\t\t\ttext-overflow: ellipsis;\n\t\t\t\twhite-space: nowrap;\n\t\t\t}\n\n\t\t\t.profile-upload-block__title {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\ttext-transform: uppercase;\n\t\t\t\tletter-spacing: 0.04em;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t.profile-upload-limit-pill {\n\t\t\t\tfont-size: 0.6875rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tpadding: 2px 8px;\n\t\t\t\tborder-radius: var(--radius-full);\n\t\t\t\tbackground: var(--color-info-bg);\n\t\t\t\tcolor: var(--color-info);\n\t\t\t\tborder: var(--pill-border);\n\t\t\t\twhite-space: nowrap;\n\t\t\t}\n\n\t\t\t.profile-upload-form {\n\t\t\t\twidth: 100%;\n\t\t\t}\n\n\t\t\t.profile-upload-form .profile-form-actions {\n\t\t\t\tmargin-top: var(--space-3);\n\t\t\t}\n\n\t\t\t.profile-upload-form .profile-form-actions button {\n\t\t\t\tmargin-top: 0;\n\t\t\t\twidth: 100%;\n\t\t\t}\n\n\t\t\t.profile-upload-form .profile-form-actions button:disabled {\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\topacity: 1;\n\t\t\t}\n\n\t\t\t.profile-upload-hint {\n\t\t\t\tmargin-top: var(--space-2);\n\t\t\t\tfont-size: 0.75rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t.profile-details {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgap: var(--space-4);\n\t\t\t}\n\n\t\t\t@media (min-width: 640px) {\n\t\t\t\t.profile-details {\n\t\t\t\t\tgrid-template-columns: 1fr 1fr;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t.profile-detail {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-1);\n\t\t\t\tpadding: var(--space-3) var(--space-4);\n\t\t\t\tbackground: var(--color-muted);\n\t\t\t\tborder: 1px solid var(--color-border-subtle);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tmin-height: 3.25rem;\n\t\t\t}\n\n\t\t\t.profile-detail-label {\n\t\t\t\tfont-size: 0.75rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\ttext-transform: uppercase;\n\t\t\t\tletter-spacing: 0.04em;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t.profile-detail-value {\n\t\t\t\tfont-size: 0.9375rem;\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\tword-break: break-word;\n\t\t\t}\n\n\t\t\t.profile-section {\n\t\t\t\tmargin-top: var(--space-6);\n\t\t\t}\n\n\t\t\t.profile-section:first-child {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\n\t\t\t.profile-section + .profile-section {\n\t\t\t\tpadding-top: var(--space-6);\n\t\t\t\tborder-top: 1px solid var(--color-border-subtle);\n\t\t\t}\n\n\t\t\t.profile-security-block {\n\t\t\t\tpadding: var(--space-4);\n\t\t\t\tborder: 1px solid var(--color-border-subtle);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-muted);\n\t\t\t}\n\n\t\t\t.profile-security-block + .profile-security-block {\n\t\t\t\tmargin-top: var(--space-4);\n\t\t\t}\n\n\t\t\t.profile-security-block h2 {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\n\t\t\t#myProfileRoot .profile-tab-panel .profile-card {\n\t\t\t\tbackground: var(--color-muted);\n\t\t\t\tborder-color: var(--color-border-subtle);\n\t\t\t\tbox-shadow: none;\n\t\t\t}\n\n\t\t\t#myProfileRoot .profile-tab-panel .profile-section {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\n\t\t\t.profile-section-desc {\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t}\n\n\t\t\t.cooldown-notice {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: flex-start;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tpadding: var(--space-3) var(--space-4);\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-warning-bg);\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tborder: 1px solid color-mix(in srgb, var(--color-warning) 35%, transparent);\n\t\t\t}\n\n\t\t\t.cooldown-notice svg {\n\t\t\t\tflex-shrink: 0;\n\t\t\t\tmargin-top: 2px;\n\t\t\t\tcolor: var(--color-warning);\n\t\t\t}\n\n\t\t\t.profile-form-actions {\n\t\t\t\tmargin-top: var(--space-4);\n\t\t\t}\n\n\t\t\t.superuser-note {\n\t\t\t\tpadding: var(--space-4);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-info-bg);\n\t\t\t\tborder: 1px solid color-mix(in srgb, var(--color-info) 25%, transparent);\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t}\n\n\t\t\t.integration-list {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-2);\n\t\t\t}\n\n\t\t\t.integration-row {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-3);\n\t\t\t\tpadding: var(--space-3) var(--space-4);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t}\n\n\t\t\t.integration-row-brand {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: flex-start;\n\t\t\t\tgap: var(--space-3);\n\t\t\t\tflex: 1;\n\t\t\t\tmin-width: 0;\n\t\t\t}\n\n\t\t\t.integration-logo-wrap {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\twidth: 3.5rem;\n\t\t\t\theight: 3.5rem;\n\t\t\t\tpadding: var(--space-2);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: #E8F1FF;\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.integration-logo {\n\t\t\t\tdisplay: block;\n\t\t\t\twidth: 100%;\n\t\t\t\theight: 100%;\n\t\t\t\tobject-fit: contain;\n\t\t\t}\n\n\t\t\t.integration-info {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: 2px;\n\t\t\t\tmin-width: 0;\n\t\t\t}\n\n\t\t\t.integration-name {\n\t\t\t\tfont-size: 0.9375rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\tline-height: 1.3;\n\t\t\t}\n\n\t\t\t.integration-desc {\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tline-height: 1.45;\n\t\t\t}\n\n\t\t\t.integration-row-meta {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-3);\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.integration-row-action {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t}\n\n\t\t\t.integration-row-action form {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tmargin: 0;\n\t\t\t}\n\n\t\t\t.integration-row-action .btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t\twhite-space: nowrap;\n\t\t\t}\n\n\t\t\t@media (max-width: 520px) {\n\t\t\t\t.integration-row {\n\t\t\t\t\tflex-wrap: wrap;\n\t\t\t\t\talign-items: flex-start;\n\t\t\t\t}\n\n\t\t\t\t.integration-row-meta {\n\t\t\t\t\twidth: 100%;\n\t\t\t\t\tjustify-content: space-between;\n\t\t\t\t\tpadding-left: calc(80px + var(--space-3));\n\t\t\t\t}\n\t\t\t}\n\n\t\t\t.profile-pref-toggle {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tfont-weight: 500;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tcursor: pointer;\n\t\t\t\tuser-select: none;\n\t\t\t}\n\n\t\t\t.profile-pref-switch {\n\t\t\t\tposition: relative;\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\twidth: 2.5rem;\n\t\t\t\theight: 1.375rem;\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.profile-pref-switch input {\n\t\t\t\tposition: absolute;\n\t\t\t\topacity: 0;\n\t\t\t\twidth: 100%;\n\t\t\t\theight: 100%;\n\t\t\t\tmargin: 0;\n\t\t\t\tcursor: pointer;\n\t\t\t\tz-index: 1;\n\t\t\t}\n\n\t\t\t.profile-pref-switch-track {\n\t\t\t\twidth: 100%;\n\t\t\t\theight: 100%;\n\t\t\t\tborder-radius: var(--radius-full);\n\t\t\t\tbackground: var(--color-border);\n\t\t\t\ttransition: background-color 0.15s ease;\n\t\t\t}\n\n\t\t\t.profile-pref-switch-track::after {\n\t\t\t\tcontent: \"\";\n\t\t\t\tposition: absolute;\n\t\t\t\ttop: 2px;\n\t\t\t\tleft: 2px;\n\t\t\t\twidth: 1.125rem;\n\t\t\t\theight: 1.125rem;\n\t\t\t\tborder-radius: var(--radius-full);\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tbox-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);\n\t\t\t\ttransition: transform 0.15s ease;\n\t\t\t}\n\n\t\t\t.profile-pref-switch input:checked + .profile-pref-switch-track {\n\t\t\t\tbackground: var(--color-primary);\n\t\t\t}\n\n\t\t\t.profile-pref-switch input:checked + .profile-pref-switch-track::after {\n\t\t\t\ttransform: translateX(1.125rem);\n\t\t\t}\n\n\t\t\t.profile-pref-switch input:focus-visible + .profile-pref-switch-track {\n\t\t\t\toutline: 2px solid var(--color-primary);\n\t\t\t\toutline-offset: 2px;\n\t\t\t}\n\n\t\t\t.profile-notifications-form .profile-form-actions {\n\t\t\t\tdisplay: flex;\n\t\t\t\tjustify-content: flex-end;\n\t\t\t\tpadding-top: var(--space-4);\n\t\t\t\tborder-top: 1px solid var(--color-border-subtle);\n\t\t\t\tmargin-top: var(--space-4);\n\t\t\t}\n\n\t\t\t.profile-notifications-form .profile-form-actions button {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\n\t\t\t.profile-empty-hint {\n\t\t\t\tmargin: 0;\n\t\t\t\tpadding: var(--space-4);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-muted);\n\t\t\t\tborder: 1px dashed var(--color-border);\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\ttext-align: center;\n\t\t\t}\n\t\t</style><script>\n\t\t\twindow.switchMyProfileTab = function (targetTab) {\n\t\t\t\tconst root = document.getElementById('myProfileRoot');\n\t\t\t\tif (!root || !targetTab) return;\n\t\t\t\troot.querySelectorAll('[data-profile-tab]').forEach(function (t) {\n\t\t\t\t\tconst active = t.getAttribute('data-profile-tab') === targetTab;\n\t\t\t\t\tt.classList.toggle('is-active', active);\n\t\t\t\t\tt.setAttribute('aria-selected', active ? 'true' : 'false');\n\t\t\t\t});\n\t\t\t\troot.querySelectorAll('[data-profile-panel]').forEach(function (panel) {\n\t\t\t\t\tconst active = panel.getAttribute('data-profile-panel') === targetTab;\n\t\t\t\t\tpanel.classList.toggle('is-active', active);\n\t\t\t\t});\n\t\t\t\tif (window.history && window.history.replaceState) {\n\t\t\t\t\tconst url = new URL(window.location.href);\n\t\t\t\t\turl.searchParams.set('tab', targetTab);\n\t\t\t\t\twindow.history.replaceState({}, '', url);\n\t\t\t\t}\n\t\t\t};\n\n\t\t\tdocument.addEventListener('DOMContentLoaded', function () {\n\t\t\t\tconst params = new URLSearchParams(window.location.search);\n\t\t\t\tlet tab = params.get('tab');\n\t\t\t\tif (!tab) {\n\t\t\t\t\tif (\n\t\t\t\t\t\tparams.get('zoom_error') ||\n\t\t\t\t\t\tparams.get('zoom_connected') ||\n\t\t\t\t\t\tparams.get('zoom_disconnected') ||\n\t\t\t\t\t\tparams.get('google_calendar_error') ||\n\t\t\t\t\t\tparams.get('google_calendar_connected') ||\n\t\t\t\t\t\tparams.get('google_calendar_disconnected')\n\t\t\t\t\t) {\n\t\t\t\t\t\ttab = 'integrations';\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tif (tab) {\n\t\t\t\t\twindow.switchMyProfileTab(tab);\n\t\t\t\t}\n\t\t\t});\n\t\t</script></head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		templ_7745c5c3_Err = HeaderSimple().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"app-page__body profile-page\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -149,7 +153,7 @@ func Profile(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<header class=\"profile-page-header\"><h1>My Profile</h1><p class=\"profile-page-subtitle\">Manage your account, security, integrations, uploads, and in-app notification preferences.</p></header><div class=\"profile-layout\"><div class=\"profile-card profile-card--sidebar\"><div class=\"profile-identity-band\"><div class=\"profile-identity\"><div id=\"profileAvatarPreview\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<header class=\"profile-page-header\"><h1>My Profile</h1><p class=\"profile-page-subtitle\">Manage your account, security, integrations, uploads, and in-app notification preferences.</p></header><div class=\"profile-layout\"><div class=\"profile-card profile-card--sidebar\"><div class=\"profile-identity-band\"><div class=\"profile-identity\"><div id=\"profileAvatarPreview\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -157,7 +161,7 @@ func Profile(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div><h2>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div><h2>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -170,12 +174,12 @@ func Profile(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</h2>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</h2>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if !data.IsSuperuser {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<div class=\"profile-sidebar-status\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<div class=\"profile-sidebar-status\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -183,12 +187,12 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if len(data.Roles) > 0 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<div class=\"profile-sidebar-roles\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<div class=\"profile-sidebar-roles\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -196,13 +200,13 @@ func Profile(data ProfileData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<p class=\"profile-email\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<p class=\"profile-email\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -215,7 +219,7 @@ func Profile(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</p></div></div><div class=\"profile-sidebar-body\"><div class=\"profile-sidebar-uploads\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</p></div></div><div class=\"profile-sidebar-body\"><div class=\"profile-sidebar-uploads\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -227,12 +231,12 @@ func Profile(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</div></div></div><div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</div></div></div><div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if data.IsSuperuser {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<div class=\"profile-card\"><h2>Account information</h2><div class=\"superuser-note\">Superuser credentials are managed by your system administrator and cannot be changed here.</div><div class=\"profile-details\"><div class=\"profile-detail\"><span class=\"profile-detail-label\">Email</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<div class=\"profile-card\"><h2>Account information</h2><div class=\"superuser-note\">Superuser credentials are managed by your system administrator and cannot be changed here.</div><div class=\"profile-details\"><div class=\"profile-detail\"><span class=\"profile-detail-label\">Email</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -245,12 +249,12 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</span></div></div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</span></div></div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<div class=\"profile-card profile-card--main\" id=\"myProfileRoot\"><div class=\"profile-tablist\" role=\"tablist\" aria-label=\"My profile sections\"><button type=\"button\" class=\"profile-tab is-active\" role=\"tab\" aria-selected=\"true\" data-profile-tab=\"profile\" onclick=\"window.switchMyProfileTab('profile')\">Profile</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"security\" onclick=\"window.switchMyProfileTab('security')\">Security</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"integrations\" onclick=\"window.switchMyProfileTab('integrations')\">Integrations</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"files\" onclick=\"window.switchMyProfileTab('files')\">Files</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"plan\" onclick=\"window.switchMyProfileTab('plan')\">Plan</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"notifications\" onclick=\"window.switchMyProfileTab('notifications')\">Notifications</button></div><div class=\"profile-tab-panel is-active\" role=\"tabpanel\" data-profile-panel=\"profile\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<div class=\"profile-card profile-card--main\" id=\"myProfileRoot\"><div class=\"profile-tablist\" role=\"tablist\" aria-label=\"My profile sections\"><button type=\"button\" class=\"profile-tab is-active\" role=\"tab\" aria-selected=\"true\" data-profile-tab=\"profile\" onclick=\"window.switchMyProfileTab('profile')\">Profile</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"security\" onclick=\"window.switchMyProfileTab('security')\">Security</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"integrations\" onclick=\"window.switchMyProfileTab('integrations')\">Integrations</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"files\" onclick=\"window.switchMyProfileTab('files')\">Files</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"plan\" onclick=\"window.switchMyProfileTab('plan')\">Plan</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"notifications\" onclick=\"window.switchMyProfileTab('notifications')\">Notifications</button></div><div class=\"profile-tab-panel is-active\" role=\"tabpanel\" data-profile-panel=\"profile\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -258,7 +262,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<div class=\"profile-details\"><div class=\"profile-detail\"><span class=\"profile-detail-label\">First name</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<div class=\"profile-details\"><div class=\"profile-detail\"><span class=\"profile-detail-label\">First name</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -271,7 +275,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Middle name</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Middle name</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -284,7 +288,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Last name</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Last name</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -297,7 +301,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Status</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Status</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -305,7 +309,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Birthdate</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Birthdate</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -318,7 +322,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Date joined</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Date joined</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -331,7 +335,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Address</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Address</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -344,7 +348,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Sex</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Sex</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -357,7 +361,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Rate per class</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Rate per class</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -370,7 +374,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Certifications</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Certifications</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -383,7 +387,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Google Sheet</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Google Sheet</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -391,7 +395,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Email</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Email</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -404,7 +408,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Mobile number</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Mobile number</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -417,7 +421,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "</span></div></div></div><div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"security\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "</span></div></div></div><div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"security\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -426,7 +430,7 @@ func Profile(data ProfileData) templ.Component {
 				return templ_7745c5c3_Err
 			}
 			if data.CanEditFirstName || data.CanEditMiddleName || data.CanEditLastName {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "<div class=\"profile-security-block\"><h2>Name</h2><p class=\"profile-section-desc\">Complete your name. Each field can only be set once.</p><form method=\"POST\" action=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<div class=\"profile-security-block\"><h2>Name</h2><p class=\"profile-section-desc\">Complete your name. Each field can only be set once.</p><form method=\"POST\" action=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -439,34 +443,34 @@ func Profile(data ProfileData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if data.CanEditFirstName {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<div class=\"form-group\"><label for=\"firstName\">First name</label> <input type=\"text\" id=\"firstName\" name=\"firstName\" required pattern=\".*\\S.*\" title=\"First name cannot be empty or whitespace only\" autocomplete=\"given-name\" placeholder=\"Enter first name\"></div>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<div class=\"form-group\"><label for=\"firstName\">First name</label> <input type=\"text\" id=\"firstName\" name=\"firstName\" required pattern=\".*\\S.*\" title=\"First name cannot be empty or whitespace only\" autocomplete=\"given-name\" placeholder=\"Enter first name\"></div>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
 				if data.CanEditMiddleName {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<div class=\"form-group\"><label for=\"middleName\">Middle name</label> <input type=\"text\" id=\"middleName\" name=\"middleName\" autocomplete=\"additional-name\" placeholder=\"Enter middle name (optional)\"></div>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "<div class=\"form-group\"><label for=\"middleName\">Middle name</label> <input type=\"text\" id=\"middleName\" name=\"middleName\" autocomplete=\"additional-name\" placeholder=\"Enter middle name (optional)\"></div>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
 				if data.CanEditLastName {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "<div class=\"form-group\"><label for=\"lastName\">Last name</label> <input type=\"text\" id=\"lastName\" name=\"lastName\" required pattern=\".*\\S.*\" title=\"Last name cannot be empty or whitespace only\" autocomplete=\"family-name\" placeholder=\"Enter last name\"></div>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<div class=\"form-group\"><label for=\"lastName\">Last name</label> <input type=\"text\" id=\"lastName\" name=\"lastName\" required pattern=\".*\\S.*\" title=\"Last name cannot be empty or whitespace only\" autocomplete=\"family-name\" placeholder=\"Enter last name\"></div>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<div class=\"profile-form-actions\"><button type=\"submit\">Save name</button></div></form></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<div class=\"profile-form-actions\"><button type=\"submit\">Save name</button></div></form></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<div class=\"profile-security-block\"><h2>Mobile number</h2><p class=\"profile-section-desc\">Update your contact number. Changes are limited to once every 7 days.</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<div class=\"profile-security-block\"><h2>Mobile number</h2><p class=\"profile-section-desc\">Update your contact number. Changes are limited to once every 7 days.</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -476,7 +480,7 @@ func Profile(data ProfileData) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<form method=\"POST\" action=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "<form method=\"POST\" action=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -489,7 +493,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "\"><div class=\"form-group\"><label for=\"mobileNumber\">New mobile number</label> <input type=\"tel\" id=\"mobileNumber\" name=\"mobileNumber\" inputmode=\"tel\" autocomplete=\"tel\" value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "\"><div class=\"form-group\"><label for=\"mobileNumber\">New mobile number</label> <input type=\"tel\" id=\"mobileNumber\" name=\"mobileNumber\" inputmode=\"tel\" autocomplete=\"tel\" value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -502,27 +506,27 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "\" required")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, "\" required")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if !data.CanChangeMobile {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, " disabled")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, " disabled")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, " placeholder=\"Enter mobile number\"></div><div class=\"profile-form-actions\"><button type=\"submit\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, " placeholder=\"Enter mobile number\"></div><div class=\"profile-form-actions\"><button type=\"submit\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if !data.CanChangeMobile {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, " disabled")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, " disabled")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, ">Update mobile number</button></div></form></div><div class=\"profile-security-block\"><h2>Password</h2><p class=\"profile-section-desc\">Choose a strong password. Changes are limited to once every 7 days.</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, ">Update mobile number</button></div></form></div><div class=\"profile-security-block\"><h2>Password</h2><p class=\"profile-section-desc\">Choose a strong password. Changes are limited to once every 7 days.</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -532,7 +536,7 @@ func Profile(data ProfileData) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "<form method=\"POST\" action=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "<form method=\"POST\" action=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -545,17 +549,17 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "\"><div class=\"form-group\"><label for=\"currentPassword\">Current password</label><div class=\"password-wrapper\"><input type=\"password\" id=\"currentPassword\" name=\"currentPassword\" required")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "\"><div class=\"form-group\"><label for=\"currentPassword\">Current password</label><div class=\"password-wrapper\"><input type=\"password\" id=\"currentPassword\" name=\"currentPassword\" required")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if !data.CanChangePassword {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, " disabled")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 47, " disabled")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 47, " autocomplete=\"current-password\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, " autocomplete=\"current-password\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -563,17 +567,17 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "</div></div><div class=\"form-group\"><label for=\"newPassword\">New password</label><div class=\"password-wrapper\"><input type=\"password\" id=\"newPassword\" name=\"newPassword\" required")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, "</div></div><div class=\"form-group\"><label for=\"newPassword\">New password</label><div class=\"password-wrapper\"><input type=\"password\" id=\"newPassword\" name=\"newPassword\" required")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if !data.CanChangePassword {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, " disabled")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, " disabled")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, " autocomplete=\"new-password\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, " autocomplete=\"new-password\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -581,17 +585,17 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, "</div></div><div class=\"form-group\"><label for=\"confirmPassword\">Confirm new password</label><div class=\"password-wrapper\"><input type=\"password\" id=\"confirmPassword\" name=\"confirmPassword\" required")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 52, "</div></div><div class=\"form-group\"><label for=\"confirmPassword\">Confirm new password</label><div class=\"password-wrapper\"><input type=\"password\" id=\"confirmPassword\" name=\"confirmPassword\" required")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if !data.CanChangePassword {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 52, " disabled")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, " disabled")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, " autocomplete=\"new-password\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 54, " autocomplete=\"new-password\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -599,17 +603,17 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 54, "</div></div><div class=\"profile-form-actions\"><button type=\"submit\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, "</div></div><div class=\"profile-form-actions\"><button type=\"submit\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if !data.CanChangePassword {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, " disabled")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 56, " disabled")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 56, ">Update password</button></div></form></div></div><div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"integrations\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 57, ">Update password</button></div></form></div></div><div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"integrations\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -621,7 +625,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 57, "</div><div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"files\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 58, "</div><div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"files\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -637,7 +641,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 58, "</div><div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"plan\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, "</div><div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"plan\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -645,7 +649,7 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, "<div class=\"profile-details\" style=\"margin-bottom: var(--space-4);\"><div class=\"profile-detail\"><span class=\"profile-detail-label\">Current plan</span> <span class=\"profile-detail-value\"><strong>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 60, "<div class=\"profile-details\" style=\"margin-bottom: var(--space-4);\"><div class=\"profile-detail\"><span class=\"profile-detail-label\">Current plan</span> <span class=\"profile-detail-value\"><strong>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -658,12 +662,12 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 60, "</strong></span></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 61, "</strong></span></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if data.PlanDetail != "" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 61, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">Details</span> <span class=\"profile-detail-value\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 62, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">Details</span> <span class=\"profile-detail-value\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -676,22 +680,22 @@ func Profile(data ProfileData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 62, "</span></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 63, "</span></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 63, "</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 64, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if len(data.PlanHistory) > 0 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 64, "<h3 style=\"font-size: 1rem; margin-bottom: var(--space-3);\">Plan history</h3><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Billing</th><th>Start</th><th>End</th><th>Status</th><th>Granted by</th><th>Note</th></tr></thead> <tbody>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 65, "<h3 style=\"font-size: 1rem; margin-bottom: var(--space-3);\">Plan history</h3><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Billing</th><th>Start</th><th>End</th><th>Status</th><th>Granted by</th><th>Note</th></tr></thead> <tbody>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				for _, row := range data.PlanHistory {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 65, "<tr><td data-label=\"Billing\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 66, "<tr><td data-label=\"Billing\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -704,7 +708,7 @@ func Profile(data ProfileData) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 66, "</td><td data-label=\"Start\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 67, "</td><td data-label=\"Start\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -717,7 +721,7 @@ func Profile(data ProfileData) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 67, "</td><td data-label=\"End\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 68, "</td><td data-label=\"End\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -730,7 +734,7 @@ func Profile(data ProfileData) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 68, "</td><td data-label=\"Status\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 69, "</td><td data-label=\"Status\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -743,7 +747,7 @@ func Profile(data ProfileData) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 69, "</td><td data-label=\"Granted by\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 70, "</td><td data-label=\"Granted by\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -756,7 +760,7 @@ func Profile(data ProfileData) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 70, "</td><td data-label=\"Note\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 71, "</td><td data-label=\"Note\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -769,22 +773,22 @@ func Profile(data ProfileData) templ.Component {
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 71, "</td></tr>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 72, "</td></tr>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 72, "</tbody></table></div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 73, "</tbody></table></div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 73, "<p class=\"profile-panel-desc\">No plan transactions on record yet.</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 74, "<p class=\"profile-panel-desc\">No plan transactions on record yet.</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 74, "</div><div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"notifications\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 75, "</div><div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"notifications\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -792,12 +796,12 @@ func Profile(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 75, "</div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 76, "</div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 76, "</div></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 77, "</div></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -813,7 +817,7 @@ func Profile(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 77, "</body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 78, "</body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -842,7 +846,7 @@ func UploadCooldownNotice(daysRemaining int) templ.Component {
 			templ_7745c5c3_Var28 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 78, "<div class=\"cooldown-notice\" role=\"status\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle> <polyline points=\"12 6 12 12 16 14\"></polyline></svg> <span>You can upload a new resume/CV again in ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 79, "<div class=\"cooldown-notice\" role=\"status\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle> <polyline points=\"12 6 12 12 16 14\"></polyline></svg> <span>You can upload a new resume/CV again in ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -855,7 +859,7 @@ func UploadCooldownNotice(daysRemaining int) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 79, " day(s).</span></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 80, " day(s).</span></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -884,7 +888,7 @@ func CooldownNotice(daysRemaining int, fieldLabel string) templ.Component {
 			templ_7745c5c3_Var30 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 80, "<div class=\"cooldown-notice\" role=\"status\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle> <polyline points=\"12 6 12 12 16 14\"></polyline></svg> <span>You can change your ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 81, "<div class=\"cooldown-notice\" role=\"status\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle> <polyline points=\"12 6 12 12 16 14\"></polyline></svg> <span>You can change your ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -897,7 +901,7 @@ func CooldownNotice(daysRemaining int, fieldLabel string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 81, " again in ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 82, " again in ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -910,7 +914,7 @@ func CooldownNotice(daysRemaining int, fieldLabel string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 82, " day(s).</span></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 83, " day(s).</span></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -939,7 +943,7 @@ func ProfilePanelHead(title string, description string) templ.Component {
 			templ_7745c5c3_Var33 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 83, "<div class=\"profile-panel-head\"><h2>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 84, "<div class=\"profile-panel-head\"><h2>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -952,12 +956,12 @@ func ProfilePanelHead(title string, description string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 84, "</h2>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 85, "</h2>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if description != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 85, "<p class=\"profile-panel-desc\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 86, "<p class=\"profile-panel-desc\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -970,12 +974,12 @@ func ProfilePanelHead(title string, description string) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 86, "</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 87, "</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 87, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 88, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1009,12 +1013,12 @@ func ProfileNotificationPreferences(data ProfileData) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		if !data.IsTeacherPro {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 88, "<div class=\"form-warning\" role=\"status\" style=\"margin-bottom: var(--space-4);\">Email notifications and insight digests will be available on Teacher Pro. In-app notifications below stay available on the free plan.</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 89, "<div class=\"form-warning\" role=\"status\" style=\"margin-bottom: var(--space-4);\">Email notifications and insight digests will be available on Teacher Pro. In-app notifications below stay available on the free plan.</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 89, "<form class=\"profile-notifications-form\" method=\"POST\" action=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 90, "<form class=\"profile-notifications-form\" method=\"POST\" action=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1027,12 +1031,12 @@ func ProfileNotificationPreferences(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 90, "\"><div class=\"integration-list\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 91, "\"><div class=\"integration-list\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, item := range data.NotificationPreferences {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 91, "<div class=\"integration-row\"><div class=\"integration-row-brand\"><div class=\"integration-info\"><span class=\"integration-name\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 92, "<div class=\"integration-row\"><div class=\"integration-row-brand\"><div class=\"integration-info\"><span class=\"integration-name\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1045,7 +1049,7 @@ func ProfileNotificationPreferences(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 92, "</span><p class=\"integration-desc\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 93, "</span><p class=\"integration-desc\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1058,7 +1062,7 @@ func ProfileNotificationPreferences(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 93, "</p></div></div><div class=\"integration-row-meta\"><label class=\"profile-pref-toggle\"><span class=\"profile-pref-switch\"><input type=\"checkbox\" name=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 94, "</p></div></div><div class=\"integration-row-meta\"><label class=\"profile-pref-toggle\"><span class=\"profile-pref-switch\"><input type=\"checkbox\" name=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1071,17 +1075,17 @@ func ProfileNotificationPreferences(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 94, "\" value=\"1\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 95, "\" value=\"1\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if item.Enabled {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 95, " checked")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 96, " checked")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 96, " aria-label=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 97, " aria-label=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1094,12 +1098,12 @@ func ProfileNotificationPreferences(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 97, "\"> <span class=\"profile-pref-switch-track\" aria-hidden=\"true\"></span></span> <span class=\"profile-pref-toggle-label\">Enabled</span></label></div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 98, "\"> <span class=\"profile-pref-switch-track\" aria-hidden=\"true\"></span></span> <span class=\"profile-pref-toggle-label\">Enabled</span></label></div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 98, "</div><div class=\"profile-form-actions\"><button type=\"submit\">Save preferences</button></div></form>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 99, "</div><div class=\"profile-form-actions\"><button type=\"submit\">Save preferences</button></div></form>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1133,12 +1137,12 @@ func ProfileIntegrations(data ProfileData) templ.Component {
 		}
 		ctx = templ.ClearChildren(ctx)
 		if (data.ZoomConfigured && (data.ZoomConnected || data.ZoomIntegrationVisible)) || (data.GoogleCalendarConfigured && (data.GoogleCalendarConnected || data.GoogleCalendarIntegrationVisible)) {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 99, "<div class=\"profile-section\" style=\"margin-top: 0;\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 100, "<div class=\"profile-section\" style=\"margin-top: 0;\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if data.ZoomStatusMessage != "" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 100, "<div class=\"form-warning\" role=\"status\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 101, "<div class=\"form-warning\" role=\"status\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1151,13 +1155,13 @@ func ProfileIntegrations(data ProfileData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 101, "</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 102, "</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
 			if data.GoogleCalendarStatusMessage != "" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 102, "<div class=\"form-warning\" role=\"status\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 103, "<div class=\"form-warning\" role=\"status\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -1170,12 +1174,12 @@ func ProfileIntegrations(data ProfileData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 103, "</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 104, "</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 104, "<div class=\"integration-list\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 105, "<div class=\"integration-list\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1191,12 +1195,12 @@ func ProfileIntegrations(data ProfileData) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 105, "</div></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 106, "</div></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 106, "<p class=\"profile-empty-hint\">No integrations are available for your account right now.</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 107, "<p class=\"profile-empty-hint\">No integrations are available for your account right now.</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1226,7 +1230,7 @@ func ProfileZoomIntegrationRow(data ProfileData) templ.Component {
 			templ_7745c5c3_Var45 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 107, "<div class=\"integration-row\"><div class=\"integration-row-brand\"><div class=\"integration-logo-wrap\"><img class=\"integration-logo\" src=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 108, "<div class=\"integration-row\"><div class=\"integration-row-brand\"><div class=\"integration-logo-wrap\"><img class=\"integration-logo\" src=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1239,7 +1243,7 @@ func ProfileZoomIntegrationRow(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 108, "\" alt=\"\"></div><div class=\"integration-info\"><span class=\"integration-name\">Zoom</span><p class=\"integration-desc\">Connect your Zoom account so scheduled classes up to 40 minutes receive a meeting room automatically. <a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 109, "\" alt=\"\"></div><div class=\"integration-info\"><span class=\"integration-name\">Zoom</span><p class=\"integration-desc\">Connect your Zoom account so scheduled classes up to 40 minutes receive a meeting room automatically. <a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1252,7 +1256,7 @@ func ProfileZoomIntegrationRow(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 109, "\">Click here for guide</a>.</p></div></div><div class=\"integration-row-meta\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 110, "\">Click here for guide</a>.</p></div></div><div class=\"integration-row-meta\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1267,12 +1271,12 @@ func ProfileZoomIntegrationRow(data ProfileData) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 110, "<div class=\"integration-row-action\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 111, "<div class=\"integration-row-action\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if data.ZoomConnected {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 111, "<form method=\"POST\" action=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 112, "<form method=\"POST\" action=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1285,12 +1289,12 @@ func ProfileZoomIntegrationRow(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 112, "\"><button type=\"submit\" class=\"btn btn-secondary btn-sm\">Disconnect</button></form>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 113, "\"><button type=\"submit\" class=\"btn btn-secondary btn-sm\">Disconnect</button></form>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else if data.ZoomConnectionsAllowed {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 113, "<a href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 114, "<a href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1303,12 +1307,12 @@ func ProfileZoomIntegrationRow(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 114, "\" class=\"btn btn-sm\">Connect</a>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 115, "\" class=\"btn btn-sm\">Connect</a>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 115, "</div></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 116, "</div></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1337,7 +1341,7 @@ func ProfileGoogleCalendarIntegrationRow(data ProfileData) templ.Component {
 			templ_7745c5c3_Var50 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 116, "<div class=\"integration-row\"><div class=\"integration-row-brand\"><div class=\"integration-logo-wrap\"><img class=\"integration-logo\" src=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 117, "<div class=\"integration-row\"><div class=\"integration-row-brand\"><div class=\"integration-logo-wrap\"><img class=\"integration-logo\" src=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1350,7 +1354,7 @@ func ProfileGoogleCalendarIntegrationRow(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 117, "\" alt=\"\"></div><div class=\"integration-info\"><span class=\"integration-name\">Google Calendar</span><p class=\"integration-desc\">Connect Google Calendar so scheduled classes are added automatically to your Zion English calendar. <a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 118, "\" alt=\"\"></div><div class=\"integration-info\"><span class=\"integration-name\">Google Calendar</span><p class=\"integration-desc\">Connect Google Calendar so scheduled classes are added automatically to your Zion English calendar. <a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1363,7 +1367,7 @@ func ProfileGoogleCalendarIntegrationRow(data ProfileData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 118, "\">Click here for guide</a>.</p></div></div><div class=\"integration-row-meta\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 119, "\">Click here for guide</a>.</p></div></div><div class=\"integration-row-meta\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -1378,12 +1382,12 @@ func ProfileGoogleCalendarIntegrationRow(data ProfileData) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 119, "<div class=\"integration-row-action\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 120, "<div class=\"integration-row-action\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if data.GoogleCalendarConnected {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 120, "<form method=\"POST\" action=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 121, "<form method=\"POST\" action=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1396,12 +1400,12 @@ func ProfileGoogleCalendarIntegrationRow(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 121, "\"><button type=\"submit\" class=\"btn btn-secondary btn-sm\">Disconnect</button></form>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 122, "\"><button type=\"submit\" class=\"btn btn-secondary btn-sm\">Disconnect</button></form>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		} else if data.GoogleCalendarConnectionsAllowed {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 122, "<a href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 123, "<a href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1414,12 +1418,12 @@ func ProfileGoogleCalendarIntegrationRow(data ProfileData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 123, "\" class=\"btn btn-sm\">Connect</a>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 124, "\" class=\"btn btn-sm\">Connect</a>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 124, "</div></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 125, "</div></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

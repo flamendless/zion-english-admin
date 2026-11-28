@@ -97,7 +97,7 @@ func PlansPage(data PlansPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\t\t\t.plans-layout {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-5);\n\t\t\t}\n\t\t\t.plans-section {\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-lg);\n\t\t\t\tpadding: var(--space-4);\n\t\t\t\tmin-width: 0;\n\t\t\t}\n\t\t\t.plans-section-header {\n\t\t\t\tmargin: 0 0 var(--space-4);\n\t\t\t}\n\t\t\t.plans-section-header h2 {\n\t\t\t\tmargin: 0 0 var(--space-2);\n\t\t\t\tfont-size: 1rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t}\n\t\t\t.plans-section-header p {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tline-height: 1.45;\n\t\t\t}\n\t\t\t.plans-section .table-wrapper {\n\t\t\t\tmargin: 0;\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t.plans-table-actions {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t}\n\t\t\t.plans-history-revoke form {\n\t\t\t\tmargin: 0;\n\t\t\t}\n\t\t\t.plans-history-revoke .btn {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\theight: 36px;\n\t\t\t\tmargin-top: 0;\n\t\t\t\tpadding: 0 var(--space-3);\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tline-height: 1;\n\t\t\t}\n\t\t\t.plan-view-identity {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-3);\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t}\n\t\t\t.plan-view-identity h4 {\n\t\t\t\tmargin: 0 0 var(--space-1);\n\t\t\t\tfont-size: 1rem;\n\t\t\t}\n\t\t\t.plan-view-identity p {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\t\t\t.plans-grant-form .form-group {\n\t\t\t\tmargin-bottom: var(--space-3);\n\t\t\t}\n\t\t\t.plans-grant-form .btn,\n\t\t\t.plans-revoke-form .btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\t\t\t.plans-action-row {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t}\n\t\t\t.plans-action-row .btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\t\t\t.plans-tier-detail {\n\t\t\t\tmargin: var(--space-2) 0 var(--space-4);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tline-height: 1.45;\n\t\t\t}\n\t\t\t.plan-modal-history .table-wrapper {\n\t\t\t\tmargin: 0;\n\t\t\t}\n\t\t\t.plans-list-toolbar {\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t}\n\t\t</style></head><body><div class=\"container plans-page\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\t\t\t.plans-layout {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-5);\n\t\t\t}\n\t\t\t.plans-section {\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-lg);\n\t\t\t\tpadding: var(--space-4);\n\t\t\t\tmin-width: 0;\n\t\t\t}\n\t\t\t.plans-section-header {\n\t\t\t\tmargin: 0 0 var(--space-4);\n\t\t\t}\n\t\t\t.plans-section-header h2 {\n\t\t\t\tmargin: 0 0 var(--space-2);\n\t\t\t\tfont-size: 1rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t}\n\t\t\t.plans-section-header p {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tline-height: 1.45;\n\t\t\t}\n\t\t\t.plans-section .table-wrapper {\n\t\t\t\tmargin: 0;\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t.plans-table-actions {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t}\n\t\t\t.plans-history-revoke form {\n\t\t\t\tmargin: 0;\n\t\t\t}\n\t\t\t.plans-history-revoke .btn {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\theight: 36px;\n\t\t\t\tmargin-top: 0;\n\t\t\t\tpadding: 0 var(--space-3);\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tline-height: 1;\n\t\t\t}\n\t\t\t.plan-view-identity {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-3);\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t}\n\t\t\t.plan-view-identity h4 {\n\t\t\t\tmargin: 0 0 var(--space-1);\n\t\t\t\tfont-size: 1rem;\n\t\t\t}\n\t\t\t.plan-view-identity p {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\t\t\t.plans-grant-form .form-group {\n\t\t\t\tmargin-bottom: var(--space-3);\n\t\t\t}\n\t\t\t.plans-grant-form .btn,\n\t\t\t.plans-revoke-form .btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\t\t\t.plans-action-row {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t}\n\t\t\t.plans-action-row .btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t}\n\t\t\t.plans-tier-detail {\n\t\t\t\tmargin: var(--space-2) 0 var(--space-4);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tline-height: 1.45;\n\t\t\t}\n\t\t\t.plan-modal-history .table-wrapper {\n\t\t\t\tmargin: 0;\n\t\t\t}\n\t\t\t.plans-list-toolbar {\n\t\t\t\tmargin-bottom: var(--space-4);\n\t\t\t}\n\t\t</style></head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -105,15 +105,19 @@ func PlansPage(data PlansPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"app-page__body plans-page\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
 		templ_7745c5c3_Err = SuccessBanner().Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = HubHeader("Plans", "Grant Teacher Pro and review plan transaction history.", "", false).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = HubHeaderWithDesc("Plans", "Grant Teacher Pro and review plan transaction history.", "", "", false).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"list-toolbar plans-list-toolbar\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "<div class=\"list-toolbar plans-list-toolbar\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -121,12 +125,12 @@ func PlansPage(data PlansPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div><div class=\"plans-layout\"><section class=\"plans-section\" aria-labelledby=\"plansTeachersHeading\"><div class=\"plans-section-header\"><h2 id=\"plansTeachersHeading\">Teachers</h2><p>View plan details or grant Teacher Pro for a teacher.</p></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\" id=\"plansTeachersTable\"><thead><tr><th>Teacher</th><th>Email</th><th>Current plan</th><th>Actions</th></tr></thead> <tbody>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div><div class=\"plans-layout\"><section class=\"plans-section\" aria-labelledby=\"plansTeachersHeading\"><div class=\"plans-section-header\"><h2 id=\"plansTeachersHeading\">Teachers</h2><p>View plan details or grant Teacher Pro for a teacher.</p></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\" id=\"plansTeachersTable\"><thead><tr><th>Teacher</th><th>Email</th><th>Current plan</th><th>Actions</th></tr></thead> <tbody>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if len(data.Teachers) == 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<tr><td colspan=\"4\" class=\"empty-state\">No teachers found.</td></tr>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<tr><td colspan=\"4\" class=\"empty-state\">No teachers found.</td></tr>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -138,7 +142,7 @@ func PlansPage(data PlansPageData) templ.Component {
 				}
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</tbody></table></div></section><section class=\"plans-section\" aria-labelledby=\"plansHistoryHeading\"><div class=\"plans-section-header\"><h2 id=\"plansHistoryHeading\">Plan transactions</h2><p>Recent grants and revocations across all teachers.</p></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\" id=\"plansHistoryTable\"><thead><tr><th>Teacher</th><th>Billing</th><th>Start</th><th>End</th><th>Status</th><th>Granted by</th><th>Note</th><th>Actions</th></tr></thead> <tbody id=\"plansHistoryBody\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</tbody></table></div></section><section class=\"plans-section\" aria-labelledby=\"plansHistoryHeading\"><div class=\"plans-section-header\"><h2 id=\"plansHistoryHeading\">Plan transactions</h2><p>Recent grants and revocations across all teachers.</p></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\" id=\"plansHistoryTable\"><thead><tr><th>Teacher</th><th>Billing</th><th>Start</th><th>End</th><th>Status</th><th>Granted by</th><th>Note</th><th>Actions</th></tr></thead> <tbody id=\"plansHistoryBody\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -146,7 +150,7 @@ func PlansPage(data PlansPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</tbody></table></div></section></div><div id=\"plansTeacherViewModalHost\"></div><div id=\"plansGrantModalHost\"></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</tbody></table></div></section></div><div id=\"plansTeacherViewModalHost\"></div><div id=\"plansGrantModalHost\"></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -154,7 +158,7 @@ func PlansPage(data PlansPageData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -183,7 +187,7 @@ func PlansTeacherRow(item PlansTeacherRowItem) templ.Component {
 			templ_7745c5c3_Var2 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<tr><td data-label=\"Teacher\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<tr><td data-label=\"Teacher\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -191,7 +195,7 @@ func PlansTeacherRow(item PlansTeacherRowItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</td><td data-label=\"Email\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</td><td data-label=\"Email\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -204,7 +208,7 @@ func PlansTeacherRow(item PlansTeacherRowItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</td><td data-label=\"Current plan\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</td><td data-label=\"Current plan\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -212,7 +216,7 @@ func PlansTeacherRow(item PlansTeacherRowItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</td><td data-label=\"Actions\"><div class=\"table-actions plans-table-actions\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</td><td data-label=\"Actions\"><div class=\"table-actions plans-table-actions\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -232,7 +236,7 @@ func PlansTeacherRow(item PlansTeacherRowItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</div></td></tr>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</div></td></tr>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -261,7 +265,7 @@ func PlansTeacherViewModal(data PlansTeacherViewModalData) templ.Component {
 			templ_7745c5c3_Var4 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<div class=\"modal-overlay\" id=\"planTeacherViewModal\" role=\"presentation\"><div class=\"modal-dialog modal-dialog-profile\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"planTeacherViewTitle\"><div class=\"modal-header\"><h3 id=\"planTeacherViewTitle\">Teacher plan</h3><button type=\"button\" class=\"modal-close plan-teacher-view-close\" aria-label=\"Close\" onclick=\"window.closePlansTeacherViewModal()\">&times;</button></div><div class=\"modal-body\"><div class=\"plan-view-identity\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<div class=\"modal-overlay\" id=\"planTeacherViewModal\" role=\"presentation\"><div class=\"modal-dialog modal-dialog-profile\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"planTeacherViewTitle\"><div class=\"modal-header\"><h3 id=\"planTeacherViewTitle\">Teacher plan</h3><button type=\"button\" class=\"modal-close plan-teacher-view-close\" aria-label=\"Close\" onclick=\"window.closePlansTeacherViewModal()\">&times;</button></div><div class=\"modal-body\"><div class=\"plan-view-identity\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -269,7 +273,7 @@ func PlansTeacherViewModal(data PlansTeacherViewModalData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<div><h4>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<div><h4>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -282,7 +286,7 @@ func PlansTeacherViewModal(data PlansTeacherViewModalData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</h4><p>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</h4><p>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -295,7 +299,7 @@ func PlansTeacherViewModal(data PlansTeacherViewModalData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</p></div></div><div class=\"profile-tablist\" role=\"tablist\" aria-label=\"Teacher plan sections\"><button type=\"button\" class=\"profile-tab is-active\" role=\"tab\" aria-selected=\"true\" data-plan-tab=\"details\" onclick=\"window.switchPlanTeacherModalTab('details')\">Details</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-plan-tab=\"transactions\" onclick=\"window.switchPlanTeacherModalTab('transactions')\">Transactions</button></div><div class=\"profile-tab-panel is-active\" role=\"tabpanel\" data-plan-panel=\"details\"><div class=\"profile-details\"><div class=\"profile-detail\"><span class=\"profile-detail-label\">Current plan</span> <span class=\"profile-detail-value\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</p></div></div><div class=\"profile-tablist\" role=\"tablist\" aria-label=\"Teacher plan sections\"><button type=\"button\" class=\"profile-tab is-active\" role=\"tab\" aria-selected=\"true\" data-plan-tab=\"details\" onclick=\"window.switchPlanTeacherModalTab('details')\">Details</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-plan-tab=\"transactions\" onclick=\"window.switchPlanTeacherModalTab('transactions')\">Transactions</button></div><div class=\"profile-tab-panel is-active\" role=\"tabpanel\" data-plan-panel=\"details\"><div class=\"profile-details\"><div class=\"profile-detail\"><span class=\"profile-detail-label\">Current plan</span> <span class=\"profile-detail-value\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -303,12 +307,12 @@ func PlansTeacherViewModal(data PlansTeacherViewModalData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</span></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</span></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if data.Summary.Detail != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">Status</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">Status</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -321,17 +325,17 @@ func PlansTeacherViewModal(data PlansTeacherViewModalData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</span></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</span></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if data.Summary.ActiveGrantID > 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<form class=\"plans-revoke-form\" method=\"POST\" action=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<form class=\"plans-revoke-form\" method=\"POST\" action=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -344,7 +348,7 @@ func PlansTeacherViewModal(data PlansTeacherViewModalData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "\" style=\"margin-top: var(--space-4);\"><input type=\"hidden\" name=\"teacher_id\" value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "\" style=\"margin-top: var(--space-4);\"><input type=\"hidden\" name=\"teacher_id\" value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -357,7 +361,7 @@ func PlansTeacherViewModal(data PlansTeacherViewModalData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "\"> <input type=\"hidden\" name=\"transaction_id\" value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "\"> <input type=\"hidden\" name=\"transaction_id\" value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -370,12 +374,12 @@ func PlansTeacherViewModal(data PlansTeacherViewModalData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "\"><div class=\"plans-action-row\"><button type=\"submit\" class=\"btn btn-danger\" onclick=\"return confirm('Revoke this active Pro grant?');\">Revoke active grant</button></div></form>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "\"><div class=\"plans-action-row\"><button type=\"submit\" class=\"btn btn-danger\" onclick=\"return confirm('Revoke this active Pro grant?');\">Revoke active grant</button></div></form>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</div><div class=\"profile-tab-panel plan-modal-history\" role=\"tabpanel\" data-plan-panel=\"transactions\"><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Billing</th><th>Start</th><th>End</th><th>Status</th><th>Granted by</th><th>Note</th><th>Actions</th></tr></thead> <tbody>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "</div><div class=\"profile-tab-panel plan-modal-history\" role=\"tabpanel\" data-plan-panel=\"transactions\"><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Billing</th><th>Start</th><th>End</th><th>Status</th><th>Granted by</th><th>Note</th><th>Actions</th></tr></thead> <tbody>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -383,7 +387,7 @@ func PlansTeacherViewModal(data PlansTeacherViewModalData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "</tbody></table></div></div></div><div class=\"modal-footer\"><button type=\"button\" class=\"btn btn-secondary plan-teacher-view-close\" onclick=\"window.closePlansTeacherViewModal()\">Close</button></div></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</tbody></table></div></div></div><div class=\"modal-footer\"><button type=\"button\" class=\"btn btn-secondary plan-teacher-view-close\" onclick=\"window.closePlansTeacherViewModal()\">Close</button></div></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -412,7 +416,7 @@ func PlansGrantModal(data PlansGrantModalData) templ.Component {
 			templ_7745c5c3_Var11 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "<div class=\"modal-overlay\" id=\"planGrantModal\" role=\"presentation\"><div class=\"modal-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"planGrantTitle\"><div class=\"modal-header\"><h3 id=\"planGrantTitle\">Grant Teacher Pro</h3><button type=\"button\" class=\"modal-close plan-grant-close\" aria-label=\"Close\" onclick=\"window.closePlansGrantModal()\">&times;</button></div><div class=\"modal-body\"><div class=\"plan-view-identity\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<div class=\"modal-overlay\" id=\"planGrantModal\" role=\"presentation\"><div class=\"modal-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"planGrantTitle\"><div class=\"modal-header\"><h3 id=\"planGrantTitle\">Grant Teacher Pro</h3><button type=\"button\" class=\"modal-close plan-grant-close\" aria-label=\"Close\" onclick=\"window.closePlansGrantModal()\">&times;</button></div><div class=\"modal-body\"><div class=\"plan-view-identity\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -420,7 +424,7 @@ func PlansGrantModal(data PlansGrantModalData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<div><h4>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "<div><h4>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -433,7 +437,7 @@ func PlansGrantModal(data PlansGrantModalData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "</h4><p>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</h4><p>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -441,12 +445,12 @@ func PlansGrantModal(data PlansGrantModalData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</p></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "</p></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if data.Summary.Detail != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<p class=\"plans-tier-detail\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<p class=\"plans-tier-detail\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -459,7 +463,7 @@ func PlansGrantModal(data PlansGrantModalData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "</p>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "</p>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -468,7 +472,7 @@ func PlansGrantModal(data PlansGrantModalData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "</div><div class=\"modal-footer\"><button type=\"button\" class=\"btn btn-secondary plan-grant-close\" onclick=\"window.closePlansGrantModal()\">Cancel</button></div></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "</div><div class=\"modal-footer\"><button type=\"button\" class=\"btn btn-secondary plan-grant-close\" onclick=\"window.closePlansGrantModal()\">Cancel</button></div></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -497,7 +501,7 @@ func PlansGrantForm(teacherID string) templ.Component {
 			templ_7745c5c3_Var14 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<form class=\"plans-grant-form\" method=\"POST\" action=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<form class=\"plans-grant-form\" method=\"POST\" action=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -510,7 +514,7 @@ func PlansGrantForm(teacherID string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "\"><input type=\"hidden\" name=\"teacher_id\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "\"><input type=\"hidden\" name=\"teacher_id\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -523,7 +527,7 @@ func PlansGrantForm(teacherID string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "\"><div class=\"form-row\"><div class=\"form-group\"><label for=\"plan_grant_billing_kind\">Billing kind</label> <select id=\"plan_grant_billing_kind\" name=\"billing_kind\" required><option value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "\"><div class=\"form-row\"><div class=\"form-group\"><label for=\"plan_grant_billing_kind\">Billing kind</label> <select id=\"plan_grant_billing_kind\" name=\"billing_kind\" required><option value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -536,7 +540,7 @@ func PlansGrantForm(teacherID string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "\">Monthly</option> <option value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "\">Monthly</option> <option value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -549,7 +553,7 @@ func PlansGrantForm(teacherID string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "\">Lifetime</option></select></div><div class=\"form-group\"><label for=\"plan_grant_effective_start\">Start date (PHT)</label> <input type=\"date\" id=\"plan_grant_effective_start\" name=\"effective_start\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, "\">Lifetime</option></select></div><div class=\"form-group\"><label for=\"plan_grant_effective_start\">Start date (PHT)</label> <input type=\"date\" id=\"plan_grant_effective_start\" name=\"effective_start\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -562,7 +566,7 @@ func PlansGrantForm(teacherID string) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, "\" required></div></div><div class=\"form-group\"><label for=\"plan_grant_note\">Note</label> <input type=\"text\" id=\"plan_grant_note\" name=\"note\" placeholder=\"Optional reference or comment\"></div><div class=\"plans-action-row\"><button type=\"submit\" class=\"btn\">Grant Pro</button></div></form>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "\" required></div></div><div class=\"form-group\"><label for=\"plan_grant_note\">Note</label> <input type=\"text\" id=\"plan_grant_note\" name=\"note\" placeholder=\"Optional reference or comment\"></div><div class=\"plans-action-row\"><button type=\"submit\" class=\"btn\">Grant Pro</button></div></form>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -591,7 +595,7 @@ func PlansModalScripts() templ.Component {
 			templ_7745c5c3_Var20 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "<script>\n\t\t(function () {\n\t\t\tif (window.__plansModalScriptsBound) return;\n\t\t\twindow.__plansModalScriptsBound = true;\n\n\t\twindow.closePlansTeacherViewModal = function () {\n\t\t\tconst host = document.getElementById('plansTeacherViewModalHost');\n\t\t\tif (host) host.innerHTML = '';\n\t\t\tdocument.body.classList.remove('modal-open');\n\t\t};\n\t\twindow.closePlansGrantModal = function () {\n\t\t\tconst host = document.getElementById('plansGrantModalHost');\n\t\t\tif (host) host.innerHTML = '';\n\t\t\tdocument.body.classList.remove('modal-open');\n\t\t};\n\t\twindow.switchPlanTeacherModalTab = function (targetTab) {\n\t\t\tconst root = document.getElementById('planTeacherViewModal');\n\t\t\tif (!root || !targetTab) return;\n\t\t\troot.querySelectorAll('[data-plan-tab]').forEach(function (t) {\n\t\t\t\tconst active = t.getAttribute('data-plan-tab') === targetTab;\n\t\t\t\tt.classList.toggle('is-active', active);\n\t\t\t\tt.setAttribute('aria-selected', active ? 'true' : 'false');\n\t\t\t});\n\t\t\troot.querySelectorAll('[data-plan-panel]').forEach(function (panel) {\n\t\t\t\tconst active = panel.getAttribute('data-plan-panel') === targetTab;\n\t\t\t\tpanel.classList.toggle('is-active', active);\n\t\t\t});\n\t\t};\n\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\n\t\t\tif (evt.detail.target.id === 'plansTeacherViewModalHost') {\n\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t\tconst overlay = evt.detail.target.querySelector('#planTeacherViewModal');\n\t\t\t\tconst closeBtn = overlay && overlay.querySelector('.plan-teacher-view-close');\n\t\t\t\tif (closeBtn) closeBtn.focus();\n\t\t\t}\n\t\t\tif (evt.detail.target.id === 'plansGrantModalHost') {\n\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t\tconst overlay = evt.detail.target.querySelector('#planGrantModal');\n\t\t\t\tconst closeBtn = overlay && overlay.querySelector('.plan-grant-close');\n\t\t\t\tif (closeBtn) closeBtn.focus();\n\t\t\t}\n\t\t});\n\t\tdocument.body.addEventListener('click', function (e) {\n\t\t\tif (e.target.closest('.plan-teacher-view-close')) {\n\t\t\t\twindow.closePlansTeacherViewModal();\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (e.target.closest('.plan-grant-close')) {\n\t\t\t\twindow.closePlansGrantModal();\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tconst viewOverlay = e.target.closest('#planTeacherViewModal');\n\t\t\tif (viewOverlay && e.target === viewOverlay) window.closePlansTeacherViewModal();\n\t\t\tconst grantOverlay = e.target.closest('#planGrantModal');\n\t\t\tif (grantOverlay && e.target === grantOverlay) window.closePlansGrantModal();\n\t\t});\n\t\tdocument.addEventListener('keydown', function (e) {\n\t\t\tif (e.key !== 'Escape') return;\n\t\t\tif (document.getElementById('planTeacherViewModal')) window.closePlansTeacherViewModal();\n\t\t\tif (document.getElementById('planGrantModal')) window.closePlansGrantModal();\n\t\t});\n\t\t})();\n\t</script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "<script>\n\t\t(function () {\n\t\t\tif (window.__plansModalScriptsBound) return;\n\t\t\twindow.__plansModalScriptsBound = true;\n\n\t\twindow.closePlansTeacherViewModal = function () {\n\t\t\tconst host = document.getElementById('plansTeacherViewModalHost');\n\t\t\tif (host) host.innerHTML = '';\n\t\t\tdocument.body.classList.remove('modal-open');\n\t\t};\n\t\twindow.closePlansGrantModal = function () {\n\t\t\tconst host = document.getElementById('plansGrantModalHost');\n\t\t\tif (host) host.innerHTML = '';\n\t\t\tdocument.body.classList.remove('modal-open');\n\t\t};\n\t\twindow.switchPlanTeacherModalTab = function (targetTab) {\n\t\t\tconst root = document.getElementById('planTeacherViewModal');\n\t\t\tif (!root || !targetTab) return;\n\t\t\troot.querySelectorAll('[data-plan-tab]').forEach(function (t) {\n\t\t\t\tconst active = t.getAttribute('data-plan-tab') === targetTab;\n\t\t\t\tt.classList.toggle('is-active', active);\n\t\t\t\tt.setAttribute('aria-selected', active ? 'true' : 'false');\n\t\t\t});\n\t\t\troot.querySelectorAll('[data-plan-panel]').forEach(function (panel) {\n\t\t\t\tconst active = panel.getAttribute('data-plan-panel') === targetTab;\n\t\t\t\tpanel.classList.toggle('is-active', active);\n\t\t\t});\n\t\t};\n\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\n\t\t\tif (evt.detail.target.id === 'plansTeacherViewModalHost') {\n\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t\tconst overlay = evt.detail.target.querySelector('#planTeacherViewModal');\n\t\t\t\tconst closeBtn = overlay && overlay.querySelector('.plan-teacher-view-close');\n\t\t\t\tif (closeBtn) closeBtn.focus();\n\t\t\t}\n\t\t\tif (evt.detail.target.id === 'plansGrantModalHost') {\n\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t\tconst overlay = evt.detail.target.querySelector('#planGrantModal');\n\t\t\t\tconst closeBtn = overlay && overlay.querySelector('.plan-grant-close');\n\t\t\t\tif (closeBtn) closeBtn.focus();\n\t\t\t}\n\t\t});\n\t\tdocument.body.addEventListener('click', function (e) {\n\t\t\tif (e.target.closest('.plan-teacher-view-close')) {\n\t\t\t\twindow.closePlansTeacherViewModal();\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (e.target.closest('.plan-grant-close')) {\n\t\t\t\twindow.closePlansGrantModal();\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tconst viewOverlay = e.target.closest('#planTeacherViewModal');\n\t\t\tif (viewOverlay && e.target === viewOverlay) window.closePlansTeacherViewModal();\n\t\t\tconst grantOverlay = e.target.closest('#planGrantModal');\n\t\t\tif (grantOverlay && e.target === grantOverlay) window.closePlansGrantModal();\n\t\t});\n\t\tdocument.addEventListener('keydown', function (e) {\n\t\t\tif (e.key !== 'Escape') return;\n\t\t\tif (document.getElementById('planTeacherViewModal')) window.closePlansTeacherViewModal();\n\t\t\tif (document.getElementById('planGrantModal')) window.closePlansGrantModal();\n\t\t});\n\t\t})();\n\t</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -622,7 +626,7 @@ func PlansHistoryRows(items []PlanTransactionItem, emptyMsg string, showTeacher 
 		ctx = templ.ClearChildren(ctx)
 		if len(items) == 0 {
 			if showTeacher {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "<tr><td colspan=\"8\" class=\"empty-state\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "<tr><td colspan=\"8\" class=\"empty-state\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -635,12 +639,12 @@ func PlansHistoryRows(items []PlanTransactionItem, emptyMsg string, showTeacher 
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "</td></tr>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "</td></tr>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "<tr><td colspan=\"7\" class=\"empty-state\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "<tr><td colspan=\"7\" class=\"empty-state\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -653,7 +657,7 @@ func PlansHistoryRows(items []PlanTransactionItem, emptyMsg string, showTeacher 
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "</td></tr>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "</td></tr>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -691,12 +695,12 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 			templ_7745c5c3_Var24 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 46, "<tr>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 47, "<tr>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if showTeacher {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 47, "<td data-label=\"Teacher\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "<td data-label=\"Teacher\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -704,12 +708,12 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 48, "</td>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, "</td>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 49, "<td data-label=\"Billing\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, "<td data-label=\"Billing\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -717,7 +721,7 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 50, "</td><td data-label=\"Start\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, "</td><td data-label=\"Start\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -730,7 +734,7 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 51, "</td><td data-label=\"End\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 52, "</td><td data-label=\"End\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -743,7 +747,7 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 52, "</td><td data-label=\"Status\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, "</td><td data-label=\"Status\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -751,7 +755,7 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 53, "</td><td data-label=\"Granted by\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 54, "</td><td data-label=\"Granted by\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -764,7 +768,7 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 54, "</td><td data-label=\"Note\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, "</td><td data-label=\"Note\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -777,12 +781,12 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 55, "</td><td data-label=\"Actions\" class=\"plans-history-revoke\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 56, "</td><td data-label=\"Actions\" class=\"plans-history-revoke\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if item.CanRevoke {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 56, "<form method=\"POST\" action=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 57, "<form method=\"POST\" action=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -795,7 +799,7 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 57, "\"><input type=\"hidden\" name=\"teacher_id\" value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 58, "\"><input type=\"hidden\" name=\"teacher_id\" value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -808,7 +812,7 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 58, "\"> <input type=\"hidden\" name=\"transaction_id\" value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, "\"> <input type=\"hidden\" name=\"transaction_id\" value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -821,7 +825,7 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 59, "\"> <button type=\"submit\" class=\"btn btn-secondary\" onclick=\"return confirm('Revoke this grant?');\">Revoke</button></form>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 60, "\"> <button type=\"submit\" class=\"btn btn-secondary\" onclick=\"return confirm('Revoke this grant?');\">Revoke</button></form>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -836,7 +840,7 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 60, "</td></tr>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 61, "</td></tr>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
