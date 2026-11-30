@@ -31,17 +31,21 @@ type PayrollListData struct {
 }
 
 type PayrollSessionData struct {
-	SessionID           string
-	PeriodLabel         string
-	StartDate           string
-	EndDate             string
-	Status              constants.PayrollSessionStatus
-	RoleTeacher         bool
-	RoleAdmin           bool
-	IsActive            bool
-	CanFinish           bool
-	FinishBlockedReason string
-	Teachers            []PayrollTeacherRow
+	SessionID                   string
+	PeriodLabel                 string
+	StartDate                   string
+	EndDate                     string
+	Status                      constants.PayrollSessionStatus
+	ReceivePaymentsStatus       constants.PayrollReceivePaymentsStatus
+	ReceivePaymentsWizard       ReceivePaymentsWizardData
+	CanOpenReceivePayments      bool
+	ReceivePaymentsCompletedTip string
+	RoleTeacher                 bool
+	RoleAdmin                   bool
+	IsActive                    bool
+	CanFinish                   bool
+	FinishBlockedReason         string
+	Teachers                    []PayrollTeacherRow
 }
 
 const payrollReportActionsDisabledTooltip = "Confirm daily logs on the teacher dashboard first"

@@ -1,6 +1,5 @@
 package frontend
 
-import "zion-english/internal/constants"
 import "zion-english/internal/utils"
 
 templ ParentPaymentOCRTool(data ParentPaymentOCRToolData) {
@@ -8,71 +7,53 @@ templ ParentPaymentOCRTool(data ParentPaymentOCRToolData) {
 	<html lang="en">
 	<head>
 		@AdminPageHead("Parent payment OCR - Zion English Admin Tool")
+		if data.ShowReceiveWizard {
+			@AvatarStyles()
+		}
+		@ParentPaymentOCRSharedStyles()
+		@ParentPaymentOCRUploadWireScript()
 		@ParentPaymentOCRToolStyles()
 		@ParentPaymentOCRToolScript()
 	</head>
 	<body>
 		@HeaderSimple()
 		<div class="app-page__body">
-			<div class="page-header">
-				<h1>Parent payment OCR</h1>
-				<p class="page-subtitle">Test Tesseract scan and payment parsing on screenshots. Production verification with expected totals stays in Reports payroll wizard.</p>
+			<div class="ppo-page-header">
+				<div>
+					<h1>Parent payment OCR</h1>
+					<p class="page-subtitle">Test Tesseract scan and payment parsing on screenshots. Use Receive Payments on an active payroll session to import and record parent payments.</p>
+				</div>
+				<div class="ppo-header-actions">
+					if data.HasActivePayrollSession {
+						<button type="button" class="btn" data-open-receive-payments-wizard>Receive Payments</button>
+					} else {
+						<a class="btn" href={ utils.URL("/payroll") }>Go to Payroll</a>
+					}
+				</div>
 			</div>
 
 			<div class="ppo-callout" role="note">
 				<p>PNG or JPEG, up to 5 MB. Works with mobile banking transaction lists: payer name on one line and a credit amount such as +59,360원 on the next.</p>
 			</div>
 
-			<div class="ppo-status-card">
-				<h2 class="ppo-status-title">Environment</h2>
-				<dl class="ppo-status-dl">
-					<div>
-						<dt>Tesseract</dt>
-						if data.TesseractInstalled {
-							<dd>@StatusPill("Installed", PillToneSuccess, false)</dd>
-						} else {
-							<dd class="ppo-tesseract-status">
-								@StatusPill("Not installed", PillToneError, false)
-								<a href={ utils.URL("/guides/" + string(constants.GuideSlugInstallTesseract)) }>How to install or fix</a>
-							</dd>
-						}
-					</div>
-					<div>
-						<dt>Language packs</dt>
-						<dd><code class="ppo-mono">{ data.TesseractLanguages }</code></dd>
-					</div>
-				</dl>
-			</div>
-
-			<form
-				id="parentPaymentOcrForm"
-				class="ppo-form"
-				hx-post={ utils.URL("/parent-payment-ocr/scan") }
-				hx-encoding="multipart/form-data"
-				hx-target="#parentPaymentOcrResults"
-				hx-swap={ HxSwapInnerHTML }
-			>
-				<div class="upload-zone" id="parentPaymentOcrUploadZone">
-					<label class="upload-zone-label" for="parentPaymentOcrImageInput">
-						<span class="upload-zone-icon" aria-hidden="true">
-							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-						</span>
-						<span class="upload-zone-meta">
-							<span>Choose image</span>
-							<span class="upload-zone-hint">PNG or JPEG</span>
-						</span>
-						<input type="file" id="parentPaymentOcrImageInput" name="image" accept="image/png,image/jpeg,image/jpg" required/>
-					</label>
-					<p class="upload-filename" id="parentPaymentOcrFilename" aria-live="polite"></p>
-				</div>
-				<div class="ppo-form-actions">
-					<button type="submit" class="btn" id="parentPaymentOcrSubmit">Scan image</button>
-				</div>
-			</form>
+			@ParentPaymentOCREnvironmentCard(data)
+			@ParentPaymentOCRUploadForm(ParentPaymentOCRUploadFormParams{
+				FormID:      "parentPaymentOcrForm",
+				PostURL:     utils.URL("/parent-payment-ocr/scan"),
+				TargetID:    "parentPaymentOcrResults",
+				InputID:     "parentPaymentOcrImageInput",
+				ZoneID:      "parentPaymentOcrUploadZone",
+				FilenameID:  "parentPaymentOcrFilename",
+				SubmitID:    "parentPaymentOcrSubmit",
+				SubmitLabel: "Scan image",
+			})
 
 			<div id="parentPaymentOcrResults" class="ppo-results">
 				<p class="empty-state">Upload an image to see raw OCR text and parsed rows.</p>
 			</div>
+			if data.ShowReceiveWizard {
+				@ReceivePaymentsWizard(data.ReceivePaymentsWizard)
+			}
 		</div>
 	</body>
 	</html>
@@ -82,43 +63,37 @@ templ ParentPaymentOCRToolScanResults(data ParentPaymentOCRToolScanData) {
 	if data.OCRFailed {
 		<div class="form-message form-message--error" role="alert">{ data.ErrorMsg }</div>
 	}
-	if data.RawText != "" {
-		<h2 class="ppo-section-title">Raw OCR text</h2>
-		<pre class="ppo-raw-text">{ data.RawText }</pre>
-	}
-	<h2 class="ppo-section-title">Parsed entries</h2>
-	if len(data.Rows) == 0 {
-		<p class="empty-state">No rows parsed. Try a clearer image or check the layout.</p>
-	} else {
-		<div class="table-wrapper data-list-view-root">
-			<table class="table-stack-mobile ppo-entries-table">
-				<thead>
-					<tr>
-						<th>Legal name</th>
-						<th>Amount</th>
-						<th>Other details</th>
-						<th>Complete</th>
-						<th>Raw line</th>
-					</tr>
-				</thead>
-				<tbody>
-					for _, row := range data.Rows {
-						<tr>
-							<td data-label="Legal name">{ row.LegalName }</td>
-							<td data-label="Amount">{ row.Amount }</td>
-							<td data-label="Other details" class="ppo-other-details">{ row.OtherDetails }</td>
-							<td data-label="Complete">{ row.CompleteLabel }</td>
-							<td data-label="Raw line">{ row.RawLine }</td>
-						</tr>
-					}
-				</tbody>
-			</table>
-		</div>
-	}
+	@ParentPaymentOCRStep2Panel(parentPaymentOCRToolScanToStep2(data))
 }
 
 templ ParentPaymentOCRToolStyles() {
 	<style>
+		.ppo-page-header {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: var(--space-3);
+			margin-bottom: var(--space-4);
+		}
+		.ppo-page-header h1 {
+			margin: 0 0 var(--space-1);
+		}
+		.ppo-header-actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--space-2);
+			flex-shrink: 0;
+		}
+		.ppo-header-actions .btn {
+			margin-top: 0;
+			height: 36px;
+			display: inline-flex;
+			align-items: center;
+			padding: 0 var(--space-4);
+			font-size: 0.875rem;
+		}
 		.ppo-callout {
 			margin-bottom: var(--space-4);
 			padding: var(--space-3) var(--space-4);
@@ -246,14 +221,8 @@ templ ParentPaymentOCRToolStyles() {
 
 templ ParentPaymentOCRToolScript() {
 	<script>
-		(function () {
-			const input = document.getElementById('parentPaymentOcrImageInput');
-			const filename = document.getElementById('parentPaymentOcrFilename');
-			if (!input || !filename) return;
-			input.addEventListener('change', function () {
-				const file = input.files && input.files[0];
-				filename.textContent = file ? file.name : '';
-			});
-		})();
+		if (window.wireParentPaymentOCRUpload) {
+			window.wireParentPaymentOCRUpload('parentPaymentOcrImageInput', 'parentPaymentOcrSubmit', 'parentPaymentOcrFilename');
+		}
 	</script>
 }

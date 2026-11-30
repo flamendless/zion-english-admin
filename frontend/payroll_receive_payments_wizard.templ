@@ -1,0 +1,520 @@
+package frontend
+
+import "fmt"
+import "zion-english/internal/constants"
+import "zion-english/internal/utils"
+
+templ ReceivePaymentsWizard(data ReceivePaymentsWizardData) {
+	<div class="modal-overlay modal-overlay-front" id="receivePaymentsWizardModal" hidden role="presentation">
+		<div class="modal-dialog modal-dialog-wizard" role="dialog" aria-modal="true" aria-labelledby="receivePaymentsWizardTitle">
+			<div class="modal-header">
+				<div class="wizard-header-text">
+					<h3 id="receivePaymentsWizardTitle">Receive Payments</h3>
+					<p class="wizard-step-label" id="receivePaymentsWizardStepLabel" aria-live="polite">Step 1 of 3</p>
+				</div>
+				<button type="button" class="modal-close receive-payments-wizard-close" data-tooltip="Close" aria-label="Close">&times;</button>
+			</div>
+			<div
+				id="receivePaymentsWizardForm"
+				class="receive-payments-wizard-form"
+				data-session-id={ data.SessionID }
+				data-has-import={ fmt.Sprintf("%t", data.HasImport) }
+				data-import-id={ data.ImportID }
+			>
+				<div class="modal-body class-wizard-body">
+					<div id="receivePaymentsWizardMessage" class="form-message" role="alert" aria-live="assertive" hidden></div>
+					<input type="hidden" id="receivePaymentsImportId" name="importId" value={ data.ImportID }/>
+
+					<div class="wizard-step is-active" data-step="1">
+						if data.ReceivePaymentsStatus == constants.PayrollReceivePaymentsStatusCompleted {
+							<p class="wizard-step-lead">Scan a new image to record another batch of parent payments for this payroll session.</p>
+						} else {
+							<p class="wizard-step-lead">Check OCR environment, then upload and scan a parent payment screenshot.</p>
+						}
+						@ParentPaymentOCREnvironmentCard(ParentPaymentOCRToolData{
+							TesseractInstalled: data.TesseractInstalled,
+							TesseractLanguages: data.TesseractLanguages,
+						})
+						@ParentPaymentOCRUploadForm(ParentPaymentOCRUploadFormParams{
+							FormID:      "receivePaymentsScanForm",
+							PostURL:     utils.URL("/payroll/sessions/" + data.SessionID + "/receive-payments/scan"),
+							TargetID:    "receivePaymentsStep2Host",
+							InputID:     "receivePaymentsImageInput",
+							ZoneID:      "receivePaymentsUploadZone",
+							FilenameID:  "receivePaymentsFilename",
+							SubmitID:    "receivePaymentsScanSubmit",
+							SubmitLabel: "Scan image",
+							FieldHint:   "PNG or JPEG, up to 5 MB.",
+						})
+					</div>
+
+					<div class="wizard-step" data-step="2">
+						<p class="wizard-step-lead">Review OCR errors and parsed rows. Fix issues or continue to map students.</p>
+						<div id="receivePaymentsStep2Host">
+							if data.HasImport {
+								@ReceivePaymentsStep2Host(data.SessionID, data.ImportID, data.Step2)
+							} else {
+								<p class="empty-state">Scan an image in step 1 to see results here.</p>
+							}
+						</div>
+					</div>
+
+					<div class="wizard-step" data-step="3">
+						<p class="wizard-step-lead">Map each payment to a student, then confirm or discard to move to the next row.</p>
+						<div
+							id="receivePaymentsStep3Host"
+							hx-get={ utils.URL("/payroll/sessions/" + data.SessionID + "/receive-payments/step3") }
+							hx-trigger="receivePaymentsRefreshStep3 from:body"
+							hx-swap={ HxSwapInnerHTML }
+							data-all-resolved={ fmt.Sprintf("%t", data.Step3.AllResolved) }
+						>
+							if data.HasImport {
+								@ReceivePaymentsStep3Panel(data.Step3)
+							} else {
+								<p class="empty-state">No rows to confirm yet.</p>
+							}
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer wizard-footer receive-payments-wizard-footer">
+					<button type="button" class="btn btn-secondary wizard-nav-btn" id="receivePaymentsWizardPrev" hidden style="margin-top: 0;">Back</button>
+					<button type="button" class="btn wizard-nav-btn" id="receivePaymentsWizardNext" style="margin-top: 0;">Next</button>
+					<form
+						method="POST"
+						action={ utils.URL("/payroll/sessions/" + data.SessionID + "/receive-payments/finish") }
+						class="receive-payments-finish-form"
+					>
+						<button
+							type="submit"
+							class="btn wizard-nav-btn"
+							id="receivePaymentsWizardFinish"
+							hidden
+							disabled
+							style="margin-top: 0;"
+						>
+							Finish
+						</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+	@ParentPaymentOCRSharedStyles()
+	@ParentPaymentOCRUploadWireScript()
+	@ReceivePaymentsWizardStyles()
+	@ReceivePaymentsWizardScript()
+}
+
+templ ReceivePaymentsStep2Host(sessionID string, importID string, step2 ParentPaymentOCRStep2Data) {
+	<div class="receive-payments-step2-wrap" data-import-id={ importID }>
+		<input type="hidden" name="importId" value={ importID }/>
+		@ParentPaymentOCRStep2Panel(step2)
+	</div>
+}
+
+templ ReceivePaymentsStep3Panel(data ReceivePaymentsStep3Data) {
+	<div
+		id="receivePaymentsStep3Panel"
+		class="receive-payments-step3-panel"
+		data-all-resolved={ fmt.Sprintf("%t", data.AllResolved) }
+		data-current-row={ fmt.Sprintf("%d", data.CurrentRow) }
+		data-total-rows={ fmt.Sprintf("%d", data.TotalRows) }
+	>
+		if !data.HasActiveCard {
+			if data.AllResolved && len(data.ConfirmedRows) > 0 {
+				@ReceivePaymentsReviewSummary(data.ConfirmedRows)
+			} else if data.AllResolved && data.TotalRows > 0 {
+				<p class="empty-state">All payment rows are reviewed. Click Finish to record payments.</p>
+			} else {
+				<p class="empty-state">No payment rows to confirm. All rows were errors or discarded.</p>
+			}
+		} else {
+			<div class="receive-payments-step3-carousel">
+				@ReceivePaymentsConfirmCardView(data.ActiveCard, data.SessionID)
+			</div>
+		}
+	</div>
+}
+
+templ ReceivePaymentsConfirmCardView(card ReceivePaymentsConfirmCard, sessionID string) {
+	<article class="receive-payments-card" id={ "receivePaymentCard-" + card.RowID }>
+		<form class="receive-payments-card-form">
+			<div class="receive-payments-card-fields">
+				<div class="form-row">
+					<div class="form-group">
+						<label for={ "rpTx-" + card.RowID }>Datetime</label>
+						<input type="text" id={ "rpTx-" + card.RowID } name="tx_datetime" value={ card.TxDateTime }/>
+					</div>
+					<div class="form-group">
+						<label for={ "rpAmount-" + card.RowID }>Amount</label>
+						<input type="text" id={ "rpAmount-" + card.RowID } name="amount" value={ card.Amount }/>
+					</div>
+				</div>
+				<div class="form-row">
+					<div class="form-group">
+						<label for={ "rpName-" + card.RowID }>Legal name</label>
+						<input type="text" id={ "rpName-" + card.RowID } name="legal_name" value={ card.LegalName }/>
+					</div>
+					<div class="form-group entity-search student-search receive-payments-student-field">
+						<label for={ "rpStudentQ-" + card.RowID }>Student</label>
+						<input type="hidden" name="student_id" id={ "rpStudentId-" + card.RowID } value={ card.StudentID }/>
+						<input
+							type="text"
+							id={ "rpStudentQ-" + card.RowID }
+							name="studentQ"
+							autocomplete="off"
+							placeholder="Search by name or legal name..."
+							hx-get={ utils.URL("/payroll/sessions/" + sessionID + "/receive-payments/students/search") }
+							hx-trigger={ HxTriggerInputDelay }
+							hx-vals={ fmt.Sprintf(`{"rowId":"%s"}`, card.RowID) }
+							hx-target={ "#rpStudentResults-" + card.RowID }
+							hx-include="this"
+						/>
+						<div id={ "rpStudentResults-" + card.RowID }></div>
+						<div
+							id={ "rpStudentPicked-" + card.RowID }
+							class="receive-payments-student-picked"
+							if card.StudentID == "" { hidden }
+						>
+							if card.StudentID != "" {
+								@StudentNameCell(card.StudentName, card.StudentNumber, card.StudentLegal, card.Avatar)
+							}
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<label for={ "rpOther-" + card.RowID }>Other details</label>
+					<textarea id={ "rpOther-" + card.RowID } name="other_details" rows="2">{ card.OtherDetails }</textarea>
+				</div>
+			</div>
+			<div class="receive-payments-card-actions">
+				@IconActionButton("Discard row", IconKindDelete, templ.Attributes{
+					"hx-post":   utils.URL("/payroll/sessions/" + sessionID + "/receive-payments/rows/" + card.RowID + "/discard"),
+					"hx-target": "#receivePaymentsStep3Host",
+					"hx-swap":   HxSwapInnerHTML,
+				})
+				@IconActionButton("Confirm row", IconKindApprove, templ.Attributes{
+					"hx-post":    utils.URL("/payroll/sessions/" + sessionID + "/receive-payments/rows/" + card.RowID + "/confirm"),
+					"hx-include": "#receivePaymentCard-" + card.RowID + " input, #receivePaymentCard-" + card.RowID + " textarea",
+					"hx-target":  "#receivePaymentsStep3Host",
+					"hx-swap":    HxSwapInnerHTML,
+				})
+			</div>
+		</form>
+	</article>
+}
+
+templ ReceivePaymentsReviewSummary(rows []ReceivePaymentsReviewRow) {
+	<div class="receive-payments-review-summary">
+		<p class="receive-payments-review-lead">All payment rows are reviewed. Click Finish to record payments.</p>
+		<div class="table-wrapper data-list-view-root">
+			<table class="table-stack-mobile receive-payments-review-table">
+				<thead>
+					<tr>
+						<th>Datetime</th>
+						<th>Legal name</th>
+						<th>Amount</th>
+						<th>Student</th>
+						<th>Other details</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, row := range rows {
+						<tr>
+							<td data-label="Datetime">{ row.TxDateTime }</td>
+							<td data-label="Legal name">{ row.LegalName }</td>
+							<td data-label="Amount">{ row.Amount }</td>
+							<td data-label="Student">
+								if row.StudentName != "" {
+									@StudentNameCell(row.StudentName, row.StudentNumber, row.StudentLegal, row.Avatar)
+								} else {
+									{ constants.DisplayNotSet }
+								}
+							</td>
+							<td data-label="Other details">{ row.OtherDetails }</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</div>
+}
+
+templ ReceivePaymentsStudentSearchResults(items []ReceivePaymentsStudentSearchItem, rowID string) {
+	<div class="entity-search-results receive-payments-student-results">
+		if len(items) == 0 {
+			<p class="empty-state">No students found.</p>
+		}
+		for _, item := range items {
+			<button
+				type="button"
+				class="entity-search-item receive-payments-student-item"
+				data-id={ fmt.Sprintf("%d", item.ID) }
+				data-name={ item.Name }
+				data-row-id={ rowID }
+			>
+				@StudentNameCell(item.Name, "", "", item.Avatar)
+			</button>
+		}
+	</div>
+}
+
+templ ReceivePaymentsWizardStyles() {
+	@ClassWizardStyles()
+	<style>
+		.receive-payments-wizard-footer {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--space-2);
+		}
+		.receive-payments-wizard-footer button {
+			margin-top: 0;
+		}
+		.receive-payments-finish-form {
+			display: contents;
+		}
+		.receive-payments-review-lead {
+			margin: 0 0 var(--space-3);
+			font-size: 0.9375rem;
+			color: var(--color-muted-foreground);
+		}
+		.receive-payments-review-summary .table-wrapper {
+			margin-top: 0;
+		}
+		.receive-payments-step3-panel {
+			min-height: 12rem;
+		}
+		.receive-payments-step3-carousel {
+			display: flex;
+			justify-content: center;
+		}
+		.receive-payments-step3-carousel .receive-payments-card {
+			width: 100%;
+			max-width: 36rem;
+			box-shadow: var(--shadow-lg);
+		}
+		.receive-payments-card {
+			padding: var(--space-4);
+			border: 1px solid var(--color-border);
+			border-radius: var(--radius-lg);
+			background: var(--color-surface);
+		}
+		.receive-payments-card-fields {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-3);
+		}
+		.receive-payments-card-actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--space-2);
+			margin-top: var(--space-3);
+		}
+		.receive-payments-card-actions .btn {
+			margin-top: 0;
+		}
+		.receive-payments-student-item {
+			display: flex;
+			width: 100%;
+			text-align: left;
+		}
+		.receive-payments-student-field .entity-search-results {
+			max-height: 10rem;
+			overflow-y: auto;
+		}
+		.receive-payments-student-picked {
+			margin-top: var(--space-2);
+		}
+		.receive-payments-student-picked[hidden] {
+			display: none;
+		}
+		.payroll-session-receive-toolbar {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--space-2);
+		}
+	</style>
+}
+
+templ ReceivePaymentsWizardScript() {
+	<script>
+		(function () {
+			if (window.__receivePaymentsWizardReady) return;
+			window.__receivePaymentsWizardReady = true;
+
+			const modal = document.getElementById('receivePaymentsWizardModal');
+			const form = document.getElementById('receivePaymentsWizardForm');
+			if (!modal || !form) return;
+
+			const totalSteps = 3;
+			let currentStep = 1;
+
+			function sessionId() {
+				return form.getAttribute('data-session-id') || '';
+			}
+
+			function hasImport() {
+				const v = (document.getElementById('receivePaymentsImportId') || {}).value;
+				return !!v;
+			}
+
+			function steps() {
+				return form.querySelectorAll('.wizard-step');
+			}
+
+			function showMessage(text) {
+				const el = document.getElementById('receivePaymentsWizardMessage');
+				if (!el) return;
+				if (!text) {
+					el.hidden = true;
+					el.textContent = '';
+					return;
+				}
+				el.hidden = false;
+				el.textContent = text;
+			}
+
+			function step3Resolved() {
+				const host = document.getElementById('receivePaymentsStep3Host');
+				if (!host) return false;
+				const panel = host.querySelector('#receivePaymentsStep3Panel');
+				if (panel) return panel.getAttribute('data-all-resolved') === 'true';
+				return host.getAttribute('data-all-resolved') === 'true';
+			}
+
+			function stepValid(step) {
+				if (step === 1) return hasImport();
+				if (step === 2) return hasImport();
+				if (step === 3) return step3Resolved();
+				return true;
+			}
+
+			function step3RowLabel() {
+				const panel = document.getElementById('receivePaymentsStep3Panel');
+				if (!panel) return '';
+				const cur = panel.getAttribute('data-current-row');
+				const tot = panel.getAttribute('data-total-rows');
+				if (cur && tot && parseInt(tot, 10) > 0) {
+					return cur + ' of ' + tot;
+				}
+				if (panel.getAttribute('data-all-resolved') === 'true') {
+					return 'All rows reviewed';
+				}
+				return '';
+			}
+
+			function updateNav() {
+				const label = document.getElementById('receivePaymentsWizardStepLabel');
+				const prev = document.getElementById('receivePaymentsWizardPrev');
+				const next = document.getElementById('receivePaymentsWizardNext');
+				const finish = document.getElementById('receivePaymentsWizardFinish');
+				if (label) {
+					if (currentStep === 3) {
+						const rowLabel = step3RowLabel();
+						label.textContent = rowLabel || 'Step 3 of ' + totalSteps;
+					} else {
+						label.textContent = 'Step ' + currentStep + ' of ' + totalSteps;
+					}
+				}
+				if (prev) prev.hidden = currentStep <= 1;
+				if (next) next.hidden = currentStep >= totalSteps;
+				if (finish) finish.hidden = currentStep < totalSteps;
+				if (next) next.disabled = !stepValid(currentStep);
+				if (finish) finish.disabled = !step3Resolved();
+			}
+
+			function goToStep(step) {
+				currentStep = Math.max(1, Math.min(totalSteps, step));
+				steps().forEach(function (el) {
+					const n = parseInt(el.getAttribute('data-step'), 10);
+					el.classList.toggle('is-active', n === currentStep);
+				});
+				if (currentStep === 3) {
+					htmx.process(document.getElementById('receivePaymentsStep3Host'));
+					document.getElementById('receivePaymentsStep3Host')?.dispatchEvent(new Event('receivePaymentsRefreshStep3', { bubbles: true }));
+				}
+				showMessage('');
+				updateNav();
+			}
+
+			function openReceivePaymentsWizard() {
+				goToStep(form.getAttribute('data-has-import') === 'true' && hasImport() ? 1 : 1);
+				modal.hidden = false;
+				document.body.classList.add('modal-open');
+				updateNav();
+			}
+
+			function closeReceivePaymentsWizard() {
+				modal.hidden = true;
+				document.body.classList.remove('modal-open');
+			}
+
+			document.body.addEventListener('click', function (e) {
+				if (e.target.closest('[data-open-receive-payments-wizard]')) {
+					openReceivePaymentsWizard();
+					return;
+				}
+				if (e.target.closest('.receive-payments-wizard-close')) {
+					closeReceivePaymentsWizard();
+					return;
+				}
+				const pick = e.target.closest('.receive-payments-student-item');
+				if (pick) {
+					const rowId = pick.getAttribute('data-row-id');
+					const idInput = document.getElementById('rpStudentId-' + rowId);
+					const qInput = document.getElementById('rpStudentQ-' + rowId);
+					const results = document.getElementById('rpStudentResults-' + rowId);
+					const picked = document.getElementById('rpStudentPicked-' + rowId);
+					if (idInput) idInput.value = pick.getAttribute('data-id') || '';
+					if (qInput) qInput.value = pick.getAttribute('data-name') || '';
+					if (results) results.innerHTML = '';
+					if (picked) {
+						const nameCell = pick.querySelector('.teacher-name-cell');
+						picked.innerHTML = nameCell ? nameCell.outerHTML : pick.innerHTML;
+						picked.hidden = false;
+					}
+				}
+				if (e.target === modal) closeReceivePaymentsWizard();
+			});
+
+			document.getElementById('receivePaymentsWizardPrev')?.addEventListener('click', function () {
+				goToStep(currentStep - 1);
+			});
+			document.getElementById('receivePaymentsWizardNext')?.addEventListener('click', function () {
+				if (!stepValid(currentStep)) {
+					if (currentStep === 1) showMessage('Scan an image before continuing.');
+					return;
+				}
+				goToStep(currentStep + 1);
+			});
+
+			document.body.addEventListener('htmx:afterSwap', function (evt) {
+				if (evt.detail.target.id === 'receivePaymentsStep2Host') {
+					const wrap = evt.detail.target.querySelector('.receive-payments-step2-wrap');
+					const importInput = document.getElementById('receivePaymentsImportId');
+					if (wrap && importInput) {
+						importInput.value = wrap.getAttribute('data-import-id') || '';
+						form.setAttribute('data-has-import', 'true');
+					}
+					goToStep(2);
+					updateNav();
+				}
+				if (evt.detail.target && evt.detail.target.id === 'receivePaymentsStep3Host') {
+					const host = evt.detail.target;
+					host.setAttribute(
+						'data-all-resolved',
+						host.querySelector('#receivePaymentsStep3Panel')?.getAttribute('data-all-resolved') || 'false',
+					);
+					updateNav();
+				}
+			});
+
+			if (window.wireParentPaymentOCRUpload) {
+				window.wireParentPaymentOCRUpload('receivePaymentsImageInput', 'receivePaymentsScanSubmit', 'receivePaymentsFilename');
+			}
+		})();
+	</script>
+}

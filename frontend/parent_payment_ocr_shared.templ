@@ -1,0 +1,279 @@
+package frontend
+
+import "zion-english/internal/constants"
+import "zion-english/internal/utils"
+
+templ ParentPaymentOCREnvironmentCard(data ParentPaymentOCRToolData) {
+	<div class="ppo-status-card">
+		<h2 class="ppo-status-title">Environment</h2>
+		<dl class="ppo-status-dl">
+			<div>
+				<dt>Tesseract</dt>
+				if data.TesseractInstalled {
+					<dd>@StatusPill("Installed", PillToneSuccess, false)</dd>
+				} else {
+					<dd class="ppo-tesseract-status">
+						@StatusPill("Not installed", PillToneError, false)
+						<a href={ utils.URL("/guides/" + string(constants.GuideSlugInstallTesseract)) }>How to install or fix</a>
+					</dd>
+				}
+			</div>
+			<div>
+				<dt>Language packs</dt>
+				<dd><code class="ppo-mono">{ data.TesseractLanguages }</code></dd>
+			</div>
+		</dl>
+	</div>
+}
+
+templ ParentPaymentOCRUploadForm(p ParentPaymentOCRUploadFormParams) {
+	<form
+		id={ p.FormID }
+		class="ppo-form"
+		hx-post={ p.PostURL }
+		hx-encoding="multipart/form-data"
+		hx-target={ "#" + p.TargetID }
+		hx-swap={ HxSwapInnerHTML }
+		if p.Include != "" {
+			hx-include={ p.Include }
+		}
+	>
+		if p.FieldHint != "" {
+			<p class="field-hint">{ p.FieldHint }</p>
+		}
+		<div class="upload-zone" id={ p.ZoneID }>
+			<label class="upload-zone-label" for={ p.InputID }>
+				<span class="upload-zone-icon" aria-hidden="true">
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+				</span>
+				<span class="upload-zone-meta">
+					<span>Choose image</span>
+					<span class="upload-zone-hint">PNG or JPEG</span>
+				</span>
+				<input type="file" id={ p.InputID } name="image" accept="image/png,image/jpeg,image/jpg" required/>
+			</label>
+			<p class="upload-filename" id={ p.FilenameID } aria-live="polite"></p>
+		</div>
+		<div class="ppo-form-actions">
+			<button type="submit" class="btn" id={ p.SubmitID } disabled>{ p.SubmitLabel }</button>
+		</div>
+	</form>
+}
+
+templ ParentPaymentOCRStep2Panel(data ParentPaymentOCRStep2Data) {
+	if data.OCRFailed && data.ErrorMsg != "" {
+		<div class="form-message form-message--error" role="alert">{ data.ErrorMsg }</div>
+	}
+	if len(data.Errors) > 0 {
+		<h3 class="ppo-section-title">Errors</h3>
+		<div class="table-wrapper data-list-view-root">
+			<table class="table-stack-mobile ppo-entries-table">
+				<thead>
+					<tr>
+						<th>Datetime</th>
+						<th>Legal name</th>
+						<th>Amount</th>
+						<th>Other details</th>
+						<th>Raw line</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, row := range data.Errors {
+						<tr>
+							<td data-label="Datetime">{ row.TxDateTime }</td>
+							<td data-label="Legal name">{ row.LegalName }</td>
+							<td data-label="Amount">{ row.Amount }</td>
+							<td data-label="Other details" class="ppo-other-details">{ row.OtherDetails }</td>
+							<td data-label="Raw line">{ row.RawLine }</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+	<h3 class="ppo-section-title">Parsed entries</h3>
+	if len(data.Parsed) == 0 {
+		<p class="empty-state">No complete rows parsed.</p>
+	} else {
+		<div class="table-wrapper data-list-view-root">
+			<table class="table-stack-mobile ppo-entries-table">
+				<thead>
+					<tr>
+						<th>Datetime</th>
+						<th>Legal name</th>
+						<th>Amount</th>
+						<th>Complete</th>
+						<th>Other details</th>
+						<th>Raw line</th>
+					</tr>
+				</thead>
+				<tbody>
+					for _, row := range data.Parsed {
+						<tr>
+							<td data-label="Datetime">{ row.TxDateTime }</td>
+							<td data-label="Legal name">{ row.LegalName }</td>
+							<td data-label="Amount">{ row.Amount }</td>
+							<td data-label="Complete">{ row.Complete }</td>
+							<td data-label="Other details" class="ppo-other-details">{ row.OtherDetails }</td>
+							<td data-label="Raw line">{ row.RawLine }</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+	if data.RawText != "" {
+		<details class="ppo-raw-details">
+			<summary class="ppo-raw-details-summary">Raw OCR text</summary>
+			<pre class="ppo-raw-text">{ data.RawText }</pre>
+		</details>
+	}
+}
+
+templ ParentPaymentOCRSharedStyles() {
+	<style>
+		.ppo-status-card {
+			margin-bottom: var(--space-4);
+			padding: var(--space-4);
+			background: var(--color-surface);
+			border: 1px solid var(--color-border);
+			border-radius: var(--radius-lg);
+		}
+		.ppo-status-title {
+			margin: 0 0 var(--space-3);
+			font-size: 0.9375rem;
+			font-weight: 600;
+		}
+		.ppo-status-dl {
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-3);
+		}
+		.ppo-status-dl div {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--space-2);
+		}
+		.ppo-status-dl dt {
+			margin: 0;
+			min-width: 8rem;
+			font-size: 0.8125rem;
+			font-weight: 500;
+			color: var(--color-muted-foreground);
+		}
+		.ppo-status-dl dd {
+			margin: 0;
+		}
+		.ppo-tesseract-status {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--space-2);
+		}
+		.ppo-tesseract-status a {
+			font-size: 0.8125rem;
+			font-weight: 500;
+		}
+		.ppo-mono {
+			font-family: ui-monospace, monospace;
+			font-size: 0.8125rem;
+		}
+		.ppo-form {
+			margin-bottom: var(--space-3);
+		}
+		.ppo-form-actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--space-2);
+			margin-top: var(--space-3);
+		}
+		.ppo-form-actions .btn {
+			margin-top: 0;
+		}
+		.ppo-section-title {
+			margin: var(--space-4) 0 var(--space-3);
+			font-size: 0.9375rem;
+			font-weight: 600;
+		}
+		.ppo-raw-details-summary {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--space-2);
+			margin: var(--space-4) 0 var(--space-3);
+			font-size: 0.9375rem;
+			font-weight: 600;
+			color: var(--color-foreground);
+			cursor: pointer;
+			list-style: none;
+			user-select: none;
+		}
+		.ppo-raw-details-summary::-webkit-details-marker {
+			display: none;
+		}
+		.ppo-raw-details-summary::after {
+			content: "";
+			width: 0.45rem;
+			height: 0.45rem;
+			border-right: 2px solid var(--color-muted-foreground);
+			border-bottom: 2px solid var(--color-muted-foreground);
+			transform: rotate(45deg);
+			flex-shrink: 0;
+			transition: transform var(--transition-fast);
+		}
+		.ppo-raw-details[open] .ppo-raw-details-summary::after {
+			transform: rotate(-135deg);
+		}
+		.ppo-raw-details[open] .ppo-raw-details-summary {
+			margin-bottom: var(--space-2);
+		}
+		.ppo-raw-text {
+			margin: var(--space-2) 0 0;
+			padding: var(--space-3);
+			max-height: 16rem;
+			overflow: auto;
+			font-family: ui-monospace, monospace;
+			font-size: 0.75rem;
+			line-height: 1.45;
+			white-space: pre-wrap;
+			word-break: break-word;
+			background: var(--color-muted);
+			border: 1px solid var(--color-border);
+			border-radius: var(--radius-md);
+		}
+		.ppo-entries-table td:last-child {
+			font-size: 0.8125rem;
+			color: var(--color-muted-foreground);
+		}
+		.ppo-other-details {
+			white-space: pre-line;
+			font-size: 0.8125rem;
+			color: var(--color-muted-foreground);
+		}
+	</style>
+}
+
+templ ParentPaymentOCRUploadWireScript() {
+	<script>
+		(function () {
+			window.wireParentPaymentOCRUpload = function (inputId, submitId, filenameId) {
+				const input = document.getElementById(inputId);
+				const submit = document.getElementById(submitId);
+				const filename = filenameId ? document.getElementById(filenameId) : null;
+				if (!input || !submit) return;
+				function sync() {
+					const file = input.files && input.files[0];
+					const hasFile = !!file;
+					submit.disabled = !hasFile;
+					if (filename) filename.textContent = hasFile ? file.name : '';
+				}
+				submit.disabled = !input.files || !input.files.length;
+				input.addEventListener('change', sync);
+				input.addEventListener('input', sync);
+			};
+		})();
+	</script>
+}

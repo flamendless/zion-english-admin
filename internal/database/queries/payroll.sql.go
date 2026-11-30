@@ -118,6 +118,7 @@ SELECT
 	role_teacher,
 	role_admin,
 	status,
+	receive_payments_status,
 	started_by_teacher_id,
 	started_at,
 	finished_at,
@@ -128,9 +129,24 @@ WHERE status = 'active'
 LIMIT 1
 `
 
-func (q *Queries) GetActivePayrollSession(ctx context.Context) (TblPayrollSession, error) {
+type GetActivePayrollSessionRow struct {
+	ID                    int64
+	PeriodStart           string
+	PeriodEnd             string
+	RoleTeacher           int64
+	RoleAdmin             int64
+	Status                string
+	ReceivePaymentsStatus string
+	StartedByTeacherID    int64
+	StartedAt             string
+	FinishedAt            sql.NullString
+	CreatedAt             string
+	UpdatedAt             string
+}
+
+func (q *Queries) GetActivePayrollSession(ctx context.Context) (GetActivePayrollSessionRow, error) {
 	row := q.db.QueryRowContext(ctx, getActivePayrollSession)
-	var i TblPayrollSession
+	var i GetActivePayrollSessionRow
 	err := row.Scan(
 		&i.ID,
 		&i.PeriodStart,
@@ -138,6 +154,7 @@ func (q *Queries) GetActivePayrollSession(ctx context.Context) (TblPayrollSessio
 		&i.RoleTeacher,
 		&i.RoleAdmin,
 		&i.Status,
+		&i.ReceivePaymentsStatus,
 		&i.StartedByTeacherID,
 		&i.StartedAt,
 		&i.FinishedAt,
@@ -234,6 +251,7 @@ SELECT
 	role_teacher,
 	role_admin,
 	status,
+	receive_payments_status,
 	started_by_teacher_id,
 	started_at,
 	finished_at,
@@ -243,9 +261,24 @@ FROM tbl_payroll_sessions
 WHERE id = ?
 `
 
-func (q *Queries) GetPayrollSessionByID(ctx context.Context, id int64) (TblPayrollSession, error) {
+type GetPayrollSessionByIDRow struct {
+	ID                    int64
+	PeriodStart           string
+	PeriodEnd             string
+	RoleTeacher           int64
+	RoleAdmin             int64
+	Status                string
+	ReceivePaymentsStatus string
+	StartedByTeacherID    int64
+	StartedAt             string
+	FinishedAt            sql.NullString
+	CreatedAt             string
+	UpdatedAt             string
+}
+
+func (q *Queries) GetPayrollSessionByID(ctx context.Context, id int64) (GetPayrollSessionByIDRow, error) {
 	row := q.db.QueryRowContext(ctx, getPayrollSessionByID, id)
-	var i TblPayrollSession
+	var i GetPayrollSessionByIDRow
 	err := row.Scan(
 		&i.ID,
 		&i.PeriodStart,
@@ -253,6 +286,7 @@ func (q *Queries) GetPayrollSessionByID(ctx context.Context, id int64) (TblPayro
 		&i.RoleTeacher,
 		&i.RoleAdmin,
 		&i.Status,
+		&i.ReceivePaymentsStatus,
 		&i.StartedByTeacherID,
 		&i.StartedAt,
 		&i.FinishedAt,
@@ -659,6 +693,7 @@ SELECT
 	s.role_teacher,
 	s.role_admin,
 	s.status,
+	s.receive_payments_status,
 	s.started_by_teacher_id,
 	s.started_at,
 	s.finished_at,
@@ -689,20 +724,21 @@ type ListPayrollSessionsParams struct {
 }
 
 type ListPayrollSessionsRow struct {
-	ID                  int64
-	PeriodStart         string
-	PeriodEnd           string
-	RoleTeacher         int64
-	RoleAdmin           int64
-	Status              string
-	StartedByTeacherID  int64
-	StartedAt           string
-	FinishedAt          sql.NullString
-	StartedByFirstName  string
-	StartedByMiddleName string
-	StartedByLastName   string
-	TeacherCount        int64
-	SalaryReceivedCount int64
+	ID                    int64
+	PeriodStart           string
+	PeriodEnd             string
+	RoleTeacher           int64
+	RoleAdmin             int64
+	Status                string
+	ReceivePaymentsStatus string
+	StartedByTeacherID    int64
+	StartedAt             string
+	FinishedAt            sql.NullString
+	StartedByFirstName    string
+	StartedByMiddleName   string
+	StartedByLastName     string
+	TeacherCount          int64
+	SalaryReceivedCount   int64
 }
 
 func (q *Queries) ListPayrollSessions(ctx context.Context, arg ListPayrollSessionsParams) ([]ListPayrollSessionsRow, error) {
@@ -721,6 +757,7 @@ func (q *Queries) ListPayrollSessions(ctx context.Context, arg ListPayrollSessio
 			&i.RoleTeacher,
 			&i.RoleAdmin,
 			&i.Status,
+			&i.ReceivePaymentsStatus,
 			&i.StartedByTeacherID,
 			&i.StartedAt,
 			&i.FinishedAt,
@@ -741,6 +778,24 @@ func (q *Queries) ListPayrollSessions(ctx context.Context, arg ListPayrollSessio
 		return nil, err
 	}
 	return items, nil
+}
+
+const setPayrollSessionReceivePaymentsStatus = `-- name: SetPayrollSessionReceivePaymentsStatus :exec
+UPDATE tbl_payroll_sessions
+SET
+	receive_payments_status = ?,
+	updated_at = datetime('now')
+WHERE id = ?
+`
+
+type SetPayrollSessionReceivePaymentsStatusParams struct {
+	ReceivePaymentsStatus string
+	ID                    int64
+}
+
+func (q *Queries) SetPayrollSessionReceivePaymentsStatus(ctx context.Context, arg SetPayrollSessionReceivePaymentsStatusParams) error {
+	_, err := q.db.ExecContext(ctx, setPayrollSessionReceivePaymentsStatus, arg.ReceivePaymentsStatus, arg.ID)
+	return err
 }
 
 const setPayrollSessionTeacherPayment = `-- name: SetPayrollSessionTeacherPayment :exec

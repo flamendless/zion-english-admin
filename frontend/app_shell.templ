@@ -223,12 +223,21 @@ templ ScrAppShell() {
 				});
 			}
 
+			function bootAppShellDOM() {
+				var body = document.body;
+				if (body && !body.classList.contains('has-app-shell')) {
+					body.classList.add('has-app-shell');
+				}
+				initSidebarCollapse();
+			}
+
 			markActiveNav();
 			window.addEventListener('popstate', markActiveNav);
-			if (!document.body.classList.contains('has-app-shell')) {
-				document.body.classList.add('has-app-shell');
+			if (document.body) {
+				bootAppShellDOM();
+			} else {
+				document.addEventListener('DOMContentLoaded', bootAppShellDOM);
 			}
-			initSidebarCollapse();
 		})();
 	</script>
 }

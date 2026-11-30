@@ -47,6 +47,8 @@ type LeaveRequestsPageData struct {
 	TeacherFilterName string
 	CanRequestLeave   bool
 	TodayPHT          string
+	EarliestStartPHT  string
+	ActiveLeaveRanges []LeaveOverlapRange
 }
 
 templ LeaveRequestStatusFilter(selected constants.LeaveRequestStatus, allowAll bool) {
@@ -175,7 +177,7 @@ templ LeaveRequestsPage(data LeaveRequestsPageData) {
 			</div>
 		</div>
 		if data.CanRequestLeave {
-			@LeaveRequestWizardModal(data.TodayPHT, data.Status)
+			@LeaveRequestWizardModal(data.EarliestStartPHT, data.Status, data.ActiveLeaveRanges)
 		}
 		@ScrTableTruncationTooltips()
 	@LayoutEnd()

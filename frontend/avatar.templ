@@ -13,6 +13,7 @@ type AvatarProps struct {
 	RoleBadge            string                    `json:"roleBadge,omitempty"`
 	NationalityISO       string                    `json:"nationalityISO,omitempty"`
 	TeacherAccountStatus constants.TeacherStatus   `json:"teacherAccountStatus,omitempty"`
+	OnLeaveToday         bool                      `json:"onLeaveToday,omitempty"`
 }
 
 type TeacherListItem struct {
@@ -38,7 +39,7 @@ templ StudentNameCell(name string, studentNumber string, legalName string, avata
 
 templ avatarCircle(props AvatarProps) {
 	<div
-		class={ "avatar avatar-" + props.Size }
+		class={ "avatar", "avatar-" + props.Size, templ.KV("avatar-on-leave", props.OnLeaveToday) }
 		style={ templ.SafeCSS("background-color: " + props.AssignedColor + ";") }
 		aria-label={ props.Alt }
 	>
@@ -50,10 +51,28 @@ templ avatarCircle(props AvatarProps) {
 	</div>
 }
 
-templ Avatar(props AvatarProps) {
-	if props.RoleBadge != "" || props.NationalityISO != "" {
-		<div class="avatar-with-role">
+templ avatarLeaveStack(props AvatarProps) {
+	if props.OnLeaveToday {
+		<div class="avatar-on-leave-stack">
 			@avatarCircle(props)
+			<span class="avatar-on-leave-overlay" aria-hidden="true">
+				<img src={ utils.URL("/static/palm-tree.svg") } alt="" class="avatar-on-leave-icon"/>
+			</span>
+		</div>
+	} else {
+		@avatarCircle(props)
+	}
+}
+
+templ Avatar(props AvatarProps) {
+	if props.RoleBadge != "" || props.NationalityISO != "" || props.OnLeaveToday {
+		<div
+			class="avatar-with-role"
+			if props.OnLeaveToday {
+				data-tooltip="on leave"
+			}
+		>
+			@avatarLeaveStack(props)
 			if props.NationalityISO != "" {
 				<span class="avatar-nationality-flag" aria-hidden="true">
 					@NationalityFlag(props.NationalityISO, "")
@@ -121,6 +140,47 @@ templ AvatarStyles() {
 			height: 100%;
 			object-fit: cover;
 			display: block;
+		}
+
+		.avatar-on-leave .avatar-image,
+		.avatar-on-leave .avatar-initials {
+			opacity: 0.42;
+		}
+
+		.avatar-on-leave-stack {
+			position: relative;
+			display: inline-flex;
+			line-height: 0;
+		}
+
+		.avatar-on-leave-overlay {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			pointer-events: none;
+			z-index: 2;
+			color: var(--color-surface);
+		}
+
+		.avatar-on-leave-icon {
+			width: 58%;
+			height: 58%;
+			object-fit: contain;
+			filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.45)) brightness(0) invert(1);
+		}
+
+		.avatar-with-role:has(.avatar-sm) .avatar-on-leave-icon,
+		.avatar-with-role:has(.avatar-nav) .avatar-on-leave-icon {
+			width: 62%;
+			height: 62%;
+		}
+
+		.avatar-with-role:has(.avatar-lg) .avatar-on-leave-icon,
+		.avatar-with-role:has(.avatar-xl) .avatar-on-leave-icon {
+			width: 52%;
+			height: 52%;
 		}
 
 		.avatar-initials {

@@ -11,7 +11,7 @@ import templruntime "github.com/a-h/templ/runtime"
 import "zion-english/internal/constants"
 import "zion-english/internal/utils"
 
-func LeaveRequestWizardModal(todayPHT string, listStatus constants.LeaveRequestStatus) templ.Component {
+func LeaveRequestWizardModal(earliestStartPHT string, listStatus constants.LeaveRequestStatus, activeLeaves []LeaveOverlapRange) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -71,134 +71,225 @@ func LeaveRequestWizardModal(todayPHT string, listStatus constants.LeaveRequestS
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" novalidate><input type=\"hidden\" name=\"list_status\" value=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" data-earliest-start=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var5 string
-		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(listStatus))
+		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.ResolveAttributeValue(earliestStartPHT)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 25, Col: 70}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 23, Col: 42}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\"><div class=\"modal-body class-wizard-body\"><div id=\"leaveWizardMessage\" class=\"form-message\" role=\"alert\" aria-live=\"assertive\" hidden></div><div class=\"wizard-step is-active\" data-step=\"1\" data-required=\"true\"><p class=\"wizard-step-lead\">Choose the time-off type.</p><div class=\"form-group\"><label for=\"leaveWizard_leaveType\">Type *</label> <select id=\"leaveWizard_leaveType\" name=\"leave_type\" required><option value=\"\">Select type...</option> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" data-active-leaves=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var6 string
+		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.ResolveAttributeValue(LeaveActiveRangesJSON(activeLeaves))
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 24, Col: 60}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\" novalidate><input type=\"hidden\" name=\"list_status\" value=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var7 string
+		templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(listStatus))
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 27, Col: 70}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\"><div class=\"modal-body class-wizard-body\"><div id=\"leaveWizardMessage\" class=\"form-message\" role=\"alert\" aria-live=\"assertive\" hidden></div><div class=\"wizard-step is-active\" data-step=\"1\" data-required=\"true\"><p class=\"wizard-step-lead\">Choose the time-off type.</p><div class=\"form-group\"><label for=\"leaveWizard_leaveType\">Type *</label> <select id=\"leaveWizard_leaveType\" name=\"leave_type\" required><option value=\"\">Select type...</option> ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, opt := range LeaveRequestTypeOptions {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<option value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<option value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var6 string
-			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.ResolveAttributeValue(opt.Value)
+			var templ_7745c5c3_Var8 string
+			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.ResolveAttributeValue(opt.Value)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 36, Col: 34}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 38, Col: 34}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\">")
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var7 string
-			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(opt.Label)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 36, Col: 48}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</option>")
+			var templ_7745c5c3_Var9 string
+			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(opt.Label)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 38, Col: 48}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</option>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</select></div></div><div class=\"wizard-step\" data-step=\"2\" data-required=\"true\"><p class=\"wizard-step-lead\">Choose the start and end dates for your time-off.</p><div class=\"form-row\"><div class=\"form-group\"><label for=\"leaveWizard_startDate\">Start date *</label> <input type=\"date\" id=\"leaveWizard_startDate\" name=\"start_date\" required value=\"")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var8 string
-		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.ResolveAttributeValue(todayPHT)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 47, Col: 97}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "\"></div><div class=\"form-group\"><label for=\"leaveWizard_endDate\">End date *</label> <input type=\"date\" id=\"leaveWizard_endDate\" name=\"end_date\" required value=\"")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var9 string
-		templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.ResolveAttributeValue(todayPHT)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 51, Col: 93}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "\"></div></div></div><div class=\"wizard-step\" data-step=\"3\" data-required=\"true\"><p class=\"wizard-step-lead\">Explain why you need this time-off.</p><div class=\"form-group\"><label for=\"leaveWizard_reason\">Reason *</label> <textarea id=\"leaveWizard_reason\" name=\"reason\" rows=\"4\" required placeholder=\"Required details for your administrator\"></textarea></div></div><div class=\"wizard-step\" data-step=\"4\" data-required=\"true\"><p class=\"wizard-step-lead\">Review your details, then click Submit request. An administrator will review it after you send it in.</p><dl class=\"leave-wizard-review\"><dt>Type</dt><dd id=\"leaveWizardReviewType\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</select></div></div><div class=\"wizard-step\" data-step=\"2\" data-required=\"true\"><p class=\"wizard-step-lead\">Choose the start and end dates for your time-off.</p><p class=\"leave-wizard-hint\">Time-off cannot start within the next 3 days. Earliest start date: <strong>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var10 string
-		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(constants.DisplayNotSet)
+		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(earliestStartPHT)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 68, Col: 63}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 47, Col: 100}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</dd><dt>Start date</dt><dd id=\"leaveWizardReviewStart\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</strong> (PHT).</p><p id=\"leaveWizardStartWarning\" class=\"leave-wizard-warning\" role=\"alert\" hidden>Start date is too soon. Choose ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var11 string
-		templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(constants.DisplayNotSet)
+		templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(earliestStartPHT)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 70, Col: 64}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 50, Col: 56}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</dd><dt>End date</dt><dd id=\"leaveWizardReviewEnd\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, " or later.</p><p id=\"leaveWizardOverlapWarning\" class=\"leave-wizard-warning\" role=\"alert\" hidden>These dates overlap another submitted or approved time-off request. Choose different dates.</p><div class=\"form-row\"><div class=\"form-group\"><label for=\"leaveWizard_startDate\">Start date *</label> <input type=\"date\" id=\"leaveWizard_startDate\" name=\"start_date\" required min=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var12 string
-		templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(constants.DisplayNotSet)
+		templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.ResolveAttributeValue(earliestStartPHT)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 72, Col: 62}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 58, Col: 103}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var12)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</dd><dt>Reason</dt><dd id=\"leaveWizardReviewReason\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\" value=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var13 string
-		templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinStringErrs(constants.DisplayNotSet)
+		templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.ResolveAttributeValue(earliestStartPHT)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 74, Col: 65}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 58, Col: 130}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var13)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</dd></dl></div></div><div class=\"modal-footer wizard-footer\"><button type=\"button\" class=\"btn btn-secondary wizard-nav-btn wizard-nav-prev\" id=\"leaveWizardPrev\" hidden>Previous</button> <button type=\"button\" class=\"btn wizard-nav-btn\" id=\"leaveWizardNext\">Next</button> <button type=\"submit\" class=\"btn wizard-nav-btn\" id=\"leaveWizardSubmit\" hidden>Submit request</button></div></form></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\"></div><div class=\"form-group\"><label for=\"leaveWizard_endDate\">End date *</label> <input type=\"date\" id=\"leaveWizard_endDate\" name=\"end_date\" required min=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var14 string
+		templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.ResolveAttributeValue(earliestStartPHT)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 62, Col: 99}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "\" value=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var15 string
+		templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.ResolveAttributeValue(earliestStartPHT)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 62, Col: 126}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var15)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "\"></div></div><p id=\"leaveWizardDayCount\" class=\"leave-wizard-day-count\" hidden aria-live=\"polite\"></p></div><div class=\"wizard-step\" data-step=\"3\" data-required=\"true\"><p class=\"wizard-step-lead\">Explain why you need this time-off.</p><div class=\"form-group\"><label for=\"leaveWizard_reason\">Reason *</label> <textarea id=\"leaveWizard_reason\" name=\"reason\" rows=\"4\" required placeholder=\"Required details for your administrator\"></textarea></div></div><div class=\"wizard-step\" data-step=\"4\" data-required=\"true\"><p class=\"wizard-step-lead\">Review your details, then click Submit request. An administrator will review it after you send it in.</p><dl class=\"leave-wizard-review\"><dt>Type</dt><dd id=\"leaveWizardReviewType\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var16 string
+		templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinStringErrs(constants.DisplayNotSet)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 80, Col: 63}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var16))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</dd><dt>Start date</dt><dd id=\"leaveWizardReviewStart\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var17 string
+		templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.JoinStringErrs(constants.DisplayNotSet)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 82, Col: 64}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var17))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</dd><dt>End date</dt><dd id=\"leaveWizardReviewEnd\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var18 string
+		templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.JoinStringErrs(constants.DisplayNotSet)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 84, Col: 62}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var18))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</dd><dt>Duration</dt><dd id=\"leaveWizardReviewDays\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var19 string
+		templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.JoinStringErrs(constants.DisplayNotSet)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 86, Col: 63}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var19))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</dd><dt>Reason</dt><dd id=\"leaveWizardReviewReason\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var20 string
+		templ_7745c5c3_Var20, templ_7745c5c3_Err = templ.JoinStringErrs(constants.DisplayNotSet)
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/leave_request_wizard.templ`, Line: 88, Col: 65}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var20))
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</dd></dl></div></div><div class=\"modal-footer wizard-footer\"><button type=\"button\" class=\"btn btn-secondary wizard-nav-btn wizard-nav-prev\" id=\"leaveWizardPrev\" hidden>Previous</button> <button type=\"button\" class=\"btn wizard-nav-btn\" id=\"leaveWizardNext\">Next</button> <button type=\"submit\" class=\"btn wizard-nav-btn\" id=\"leaveWizardSubmit\" hidden>Submit request</button></div></form></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -206,7 +297,40 @@ func LeaveRequestWizardModal(todayPHT string, listStatus constants.LeaveRequestS
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
+		templ_7745c5c3_Err = LeaveRequestWizardStyles().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
 		templ_7745c5c3_Err = LeaveRequestWizardScript().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		return nil
+	})
+}
+
+func LeaveRequestWizardStyles() templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
+		}
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
+		}
+		ctx = templ.InitializeContext(ctx)
+		templ_7745c5c3_Var21 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var21 == nil {
+			templ_7745c5c3_Var21 = templ.NopComponent
+		}
+		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<style>\r\n\t\t.leave-wizard-hint {\r\n\t\t\tmargin: 0 0 var(--space-3);\r\n\t\t\tfont-size: 0.8125rem;\r\n\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t}\r\n\r\n\t\t.leave-wizard-warning {\r\n\t\t\tmargin: 0 0 var(--space-3);\r\n\t\t\tfont-size: 0.8125rem;\r\n\t\t\tcolor: var(--color-warning);\r\n\t\t\tbackground: var(--color-warning-bg);\r\n\t\t\tborder: var(--pill-border);\r\n\t\t\tborder-radius: var(--radius-md);\r\n\t\t\tpadding: var(--space-2) var(--space-3);\r\n\t\t}\r\n\r\n\t\t.leave-wizard-day-count {\r\n\t\t\tmargin: var(--space-2) 0 0;\r\n\t\t\tfont-size: 0.875rem;\r\n\t\t\tfont-weight: 600;\r\n\t\t\tcolor: var(--color-foreground);\r\n\t\t}\r\n\t</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -230,12 +354,12 @@ func LeaveRequestWizardScript() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var14 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var14 == nil {
-			templ_7745c5c3_Var14 = templ.NopComponent
+		templ_7745c5c3_Var22 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var22 == nil {
+			templ_7745c5c3_Var22 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<script>\r\n\t\t(function () {\r\n\t\t\tif (window.__leaveWizardReady) return;\r\n\t\t\twindow.__leaveWizardReady = true;\r\n\r\n\t\t\tconst modal = document.getElementById('leaveRequestWizardModal');\r\n\t\t\tconst form = document.getElementById('leaveRequestWizardForm');\r\n\t\t\tif (!modal || !form) return;\r\n\r\n\t\t\tconst totalSteps = 4;\r\n\t\t\tlet currentStep = 1;\r\n\r\n\t\t\tconst typeEl = document.getElementById('leaveWizard_leaveType');\r\n\t\t\tconst startEl = document.getElementById('leaveWizard_startDate');\r\n\t\t\tconst endEl = document.getElementById('leaveWizard_endDate');\r\n\t\t\tconst reasonEl = document.getElementById('leaveWizard_reason');\r\n\r\n\t\t\tfunction steps() {\r\n\t\t\t\treturn form.querySelectorAll('.wizard-step');\r\n\t\t\t}\r\n\r\n\t\t\tfunction showMessage(text) {\r\n\t\t\t\tconst el = document.getElementById('leaveWizardMessage');\r\n\t\t\t\tif (!el) return;\r\n\t\t\t\tif (!text) {\r\n\t\t\t\t\tel.hidden = true;\r\n\t\t\t\t\tel.textContent = '';\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t\tel.hidden = false;\r\n\t\t\t\tel.textContent = text;\r\n\t\t\t}\r\n\r\n\t\t\tfunction typeLabel() {\r\n\t\t\t\tif (!typeEl || !typeEl.value) return '';\r\n\t\t\t\tconst opt = typeEl.options[typeEl.selectedIndex];\r\n\t\t\t\treturn opt ? opt.text : typeEl.value;\r\n\t\t\t}\r\n\r\n\t\t\tfunction syncReview() {\r\n\t\t\t\tconst t = document.getElementById('leaveWizardReviewType');\r\n\t\t\t\tconst s = document.getElementById('leaveWizardReviewStart');\r\n\t\t\t\tconst e = document.getElementById('leaveWizardReviewEnd');\r\n\t\t\t\tconst r = document.getElementById('leaveWizardReviewReason');\r\n\t\t\t\tif (t) t.textContent = typeLabel() || '-';\r\n\t\t\t\tif (s) s.textContent = startEl && startEl.value ? startEl.value : '-';\r\n\t\t\t\tif (e) e.textContent = endEl && endEl.value ? endEl.value : '-';\r\n\t\t\t\tif (r) r.textContent = reasonEl && reasonEl.value.trim() ? reasonEl.value.trim() : '-';\r\n\t\t\t}\r\n\r\n\t\t\tfunction datesValid() {\r\n\t\t\t\tif (!startEl || !startEl.value || !endEl || !endEl.value) {\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\tif (endEl.value < startEl.value) {\r\n\t\t\t\t\tshowMessage('End date must be on or after start date.');\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\tshowMessage('');\r\n\t\t\t\treturn true;\r\n\t\t\t}\r\n\r\n\t\t\tfunction stepValid(step) {\r\n\t\t\t\tswitch (step) {\r\n\t\t\t\t\tcase 1:\r\n\t\t\t\t\t\treturn typeEl && typeEl.value !== '';\r\n\t\t\t\t\tcase 2:\r\n\t\t\t\t\t\treturn datesValid();\r\n\t\t\t\t\tcase 3:\r\n\t\t\t\t\t\treturn reasonEl && reasonEl.value.trim() !== '';\r\n\t\t\t\t\tcase 4:\r\n\t\t\t\t\t\treturn stepValid(1) && stepValid(2) && stepValid(3);\r\n\t\t\t\t\tdefault:\r\n\t\t\t\t\t\treturn true;\r\n\t\t\t\t}\r\n\t\t\t}\r\n\r\n\t\t\tfunction updateNav() {\r\n\t\t\t\tconst label = document.getElementById('leaveWizardStepLabel');\r\n\t\t\t\tconst prev = document.getElementById('leaveWizardPrev');\r\n\t\t\t\tconst next = document.getElementById('leaveWizardNext');\r\n\t\t\t\tconst submit = document.getElementById('leaveWizardSubmit');\r\n\t\t\t\tif (label) label.textContent = 'Step ' + currentStep + ' of ' + totalSteps;\r\n\t\t\t\tif (prev) prev.hidden = currentStep <= 1;\r\n\t\t\t\tif (next) next.hidden = currentStep >= totalSteps;\r\n\t\t\t\tif (submit) submit.hidden = currentStep < totalSteps;\r\n\t\t\t\tif (next && currentStep < totalSteps) next.disabled = !stepValid(currentStep);\r\n\t\t\t\tif (currentStep === totalSteps) syncReview();\r\n\t\t\t}\r\n\r\n\t\t\tfunction goToStep(step) {\r\n\t\t\t\tif (step > currentStep && !stepValid(currentStep)) {\r\n\t\t\t\t\tupdateNav();\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t\tcurrentStep = Math.max(1, Math.min(totalSteps, step));\r\n\t\t\t\tsteps().forEach(function (el) {\r\n\t\t\t\t\tconst n = parseInt(el.getAttribute('data-step'), 10);\r\n\t\t\t\t\tel.classList.toggle('is-active', n === currentStep);\r\n\t\t\t\t});\r\n\t\t\t\tshowMessage('');\r\n\t\t\t\tupdateNav();\r\n\t\t\t}\r\n\r\n\t\t\tfunction openLeaveWizard() {\r\n\t\t\t\tif (form.reset) form.reset();\r\n\t\t\t\tgoToStep(1);\r\n\t\t\t\tmodal.hidden = false;\r\n\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t}\r\n\r\n\t\t\tfunction closeLeaveWizard() {\r\n\t\t\t\tmodal.hidden = true;\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t}\r\n\r\n\t\t\tdocument.body.addEventListener('click', function (e) {\r\n\t\t\t\tif (e.target.closest('[data-open-leave-wizard]')) {\r\n\t\t\t\t\topenLeaveWizard();\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t\tif (e.target.closest('.leave-wizard-close')) {\r\n\t\t\t\t\tcloseLeaveWizard();\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t});\r\n\r\n\t\t\tdocument.getElementById('leaveWizardPrev')?.addEventListener('click', function () {\r\n\t\t\t\tgoToStep(currentStep - 1);\r\n\t\t\t});\r\n\t\t\tdocument.getElementById('leaveWizardNext')?.addEventListener('click', function () {\r\n\t\t\t\tgoToStep(currentStep + 1);\r\n\t\t\t});\r\n\r\n\t\t\tmodal.addEventListener('click', function (e) {\r\n\t\t\t\tif (e.target === modal) closeLeaveWizard();\r\n\t\t\t});\r\n\r\n\t\t\tform.addEventListener('submit', function (e) {\r\n\t\t\t\tif (!stepValid(4)) {\r\n\t\t\t\t\te.preventDefault();\r\n\t\t\t\t\tgoToStep(3);\r\n\t\t\t\t}\r\n\t\t\t});\r\n\r\n\t\t\tform.addEventListener('input', updateNav);\r\n\t\t\tform.addEventListener('change', updateNav);\r\n\t\t})();\r\n\t</script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<script>\r\n\t\t(function () {\r\n\t\t\tif (window.__leaveWizardReady) return;\r\n\t\t\twindow.__leaveWizardReady = true;\r\n\r\n\t\t\tconst modal = document.getElementById('leaveRequestWizardModal');\r\n\t\t\tconst form = document.getElementById('leaveRequestWizardForm');\r\n\t\t\tif (!modal || !form) return;\r\n\r\n\t\t\tconst totalSteps = 4;\r\n\t\t\tlet currentStep = 1;\r\n\t\t\tconst earliestStart = form.dataset.earliestStart || '';\r\n\t\t\tlet activeLeaves = [];\r\n\t\t\ttry {\r\n\t\t\t\tactiveLeaves = JSON.parse(form.dataset.activeLeaves || '[]');\r\n\t\t\t} catch (_e) {\r\n\t\t\t\tactiveLeaves = [];\r\n\t\t\t}\r\n\r\n\t\t\tconst typeEl = document.getElementById('leaveWizard_leaveType');\r\n\t\t\tconst startEl = document.getElementById('leaveWizard_startDate');\r\n\t\t\tconst endEl = document.getElementById('leaveWizard_endDate');\r\n\t\t\tconst reasonEl = document.getElementById('leaveWizard_reason');\r\n\t\t\tconst startWarningEl = document.getElementById('leaveWizardStartWarning');\r\n\t\t\tconst overlapWarningEl = document.getElementById('leaveWizardOverlapWarning');\r\n\t\t\tconst dayCountEl = document.getElementById('leaveWizardDayCount');\r\n\r\n\t\t\tfunction steps() {\r\n\t\t\t\treturn form.querySelectorAll('.wizard-step');\r\n\t\t\t}\r\n\r\n\t\t\tfunction showMessage(text) {\r\n\t\t\t\tconst el = document.getElementById('leaveWizardMessage');\r\n\t\t\t\tif (!el) return;\r\n\t\t\t\tif (!text) {\r\n\t\t\t\t\tel.hidden = true;\r\n\t\t\t\t\tel.textContent = '';\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t\tel.hidden = false;\r\n\t\t\t\tel.textContent = text;\r\n\t\t\t}\r\n\r\n\t\t\tfunction typeLabel() {\r\n\t\t\t\tif (!typeEl || !typeEl.value) return '';\r\n\t\t\t\tconst opt = typeEl.options[typeEl.selectedIndex];\r\n\t\t\t\treturn opt ? opt.text : typeEl.value;\r\n\t\t\t}\r\n\r\n\t\t\tfunction inclusiveDays(start, end) {\r\n\t\t\t\tif (!start || !end || end < start) return 0;\r\n\t\t\t\tconst s = new Date(start + 'T00:00:00');\r\n\t\t\t\tconst e = new Date(end + 'T00:00:00');\r\n\t\t\t\tconst ms = e.getTime() - s.getTime();\r\n\t\t\t\treturn Math.floor(ms / 86400000) + 1;\r\n\t\t\t}\r\n\r\n\t\t\tfunction durationLabel(start, end) {\r\n\t\t\t\tconst n = inclusiveDays(start, end);\r\n\t\t\t\tif (n <= 0) return '';\r\n\t\t\t\treturn n === 1 ? '1 day' : n + ' days';\r\n\t\t\t}\r\n\r\n\t\t\tfunction updateDayCount() {\r\n\t\t\t\tif (!dayCountEl || !startEl || !endEl) return;\r\n\t\t\t\tif (!startEl.value || !endEl.value || endEl.value < startEl.value) {\r\n\t\t\t\t\tdayCountEl.hidden = true;\r\n\t\t\t\t\tdayCountEl.textContent = '';\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t\tconst label = durationLabel(startEl.value, endEl.value);\r\n\t\t\t\tdayCountEl.textContent = 'Duration: ' + label;\r\n\t\t\t\tdayCountEl.hidden = false;\r\n\t\t\t}\r\n\r\n\t\t\tfunction syncEndMin() {\r\n\t\t\t\tif (!startEl || !endEl || !startEl.value) return;\r\n\t\t\t\tendEl.min = startEl.value;\r\n\t\t\t\tif (endEl.value && endEl.value < startEl.value) {\r\n\t\t\t\t\tendEl.value = startEl.value;\r\n\t\t\t\t}\r\n\t\t\t}\r\n\r\n\t\t\tfunction setStartTooSoonWarning(show) {\r\n\t\t\t\tif (startWarningEl) startWarningEl.hidden = !show;\r\n\t\t\t}\r\n\r\n\t\t\tfunction setOverlapWarning(show) {\r\n\t\t\t\tif (overlapWarningEl) overlapWarningEl.hidden = !show;\r\n\t\t\t}\r\n\r\n\t\t\tfunction rangesOverlap(start, end, otherStart, otherEnd) {\r\n\t\t\t\treturn start <= otherEnd && end >= otherStart;\r\n\t\t\t}\r\n\r\n\t\t\tfunction datesOverlapActive(start, end) {\r\n\t\t\t\tif (!start || !end) return false;\r\n\t\t\t\treturn activeLeaves.some(function (row) {\r\n\t\t\t\t\treturn rangesOverlap(start, end, row.startDate, row.endDate);\r\n\t\t\t\t});\r\n\t\t\t}\r\n\r\n\t\t\tfunction syncReview() {\r\n\t\t\t\tconst t = document.getElementById('leaveWizardReviewType');\r\n\t\t\t\tconst s = document.getElementById('leaveWizardReviewStart');\r\n\t\t\t\tconst e = document.getElementById('leaveWizardReviewEnd');\r\n\t\t\t\tconst d = document.getElementById('leaveWizardReviewDays');\r\n\t\t\t\tconst r = document.getElementById('leaveWizardReviewReason');\r\n\t\t\t\tif (t) t.textContent = typeLabel() || '-';\r\n\t\t\t\tif (s) s.textContent = startEl && startEl.value ? startEl.value : '-';\r\n\t\t\t\tif (e) e.textContent = endEl && endEl.value ? endEl.value : '-';\r\n\t\t\t\tif (d) {\r\n\t\t\t\t\tconst label = startEl && endEl ? durationLabel(startEl.value, endEl.value) : '';\r\n\t\t\t\t\td.textContent = label || '-';\r\n\t\t\t\t}\r\n\t\t\t\tif (r) r.textContent = reasonEl && reasonEl.value.trim() ? reasonEl.value.trim() : '-';\r\n\t\t\t}\r\n\r\n\t\t\tfunction datesValid() {\r\n\t\t\t\tsetOverlapWarning(false);\r\n\t\t\t\tif (!startEl || !startEl.value || !endEl || !endEl.value) {\r\n\t\t\t\t\tsetStartTooSoonWarning(false);\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\tif (earliestStart && startEl.value < earliestStart) {\r\n\t\t\t\t\tsetStartTooSoonWarning(true);\r\n\t\t\t\t\tshowMessage('');\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\tsetStartTooSoonWarning(false);\r\n\t\t\t\tif (endEl.value < startEl.value) {\r\n\t\t\t\t\tshowMessage('End date must be on or after start date.');\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\tif (datesOverlapActive(startEl.value, endEl.value)) {\r\n\t\t\t\t\tsetOverlapWarning(true);\r\n\t\t\t\t\tshowMessage('');\r\n\t\t\t\t\treturn false;\r\n\t\t\t\t}\r\n\t\t\t\tshowMessage('');\r\n\t\t\t\treturn true;\r\n\t\t\t}\r\n\r\n\t\t\tfunction stepValid(step) {\r\n\t\t\t\tswitch (step) {\r\n\t\t\t\t\tcase 1:\r\n\t\t\t\t\t\treturn typeEl && typeEl.value !== '';\r\n\t\t\t\t\tcase 2:\r\n\t\t\t\t\t\treturn datesValid();\r\n\t\t\t\t\tcase 3:\r\n\t\t\t\t\t\treturn reasonEl && reasonEl.value.trim() !== '';\r\n\t\t\t\t\tcase 4:\r\n\t\t\t\t\t\treturn stepValid(1) && stepValid(2) && stepValid(3);\r\n\t\t\t\t\tdefault:\r\n\t\t\t\t\t\treturn true;\r\n\t\t\t\t}\r\n\t\t\t}\r\n\r\n\t\t\tfunction updateNav() {\r\n\t\t\t\tsyncEndMin();\r\n\t\t\t\tupdateDayCount();\r\n\t\t\t\tconst label = document.getElementById('leaveWizardStepLabel');\r\n\t\t\t\tconst prev = document.getElementById('leaveWizardPrev');\r\n\t\t\t\tconst next = document.getElementById('leaveWizardNext');\r\n\t\t\t\tconst submit = document.getElementById('leaveWizardSubmit');\r\n\t\t\t\tif (label) label.textContent = 'Step ' + currentStep + ' of ' + totalSteps;\r\n\t\t\t\tif (prev) prev.hidden = currentStep <= 1;\r\n\t\t\t\tif (next) next.hidden = currentStep >= totalSteps;\r\n\t\t\t\tif (submit) submit.hidden = currentStep < totalSteps;\r\n\t\t\t\tif (next && currentStep < totalSteps) next.disabled = !stepValid(currentStep);\r\n\t\t\t\tif (currentStep === totalSteps) syncReview();\r\n\t\t\t}\r\n\r\n\t\t\tfunction goToStep(step) {\r\n\t\t\t\tif (step > currentStep && !stepValid(currentStep)) {\r\n\t\t\t\t\tupdateNav();\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t\tcurrentStep = Math.max(1, Math.min(totalSteps, step));\r\n\t\t\t\tsteps().forEach(function (el) {\r\n\t\t\t\t\tconst n = parseInt(el.getAttribute('data-step'), 10);\r\n\t\t\t\t\tel.classList.toggle('is-active', n === currentStep);\r\n\t\t\t\t});\r\n\t\t\t\tshowMessage('');\r\n\t\t\t\tupdateNav();\r\n\t\t\t}\r\n\r\n\t\t\tfunction openLeaveWizard() {\r\n\t\t\t\tif (form.reset) form.reset();\r\n\t\t\t\tif (startEl && earliestStart) startEl.value = earliestStart;\r\n\t\t\t\tif (endEl && earliestStart) {\r\n\t\t\t\t\tendEl.value = earliestStart;\r\n\t\t\t\t\tendEl.min = earliestStart;\r\n\t\t\t\t}\r\n\t\t\t\tsetStartTooSoonWarning(false);\r\n\t\t\t\tsetOverlapWarning(false);\r\n\t\t\t\tgoToStep(1);\r\n\t\t\t\tmodal.hidden = false;\r\n\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t}\r\n\r\n\t\t\tfunction closeLeaveWizard() {\r\n\t\t\t\tmodal.hidden = true;\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t}\r\n\r\n\t\t\tdocument.body.addEventListener('click', function (e) {\r\n\t\t\t\tif (e.target.closest('[data-open-leave-wizard]')) {\r\n\t\t\t\t\topenLeaveWizard();\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t\tif (e.target.closest('.leave-wizard-close')) {\r\n\t\t\t\t\tcloseLeaveWizard();\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t});\r\n\r\n\t\t\tdocument.getElementById('leaveWizardPrev')?.addEventListener('click', function () {\r\n\t\t\t\tgoToStep(currentStep - 1);\r\n\t\t\t});\r\n\t\t\tdocument.getElementById('leaveWizardNext')?.addEventListener('click', function () {\r\n\t\t\t\tgoToStep(currentStep + 1);\r\n\t\t\t});\r\n\r\n\t\t\tmodal.addEventListener('click', function (e) {\r\n\t\t\t\tif (e.target === modal) closeLeaveWizard();\r\n\t\t\t});\r\n\r\n\t\t\tform.addEventListener('submit', function (e) {\r\n\t\t\t\tif (!stepValid(4)) {\r\n\t\t\t\t\te.preventDefault();\r\n\t\t\t\t\tgoToStep(3);\r\n\t\t\t\t}\r\n\t\t\t});\r\n\r\n\t\t\tform.addEventListener('input', updateNav);\r\n\t\t\tform.addEventListener('change', updateNav);\r\n\t\t})();\r\n\t</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

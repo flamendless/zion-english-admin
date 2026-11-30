@@ -48,14 +48,14 @@ func buildTeacherAvatarProps(row queries.GetTeacherProfileByIDRow) frontend.Avat
 		assignedColor = constants.DefaultTeacherAssignedColor
 	}
 	displayName := utils.ComposePersonName(row.FirstName, row.MiddleName, row.LastName)
-	return frontend.AvatarProps{
+	return applyTeacherOnLeaveToday(row.ID, frontend.AvatarProps{
 		Size:          "xl",
 		Initials:      utils.PersonInitials(row.FirstName, row.MiddleName, row.LastName, displayName),
 		AssignedColor: assignedColor,
 		PictureURL:    teacherPictureURL(row.ID, hasPicture),
 		HasPicture:    hasPicture,
 		Alt:           displayName + " avatar",
-	}
+	})
 }
 
 func buildTeacherListAvatarProps(teacherID int64, firstName, middleName, lastName, assignedColor string, profilePicture sql.NullString) frontend.AvatarProps {
@@ -64,14 +64,14 @@ func buildTeacherListAvatarProps(teacherID int64, firstName, middleName, lastNam
 		assignedColor = constants.DefaultTeacherAssignedColor
 	}
 	displayName := utils.ComposePersonName(firstName, middleName, lastName)
-	return frontend.AvatarProps{
+	return applyTeacherOnLeaveToday(teacherID, frontend.AvatarProps{
 		Size:          "sm",
 		Initials:      utils.PersonInitials(firstName, middleName, lastName, displayName),
 		AssignedColor: assignedColor,
 		PictureURL:    teacherPictureURL(teacherID, hasPicture),
 		HasPicture:    hasPicture,
 		Alt:           displayName + " avatar",
-	}
+	})
 }
 
 func buildSuperuserAvatarProps(user auth.User) frontend.AvatarProps {

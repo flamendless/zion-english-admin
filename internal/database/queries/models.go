@@ -252,18 +252,47 @@ type TblPasswordResetEvent struct {
 	ExpiresAt  sql.NullString
 }
 
-type TblPayrollSession struct {
+type TblPayrollParentPaymentImport struct {
 	ID                 int64
-	PeriodStart        string
-	PeriodEnd          string
-	RoleTeacher        int64
-	RoleAdmin          int64
-	Status             string
-	StartedByTeacherID int64
-	StartedAt          string
-	FinishedAt         sql.NullString
+	SessionID          int64
+	RawOcrText         string
+	OcrFailed          int64
+	OcrErrorMsg        string
+	CreatedByTeacherID int64
 	CreatedAt          string
 	UpdatedAt          string
+}
+
+type TblPayrollParentPaymentImportRow struct {
+	ID           int64
+	ImportID     int64
+	SortOrder    int64
+	TxDatetime   string
+	LegalName    string
+	Amount       float64
+	OtherDetails string
+	RawLine      string
+	IsComplete   int64
+	IsError      int64
+	StudentID    sql.NullInt64
+	ReviewStatus string
+	CreatedAt    string
+	UpdatedAt    string
+}
+
+type TblPayrollSession struct {
+	ID                    int64
+	PeriodStart           string
+	PeriodEnd             string
+	RoleTeacher           int64
+	RoleAdmin             int64
+	Status                string
+	StartedByTeacherID    int64
+	StartedAt             string
+	FinishedAt            sql.NullString
+	CreatedAt             string
+	UpdatedAt             string
+	ReceivePaymentsStatus string
 }
 
 type TblPayrollSessionTeacher struct {
@@ -403,6 +432,24 @@ type TblStudent struct {
 	RateDurationMinutes int64
 	LegalName           sql.NullString
 	NationalityID       sql.NullString
+}
+
+type TblStudentParentPayment struct {
+	ID                  int64
+	StudentID           int64
+	PayrollSessionID    int64
+	ImportRowID         sql.NullInt64
+	PeriodStart         string
+	PeriodEnd           string
+	Amount              float64
+	Currency            string
+	PayerLegalName      string
+	TxDatetime          string
+	OtherDetails        string
+	RecordedByTeacherID int64
+	ReceivedAt          string
+	CreatedAt           string
+	UpdatedAt           string
 }
 
 type TblStudentRelationship struct {

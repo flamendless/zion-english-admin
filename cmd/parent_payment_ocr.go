@@ -3,6 +3,8 @@ package cmd
 import (
 	"bytes"
 	"context"
+	"database/sql"
+	"errors"
 	"io"
 	"net/http"
 	"strings"
@@ -56,11 +58,25 @@ func handleParentPaymentOCRTool(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	ctx := r.Context()
 	data := frontend.ParentPaymentOCRToolData{
-		TesseractInstalled: parentpaymentocr.TesseractInstalled(),
-		TesseractLanguages: parentpaymentocr.ResolvedTesseractLanguages(),
+		TesseractInstalled:             parentpaymentocr.TesseractInstalled(),
+		TesseractLanguages:             parentpaymentocr.ResolvedTesseractLanguages(),
+		ReceivePaymentsDisabledTooltip: "Parent payments already recorded for this session.",
 	}
-	if err := frontend.ParentPaymentOCRTool(data).Render(r.Context(), w); err != nil {
+	if active, err := dbRO.GetQueries().GetActivePayrollSession(ctx); err == nil {
+		data.HasActivePayrollSession = true
+		idRow := payrollSessionIDRowFromActive(active)
+		data.CanOpenReceivePayments = activePayrollSessionAllowsReceivePayments(idRow)
+		if data.CanOpenReceivePayments {
+			data.ShowReceiveWizard = true
+			data.ReceivePaymentsWizard = receivePaymentsWizardDataForOCR(ctx, idRow)
+		}
+	} else if !errors.Is(err, sql.ErrNoRows) {
+		logs.Log().Error("load active payroll session for parent payment OCR", zap.Error(err))
+	}
+
+	if err := frontend.ParentPaymentOCRTool(data).Render(ctx, w); err != nil {
 		HttpError(w, err.Error(), http.StatusInternalServerError)
 	}
 }
@@ -121,43 +137,7 @@ func displayOCROtherDetails(details string) string {
 }
 
 func renderParentPaymentOCRToolScan(w http.ResponseWriter, r *http.Request, scan parentPaymentScanResult) {
-	rows := make([]frontend.ParentPaymentOCRToolEntryRow, 0, len(scan.Entries))
-	for _, entry := range scan.Entries {
-		row := frontend.ParentPaymentOCRToolEntryRow{
-			RawLine: entry.RawLine,
-		}
-		if entry.ScanFailed {
-			row.LegalName = constants.DisplayNotSet
-			row.Amount = constants.DisplayNotSet
-			row.CompleteLabel = constants.DisplayNotSet
-			rows = append(rows, row)
-			continue
-		}
-		if entry.HasName && strings.TrimSpace(entry.LegalName) != "" {
-			row.LegalName = entry.LegalName
-		} else {
-			row.LegalName = constants.DisplayNotSet
-		}
-		if entry.HasAmount && entry.Amount > 0 {
-			row.Amount = formatParsedAmount(entry.Amount, "")
-		} else {
-			row.Amount = constants.DisplayNotSet
-		}
-		if entry.Complete() {
-			row.CompleteLabel = "Yes"
-		} else {
-			row.CompleteLabel = "No"
-		}
-		row.OtherDetails = displayOCROtherDetails(entry.OtherDetails)
-		rows = append(rows, row)
-	}
-
-	data := frontend.ParentPaymentOCRToolScanData{
-		OCRFailed: scan.OCRFailed,
-		ErrorMsg:  scan.OCRMsg,
-		RawText:   scan.RawText,
-		Rows:      rows,
-	}
+	data := buildParentPaymentOCRToolScanData(scan)
 	if err := frontend.ParentPaymentOCRToolScanResults(data).Render(r.Context(), w); err != nil {
 		HttpError(w, err.Error(), http.StatusInternalServerError)
 	}

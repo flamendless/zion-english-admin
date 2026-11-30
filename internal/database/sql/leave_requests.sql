@@ -93,3 +93,21 @@ SELECT COUNT(*) AS count
 FROM tbl_teacher_leave_requests
 WHERE teacher_id = ?
 	AND status = ?;
+
+-- name: CountTeacherOverlappingLeaveRequests :one
+SELECT COUNT(*) AS count
+FROM tbl_teacher_leave_requests
+WHERE teacher_id = ?
+	AND status IN ('submitted', 'approved')
+	AND start_date <= ?
+	AND end_date >= ?;
+
+-- name: ListTeacherIDsOnApprovedLeaveOnDate :many
+-- Approved time-off only (teacher avatars show on-leave overlay from this query).
+SELECT DISTINCT l.teacher_id
+FROM tbl_teacher_leave_requests l
+INNER JOIN tbl_teachers t ON t.id = l.teacher_id
+WHERE l.status = 'approved'
+	AND t.deleted = 0
+	AND l.start_date <= ?
+	AND l.end_date >= ?;

@@ -3,7 +3,7 @@ package frontend
 import "zion-english/internal/constants"
 import "zion-english/internal/utils"
 
-templ LeaveRequestWizardModal(todayPHT string, listStatus constants.LeaveRequestStatus) {
+templ LeaveRequestWizardModal(earliestStartPHT string, listStatus constants.LeaveRequestStatus, activeLeaves []LeaveOverlapRange) {
 	<div class="modal-overlay modal-overlay-front" id="leaveRequestWizardModal" hidden role="presentation">
 		<div class="modal-dialog modal-dialog-wizard" role="dialog" aria-modal="true" aria-labelledby="leaveRequestWizardTitle">
 			<div class="modal-header">
@@ -20,6 +20,8 @@ templ LeaveRequestWizardModal(todayPHT string, listStatus constants.LeaveRequest
 				action={ utils.URL("/leave-requests") }
 				hx-post={ utils.URL("/leave-requests") }
 				hx-swap={ HxSwapNone }
+				data-earliest-start={ earliestStartPHT }
+				data-active-leaves={ LeaveActiveRangesJSON(activeLeaves) }
 				novalidate
 			>
 				<input type="hidden" name="list_status" value={ string(listStatus) }/>
@@ -41,16 +43,26 @@ templ LeaveRequestWizardModal(todayPHT string, listStatus constants.LeaveRequest
 
 					<div class="wizard-step" data-step="2" data-required="true">
 						<p class="wizard-step-lead">Choose the start and end dates for your time-off.</p>
+						<p class="leave-wizard-hint">
+							Time-off cannot start within the next 3 days. Earliest start date: <strong>{ earliestStartPHT }</strong> (PHT).
+						</p>
+						<p id="leaveWizardStartWarning" class="leave-wizard-warning" role="alert" hidden>
+							Start date is too soon. Choose { earliestStartPHT } or later.
+						</p>
+						<p id="leaveWizardOverlapWarning" class="leave-wizard-warning" role="alert" hidden>
+							These dates overlap another submitted or approved time-off request. Choose different dates.
+						</p>
 						<div class="form-row">
 							<div class="form-group">
 								<label for="leaveWizard_startDate">Start date *</label>
-								<input type="date" id="leaveWizard_startDate" name="start_date" required value={ todayPHT }/>
+								<input type="date" id="leaveWizard_startDate" name="start_date" required min={ earliestStartPHT } value={ earliestStartPHT }/>
 							</div>
 							<div class="form-group">
 								<label for="leaveWizard_endDate">End date *</label>
-								<input type="date" id="leaveWizard_endDate" name="end_date" required value={ todayPHT }/>
+								<input type="date" id="leaveWizard_endDate" name="end_date" required min={ earliestStartPHT } value={ earliestStartPHT }/>
 							</div>
 						</div>
+						<p id="leaveWizardDayCount" class="leave-wizard-day-count" hidden aria-live="polite"></p>
 					</div>
 
 					<div class="wizard-step" data-step="3" data-required="true">
@@ -70,6 +82,8 @@ templ LeaveRequestWizardModal(todayPHT string, listStatus constants.LeaveRequest
 							<dd id="leaveWizardReviewStart">{ constants.DisplayNotSet }</dd>
 							<dt>End date</dt>
 							<dd id="leaveWizardReviewEnd">{ constants.DisplayNotSet }</dd>
+							<dt>Duration</dt>
+							<dd id="leaveWizardReviewDays">{ constants.DisplayNotSet }</dd>
 							<dt>Reason</dt>
 							<dd id="leaveWizardReviewReason">{ constants.DisplayNotSet }</dd>
 						</dl>
@@ -84,7 +98,35 @@ templ LeaveRequestWizardModal(todayPHT string, listStatus constants.LeaveRequest
 		</div>
 	</div>
 	@ClassWizardStyles()
+	@LeaveRequestWizardStyles()
 	@LeaveRequestWizardScript()
+}
+
+templ LeaveRequestWizardStyles() {
+	<style>
+		.leave-wizard-hint {
+			margin: 0 0 var(--space-3);
+			font-size: 0.8125rem;
+			color: var(--color-muted-foreground);
+		}
+
+		.leave-wizard-warning {
+			margin: 0 0 var(--space-3);
+			font-size: 0.8125rem;
+			color: var(--color-warning);
+			background: var(--color-warning-bg);
+			border: var(--pill-border);
+			border-radius: var(--radius-md);
+			padding: var(--space-2) var(--space-3);
+		}
+
+		.leave-wizard-day-count {
+			margin: var(--space-2) 0 0;
+			font-size: 0.875rem;
+			font-weight: 600;
+			color: var(--color-foreground);
+		}
+	</style>
 }
 
 templ LeaveRequestWizardScript() {
@@ -99,11 +141,21 @@ templ LeaveRequestWizardScript() {
 
 			const totalSteps = 4;
 			let currentStep = 1;
+			const earliestStart = form.dataset.earliestStart || '';
+			let activeLeaves = [];
+			try {
+				activeLeaves = JSON.parse(form.dataset.activeLeaves || '[]');
+			} catch (_e) {
+				activeLeaves = [];
+			}
 
 			const typeEl = document.getElementById('leaveWizard_leaveType');
 			const startEl = document.getElementById('leaveWizard_startDate');
 			const endEl = document.getElementById('leaveWizard_endDate');
 			const reasonEl = document.getElementById('leaveWizard_reason');
+			const startWarningEl = document.getElementById('leaveWizardStartWarning');
+			const overlapWarningEl = document.getElementById('leaveWizardOverlapWarning');
+			const dayCountEl = document.getElementById('leaveWizardDayCount');
 
 			function steps() {
 				return form.querySelectorAll('.wizard-step');
@@ -127,23 +179,94 @@ templ LeaveRequestWizardScript() {
 				return opt ? opt.text : typeEl.value;
 			}
 
+			function inclusiveDays(start, end) {
+				if (!start || !end || end < start) return 0;
+				const s = new Date(start + 'T00:00:00');
+				const e = new Date(end + 'T00:00:00');
+				const ms = e.getTime() - s.getTime();
+				return Math.floor(ms / 86400000) + 1;
+			}
+
+			function durationLabel(start, end) {
+				const n = inclusiveDays(start, end);
+				if (n <= 0) return '';
+				return n === 1 ? '1 day' : n + ' days';
+			}
+
+			function updateDayCount() {
+				if (!dayCountEl || !startEl || !endEl) return;
+				if (!startEl.value || !endEl.value || endEl.value < startEl.value) {
+					dayCountEl.hidden = true;
+					dayCountEl.textContent = '';
+					return;
+				}
+				const label = durationLabel(startEl.value, endEl.value);
+				dayCountEl.textContent = 'Duration: ' + label;
+				dayCountEl.hidden = false;
+			}
+
+			function syncEndMin() {
+				if (!startEl || !endEl || !startEl.value) return;
+				endEl.min = startEl.value;
+				if (endEl.value && endEl.value < startEl.value) {
+					endEl.value = startEl.value;
+				}
+			}
+
+			function setStartTooSoonWarning(show) {
+				if (startWarningEl) startWarningEl.hidden = !show;
+			}
+
+			function setOverlapWarning(show) {
+				if (overlapWarningEl) overlapWarningEl.hidden = !show;
+			}
+
+			function rangesOverlap(start, end, otherStart, otherEnd) {
+				return start <= otherEnd && end >= otherStart;
+			}
+
+			function datesOverlapActive(start, end) {
+				if (!start || !end) return false;
+				return activeLeaves.some(function (row) {
+					return rangesOverlap(start, end, row.startDate, row.endDate);
+				});
+			}
+
 			function syncReview() {
 				const t = document.getElementById('leaveWizardReviewType');
 				const s = document.getElementById('leaveWizardReviewStart');
 				const e = document.getElementById('leaveWizardReviewEnd');
+				const d = document.getElementById('leaveWizardReviewDays');
 				const r = document.getElementById('leaveWizardReviewReason');
 				if (t) t.textContent = typeLabel() || '-';
 				if (s) s.textContent = startEl && startEl.value ? startEl.value : '-';
 				if (e) e.textContent = endEl && endEl.value ? endEl.value : '-';
+				if (d) {
+					const label = startEl && endEl ? durationLabel(startEl.value, endEl.value) : '';
+					d.textContent = label || '-';
+				}
 				if (r) r.textContent = reasonEl && reasonEl.value.trim() ? reasonEl.value.trim() : '-';
 			}
 
 			function datesValid() {
+				setOverlapWarning(false);
 				if (!startEl || !startEl.value || !endEl || !endEl.value) {
+					setStartTooSoonWarning(false);
 					return false;
 				}
+				if (earliestStart && startEl.value < earliestStart) {
+					setStartTooSoonWarning(true);
+					showMessage('');
+					return false;
+				}
+				setStartTooSoonWarning(false);
 				if (endEl.value < startEl.value) {
 					showMessage('End date must be on or after start date.');
+					return false;
+				}
+				if (datesOverlapActive(startEl.value, endEl.value)) {
+					setOverlapWarning(true);
+					showMessage('');
 					return false;
 				}
 				showMessage('');
@@ -166,6 +289,8 @@ templ LeaveRequestWizardScript() {
 			}
 
 			function updateNav() {
+				syncEndMin();
+				updateDayCount();
 				const label = document.getElementById('leaveWizardStepLabel');
 				const prev = document.getElementById('leaveWizardPrev');
 				const next = document.getElementById('leaveWizardNext');
@@ -194,6 +319,13 @@ templ LeaveRequestWizardScript() {
 
 			function openLeaveWizard() {
 				if (form.reset) form.reset();
+				if (startEl && earliestStart) startEl.value = earliestStart;
+				if (endEl && earliestStart) {
+					endEl.value = earliestStart;
+					endEl.min = earliestStart;
+				}
+				setStartTooSoonWarning(false);
+				setOverlapWarning(false);
 				goToStep(1);
 				modal.hidden = false;
 				document.body.classList.add('modal-open');

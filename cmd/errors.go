@@ -152,6 +152,8 @@ var (
 	ErrInvalidLeaveRequestStatus  = errors.New("[TIME-OFF REQUEST] invalid status")
 	ErrLeaveRequestReasonRequired = errors.New("[TIME-OFF REQUEST] reason is required")
 	ErrLeaveRequestEndBeforeStart = errors.New("[TIME-OFF REQUEST] end date must be on or after start date")
+	ErrLeaveRequestStartTooSoon   = errors.New("[TIME-OFF REQUEST] start date must be at least 4 days from today")
+	ErrLeaveRequestOverlaps       = errors.New("[TIME-OFF REQUEST] dates overlap an existing submitted or approved time-off request")
 
 	ErrSettingsInvalidPassword = errors.New("[SETTINGS] invalid superuser password")
 	ErrSettingsInvalidField    = errors.New("[SETTINGS] invalid settings field")

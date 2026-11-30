@@ -2094,6 +2094,18 @@ templ GuidePayrollWizard() {
 					false,
 				)
 				@GuideSection(
+					"payroll-receive-payments",
+					"Receive Payments",
+					utils.URL("/payroll"),
+					"On an active session workspace, use Receive Payments to OCR a parent banking screenshot and record student parent payments for that cutoff.",
+					[]string{
+						"Step 1 scans the image with Tesseract (same rules as Parent payment OCR).",
+						"Step 2 lists OCR errors and parsed rows; step 3 maps each row to a student and confirm or discard.",
+						"Finish writes confirmed rows to the parent payment ledger and locks Receive Payments as completed for the session.",
+					},
+					true,
+				)
+				@GuideSection(
 					"payroll-finish",
 					"Finish payroll",
 					utils.URL("/payroll"),

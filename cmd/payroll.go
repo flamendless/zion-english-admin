@@ -35,6 +35,8 @@ func handlePayrollPath(w http.ResponseWriter, r *http.Request) {
 		handlePayrollSessionFinish(w, r, sessionID)
 	case tail == "partials/teachers" && r.Method == http.MethodGet:
 		handlePayrollSessionTeachersPartial(w, r, sessionID)
+	case strings.HasPrefix(tail, "receive-payments/"):
+		handlePayrollReceivePaymentsSubpath(w, r, sessionID, tail)
 	default:
 		if strings.HasPrefix(tail, "teachers/") && strings.HasSuffix(tail, "/edit") && r.Method == http.MethodGet {
 			mid := strings.TrimSuffix(strings.TrimPrefix(tail, "teachers/"), "/edit")
@@ -87,6 +89,40 @@ func handlePayrollPath(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		HttpError(w, MsgNotFound, http.StatusNotFound)
+	}
+}
+
+func payrollSessionIDRowFromActive(row queries.GetActivePayrollSessionRow) queries.GetPayrollSessionByIDRow {
+	return queries.GetPayrollSessionByIDRow{
+		ID:                    row.ID,
+		PeriodStart:           row.PeriodStart,
+		PeriodEnd:             row.PeriodEnd,
+		RoleTeacher:           row.RoleTeacher,
+		RoleAdmin:             row.RoleAdmin,
+		Status:                row.Status,
+		ReceivePaymentsStatus: row.ReceivePaymentsStatus,
+		StartedByTeacherID:    row.StartedByTeacherID,
+		StartedAt:             row.StartedAt,
+		FinishedAt:            row.FinishedAt,
+		CreatedAt:             row.CreatedAt,
+		UpdatedAt:             row.UpdatedAt,
+	}
+}
+
+func payrollSessionFromIDRow(row queries.GetPayrollSessionByIDRow) queries.TblPayrollSession {
+	return queries.TblPayrollSession{
+		ID:                    row.ID,
+		PeriodStart:           row.PeriodStart,
+		PeriodEnd:             row.PeriodEnd,
+		RoleTeacher:           row.RoleTeacher,
+		RoleAdmin:             row.RoleAdmin,
+		Status:                row.Status,
+		ReceivePaymentsStatus: row.ReceivePaymentsStatus,
+		StartedByTeacherID:    row.StartedByTeacherID,
+		StartedAt:             row.StartedAt,
+		FinishedAt:            row.FinishedAt,
+		CreatedAt:             row.CreatedAt,
+		UpdatedAt:             row.UpdatedAt,
 	}
 }
 
@@ -272,7 +308,7 @@ func writePayrollTeachersPartial(w http.ResponseWriter, ctx context.Context, ses
 		HttpError(w, MsgNotFound, http.StatusNotFound)
 		return
 	}
-	rows, err := buildPayrollTeacherRows(ctx, session)
+	rows, err := buildPayrollTeacherRows(ctx, payrollSessionFromIDRow(session))
 	if err != nil {
 		HttpError(w, "Failed to load teachers", http.StatusInternalServerError)
 		return
@@ -335,7 +371,7 @@ func handlePayrollTeacherNudge(w http.ResponseWriter, r *http.Request, sessionID
 		sendErrorLog(w, "failed to load payroll session")
 		return
 	}
-	rows, err := buildPayrollTeacherRows(ctx, session)
+	rows, err := buildPayrollTeacherRows(ctx, payrollSessionFromIDRow(session))
 	if err != nil {
 		sendErrorLog(w, "failed to load teacher row")
 		return
@@ -378,7 +414,7 @@ func handlePayrollTeacherGenerate(w http.ResponseWriter, r *http.Request, sessio
 		sendErrorLog(w, "failed to generate report")
 		return
 	}
-	rows, err := buildPayrollTeacherRows(ctx, session)
+	rows, err := buildPayrollTeacherRows(ctx, payrollSessionFromIDRow(session))
 	if err != nil {
 		sendErrorLog(w, "failed to load teacher row")
 		return
@@ -471,13 +507,14 @@ func payrollRosterTeacherIDs(ctx context.Context, startDate, endDate string, fil
 }
 
 func buildPayrollSessionData(ctx context.Context, sessionID int64) (frontend.PayrollSessionData, error) {
-	session, err := dbRO.GetQueries().GetPayrollSessionByID(ctx, sessionID)
+	sessionRow, err := dbRO.GetQueries().GetPayrollSessionByID(ctx, sessionID)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return frontend.PayrollSessionData{}, payroll.ErrSessionNotFound
 		}
 		return frontend.PayrollSessionData{}, err
 	}
+	session := payrollSessionFromIDRow(sessionRow)
 	teacherRows, err := buildPayrollTeacherRows(ctx, session)
 	if err != nil {
 		return frontend.PayrollSessionData{}, err
@@ -491,18 +528,27 @@ func buildPayrollSessionData(ctx context.Context, sessionID int64) (frontend.Pay
 	if len(teacherRows) == 0 {
 		finishBlocked = "No teachers in this session."
 	}
+	rpStatus := constants.PayrollReceivePaymentsStatus(sessionRow.ReceivePaymentsStatus)
+	if !constants.ValidPayrollReceivePaymentsStatus(sessionRow.ReceivePaymentsStatus) {
+		rpStatus = constants.PayrollReceivePaymentsStatusNotStarted
+	}
+	canOpenRP := receivePaymentsToolbarCanOpen(sessionRow)
 	return frontend.PayrollSessionData{
-		SessionID:           strconv.FormatInt(session.ID, 10),
-		PeriodLabel:         payroll.CutoffLabel(session.PeriodStart, session.PeriodEnd),
-		StartDate:           session.PeriodStart,
-		EndDate:             session.PeriodEnd,
-		Status:              constants.PayrollSessionStatus(session.Status),
-		RoleTeacher:         session.RoleTeacher == 1,
-		RoleAdmin:           session.RoleAdmin == 1,
-		IsActive:            session.Status == string(constants.PayrollSessionStatusActive),
-		CanFinish:           canFinish,
-		FinishBlockedReason: finishBlocked,
-		Teachers:            teacherRows,
+		SessionID:                   strconv.FormatInt(session.ID, 10),
+		PeriodLabel:                 payroll.CutoffLabel(session.PeriodStart, session.PeriodEnd),
+		StartDate:                   session.PeriodStart,
+		EndDate:                     session.PeriodEnd,
+		Status:                      constants.PayrollSessionStatus(session.Status),
+		ReceivePaymentsStatus:       rpStatus,
+		ReceivePaymentsWizard:       receivePaymentsWizardData(ctx, sessionRow),
+		CanOpenReceivePayments:      canOpenRP,
+		ReceivePaymentsCompletedTip: "Parent payments already recorded for this session.",
+		RoleTeacher:                 session.RoleTeacher == 1,
+		RoleAdmin:                   session.RoleAdmin == 1,
+		IsActive:                    session.Status == string(constants.PayrollSessionStatusActive),
+		CanFinish:                   canFinish,
+		FinishBlockedReason:         finishBlocked,
+		Teachers:                    teacherRows,
 	}, nil
 }
 

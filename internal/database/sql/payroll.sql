@@ -30,6 +30,7 @@ SELECT
 	role_teacher,
 	role_admin,
 	status,
+	receive_payments_status,
 	started_by_teacher_id,
 	started_at,
 	finished_at,
@@ -46,6 +47,7 @@ SELECT
 	role_teacher,
 	role_admin,
 	status,
+	receive_payments_status,
 	started_by_teacher_id,
 	started_at,
 	finished_at,
@@ -66,6 +68,7 @@ SELECT
 	s.role_teacher,
 	s.role_admin,
 	s.status,
+	s.receive_payments_status,
 	s.started_by_teacher_id,
 	s.started_at,
 	s.finished_at,
@@ -312,3 +315,10 @@ SET
 	updated_at = datetime('now')
 WHERE session_id = ?
 	AND teacher_id = ?;
+
+-- name: SetPayrollSessionReceivePaymentsStatus :exec
+UPDATE tbl_payroll_sessions
+SET
+	receive_payments_status = ?,
+	updated_at = datetime('now')
+WHERE id = ?;

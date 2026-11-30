@@ -1213,14 +1213,14 @@ func buildReportTeacherAvatarProps(teacherID int64, row queries.GetTeacherProfil
 		assignedColor = constants.DefaultTeacherAssignedColor
 	}
 	displayName := utils.ComposePersonName(row.FirstName, row.MiddleName, row.LastName)
-	return frontend.AvatarProps{
+	return applyTeacherOnLeaveToday(teacherID, frontend.AvatarProps{
 		Size:          "lg",
 		Initials:      utils.PersonInitials(row.FirstName, row.MiddleName, row.LastName, displayName),
 		AssignedColor: assignedColor,
 		PictureURL:    teacherPictureURL(teacherID, hasPicture),
 		HasPicture:    hasPicture,
 		Alt:           displayName + " avatar",
-	}
+	})
 }
 
 func buildParentsSummaryViewData(summaries []queries.GetReportTeacherSummariesRow, sheets []processor.SummaryTeacherSheet, startDate, endDate string) frontend.ReportSummaryViewData {
@@ -1293,14 +1293,14 @@ func buildReportSummaryAvatarProps(summary queries.GetReportTeacherSummariesRow)
 	if assignedColor == "" {
 		assignedColor = constants.DefaultTeacherAssignedColor
 	}
-	return frontend.AvatarProps{
+	return applyTeacherOnLeaveToday(summary.TeacherID, frontend.AvatarProps{
 		Size:          "sm",
 		Initials:      utils.PersonInitials(summary.TeacherFirstName, summary.TeacherMiddleName, summary.TeacherLastName, summary.TeacherName),
 		AssignedColor: assignedColor,
 		PictureURL:    teacherPictureURL(summary.TeacherID, hasPicture),
 		HasPicture:    hasPicture,
 		Alt:           summary.TeacherName + " avatar",
-	}
+	})
 }
 
 func sqlNumericToInt64(value interface{}) int64 {

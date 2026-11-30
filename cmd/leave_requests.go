@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"context"
 	"database/sql"
 	"errors"
 	"fmt"
@@ -34,10 +35,40 @@ func validateLeaveRequestForm(leaveType, startDate, endDate, reason string) erro
 	if endNorm < startNorm {
 		return ErrLeaveRequestEndBeforeStart
 	}
+	if !constants.LeaveRequestStartDateAllowed(utils.TodayPHT(), startNorm) {
+		return ErrLeaveRequestStartTooSoon
+	}
 	if strings.TrimSpace(reason) == "" {
 		return ErrLeaveRequestReasonRequired
 	}
 	return nil
+}
+
+func buildActiveLeaveRanges(rows []queries.GetTeacherLeaveRequestsRow) []frontend.LeaveOverlapRange {
+	out := make([]frontend.LeaveOverlapRange, 0)
+	for _, row := range rows {
+		st := constants.LeaveRequestStatus(row.Status)
+		if st != constants.LeaveRequestStatusSubmitted && st != constants.LeaveRequestStatusApproved {
+			continue
+		}
+		out = append(out, frontend.LeaveOverlapRange{
+			StartDate: utils.NormalizeDatePHT(row.StartDate),
+			EndDate:   utils.NormalizeDatePHT(row.EndDate),
+		})
+	}
+	return out
+}
+
+func teacherLeaveRequestOverlaps(ctx context.Context, teacherID int64, startNorm, endNorm string) (bool, error) {
+	count, err := dbRO.GetQueries().CountTeacherOverlappingLeaveRequests(ctx, queries.CountTeacherOverlappingLeaveRequestsParams{
+		TeacherID: teacherID,
+		StartDate: endNorm,
+		EndDate:   startNorm,
+	})
+	if err != nil {
+		return false, err
+	}
+	return count > 0, nil
 }
 
 func mapLeaveRequestListRow(
@@ -107,8 +138,16 @@ func handleLeaveRequestsList(w http.ResponseWriter, r *http.Request) {
 	role := auth.GetRole(ctx)
 	user := auth.GetUser(ctx)
 
+	today := utils.TodayPHT()
+	earliestStart, err := constants.EarliestLeaveRequestStartDatePHT(today)
+	if err != nil {
+		logs.Log().Error("earliest leave request start", zap.Error(err))
+		HttpError(w, MsgSomethingWrong, http.StatusInternalServerError)
+		return
+	}
 	data := frontend.LeaveRequestsPageData{
-		TodayPHT: utils.TodayPHT(),
+		TodayPHT:         today,
+		EarliestStartPHT: earliestStart,
 	}
 
 	switch role {
@@ -151,6 +190,17 @@ func handleLeaveRequestsList(w http.ResponseWriter, r *http.Request) {
 		for i, row := range rows {
 			items[i] = mapLeaveRequestTeacherRow(row)
 		}
+		allRows, err := dbRO.GetQueries().GetTeacherLeaveRequests(ctx, queries.GetTeacherLeaveRequestsParams{
+			TeacherID: user.ID,
+			Column2:   "",
+			Status:    "",
+		})
+		if err != nil {
+			logs.Log().Error("list teacher leave requests for overlap", zap.Error(err))
+			HttpError(w, MsgSomethingWrong, http.StatusInternalServerError)
+			return
+		}
+		data.ActiveLeaveRanges = buildActiveLeaveRanges(allRows)
 	case auth.RoleSuperuser, auth.RoleAdmin:
 		teacherID := int64(0)
 		if tid := strings.TrimSpace(r.URL.Query().Get("teacherId")); tid != "" {
@@ -220,7 +270,20 @@ func handleLeaveRequestCreate(w http.ResponseWriter, r *http.Request) {
 	startNorm := utils.NormalizeDatePHT(startDate)
 	endNorm := utils.NormalizeDatePHT(endDate)
 
-	err := dbRW.GetQueries().InsertTeacherLeaveRequest(ctx, queries.InsertTeacherLeaveRequestParams{
+	overlaps, err := teacherLeaveRequestOverlaps(ctx, user.ID, startNorm, endNorm)
+	if err != nil {
+		logs.Log().Error("check leave request overlap", zap.Error(err))
+		setErrorFlash(w, MsgSomethingWrong)
+		HttpRedirect(w, r, "/leave-requests")
+		return
+	}
+	if overlaps {
+		setErrorFlash(w, ErrLeaveRequestOverlaps.Error())
+		HttpRedirect(w, r, "/leave-requests")
+		return
+	}
+
+	err = dbRW.GetQueries().InsertTeacherLeaveRequest(ctx, queries.InsertTeacherLeaveRequestParams{
 		TeacherID: user.ID,
 		LeaveType: leaveType,
 		StartDate: startNorm,
@@ -312,6 +375,7 @@ func handleLeaveRequestReview(w http.ResponseWriter, r *http.Request, requestID 
 		HttpRedirect(w, r, "/leave-requests")
 		return
 	}
+	invalidateTeachersOnLeaveTodayCache()
 
 	teacherName := teacherNameByID(ctx, row.TeacherID)
 	typeLabel := constants.LeaveRequestType(row.LeaveType).Label()

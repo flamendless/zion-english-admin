@@ -44,6 +44,28 @@ func (q *Queries) CountTeacherLeaveRequestsByTeacherAndStatus(ctx context.Contex
 	return count, err
 }
 
+const countTeacherOverlappingLeaveRequests = `-- name: CountTeacherOverlappingLeaveRequests :one
+SELECT COUNT(*) AS count
+FROM tbl_teacher_leave_requests
+WHERE teacher_id = ?
+	AND status IN ('submitted', 'approved')
+	AND start_date <= ?
+	AND end_date >= ?
+`
+
+type CountTeacherOverlappingLeaveRequestsParams struct {
+	TeacherID int64
+	StartDate string
+	EndDate   string
+}
+
+func (q *Queries) CountTeacherOverlappingLeaveRequests(ctx context.Context, arg CountTeacherOverlappingLeaveRequestsParams) (int64, error) {
+	row := q.db.QueryRowContext(ctx, countTeacherOverlappingLeaveRequests, arg.TeacherID, arg.StartDate, arg.EndDate)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const getTeacherLeaveRequestByID = `-- name: GetTeacherLeaveRequestByID :one
 SELECT
 	id,
@@ -195,6 +217,45 @@ func (q *Queries) InsertTeacherLeaveRequest(ctx context.Context, arg InsertTeach
 		arg.Reason,
 	)
 	return err
+}
+
+const listTeacherIDsOnApprovedLeaveOnDate = `-- name: ListTeacherIDsOnApprovedLeaveOnDate :many
+SELECT DISTINCT l.teacher_id
+FROM tbl_teacher_leave_requests l
+INNER JOIN tbl_teachers t ON t.id = l.teacher_id
+WHERE l.status = 'approved'
+	AND t.deleted = 0
+	AND l.start_date <= ?
+	AND l.end_date >= ?
+`
+
+type ListTeacherIDsOnApprovedLeaveOnDateParams struct {
+	StartDate string
+	EndDate   string
+}
+
+// Approved time-off only (teacher avatars show on-leave overlay from this query).
+func (q *Queries) ListTeacherIDsOnApprovedLeaveOnDate(ctx context.Context, arg ListTeacherIDsOnApprovedLeaveOnDateParams) ([]int64, error) {
+	rows, err := q.db.QueryContext(ctx, listTeacherIDsOnApprovedLeaveOnDate, arg.StartDate, arg.EndDate)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []int64
+	for rows.Next() {
+		var teacher_id int64
+		if err := rows.Scan(&teacher_id); err != nil {
+			return nil, err
+		}
+		items = append(items, teacher_id)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const listTeacherLeaveRequests = `-- name: ListTeacherLeaveRequests :many

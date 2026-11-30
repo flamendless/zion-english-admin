@@ -1,5 +1,6 @@
 package frontend
 
+import "zion-english/internal/constants"
 import "zion-english/internal/utils"
 
 templ PayrollSession(data PayrollSessionData) {
@@ -125,6 +126,20 @@ templ PayrollSession(data PayrollSessionData) {
 				<div class="payroll-session-header-actions">
 					<button type="button" class="btn" data-open-report-summary-modal>Generate Report</button>
 					if data.IsActive {
+						<div class="payroll-session-receive-toolbar">
+							if data.CanOpenReceivePayments {
+								if data.ReceivePaymentsStatus == constants.PayrollReceivePaymentsStatusInProgress {
+									@StatusPill(data.ReceivePaymentsStatus.Label(), PillToneWarning, false)
+								}
+								<button type="button" class="btn" data-open-receive-payments-wizard>Receive Payments</button>
+							} else if data.ReceivePaymentsStatus == constants.PayrollReceivePaymentsStatusCompleted {
+								<span data-tooltip={ data.ReceivePaymentsCompletedTip }>
+									<button type="button" class="btn" disabled>Receive Payments</button>
+								</span>
+							}
+						</div>
+					}
+					if data.IsActive {
 						if data.CanFinish {
 							<button type="button" class="btn btn-danger" id="openPayrollFinishModal">Finish payroll</button>
 						} else {
@@ -167,6 +182,9 @@ templ PayrollSession(data PayrollSessionData) {
 			if data.IsActive {
 				@PayrollFinishModal(data.SessionID)
 				@PayrollAuditConfirmModal()
+				if data.CanOpenReceivePayments || data.ReceivePaymentsStatus == constants.PayrollReceivePaymentsStatusInProgress {
+					@ReceivePaymentsWizard(data.ReceivePaymentsWizard)
+				}
 			}
 		</div>
 	</body>
