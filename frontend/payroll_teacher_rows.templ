@@ -6,6 +6,18 @@ import (
 	"zion-english/internal/utils"
 )
 
+templ PayrollTeacherStatusCell(status constants.PayrollTeacherStatus) {
+	{{
+		desc := PayrollTeacherStatusDescription(status)
+	}}
+	<div class="payroll-teacher-status-cell">
+		@StatusPill(PayrollTeacherStatusLabel(status), PayrollTeacherStatusPillTone(status), false)
+		if desc != "" {
+			<p class="payroll-teacher-status-desc">{ desc }</p>
+		}
+	</div>
+}
+
 templ PayrollTeachersPartial(rows []PayrollTeacherRow, emptyMsg string, startDate string, endDate string, isActive bool) {
 	if len(rows) == 0 {
 		<tr>
@@ -24,7 +36,7 @@ templ PayrollTeacherTableRow(row PayrollTeacherRow, startDate string, endDate st
 			@TeacherNameCell(row.TeacherName, row.Avatar)
 		</td>
 		<td data-label="Status">
-			@StatusPill(PayrollTeacherStatusLabel(row.Status), PayrollTeacherStatusPillTone(row.Status), false)
+			@PayrollTeacherStatusCell(row.Status)
 		</td>
 		<td data-label="Total Classes">{ row.ClassesLabel() }</td>
 		<td data-label="Total Earnings">

@@ -32,6 +32,23 @@ func PayrollTeacherStatusLabel(status constants.PayrollTeacherStatus) string {
 	return "Step " + strconv.Itoa(status.Step()) + " · " + status.Label()
 }
 
+func PayrollTeacherStatusDescription(status constants.PayrollTeacherStatus) string {
+	switch status {
+	case constants.PayrollTeacherStatusAccomplishDailyLogs:
+		return "The teacher must confirm their daily logs are complete."
+	case constants.PayrollTeacherStatusDoneDailyLogs:
+		return "An admin must audit and confirm."
+	case constants.PayrollTeacherStatusAudited:
+		return "An admin must send payment."
+	case constants.PayrollTeacherStatusSentSalary:
+		return "The teacher must confirm receipt of payment."
+	case constants.PayrollTeacherStatusSalaryReceived:
+		return "The teacher confirmed receipt of payment."
+	default:
+		return ""
+	}
+}
+
 func PayrollSessionStatusPillTone(status constants.PayrollSessionStatus) PillTone {
 	switch status {
 	case constants.PayrollSessionStatusActive:
