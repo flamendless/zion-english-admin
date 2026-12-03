@@ -179,7 +179,12 @@ func handlePayroll(w http.ResponseWriter, r *http.Request) {
 
 	items := make([]frontend.PayrollSessionListItem, 0, len(rows))
 	for _, row := range rows {
-		startedBy := utils.ComposePersonName(row.StartedByFirstName, row.StartedByMiddleName, row.StartedByLastName)
+		startedBy := payrollSessionStartedByLabel(
+			row.StartedByTeacherID,
+			row.StartedByFirstName,
+			row.StartedByMiddleName,
+			row.StartedByLastName,
+		)
 		finishedAt := constants.DisplayNotSet
 		if row.FinishedAt.Valid && row.FinishedAt.String != "" {
 			finishedAt = formatPayrollTimestamp(row.FinishedAt.String)
@@ -739,6 +744,17 @@ func buildPayrollTeacherEditModalData(ctx context.Context, sessionID, teacherID 
 		CurrentStatus: currentStatus,
 		Events:        events,
 	}, nil
+}
+
+func payrollSessionStartedByLabel(teacherID int64, first, middle, last string) string {
+	name := strings.TrimSpace(utils.ComposePersonName(first, middle, last))
+	if name != "" {
+		return name
+	}
+	if teacherID == 0 {
+		return "Superuser"
+	}
+	return constants.DisplayNotSet
 }
 
 func formatPayrollTimestamp(raw string) string {
