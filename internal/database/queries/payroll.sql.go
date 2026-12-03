@@ -697,9 +697,9 @@ SELECT
 	s.started_by_teacher_id,
 	s.started_at,
 	s.finished_at,
-	st.first_name AS started_by_first_name,
-	st.middle_name AS started_by_middle_name,
-	st.last_name AS started_by_last_name,
+	COALESCE(st.first_name, '') AS started_by_first_name,
+	COALESCE(st.middle_name, '') AS started_by_middle_name,
+	COALESCE(st.last_name, '') AS started_by_last_name,
 	(
 		SELECT COUNT(*)
 		FROM tbl_payroll_session_teachers pst
@@ -712,7 +712,7 @@ SELECT
 			AND pst.status IN ('salary_received', 'skip')
 	) AS salary_received_count
 FROM tbl_payroll_sessions s
-INNER JOIN tbl_teachers st ON st.id = s.started_by_teacher_id
+LEFT JOIN tbl_teachers st ON st.id = s.started_by_teacher_id
 ORDER BY s.started_at DESC
 LIMIT ?
 OFFSET ?
