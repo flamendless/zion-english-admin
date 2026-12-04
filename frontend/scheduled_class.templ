@@ -43,6 +43,7 @@ templ ScheduledClassMeeting(item ScheduledClassItemData, zoomLogoURL string) {
 		<button
 			type="button"
 			class="zoom-meeting-btn"
+			data-scheduled-class-id={ strconvFormatInt64(item.ID) }
 			data-room-url={ item.RoomURL }
 			data-passcode={ item.RoomPasscode }
 			data-tooltip="View Zoom meeting details"
@@ -60,6 +61,7 @@ templ ScheduledClassCalendarEvent(item ScheduledClassItemData, calendarLogoURL s
 		<a
 			href={ item.CalendarEventURL }
 			class="calendar-event-btn"
+			data-scheduled-class-id={ strconvFormatInt64(item.ID) }
 			target="_blank"
 			rel="noopener noreferrer"
 			data-tooltip="Open in Google Calendar"

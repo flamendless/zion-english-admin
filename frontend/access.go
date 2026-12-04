@@ -103,6 +103,7 @@ var navItemDefs = []navItemDef{
 	{Path: "/payments", LinkID: "paymentsLink", Title: "Payments", TeacherTitle: "My Payment History", Description: "View teacher payment records and receipt status", TeacherDesc: "View your payment records and receipt status", AdminOnlyCard: true},
 	{Path: "/student-relationships", LinkID: "studentRelationshipsLink", Title: "Students Relationship Diagram", Description: "Visual family groupings and linked student relationships", AdminOnlyCard: true},
 	{Path: "/affiliate-ads/reports", LinkID: "affiliateAdsReportsLink", Title: "Ads/Affiliates", Description: "Affiliate link click totals and ad placement summaries", AdminOnlyCard: true},
+	{Path: "/meeting-link-tracking", LinkID: "meetingLinkTrackingLink", Title: "Meeting link tracking", Description: "Zoom and Google Calendar link clicks and opens per teacher", AdminOnlyCard: true},
 	{Path: "/process", LinkID: "processLink", Title: "Process", Description: "Process CSV files from Google Drive", AdminOnlyCard: true, HideFromNav: true},
 	{Path: "/parent-payment-ocr", LinkID: "parentPaymentOcrLink", Title: "Parent payment OCR", Description: "Test Tesseract scan and parsing on payment screenshots", AdminOnlyCard: true},
 	{Path: "/feature-flags", LinkID: "featureFlagsLink", Title: "Feature Flags", Description: "Toggle integration connection availability", AdminOnlyCard: true},
@@ -127,7 +128,7 @@ var navGroupDefs = []navGroupDef{
 	{ID: "insights", Label: "Insights", Description: "Payroll reports and analytics", AdminOnlyCard: true, Paths: []string{"/reports", "/reports/history", "/analytics", "/my-earnings", "/payments", "/student-relationships"}},
 	{ID: "admin", Label: "Admin", Description: "Parent payment OCR, teachers earnings, payroll, announcements, and time-offs", AdminOnlyCard: true, Paths: []string{"/parent-payment-ocr", "/teachers-earnings", "/payroll", "/announcements", "/leave-requests"}},
 	{ID: "logs", Label: "Logs", Description: "Audit logs and teacher upload activity", AdminOnlyCard: true, Paths: []string{"/logs", "/upload-logs"}},
-	{ID: "superuser", Label: "Superuser", Description: "Feature flags, settings, affiliates, ads, meta tags, SQL console, and related tools", SuperuserOnlyCard: true, Paths: []string{"/feature-flags", "/accesses", "/meta", "/affiliates", "/ads", "/plans", "/settings", "/sql-console", "/affiliate-ads/reports"}},
+	{ID: "superuser", Label: "Superuser", Description: "Feature flags, settings, affiliates, ads, meta tags, SQL console, and related tools", SuperuserOnlyCard: true, Paths: []string{"/feature-flags", "/accesses", "/meta", "/affiliates", "/ads", "/plans", "/settings", "/sql-console", "/affiliate-ads/reports", "/meeting-link-tracking"}},
 }
 
 var adminNavLayout = []navLayoutEntry{
@@ -398,7 +399,7 @@ func IsNavAccessible(role auth.Role, path string) bool {
 		if role == auth.RoleSuperuser && path == "/profile" {
 			return false
 		}
-		if path == "/feature-flags" || path == "/accesses" || path == "/settings" || path == "/sql-console" || path == "/affiliates" || path == "/ads" || path == "/plans" || path == "/affiliate-ads/reports" {
+		if path == "/feature-flags" || path == "/accesses" || path == "/settings" || path == "/sql-console" || path == "/affiliates" || path == "/ads" || path == "/plans" || path == "/affiliate-ads/reports" || path == "/meeting-link-tracking" {
 			return role == auth.RoleSuperuser
 		}
 		return true
