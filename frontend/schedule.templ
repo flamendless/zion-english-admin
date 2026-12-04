@@ -20,6 +20,7 @@ templ Schedule(data ScheduleData) {
 	<head>
 		@AdminPageHead("Class Schedule - Zion English Admin")
 		@ScrTimeRangeJS()
+		@ScrMeetingLinkTracking()
 		@AvatarStyles()
 		<style>
 			.day-class-item.is-overdue {
@@ -618,9 +619,16 @@ templ Schedule(data ScheduleData) {
 				}
 			}
 
-			function openZoomMeetingModal(roomURL, passcode) {
+			function openZoomMeetingModal(roomURL, passcode, scheduledClassId) {
 				populateZoomMeetingUrlRow(roomURL);
 				populateZoomMeetingPasscodeRow(passcode);
+				if (zoomMeetingModal) {
+					if (scheduledClassId) {
+						zoomMeetingModal.dataset.scheduledClassId = scheduledClassId;
+					} else {
+						delete zoomMeetingModal.dataset.scheduledClassId;
+					}
+				}
 				zoomMeetingTriggerEl = document.activeElement;
 				if (zoomMeetingModal) zoomMeetingModal.hidden = false;
 				requestAnimationFrame(function () {
@@ -1158,7 +1166,11 @@ templ Schedule(data ScheduleData) {
 			document.addEventListener('click', function (e) {
 				const zoomBtn = e.target.closest('.zoom-meeting-btn[data-room-url]');
 				if (zoomBtn) {
-					openZoomMeetingModal(zoomBtn.dataset.roomUrl, zoomBtn.dataset.passcode || '');
+					openZoomMeetingModal(
+						zoomBtn.dataset.roomUrl,
+						zoomBtn.dataset.passcode || '',
+						zoomBtn.dataset.scheduledClassId || ''
+					);
 				}
 			});
 

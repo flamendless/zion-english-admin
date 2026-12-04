@@ -372,3 +372,57 @@ templ ScrFloatingTooltips() {
 		})();
 	</script>
 }
+
+templ ScrMeetingLinkTracking() {
+	<script>
+		(function () {
+			if (window.__meetingLinkTrackingReady) return;
+			window.__meetingLinkTrackingReady = true;
+
+			const apiURL = { "'" + utils.URL("/api/meeting-link-events") + "'" };
+
+			function postMeetingLinkEvent(scheduledClassID, provider, action) {
+				if (!scheduledClassID || !provider || !action) return;
+				const id = parseInt(scheduledClassID, 10);
+				if (!id || id <= 0) return;
+				const headers = Object.assign(
+					{ 'Content-Type': 'application/json' },
+					typeof window.getCSRFHeaders === 'function' ? window.getCSRFHeaders() : {}
+				);
+				fetch(apiURL, {
+					method: 'POST',
+					headers: headers,
+					body: JSON.stringify({
+						scheduled_class_id: id,
+						provider: provider,
+						action: action,
+					}),
+					credentials: 'same-origin',
+					keepalive: true,
+				}).catch(function () {});
+			}
+
+			document.addEventListener('click', function (e) {
+				const calendarBtn = e.target.closest('.calendar-event-btn[data-scheduled-class-id]');
+				if (calendarBtn) {
+					postMeetingLinkEvent(calendarBtn.dataset.scheduledClassId, 'google_calendar', 'open');
+					return;
+				}
+
+				const zoomBtn = e.target.closest('.zoom-meeting-btn[data-scheduled-class-id]');
+				if (zoomBtn) {
+					postMeetingLinkEvent(zoomBtn.dataset.scheduledClassId, 'zoom', 'click');
+					return;
+				}
+
+				const zoomModal = document.getElementById('zoomMeetingModal');
+				if (!zoomModal || zoomModal.hidden) return;
+				const classID = zoomModal.dataset.scheduledClassId;
+				if (!classID) return;
+				if (e.target.closest('.zoom-meeting-url, .open-btn')) {
+					postMeetingLinkEvent(classID, 'zoom', 'open');
+				}
+			});
+		})();
+	</script>
+}

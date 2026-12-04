@@ -394,4 +394,33 @@ func ScrFloatingTooltips() templ.Component {
 	})
 }
 
+func ScrMeetingLinkTracking() templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
+		}
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
+		}
+		ctx = templ.InitializeContext(ctx)
+		templ_7745c5c3_Var17 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var17 == nil {
+			templ_7745c5c3_Var17 = templ.NopComponent
+		}
+		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<script>\n\t\t(function () {\n\t\t\tif (window.__meetingLinkTrackingReady) return;\n\t\t\twindow.__meetingLinkTrackingReady = true;\n\n\t\t\tconst apiURL = { \"'\" + utils.URL(\"/api/meeting-link-events\") + \"'\" };\n\n\t\t\tfunction postMeetingLinkEvent(scheduledClassID, provider, action) {\n\t\t\t\tif (!scheduledClassID || !provider || !action) return;\n\t\t\t\tconst id = parseInt(scheduledClassID, 10);\n\t\t\t\tif (!id || id <= 0) return;\n\t\t\t\tconst headers = Object.assign(\n\t\t\t\t\t{ 'Content-Type': 'application/json' },\n\t\t\t\t\ttypeof window.getCSRFHeaders === 'function' ? window.getCSRFHeaders() : {}\n\t\t\t\t);\n\t\t\t\tfetch(apiURL, {\n\t\t\t\t\tmethod: 'POST',\n\t\t\t\t\theaders: headers,\n\t\t\t\t\tbody: JSON.stringify({\n\t\t\t\t\t\tscheduled_class_id: id,\n\t\t\t\t\t\tprovider: provider,\n\t\t\t\t\t\taction: action,\n\t\t\t\t\t}),\n\t\t\t\t\tcredentials: 'same-origin',\n\t\t\t\t\tkeepalive: true,\n\t\t\t\t}).catch(function () {});\n\t\t\t}\n\n\t\t\tdocument.addEventListener('click', function (e) {\n\t\t\t\tconst calendarBtn = e.target.closest('.calendar-event-btn[data-scheduled-class-id]');\n\t\t\t\tif (calendarBtn) {\n\t\t\t\t\tpostMeetingLinkEvent(calendarBtn.dataset.scheduledClassId, 'google_calendar', 'open');\n\t\t\t\t\treturn;\n\t\t\t\t}\n\n\t\t\t\tconst zoomBtn = e.target.closest('.zoom-meeting-btn[data-scheduled-class-id]');\n\t\t\t\tif (zoomBtn) {\n\t\t\t\t\tpostMeetingLinkEvent(zoomBtn.dataset.scheduledClassId, 'zoom', 'click');\n\t\t\t\t\treturn;\n\t\t\t\t}\n\n\t\t\t\tconst zoomModal = document.getElementById('zoomMeetingModal');\n\t\t\t\tif (!zoomModal || zoomModal.hidden) return;\n\t\t\t\tconst classID = zoomModal.dataset.scheduledClassId;\n\t\t\t\tif (!classID) return;\n\t\t\t\tif (e.target.closest('.zoom-meeting-url, .open-btn')) {\n\t\t\t\t\tpostMeetingLinkEvent(classID, 'zoom', 'open');\n\t\t\t\t}\n\t\t\t});\n\t\t})();\n\t</script>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		return nil
+	})
+}
+
 var _ = templruntime.GeneratedTemplate

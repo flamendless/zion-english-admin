@@ -559,6 +559,15 @@ type TblTeacherMeetingAccount struct {
 	ResourceID     string
 }
 
+type TblTeacherMeetingLinkEvent struct {
+	ID               int64
+	TeacherID        int64
+	ScheduledClassID int64
+	Provider         string
+	Action           string
+	ClickedAt        string
+}
+
 type TblTeacherNotificationPreference struct {
 	TeacherID int64
 	Category  string

@@ -1,0 +1,110 @@
+package frontend
+
+import "fmt"
+
+templ MeetingLinkTracking(data MeetingLinkTrackingData) {
+	<!DOCTYPE html>
+	<html lang="en">
+	<head>
+		@AdminPageHead("Meeting link tracking - Zion English Admin Tool")
+		@AvatarStyles()
+	</head>
+	<body>
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc("Meeting link tracking", "Log of Zoom and Google Calendar link clicks and opens on scheduled classes, attributed to each teacher.", "", "", false)
+			<form class="toolbar" method="GET" action={ data.FilterURL }>
+				<div class="form-group">
+					<label for="meetingLinkTeacherId">Teacher ID</label>
+					<input
+						type="number"
+						id="meetingLinkTeacherId"
+						name="teacherId"
+						min="1"
+						step="1"
+						placeholder="All teachers"
+						value={ meetingLinkTeacherIDValue(data.TeacherID) }
+					/>
+				</div>
+				<div class="form-group">
+					<label for="meetingLinkProvider">Provider</label>
+					<select id="meetingLinkProvider" name="provider">
+						for _, opt := range MeetingLinkProviderFilterOptions() {
+							<option value={ opt.Value } selected?={ string(data.Provider) == opt.Value }>{ opt.Label }</option>
+						}
+					</select>
+				</div>
+				<div class="form-group">
+					<label for="meetingLinkAction">Action</label>
+					<select id="meetingLinkAction" name="action">
+						for _, opt := range MeetingLinkActionFilterOptions() {
+							<option value={ opt.Value } selected?={ string(data.Action) == opt.Value }>{ opt.Label }</option>
+						}
+					</select>
+				</div>
+				<div class="form-group">
+					<label for="meetingLinkStartDate">From</label>
+					<input type="date" id="meetingLinkStartDate" name="startDate" value={ data.StartDate }/>
+				</div>
+				<div class="form-group">
+					<label for="meetingLinkEndDate">To</label>
+					<input type="date" id="meetingLinkEndDate" name="endDate" value={ data.EndDate }/>
+				</div>
+				<div class="form-group">
+					<label class="sr-only" for="meetingLinkFilterSubmit">Filter</label>
+					<button type="submit" id="meetingLinkFilterSubmit" class="btn">Filter</button>
+				</div>
+			</form>
+			<div class="table-wrapper data-list-view-root">
+				<table class="table-stack-mobile">
+					<thead>
+						<tr>
+							<th>When</th>
+							<th>Teacher</th>
+							<th>Student</th>
+							<th>Class</th>
+							<th>Class ID</th>
+							<th>Provider</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody>
+						if len(data.Items) == 0 {
+							<tr>
+								<td colspan="7" class="empty-state">No meeting link events match these filters.</td>
+							</tr>
+						}
+						for _, row := range data.Items {
+							<tr>
+								<td data-label="When">{ row.ClickedAtLabel }</td>
+								<td data-label="Teacher">
+									@TeacherNameCell(row.TeacherName, row.TeacherAvatar)
+								</td>
+								<td data-label="Student">
+									@StudentNameCell(row.StudentName, row.StudentNumber, "", AvatarProps{})
+								</td>
+								<td data-label="Class">{ row.ClassWhenLabel }</td>
+								<td data-label="Class ID">{ row.ScheduledClassID }</td>
+								<td data-label="Provider">
+									@Pill(row.Provider.Label(), MeetingLinkProviderPillTone(row.Provider))
+								</td>
+								<td data-label="Action">
+									@Pill(row.Action.Label(), MeetingLinkActionPillTone(row.Action))
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+			@PaginationBar(data.Pagination.HasPrev, data.PrevURL, data.Pagination.HasNext, data.NextURL, data.Pagination.Number, data.Pagination.TotalPages, data.Pagination.Total)
+		</div>
+	</body>
+	</html>
+}
+
+func meetingLinkTeacherIDValue(id int64) string {
+	if id <= 0 {
+		return ""
+	}
+	return fmt.Sprintf("%d", id)
+}
