@@ -14,6 +14,12 @@ import (
 	"zion-english/internal/utils"
 )
 
+// adAffiliateSearchHxInclude lists HTMX request fields for affiliate product search.
+// Selected product IDs are not included: large selections would exceed URL limits on GET.
+func adAffiliateSearchHxInclude(formID string) string {
+	return "#" + formID + "ProductSearch, #" + formID + "OrientationFilter"
+}
+
 type AdListItem struct {
 	ID               string
 	Name             string
@@ -68,7 +74,6 @@ type AdAffiliateSearchItem struct {
 	ThumbnailURL string
 	Provider     constants.AffiliateProvider
 	Orientation  constants.ThumbnailOrientation
-	Checked      bool
 }
 
 type AdAffiliateSearchPanelData struct {
@@ -77,7 +82,6 @@ type AdAffiliateSearchPanelData struct {
 	Page              int
 	TotalPages        int
 	Total             int64
-	SelectedCount     int
 	FormID            string
 	OrientationFilter string
 }
@@ -165,7 +169,7 @@ func AdsPage(data AdsPageData) templ.Component {
 		var templ_7745c5c3_Var2 templ.SafeURL
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinURLErrs(data.FilterPath)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 121, Col: 79}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 125, Col: 79}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
@@ -178,7 +182,7 @@ func AdsPage(data AdsPageData) templ.Component {
 		var templ_7745c5c3_Var3 string
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.Query)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 124, Col: 63}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 128, Col: 63}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 		if templ_7745c5c3_Err != nil {
@@ -247,7 +251,7 @@ func AdsPage(data AdsPageData) templ.Component {
 				var templ_7745c5c3_Var4 string
 				templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Name)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 161, Col: 65}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 165, Col: 65}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 				if templ_7745c5c3_Err != nil {
@@ -260,7 +264,7 @@ func AdsPage(data AdsPageData) templ.Component {
 				var templ_7745c5c3_Var5 string
 				templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(item.Name)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 161, Col: 79}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 165, Col: 79}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 				if templ_7745c5c3_Err != nil {
@@ -281,7 +285,7 @@ func AdsPage(data AdsPageData) templ.Component {
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(item.PlacementLabel)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 165, Col: 57}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 169, Col: 57}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 				if templ_7745c5c3_Err != nil {
@@ -294,7 +298,7 @@ func AdsPage(data AdsPageData) templ.Component {
 				var templ_7745c5c3_Var7 string
 				templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(item.TypeLabel)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 166, Col: 47}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 170, Col: 47}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 				if templ_7745c5c3_Err != nil {
@@ -307,7 +311,7 @@ func AdsPage(data AdsPageData) templ.Component {
 				var templ_7745c5c3_Var8 string
 				templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprintf("%d", item.ProductCount))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 167, Col: 73}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 171, Col: 73}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 				if templ_7745c5c3_Err != nil {
@@ -320,7 +324,7 @@ func AdsPage(data AdsPageData) templ.Component {
 				var templ_7745c5c3_Var9 string
 				templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(item.RandomizeSummary)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 168, Col: 58}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 172, Col: 58}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 				if templ_7745c5c3_Err != nil {
@@ -521,7 +525,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var13 string
 		templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 245, Col: 18}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 249, Col: 18}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var13)
 		if templ_7745c5c3_Err != nil {
@@ -534,7 +538,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var14 templ.SafeURL
 		templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinURLErrs(adFormAction(data))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 245, Col: 62}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 249, Col: 62}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
 		if templ_7745c5c3_Err != nil {
@@ -547,7 +551,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var15 string
 		templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "Name")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 250, Col: 33}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 254, Col: 33}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var15)
 		if templ_7745c5c3_Err != nil {
@@ -560,7 +564,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var16 string
 		templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "Name")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 251, Col: 44}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 255, Col: 44}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var16)
 		if templ_7745c5c3_Err != nil {
@@ -573,7 +577,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var17 string
 		templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.Name)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 251, Col: 76}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 255, Col: 76}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var17)
 		if templ_7745c5c3_Err != nil {
@@ -596,7 +600,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var18 string
 		templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "Status")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 255, Col: 36}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 259, Col: 36}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var18)
 		if templ_7745c5c3_Err != nil {
@@ -614,7 +618,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 			var templ_7745c5c3_Var19 string
 			templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "Status")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 257, Col: 48}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 261, Col: 48}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var19)
 			if templ_7745c5c3_Err != nil {
@@ -627,7 +631,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 			var templ_7745c5c3_Var20 string
 			templ_7745c5c3_Var20, templ_7745c5c3_Err = templ.ResolveAttributeValue(AdStatusLabel(data.Status))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 257, Col: 85}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 261, Col: 85}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var20)
 			if templ_7745c5c3_Err != nil {
@@ -640,7 +644,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 			var templ_7745c5c3_Var21 string
 			templ_7745c5c3_Var21, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(data.Status))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 258, Col: 69}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 262, Col: 69}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var21)
 			if templ_7745c5c3_Err != nil {
@@ -658,7 +662,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 			var templ_7745c5c3_Var22 string
 			templ_7745c5c3_Var22, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "Status")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 260, Col: 37}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 264, Col: 37}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var22)
 			if templ_7745c5c3_Err != nil {
@@ -671,7 +675,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 			var templ_7745c5c3_Var23 string
 			templ_7745c5c3_Var23, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdStatusDraft))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 261, Col: 55}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 265, Col: 55}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var23)
 			if templ_7745c5c3_Err != nil {
@@ -694,7 +698,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 			var templ_7745c5c3_Var24 string
 			templ_7745c5c3_Var24, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdStatusPublished))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 262, Col: 59}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 266, Col: 59}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var24)
 			if templ_7745c5c3_Err != nil {
@@ -722,7 +726,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var25 string
 		templ_7745c5c3_Var25, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "SortOrder")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 267, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 271, Col: 39}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var25)
 		if templ_7745c5c3_Err != nil {
@@ -735,7 +739,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var26 string
 		templ_7745c5c3_Var26, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "SortOrder")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 268, Col: 52}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 272, Col: 52}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var26)
 		if templ_7745c5c3_Err != nil {
@@ -748,7 +752,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var27 string
 		templ_7745c5c3_Var27, templ_7745c5c3_Err = templ.ResolveAttributeValue(fmt.Sprintf("%d", data.SortOrder))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 268, Col: 114}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 272, Col: 114}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var27)
 		if templ_7745c5c3_Err != nil {
@@ -771,7 +775,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var28 string
 		templ_7745c5c3_Var28, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "Placement")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 273, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 277, Col: 39}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var28)
 		if templ_7745c5c3_Err != nil {
@@ -784,7 +788,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var29 string
 		templ_7745c5c3_Var29, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "Placement")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 274, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 278, Col: 39}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var29)
 		if templ_7745c5c3_Err != nil {
@@ -815,7 +819,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var30 string
 		templ_7745c5c3_Var30, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "AdType")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 279, Col: 36}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 283, Col: 36}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var30)
 		if templ_7745c5c3_Err != nil {
@@ -828,7 +832,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var31 string
 		templ_7745c5c3_Var31, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "AdType")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 280, Col: 36}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 284, Col: 36}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var31)
 		if templ_7745c5c3_Err != nil {
@@ -851,7 +855,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var32 string
 		templ_7745c5c3_Var32, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdTypeAffiliate))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 281, Col: 56}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 285, Col: 56}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var32)
 		if templ_7745c5c3_Err != nil {
@@ -874,7 +878,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var33 string
 		templ_7745c5c3_Var33, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "AffiliatePicker")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 288, Col: 69}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 292, Col: 69}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var33)
 		if templ_7745c5c3_Err != nil {
@@ -887,7 +891,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var34 string
 		templ_7745c5c3_Var34, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "ProductSearch")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 290, Col: 43}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 294, Col: 43}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var34)
 		if templ_7745c5c3_Err != nil {
@@ -900,7 +904,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var35 string
 		templ_7745c5c3_Var35, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "ProductSearch")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 293, Col: 36}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 297, Col: 36}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var35)
 		if templ_7745c5c3_Err != nil {
@@ -923,7 +927,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var36 string
 		templ_7745c5c3_Var36, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/ads/partials/affiliate-search?form_id=" + formID))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 298, Col: 77}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 302, Col: 77}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var36)
 		if templ_7745c5c3_Err != nil {
@@ -936,7 +940,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var37 string
 		templ_7745c5c3_Var37, templ_7745c5c3_Err = templ.ResolveAttributeValue("#" + formID + "SearchResults")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 300, Col: 49}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 304, Col: 49}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var37)
 		if templ_7745c5c3_Err != nil {
@@ -947,9 +951,9 @@ func AdForm(data AdFormData, formID string) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var38 string
-		templ_7745c5c3_Var38, templ_7745c5c3_Err = templ.ResolveAttributeValue("#" + formID + "ProductSearch, #" + formID + "SelectedIDs, #" + formID + "OrientationFilter")
+		templ_7745c5c3_Var38, templ_7745c5c3_Err = templ.ResolveAttributeValue(adAffiliateSearchHxInclude(formID))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 301, Col: 112}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 305, Col: 54}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var38)
 		if templ_7745c5c3_Err != nil {
@@ -962,7 +966,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var39 string
 		templ_7745c5c3_Var39, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "SelectionCount")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 305, Col: 67}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 309, Col: 67}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var39)
 		if templ_7745c5c3_Err != nil {
@@ -975,7 +979,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var40 string
 		templ_7745c5c3_Var40, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprintf("%d", len(data.SelectedProducts)))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 306, Col: 90}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 310, Col: 90}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var40))
 		if templ_7745c5c3_Err != nil {
@@ -988,7 +992,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var41 string
 		templ_7745c5c3_Var41, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "OrientationFilter")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 313, Col: 86}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 317, Col: 86}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var41)
 		if templ_7745c5c3_Err != nil {
@@ -1001,7 +1005,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var42 string
 		templ_7745c5c3_Var42, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "OrientationFilter")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 315, Col: 42}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 319, Col: 42}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var42)
 		if templ_7745c5c3_Err != nil {
@@ -1029,7 +1033,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 			var templ_7745c5c3_Var43 string
 			templ_7745c5c3_Var43, templ_7745c5c3_Err = templ.ResolveAttributeValue(opt.Value)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 321, Col: 35}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 325, Col: 35}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var43)
 			if templ_7745c5c3_Err != nil {
@@ -1042,7 +1046,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 			var templ_7745c5c3_Var44 string
 			templ_7745c5c3_Var44, templ_7745c5c3_Err = templ.JoinStringErrs(opt.Label)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 321, Col: 49}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 325, Col: 49}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var44))
 			if templ_7745c5c3_Err != nil {
@@ -1060,7 +1064,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var45 string
 		templ_7745c5c3_Var45, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "SelectAll")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 325, Col: 84}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 329, Col: 84}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var45)
 		if templ_7745c5c3_Err != nil {
@@ -1073,7 +1077,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var46 string
 		templ_7745c5c3_Var46, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "SelectAll")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 328, Col: 33}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 332, Col: 33}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var46)
 		if templ_7745c5c3_Err != nil {
@@ -1096,7 +1100,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var47 string
 		templ_7745c5c3_Var47, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/ads/partials/affiliate-product-ids"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 331, Col: 71}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 335, Col: 71}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var47)
 		if templ_7745c5c3_Err != nil {
@@ -1109,7 +1113,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var48 string
 		templ_7745c5c3_Var48, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "SelectedIDs")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 337, Col: 37}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 341, Col: 37}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var48)
 		if templ_7745c5c3_Err != nil {
@@ -1127,7 +1131,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 			var templ_7745c5c3_Var49 string
 			templ_7745c5c3_Var49, templ_7745c5c3_Err = templ.ResolveAttributeValue(p.ID)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 339, Col: 69}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 343, Col: 69}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var49)
 			if templ_7745c5c3_Err != nil {
@@ -1145,7 +1149,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var50 string
 		templ_7745c5c3_Var50, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "ProductsHint")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 342, Col: 71}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 346, Col: 71}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var50)
 		if templ_7745c5c3_Err != nil {
@@ -1158,7 +1162,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var51 string
 		templ_7745c5c3_Var51, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "SearchResults")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 343, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 347, Col: 39}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var51)
 		if templ_7745c5c3_Err != nil {
@@ -1171,7 +1175,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var52 string
 		templ_7745c5c3_Var52, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "RandomizeFields")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 348, Col: 69}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 352, Col: 69}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var52)
 		if templ_7745c5c3_Err != nil {
@@ -1194,7 +1198,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var53 string
 		templ_7745c5c3_Var53, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "RandomizeKind")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 351, Col: 44}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 355, Col: 44}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var53)
 		if templ_7745c5c3_Err != nil {
@@ -1207,7 +1211,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var54 string
 		templ_7745c5c3_Var54, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "RandomizeKind")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 352, Col: 44}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 356, Col: 44}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var54)
 		if templ_7745c5c3_Err != nil {
@@ -1230,7 +1234,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var55 string
 		templ_7745c5c3_Var55, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdRandomizePerPage))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 353, Col: 60}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 357, Col: 60}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var55)
 		if templ_7745c5c3_Err != nil {
@@ -1253,7 +1257,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var56 string
 		templ_7745c5c3_Var56, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdRandomizePerSession))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 354, Col: 63}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 358, Col: 63}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var56)
 		if templ_7745c5c3_Err != nil {
@@ -1276,7 +1280,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var57 string
 		templ_7745c5c3_Var57, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdRandomizeTimer))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 355, Col: 58}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 359, Col: 58}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var57)
 		if templ_7745c5c3_Err != nil {
@@ -1299,7 +1303,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var58 string
 		templ_7745c5c3_Var58, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "TimerIntervalGroup")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 358, Col: 64}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 362, Col: 64}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var58)
 		if templ_7745c5c3_Err != nil {
@@ -1322,7 +1326,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var59 string
 		templ_7745c5c3_Var59, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "TimerInterval")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 359, Col: 44}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 363, Col: 44}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var59)
 		if templ_7745c5c3_Err != nil {
@@ -1335,7 +1339,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var60 string
 		templ_7745c5c3_Var60, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "TimerInterval")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 361, Col: 37}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 365, Col: 37}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var60)
 		if templ_7745c5c3_Err != nil {
@@ -1358,7 +1362,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var61 string
 		templ_7745c5c3_Var61, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdTimerIntervalFiveSeconds))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 365, Col: 68}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 369, Col: 68}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var61)
 		if templ_7745c5c3_Err != nil {
@@ -1381,7 +1385,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var62 string
 		templ_7745c5c3_Var62, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdTimerIntervalHourly))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 366, Col: 63}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 370, Col: 63}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var62)
 		if templ_7745c5c3_Err != nil {
@@ -1404,7 +1408,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var63 string
 		templ_7745c5c3_Var63, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdTimerIntervalDaily))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 367, Col: 62}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 371, Col: 62}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var63)
 		if templ_7745c5c3_Err != nil {
@@ -1427,7 +1431,7 @@ func AdForm(data AdFormData, formID string) templ.Component {
 		var templ_7745c5c3_Var64 string
 		templ_7745c5c3_Var64, templ_7745c5c3_Err = templ.ResolveAttributeValue(formID + "SingleProductNote")
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 372, Col: 69}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 376, Col: 69}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var64)
 		if templ_7745c5c3_Err != nil {
@@ -1494,7 +1498,7 @@ func adPlacementOptions(selected constants.AdPlacement) templ.Component {
 		var templ_7745c5c3_Var66 string
 		templ_7745c5c3_Var66, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdPlacementTop))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 397, Col: 49}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 401, Col: 49}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var66)
 		if templ_7745c5c3_Err != nil {
@@ -1517,7 +1521,7 @@ func adPlacementOptions(selected constants.AdPlacement) templ.Component {
 		var templ_7745c5c3_Var67 string
 		templ_7745c5c3_Var67, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdPlacementLeft))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 398, Col: 50}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 402, Col: 50}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var67)
 		if templ_7745c5c3_Err != nil {
@@ -1540,7 +1544,7 @@ func adPlacementOptions(selected constants.AdPlacement) templ.Component {
 		var templ_7745c5c3_Var68 string
 		templ_7745c5c3_Var68, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdPlacementRight))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 399, Col: 51}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 403, Col: 51}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var68)
 		if templ_7745c5c3_Err != nil {
@@ -1563,7 +1567,7 @@ func adPlacementOptions(selected constants.AdPlacement) templ.Component {
 		var templ_7745c5c3_Var69 string
 		templ_7745c5c3_Var69, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdPlacementBottom))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 400, Col: 52}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 404, Col: 52}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var69)
 		if templ_7745c5c3_Err != nil {
@@ -1586,7 +1590,7 @@ func adPlacementOptions(selected constants.AdPlacement) templ.Component {
 		var templ_7745c5c3_Var70 string
 		templ_7745c5c3_Var70, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdPlacementTopAndBottom))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 401, Col: 58}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 405, Col: 58}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var70)
 		if templ_7745c5c3_Err != nil {
@@ -1609,7 +1613,7 @@ func adPlacementOptions(selected constants.AdPlacement) templ.Component {
 		var templ_7745c5c3_Var71 string
 		templ_7745c5c3_Var71, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdPlacementLeftAndRight))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 402, Col: 58}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 406, Col: 58}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var71)
 		if templ_7745c5c3_Err != nil {
@@ -1632,7 +1636,7 @@ func adPlacementOptions(selected constants.AdPlacement) templ.Component {
 		var templ_7745c5c3_Var72 string
 		templ_7745c5c3_Var72, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.AdPlacementAllSides))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 403, Col: 54}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 407, Col: 54}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var72)
 		if templ_7745c5c3_Err != nil {
@@ -1684,7 +1688,7 @@ func AdAffiliateSearchPanel(data AdAffiliateSearchPanelData) templ.Component {
 		var templ_7745c5c3_Var74 string
 		templ_7745c5c3_Var74, templ_7745c5c3_Err = templ.ResolveAttributeValue(fmt.Sprintf("%d", data.Total))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 409, Col: 44}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 413, Col: 44}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var74)
 		if templ_7745c5c3_Err != nil {
@@ -1697,7 +1701,7 @@ func AdAffiliateSearchPanel(data AdAffiliateSearchPanelData) templ.Component {
 		var templ_7745c5c3_Var75 string
 		templ_7745c5c3_Var75, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.OrientationFilter)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 410, Col: 50}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 414, Col: 50}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var75)
 		if templ_7745c5c3_Err != nil {
@@ -1725,7 +1729,7 @@ func AdAffiliateSearchPanel(data AdAffiliateSearchPanelData) templ.Component {
 				var templ_7745c5c3_Var76 string
 				templ_7745c5c3_Var76, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.ID)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 419, Col: 86}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 423, Col: 86}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var76)
 				if templ_7745c5c3_Err != nil {
@@ -1738,7 +1742,7 @@ func AdAffiliateSearchPanel(data AdAffiliateSearchPanelData) templ.Component {
 				var templ_7745c5c3_Var77 string
 				templ_7745c5c3_Var77, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Name)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 419, Col: 110}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 423, Col: 110}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var77)
 				if templ_7745c5c3_Err != nil {
@@ -1751,73 +1755,82 @@ func AdAffiliateSearchPanel(data AdAffiliateSearchPanelData) templ.Component {
 				var templ_7745c5c3_Var78 string
 				templ_7745c5c3_Var78, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.ShopName)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 419, Col: 138}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 423, Col: 138}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var78)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 172, "\"")
-				if templ_7745c5c3_Err != nil {
-					return templ_7745c5c3_Err
-				}
-				if item.Checked {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 173, " checked")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 174, "> ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 172, "\"> ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if item.ThumbnailURL != "" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 175, "<img src=\"")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 173, "<img src=\"")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var79 string
 					templ_7745c5c3_Var79, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.ThumbnailURL)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 421, Col: 36}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 425, Col: 36}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var79)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 176, "\" alt=\"\" class=\"ads-search-thumb\" referrerpolicy=\"no-referrer\"> ")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 174, "\" alt=\"\" class=\"ads-search-thumb\" referrerpolicy=\"no-referrer\"> ")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 177, "<span class=\"ads-search-item-text\"><span class=\"ads-search-item-name\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 175, "<span class=\"ads-search-item-text\"><span class=\"ads-search-item-name\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var80 string
 				templ_7745c5c3_Var80, templ_7745c5c3_Err = templ.JoinStringErrs(item.Name)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 424, Col: 54}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 428, Col: 54}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var80))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 178, "</span> ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 176, "</span> ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				if item.Provider == constants.AffiliateProviderImpact && item.Orientation != "" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 179, "<span class=\"ads-search-item-orientation\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 177, "<span class=\"ads-search-item-orientation\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var81 string
 					templ_7745c5c3_Var81, templ_7745c5c3_Err = templ.JoinStringErrs(constants.ThumbnailOrientationLabel(item.Orientation))
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 426, Col: 106}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 430, Col: 106}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var81))
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 178, "</span> ")
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+				}
+				if item.ShopName != "" {
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 179, "<span class=\"ads-search-item-shop\">")
+					if templ_7745c5c3_Err != nil {
+						return templ_7745c5c3_Err
+					}
+					var templ_7745c5c3_Var82 string
+					templ_7745c5c3_Var82, templ_7745c5c3_Err = templ.JoinStringErrs(item.ShopName)
+					if templ_7745c5c3_Err != nil {
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 433, Col: 59}
+					}
+					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var82))
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
@@ -1826,247 +1839,228 @@ func AdAffiliateSearchPanel(data AdAffiliateSearchPanelData) templ.Component {
 						return templ_7745c5c3_Err
 					}
 				}
-				if item.ShopName != "" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 181, "<span class=\"ads-search-item-shop\">")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					var templ_7745c5c3_Var82 string
-					templ_7745c5c3_Var82, templ_7745c5c3_Err = templ.JoinStringErrs(item.ShopName)
-					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 429, Col: 59}
-					}
-					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var82))
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 182, "</span> ")
-					if templ_7745c5c3_Err != nil {
-						return templ_7745c5c3_Err
-					}
-				}
 				if item.PriceDisplay != "" {
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 183, "<span class=\"ads-search-item-price\">")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 181, "<span class=\"ads-search-item-price\">")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 					var templ_7745c5c3_Var83 string
 					templ_7745c5c3_Var83, templ_7745c5c3_Err = templ.JoinStringErrs(item.PriceDisplay)
 					if templ_7745c5c3_Err != nil {
-						return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 432, Col: 64}
+						return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 436, Col: 64}
 					}
 					_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var83))
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
-					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 184, "</span>")
+					templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 182, "</span>")
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 185, "</span></label></li>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 183, "</span></label></li>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 186, "</ul>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 184, "</ul>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
 		if data.TotalPages > 1 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 187, "<div class=\"ads-search-pagination pagination-bar\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 185, "<div class=\"ads-search-pagination pagination-bar\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if data.Page > 1 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 188, "<button type=\"button\" class=\"pagination-btn\" hx-get=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 186, "<button type=\"button\" class=\"pagination-btn\" hx-get=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var84 string
 				templ_7745c5c3_Var84, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/ads/partials/affiliate-search?form_id=" + data.FormID))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 446, Col: 81}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 450, Col: 81}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var84)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 189, "\" hx-include=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 187, "\" hx-include=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var85 string
-				templ_7745c5c3_Var85, templ_7745c5c3_Err = templ.ResolveAttributeValue("#" + data.FormID + "ProductSearch, #" + data.FormID + "SelectedIDs, #" + data.FormID + "OrientationFilter")
+				templ_7745c5c3_Var85, templ_7745c5c3_Err = templ.ResolveAttributeValue(adAffiliateSearchHxInclude(data.FormID))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 447, Col: 126}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 451, Col: 58}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var85)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 190, "\" hx-vals=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 188, "\" hx-vals=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var86 string
 				templ_7745c5c3_Var86, templ_7745c5c3_Err = templ.ResolveAttributeValue(fmt.Sprintf(`{"page": %d}`, data.Page-1))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 448, Col: 56}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 452, Col: 56}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var86)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 191, "\" hx-target=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 189, "\" hx-target=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var87 string
 				templ_7745c5c3_Var87, templ_7745c5c3_Err = templ.ResolveAttributeValue("#" + data.FormID + "SearchResults")
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 449, Col: 53}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 453, Col: 53}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var87)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 192, "\" hx-swap=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 190, "\" hx-swap=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var88 string
 				templ_7745c5c3_Var88, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 450, Col: 31}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 454, Col: 31}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var88)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 193, "\">Previous</button> ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 191, "\">Previous</button> ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 194, "<span class=\"pagination-btn disabled\">Previous</span> ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 192, "<span class=\"pagination-btn disabled\">Previous</span> ")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 195, "<span class=\"pagination-info\">Page ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 193, "<span class=\"pagination-info\">Page ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var89 string
 			templ_7745c5c3_Var89, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprintf("%d", data.Page))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 457, Col: 69}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 461, Col: 69}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var89))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 196, " of ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 194, " of ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var90 string
 			templ_7745c5c3_Var90, templ_7745c5c3_Err = templ.JoinStringErrs(fmt.Sprintf("%d", data.TotalPages))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 457, Col: 111}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 461, Col: 111}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var90))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 197, "</span> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 195, "</span> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if data.Page < data.TotalPages {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 198, "<button type=\"button\" class=\"pagination-btn\" hx-get=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 196, "<button type=\"button\" class=\"pagination-btn\" hx-get=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var91 string
 				templ_7745c5c3_Var91, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/ads/partials/affiliate-search?form_id=" + data.FormID))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 462, Col: 81}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 466, Col: 81}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var91)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 199, "\" hx-include=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 197, "\" hx-include=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var92 string
-				templ_7745c5c3_Var92, templ_7745c5c3_Err = templ.ResolveAttributeValue("#" + data.FormID + "ProductSearch, #" + data.FormID + "SelectedIDs, #" + data.FormID + "OrientationFilter")
+				templ_7745c5c3_Var92, templ_7745c5c3_Err = templ.ResolveAttributeValue(adAffiliateSearchHxInclude(data.FormID))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 463, Col: 126}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 467, Col: 58}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var92)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 200, "\" hx-vals=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 198, "\" hx-vals=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var93 string
 				templ_7745c5c3_Var93, templ_7745c5c3_Err = templ.ResolveAttributeValue(fmt.Sprintf(`{"page": %d}`, data.Page+1))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 464, Col: 56}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 468, Col: 56}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var93)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 201, "\" hx-target=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 199, "\" hx-target=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var94 string
 				templ_7745c5c3_Var94, templ_7745c5c3_Err = templ.ResolveAttributeValue("#" + data.FormID + "SearchResults")
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 465, Col: 53}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 469, Col: 53}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var94)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 202, "\" hx-swap=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 200, "\" hx-swap=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var95 string
 				templ_7745c5c3_Var95, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 466, Col: 31}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 470, Col: 31}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var95)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 203, "\">Next</button>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 201, "\">Next</button>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 204, "<span class=\"pagination-btn disabled\">Next</span>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 202, "<span class=\"pagination-btn disabled\">Next</span>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 205, "</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 203, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 206, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 204, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -2095,20 +2089,20 @@ func AdViewModal(data AdViewData) templ.Component {
 			templ_7745c5c3_Var96 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 207, "<div class=\"modal-overlay\" id=\"adViewModal\" role=\"presentation\"><div class=\"modal-dialog ads-modal ads-view-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"adViewModalTitle\"><div class=\"modal-header\"><h3 id=\"adViewModalTitle\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 205, "<div class=\"modal-overlay\" id=\"adViewModal\" role=\"presentation\"><div class=\"modal-dialog ads-modal ads-view-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"adViewModalTitle\"><div class=\"modal-header\"><h3 id=\"adViewModalTitle\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var97 string
 		templ_7745c5c3_Var97, templ_7745c5c3_Err = templ.JoinStringErrs(data.Name)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 482, Col: 41}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 486, Col: 41}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var97))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 208, "</h3><button type=\"button\" class=\"modal-close ad-view-modal-close\" aria-label=\"Close\">&times;</button></div><div class=\"modal-body\"><dl class=\"ads-view-meta\"><div><dt>Status</dt><dd>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 206, "</h3><button type=\"button\" class=\"modal-close ad-view-modal-close\" aria-label=\"Close\">&times;</button></div><div class=\"modal-body\"><dl class=\"ads-view-meta\"><div><dt>Status</dt><dd>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -2116,51 +2110,51 @@ func AdViewModal(data AdViewData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 209, "</dd></div><div><dt>Placement</dt><dd>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 207, "</dd></div><div><dt>Placement</dt><dd>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var98 string
 		templ_7745c5c3_Var98, templ_7745c5c3_Err = templ.JoinStringErrs(data.PlacementLabel)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 488, Col: 53}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 492, Col: 53}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var98))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 210, "</dd></div><div><dt>Type</dt><dd>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 208, "</dd></div><div><dt>Type</dt><dd>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var99 string
 		templ_7745c5c3_Var99, templ_7745c5c3_Err = templ.JoinStringErrs(data.TypeLabel)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 489, Col: 43}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 493, Col: 43}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var99))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 211, "</dd></div><div><dt>Rotation</dt><dd>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 209, "</dd></div><div><dt>Rotation</dt><dd>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var100 string
 		templ_7745c5c3_Var100, templ_7745c5c3_Err = templ.JoinStringErrs(data.RandomizeSummary)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 490, Col: 54}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 494, Col: 54}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var100))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 212, "</dd></div></dl>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 210, "</dd></div></dl>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if len(data.ProductCards) > 0 {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 213, "<div class=\"affiliate-product-card-grid ads-view-products\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 211, "<div class=\"affiliate-product-card-grid ads-view-products\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -2170,12 +2164,12 @@ func AdViewModal(data AdViewData) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 214, "</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 212, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 215, "</div><div class=\"modal-footer ads-modal-footer\"><button type=\"button\" class=\"btn btn-secondary ad-view-modal-close\">Close</button></div></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 213, "</div><div class=\"modal-footer ads-modal-footer\"><button type=\"button\" class=\"btn btn-secondary ad-view-modal-close\">Close</button></div></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -2204,33 +2198,33 @@ func AdDeleteModal(adID string, name string) templ.Component {
 			templ_7745c5c3_Var101 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 216, "<div class=\"modal-overlay\" id=\"adDeleteModal\" role=\"presentation\"><div class=\"modal-dialog ads-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"adDeleteModalTitle\"><div class=\"modal-header\"><h3 id=\"adDeleteModalTitle\">Delete ad</h3><button type=\"button\" class=\"modal-close ad-delete-modal-close\" aria-label=\"Close\">&times;</button></div><form method=\"POST\" action=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 214, "<div class=\"modal-overlay\" id=\"adDeleteModal\" role=\"presentation\"><div class=\"modal-dialog ads-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"adDeleteModalTitle\"><div class=\"modal-header\"><h3 id=\"adDeleteModalTitle\">Delete ad</h3><button type=\"button\" class=\"modal-close ad-delete-modal-close\" aria-label=\"Close\">&times;</button></div><form method=\"POST\" action=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var102 templ.SafeURL
 		templ_7745c5c3_Var102, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/ads/" + adID + "/delete"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 514, Col: 69}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 518, Col: 69}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var102))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 217, "\"><div class=\"modal-body\"><p class=\"ads-delete-lead\">This marks <strong>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 215, "\"><div class=\"modal-body\"><p class=\"ads-delete-lead\">This marks <strong>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var103 string
 		templ_7745c5c3_Var103, templ_7745c5c3_Err = templ.JoinStringErrs(name)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 516, Col: 57}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/ads.templ`, Line: 520, Col: 57}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var103))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 218, "</strong> as deleted. It will stop showing on all pages. You can still find it with the Deleted status filter.</p></div><div class=\"modal-footer ads-modal-footer\"><button type=\"button\" class=\"btn btn-secondary ad-delete-modal-close\">Cancel</button> <button type=\"submit\" class=\"btn btn-danger\">Delete ad</button></div></form></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 216, "</strong> as deleted. It will stop showing on all pages. You can still find it with the Deleted status filter.</p></div><div class=\"modal-footer ads-modal-footer\"><button type=\"button\" class=\"btn btn-secondary ad-delete-modal-close\">Cancel</button> <button type=\"submit\" class=\"btn btn-danger\">Delete ad</button></div></form></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -2259,7 +2253,7 @@ func AdsPageStyles() templ.Component {
 			templ_7745c5c3_Var104 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 219, "<style>\n\t\t.ads-page { padding-bottom: var(--space-10); }\n\t\t.ads-hub-header { align-items: flex-start; }\n\t\t.ads-page-heading { display: flex; flex-direction: column; gap: var(--space-1); }\n\t\t.ads-page-subtitle {\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t\tfont-size: 0.9375rem;\n\t\t\tline-height: 1.5;\n\t\t\tmax-width: 40rem;\n\t\t\tmargin: 0;\n\t\t}\n\t\t.ads-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); flex-shrink: 0; }\n\t\t.ads-header-actions .add-btn { margin-top: 0; }\n\t\t.ads-toolbar .ads-search-group { min-width: 12rem; flex: 1 1 12rem; }\n\t\t.ads-table .col-name { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n\t\t.ads-empty { color: var(--color-muted-foreground); margin-top: var(--space-4); }\n\t\t.ads-modal { max-width: 56rem; width: calc(100% - var(--space-4)); }\n\t\t.ads-form-wizard-body { max-height: min(70vh, 36rem); overflow: auto; }\n\t\t.ads-modal-header-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }\n\t\t.ads-wizard-step-label {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.8125rem;\n\t\t\tfont-weight: 500;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\t\t.ads-wizard-step-lead {\n\t\t\tmargin: 0 0 var(--space-3);\n\t\t\tfont-size: 0.875rem;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t\tline-height: 1.5;\n\t\t}\n\t\t.ads-wizard-step { display: none; }\n\t\t.ads-wizard-step.is-active { display: block; }\n\t\t.ads-form-wizard-footer {\n\t\t\tdisplay: flex;\n\t\t\tflex-wrap: nowrap;\n\t\t\talign-items: center;\n\t\t\tjustify-content: space-between;\n\t\t\tgap: var(--space-3);\n\t\t}\n\t\t.ads-wizard-footer-start,\n\t\t.ads-wizard-footer-end {\n\t\t\tdisplay: flex;\n\t\t\tflex-wrap: wrap;\n\t\t\talign-items: center;\n\t\t\tgap: var(--space-2);\n\t\t}\n\t\t.ads-wizard-footer-end {\n\t\t\tmargin-left: auto;\n\t\t\tflex-shrink: 0;\n\t\t}\n\t\t.ads-form-wizard-footer .ads-wizard-nav-hidden {\n\t\t\tdisplay: none !important;\n\t\t}\n\t\t.ads-form-wizard-footer .btn:disabled {\n\t\t\topacity: 0.55;\n\t\t\tcursor: not-allowed;\n\t\t}\n\t\t.ads-products-required-hint {\n\t\t\tmargin: var(--space-2) 0 0;\n\t\t\tfont-size: 0.8125rem;\n\t\t\tcolor: var(--color-destructive);\n\t\t}\n\t\t.ads-products-required-hint[hidden] { display: none; }\n\t\t.ads-view-modal { max-width: 36rem; }\n\t\t.ads-modal-footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }\n\t\t.ads-modal-footer .btn, .ads-modal-footer .btn-secondary, .ads-modal-footer .btn-danger { margin-top: 0; }\n\t\t.ads-search-results { margin-top: var(--space-2); max-height: 22rem; overflow: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }\n\t\t.ads-selection-row {\n\t\t\tdisplay: flex;\n\t\t\tflex-wrap: wrap;\n\t\t\talign-items: center;\n\t\t\tjustify-content: space-between;\n\t\t\tgap: var(--space-2);\n\t\t\tmargin: var(--space-2) 0 0;\n\t\t}\n\t\t.ads-selection-count {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.875rem;\n\t\t\tfont-weight: 600;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\t\t.ads-selection-actions {\n\t\t\tdisplay: flex;\n\t\t\tflex-wrap: wrap;\n\t\t\talign-items: center;\n\t\t\tgap: var(--space-3);\n\t\t\tmargin-left: auto;\n\t\t}\n\n\t\t.ads-orientation-filter {\n\t\t\tmargin: 0;\n\t\t\tdisplay: flex;\n\t\t\talign-items: center;\n\t\t\tgap: var(--space-2);\n\t\t}\n\n\t\t.ads-orientation-filter-label {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.8125rem;\n\t\t\tfont-weight: 600;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t\twhite-space: nowrap;\n\t\t}\n\n\t\t.ads-orientation-filter-select {\n\t\t\tmargin-top: 0;\n\t\t\tmin-width: 9rem;\n\t\t\tpadding: 0.375rem var(--space-2);\n\t\t\tfont-size: 0.8125rem;\n\t\t}\n\n\t\t.ads-search-item-orientation {\n\t\t\tdisplay: inline-block;\n\t\t\tfont-size: 0.6875rem;\n\t\t\tfont-weight: 600;\n\t\t\ttext-transform: uppercase;\n\t\t\tletter-spacing: 0.03em;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\n\t\t.ads-select-all-toggle {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.875rem;\n\t\t\tfont-weight: 600;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t\tflex-shrink: 0;\n\t\t}\n\t\t.ads-select-all-toggle input {\n\t\t\tmargin-top: 0;\n\t\t}\n\t\t.ads-selection-count-n { color: var(--color-primary); }\n\t\t.ads-wizard-step-note {\n\t\t\tmargin: var(--space-3) 0 0;\n\t\t\tfont-size: 0.875rem;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\t\t.ads-search-pagination { margin-top: var(--space-2); padding: var(--space-2); border-top: 1px solid var(--color-border-subtle); }\n\t\t.ads-search-list { list-style: none; margin: 0; padding: 0; }\n\t\t.ads-search-item { border-bottom: 1px solid var(--color-border-subtle); }\n\t\t.ads-search-item:last-child { border-bottom: none; }\n\t\t.ads-search-item-label { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-2) var(--space-3); cursor: pointer; }\n\t\t.ads-search-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: var(--radius-sm); flex-shrink: 0; }\n\t\t.ads-search-item-text { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }\n\t\t.ads-search-item-name { font-weight: 600; font-size: 0.875rem; }\n\t\t.ads-search-item-shop, .ads-search-item-price { font-size: 0.75rem; color: var(--color-muted-foreground); }\n\t\t.ads-search-empty { padding: var(--space-3); margin: 0; font-size: 0.875rem; color: var(--color-muted-foreground); }\n\t\t.ads-view-meta { display: grid; gap: var(--space-2); margin: 0 0 var(--space-4); }\n\t\t.ads-view-meta div { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }\n\t\t.ads-view-meta dt { font-weight: 600; margin: 0; min-width: 5rem; }\n\t\t.ads-view-meta dd { margin: 0; }\n\t\t.ads-view-products { margin-top: var(--space-3); }\n\t\t.ads-delete-lead { margin: 0; line-height: 1.5; }\n\t\t.table-wrapper .table-actions [data-tooltip]::after { content: none; }\n\t\t.ads-page .table-actions [data-tooltip]::after { left: auto; right: 0; transform: none; }\n\t</style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 217, "<style>\n\t\t.ads-page { padding-bottom: var(--space-10); }\n\t\t.ads-hub-header { align-items: flex-start; }\n\t\t.ads-page-heading { display: flex; flex-direction: column; gap: var(--space-1); }\n\t\t.ads-page-subtitle {\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t\tfont-size: 0.9375rem;\n\t\t\tline-height: 1.5;\n\t\t\tmax-width: 40rem;\n\t\t\tmargin: 0;\n\t\t}\n\t\t.ads-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); flex-shrink: 0; }\n\t\t.ads-header-actions .add-btn { margin-top: 0; }\n\t\t.ads-toolbar .ads-search-group { min-width: 12rem; flex: 1 1 12rem; }\n\t\t.ads-table .col-name { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n\t\t.ads-empty { color: var(--color-muted-foreground); margin-top: var(--space-4); }\n\t\t.ads-modal { max-width: 56rem; width: calc(100% - var(--space-4)); }\n\t\t.ads-form-wizard-body { max-height: min(70vh, 36rem); overflow: auto; }\n\t\t.ads-modal-header-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }\n\t\t.ads-wizard-step-label {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.8125rem;\n\t\t\tfont-weight: 500;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\t\t.ads-wizard-step-lead {\n\t\t\tmargin: 0 0 var(--space-3);\n\t\t\tfont-size: 0.875rem;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t\tline-height: 1.5;\n\t\t}\n\t\t.ads-wizard-step { display: none; }\n\t\t.ads-wizard-step.is-active { display: block; }\n\t\t.ads-form-wizard-footer {\n\t\t\tdisplay: flex;\n\t\t\tflex-wrap: nowrap;\n\t\t\talign-items: center;\n\t\t\tjustify-content: space-between;\n\t\t\tgap: var(--space-3);\n\t\t}\n\t\t.ads-wizard-footer-start,\n\t\t.ads-wizard-footer-end {\n\t\t\tdisplay: flex;\n\t\t\tflex-wrap: wrap;\n\t\t\talign-items: center;\n\t\t\tgap: var(--space-2);\n\t\t}\n\t\t.ads-wizard-footer-end {\n\t\t\tmargin-left: auto;\n\t\t\tflex-shrink: 0;\n\t\t}\n\t\t.ads-form-wizard-footer .ads-wizard-nav-hidden {\n\t\t\tdisplay: none !important;\n\t\t}\n\t\t.ads-form-wizard-footer .btn:disabled {\n\t\t\topacity: 0.55;\n\t\t\tcursor: not-allowed;\n\t\t}\n\t\t.ads-products-required-hint {\n\t\t\tmargin: var(--space-2) 0 0;\n\t\t\tfont-size: 0.8125rem;\n\t\t\tcolor: var(--color-destructive);\n\t\t}\n\t\t.ads-products-required-hint[hidden] { display: none; }\n\t\t.ads-view-modal { max-width: 36rem; }\n\t\t.ads-modal-footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }\n\t\t.ads-modal-footer .btn, .ads-modal-footer .btn-secondary, .ads-modal-footer .btn-danger { margin-top: 0; }\n\t\t.ads-search-results { margin-top: var(--space-2); max-height: 22rem; overflow: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }\n\t\t.ads-selection-row {\n\t\t\tdisplay: flex;\n\t\t\tflex-wrap: wrap;\n\t\t\talign-items: center;\n\t\t\tjustify-content: space-between;\n\t\t\tgap: var(--space-2);\n\t\t\tmargin: var(--space-2) 0 0;\n\t\t}\n\t\t.ads-selection-count {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.875rem;\n\t\t\tfont-weight: 600;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\t\t.ads-selection-actions {\n\t\t\tdisplay: flex;\n\t\t\tflex-wrap: wrap;\n\t\t\talign-items: center;\n\t\t\tgap: var(--space-3);\n\t\t\tmargin-left: auto;\n\t\t}\n\n\t\t.ads-orientation-filter {\n\t\t\tmargin: 0;\n\t\t\tdisplay: flex;\n\t\t\talign-items: center;\n\t\t\tgap: var(--space-2);\n\t\t}\n\n\t\t.ads-orientation-filter-label {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.8125rem;\n\t\t\tfont-weight: 600;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t\twhite-space: nowrap;\n\t\t}\n\n\t\t.ads-orientation-filter-select {\n\t\t\tmargin-top: 0;\n\t\t\tmin-width: 9rem;\n\t\t\tpadding: 0.375rem var(--space-2);\n\t\t\tfont-size: 0.8125rem;\n\t\t}\n\n\t\t.ads-search-item-orientation {\n\t\t\tdisplay: inline-block;\n\t\t\tfont-size: 0.6875rem;\n\t\t\tfont-weight: 600;\n\t\t\ttext-transform: uppercase;\n\t\t\tletter-spacing: 0.03em;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\n\t\t.ads-select-all-toggle {\n\t\t\tmargin: 0;\n\t\t\tfont-size: 0.875rem;\n\t\t\tfont-weight: 600;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t\tflex-shrink: 0;\n\t\t}\n\t\t.ads-select-all-toggle input {\n\t\t\tmargin-top: 0;\n\t\t}\n\t\t.ads-selection-count-n { color: var(--color-primary); }\n\t\t.ads-wizard-step-note {\n\t\t\tmargin: var(--space-3) 0 0;\n\t\t\tfont-size: 0.875rem;\n\t\t\tcolor: var(--color-muted-foreground);\n\t\t}\n\t\t.ads-search-pagination { margin-top: var(--space-2); padding: var(--space-2); border-top: 1px solid var(--color-border-subtle); }\n\t\t.ads-search-list { list-style: none; margin: 0; padding: 0; }\n\t\t.ads-search-item { border-bottom: 1px solid var(--color-border-subtle); }\n\t\t.ads-search-item:last-child { border-bottom: none; }\n\t\t.ads-search-item-label { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-2) var(--space-3); cursor: pointer; }\n\t\t.ads-search-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: var(--radius-sm); flex-shrink: 0; }\n\t\t.ads-search-item-text { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }\n\t\t.ads-search-item-name { font-weight: 600; font-size: 0.875rem; }\n\t\t.ads-search-item-shop, .ads-search-item-price { font-size: 0.75rem; color: var(--color-muted-foreground); }\n\t\t.ads-search-empty { padding: var(--space-3); margin: 0; font-size: 0.875rem; color: var(--color-muted-foreground); }\n\t\t.ads-view-meta { display: grid; gap: var(--space-2); margin: 0 0 var(--space-4); }\n\t\t.ads-view-meta div { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }\n\t\t.ads-view-meta dt { font-weight: 600; margin: 0; min-width: 5rem; }\n\t\t.ads-view-meta dd { margin: 0; }\n\t\t.ads-view-products { margin-top: var(--space-3); }\n\t\t.ads-delete-lead { margin: 0; line-height: 1.5; }\n\t\t.table-wrapper .table-actions [data-tooltip]::after { content: none; }\n\t\t.ads-page .table-actions [data-tooltip]::after { left: auto; right: 0; transform: none; }\n\t</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -2288,7 +2282,7 @@ func AdsPageScripts(openCreate bool) templ.Component {
 			templ_7745c5c3_Var105 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 220, "<script>\n\t\t(function () {\n\t\t\tfunction wireModal(modal, closeSelector) {\n\t\t\t\tif (!modal) return;\n\t\t\t\tfunction closeModal() {\n\t\t\t\t\tmodal.hidden = true;\n\t\t\t\t\tdocument.body.classList.remove('modal-open');\n\t\t\t\t}\n\t\t\t\tmodal.querySelectorAll(closeSelector).forEach(function (btn) {\n\t\t\t\t\tbtn.addEventListener('click', closeModal);\n\t\t\t\t});\n\t\t\t\tmodal.addEventListener('click', function (e) {\n\t\t\t\t\tif (e.target === modal) closeModal();\n\t\t\t\t});\n\t\t\t\tif (!modal.hidden) document.body.classList.add('modal-open');\n\t\t\t\treturn { open: function () { modal.hidden = false; document.body.classList.add('modal-open'); }, close: closeModal };\n\t\t\t}\n\n\t\t\tconst createModal = document.getElementById('adCreateModal');\n\t\t\tconst createCtl = wireModal(createModal, '.ad-create-modal-close, .ad-form-modal-close');\n\t\t\tconst openCreateBtn = document.getElementById('openAdCreateModalBtn');\n\t\t\tif (openCreateBtn && createCtl) {\n\t\t\t\topenCreateBtn.addEventListener('click', function () {\n\t\t\t\t\tconst form = document.getElementById('adCreateForm');\n\t\t\t\t\tif (form) resetAdWizard(form);\n\t\t\t\t\tcreateCtl.open();\n\t\t\t\t});\n\t\t\t}\n\t\t\tif (createModal && !createModal.hidden) document.body.classList.add('modal-open');\n\n\t\t\twireModal(document.getElementById('adEditModal'), '.ad-edit-modal-close, .ad-form-modal-close');\n\t\t\twireModal(document.getElementById('adViewModal'), '.ad-view-modal-close');\n\t\t\twireModal(document.getElementById('adDeleteModal'), '.ad-delete-modal-close');\n\n\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (e) {\n\t\t\t\tconst t = e.detail.target;\n\t\t\t\tif (!t) return;\n\t\t\t\tif (t.id === 'adEditModalHost' || t.id === 'adViewModalHost' || t.id === 'adDeleteModalHost') {\n\t\t\t\t\tconst modal = t.querySelector('.modal-overlay');\n\t\t\t\t\tif (modal) {\n\t\t\t\t\t\tmodal.hidden = false;\n\t\t\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t\t\t\twireModal(modal, '.modal-close, .ad-view-modal-close, .ad-delete-modal-close, .ad-edit-modal-close, .ad-form-modal-close');\n\t\t\t\t\t\tinitAdForms(modal);\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t});\n\n\t\t\tfunction resetAdWizard(form) {\n\t\t\t\tif (!form || form.dataset.adWizard !== '1') return;\n\t\t\t\tform.dataset.adsCurrentStep = '1';\n\t\t\t\tsetAdWizardStep(form, 1);\n\t\t\t\tconst hint = form.querySelector('[id$=\"ProductsHint\"]');\n\t\t\t\tif (hint) hint.hidden = true;\n\t\t\t}\n\n\t\t\tfunction adWizardStepLabel(form) {\n\t\t\t\tif (!form || !form.id) return null;\n\t\t\t\treturn document.getElementById(form.id + 'StepLabel');\n\t\t\t}\n\n\t\t\tfunction setAdWizardNavButton(btn, hide) {\n\t\t\t\tif (!btn) return;\n\t\t\t\tbtn.classList.toggle('ads-wizard-nav-hidden', hide);\n\t\t\t\tbtn.hidden = hide;\n\t\t\t\tbtn.setAttribute('aria-hidden', hide ? 'true' : 'false');\n\t\t\t}\n\n\t\t\tfunction isAdWizardStep1Complete(form) {\n\t\t\t\tconst step = form.querySelector('.ads-wizard-step[data-ad-step=\"1\"]');\n\t\t\t\tif (!step) return false;\n\t\t\t\tconst fields = step.querySelectorAll('input, select, textarea');\n\t\t\t\tfor (let i = 0; i < fields.length; i++) {\n\t\t\t\t\tconst field = fields[i];\n\t\t\t\t\tif (field.disabled || field.type === 'hidden') continue;\n\t\t\t\t\tif (!field.checkValidity()) return false;\n\t\t\t\t}\n\t\t\t\treturn true;\n\t\t\t}\n\n\t\t\tfunction syncAdWizardNextButton(form) {\n\t\t\t\tconst nextBtn = form.querySelector('.ads-wizard-next');\n\t\t\t\tif (!nextBtn) return;\n\t\t\t\tconst step = parseInt(form.dataset.adsCurrentStep || '1', 10);\n\t\t\t\tif (step === 1) {\n\t\t\t\t\tnextBtn.disabled = !isAdWizardStep1Complete(form);\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tif (step === 2) {\n\t\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\t\tnextBtn.disabled = count < 1;\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tnextBtn.disabled = false;\n\t\t\t}\n\n\t\t\tfunction setAdWizardStep(form, step) {\n\t\t\t\tconst total = 3;\n\t\t\t\tstep = step < 1 ? 1 : step > total ? total : step;\n\t\t\t\tform.dataset.adsCurrentStep = String(step);\n\t\t\t\tform.querySelectorAll('.ads-wizard-step').forEach(function (el) {\n\t\t\t\t\tconst n = parseInt(el.getAttribute('data-ad-step'), 10);\n\t\t\t\t\tconst active = n === step;\n\t\t\t\t\tel.classList.toggle('is-active', active);\n\t\t\t\t\tel.hidden = !active;\n\t\t\t\t});\n\t\t\t\tconst label = adWizardStepLabel(form);\n\t\t\t\tif (label) label.textContent = 'Step ' + step + ' of ' + total;\n\t\t\t\tconst prevBtn = form.querySelector('.ads-wizard-prev');\n\t\t\t\tconst nextBtn = form.querySelector('.ads-wizard-next');\n\t\t\t\tconst saveBtn = form.querySelector('.ads-wizard-save');\n\t\t\t\tsetAdWizardNavButton(prevBtn, step <= 1);\n\t\t\t\tsetAdWizardNavButton(nextBtn, step >= total);\n\t\t\t\tsetAdWizardNavButton(saveBtn, step < total);\n\t\t\t\tsyncAdWizardNextButton(form);\n\t\t\t}\n\n\t\t\tfunction validateAdWizardStep1(form) {\n\t\t\t\tconst step = form.querySelector('.ads-wizard-step[data-ad-step=\"1\"]');\n\t\t\t\tif (!step) return true;\n\t\t\t\tconst fields = step.querySelectorAll('input, select, textarea');\n\t\t\t\tfor (let i = 0; i < fields.length; i++) {\n\t\t\t\t\tconst field = fields[i];\n\t\t\t\t\tif (field.disabled || field.type === 'hidden') continue;\n\t\t\t\t\tif (!field.checkValidity()) {\n\t\t\t\t\t\tfield.reportValidity();\n\t\t\t\t\t\treturn false;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\treturn true;\n\t\t\t}\n\n\t\t\tfunction validateAdWizardStep2(form) {\n\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\tconst hint = form.querySelector('[id$=\"ProductsHint\"]');\n\t\t\t\tif (count < 1) {\n\t\t\t\t\tif (hint) hint.hidden = false;\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\tif (hint) hint.hidden = true;\n\t\t\t\treturn true;\n\t\t\t}\n\n\t\t\tfunction syncAdSelectionCount(form) {\n\t\t\t\tif (!form) return;\n\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\tconst countRoot = form.querySelector('[id$=\"SelectionCount\"]');\n\t\t\t\tif (countRoot) {\n\t\t\t\t\tconst nSpan = countRoot.querySelector('.ads-selection-count-n');\n\t\t\t\t\tif (nSpan) nSpan.textContent = String(count);\n\t\t\t\t}\n\t\t\t\tsyncAdSelectAllToggle(form);\n\t\t\t}\n\n\t\t\tfunction syncAdSelectAllToggle(form) {\n\t\t\t\tconst toggle = form.querySelector('.ads-select-all-checkbox');\n\t\t\t\tconst totalSpan = form.querySelector('[id$=\"SelectionCount\"] .ads-selection-count-total');\n\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\tif (!toggle || !totalSpan || toggle.disabled) return;\n\t\t\t\tconst totalRaw = totalSpan.textContent.trim();\n\t\t\t\tconst total = parseInt(totalRaw, 10);\n\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\tif (totalRaw === '-' || isNaN(total) || total <= 0) {\n\t\t\t\t\ttoggle.checked = false;\n\t\t\t\t\ttoggle.indeterminate = false;\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\ttoggle.checked = count >= total;\n\t\t\t\ttoggle.indeterminate = count > 0 && count < total;\n\t\t\t}\n\n\t\t\tasync function fetchAffiliateProductIDsForForm(form) {\n\t\t\t\tconst toggle = form.querySelector('.ads-select-all-checkbox');\n\t\t\t\tconst search = form.querySelector('[id$=\"ProductSearch\"]');\n\t\t\t\tif (!toggle || !toggle.dataset.idsUrl) return null;\n\t\t\t\tconst q = search ? search.value.trim() : '';\n\t\t\t\tconst orientationEl = form.querySelector('[id$=\"OrientationFilter\"]');\n\t\t\t\tconst orientation = orientationEl ? orientationEl.value.trim() : '';\n\t\t\t\tlet url = toggle.dataset.idsUrl;\n\t\t\t\tconst params = new URLSearchParams();\n\t\t\t\tif (q) params.set('q', q);\n\t\t\t\tif (orientation) params.set('orientation', orientation);\n\t\t\t\tconst qs = params.toString();\n\t\t\t\tif (qs) url += '?' + qs;\n\t\t\t\tconst res = await fetch(url, { credentials: 'same-origin' });\n\t\t\t\tif (!res.ok) return null;\n\t\t\t\tconst data = await res.json();\n\t\t\t\treturn data && Array.isArray(data.ids) ? data.ids : null;\n\t\t\t}\n\n\t\t\tfunction syncAdSearchTotalFromPanel(form, panelEl) {\n\t\t\t\tif (!form || !panelEl) return;\n\t\t\t\tconst total = panelEl.getAttribute('data-total');\n\t\t\t\tconst totalSpan = form.querySelector('[id$=\"SelectionCount\"] .ads-selection-count-total');\n\t\t\t\tif (totalSpan && total) totalSpan.textContent = total;\n\t\t\t\tconst orientation = panelEl.getAttribute('data-orientation-filter');\n\t\t\t\tconst orientationEl = form.querySelector('[id$=\"OrientationFilter\"]');\n\t\t\t\tif (orientationEl && orientation != null) {\n\t\t\t\t\torientationEl.value = orientation;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tfunction loadAffiliateProductsForForm(form) {\n\t\t\t\tif (!form || typeof htmx === 'undefined') return;\n\t\t\t\tconst body = document.body;\n\t\t\t\tif (body) htmx.trigger(body, 'loadAffiliateProducts');\n\t\t\t}\n\n\t\t\tfunction syncAdSingleProductNote(form) {\n\t\t\t\tconst note = form.querySelector('[id$=\"SingleProductNote\"]');\n\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\tif (note) note.hidden = count !== 1;\n\t\t\t}\n\n\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (e) {\n\t\t\t\tconst t = e.detail.target;\n\t\t\t\tif (!t || !t.id || t.id.indexOf('SearchResults') < 0) return;\n\t\t\t\tconst form = t.closest('form.ads-form-wizard');\n\t\t\t\tif (!form) return;\n\t\t\t\tconst panel = t.querySelector('.ads-search-panel');\n\t\t\t\tsyncAdSearchTotalFromPanel(form, panel);\n\t\t\t\tsyncAdSelectionCount(form);\n\t\t\t\tsyncAdSelectAllToggle(form);\n\t\t\t\tsyncAdWizardNextButton(form);\n\t\t\t});\n\n\t\t\tfunction initAdForms(root) {\n\t\t\t\tconst forms = (root || document).querySelectorAll('.ads-form-wizard');\n\t\t\t\tforms.forEach(function (form) {\n\t\t\t\t\tif (form.dataset.adsWired === '1') return;\n\t\t\t\t\tform.dataset.adsWired = '1';\n\t\t\t\t\tresetAdWizard(form);\n\n\t\t\t\t\tconst randomizeFields = form.querySelector('[id$=\"RandomizeFields\"]');\n\t\t\t\t\tconst timerGroup = form.querySelector('[id$=\"TimerIntervalGroup\"]');\n\t\t\t\t\tconst kindSelect = form.querySelector('[id$=\"RandomizeKind\"]');\n\t\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\t\tconst results = form.querySelector('[id$=\"SearchResults\"]');\n\t\t\t\t\tconst nextBtn = form.querySelector('.ads-wizard-next');\n\t\t\t\t\tconst prevBtn = form.querySelector('.ads-wizard-prev');\n\t\t\t\t\tconst selectAllToggle = form.querySelector('.ads-select-all-checkbox');\n\n\t\t\t\t\tfunction syncRandomizeVisibility() {\n\t\t\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\t\t\tif (randomizeFields) randomizeFields.hidden = count <= 1;\n\t\t\t\t\t\tsyncAdSingleProductNote(form);\n\t\t\t\t\t}\n\t\t\t\t\tconst timerSelect = form.querySelector('[id$=\"TimerInterval\"]');\n\t\t\t\t\tfunction syncTimerVisibility() {\n\t\t\t\t\t\tif (!kindSelect) return;\n\t\t\t\t\t\tconst isTimer = kindSelect.value === 'timer';\n\t\t\t\t\t\tif (timerGroup) timerGroup.hidden = !isTimer;\n\t\t\t\t\t\tif (timerSelect) timerSelect.disabled = dataIsDeleted(form) || !isTimer;\n\t\t\t\t\t}\n\t\t\t\t\tfunction dataIsDeleted(formEl) {\n\t\t\t\t\t\tconst status = formEl.querySelector('[name=\"status\"]');\n\t\t\t\t\t\treturn status && status.tagName === 'INPUT' && status.readOnly;\n\t\t\t\t\t}\n\t\t\t\t\tif (kindSelect) kindSelect.addEventListener('change', syncTimerVisibility);\n\t\t\t\t\tsyncRandomizeVisibility();\n\t\t\t\t\tsyncTimerVisibility();\n\n\t\t\t\t\tconst step1 = form.querySelector('.ads-wizard-step[data-ad-step=\"1\"]');\n\t\t\t\t\tif (step1) {\n\t\t\t\t\t\tstep1.addEventListener('input', function () { syncAdWizardNextButton(form); });\n\t\t\t\t\t\tstep1.addEventListener('change', function () { syncAdWizardNextButton(form); });\n\t\t\t\t\t}\n\t\t\t\t\tsyncAdWizardNextButton(form);\n\n\t\t\t\t\tif (nextBtn) {\n\t\t\t\t\t\tnextBtn.addEventListener('click', function () {\n\t\t\t\t\t\t\tconst step = parseInt(form.dataset.adsCurrentStep || '1', 10);\n\t\t\t\t\t\t\tif (step === 1) {\n\t\t\t\t\t\t\t\tif (!validateAdWizardStep1(form)) return;\n\t\t\t\t\t\t\t\tsetAdWizardStep(form, 2);\n\t\t\t\t\t\t\t\tloadAffiliateProductsForForm(form);\n\t\t\t\t\t\t\t\treturn;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tif (step === 2) {\n\t\t\t\t\t\t\t\tif (!validateAdWizardStep2(form)) return;\n\t\t\t\t\t\t\t\tsetAdWizardStep(form, 3);\n\t\t\t\t\t\t\t\tsyncRandomizeVisibility();\n\t\t\t\t\t\t\t\tsyncTimerVisibility();\n\t\t\t\t\t\t\t\treturn;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t});\n\t\t\t\t\t}\n\t\t\t\t\tif (prevBtn) {\n\t\t\t\t\t\tprevBtn.addEventListener('click', function () {\n\t\t\t\t\t\t\tconst step = parseInt(form.dataset.adsCurrentStep || '1', 10);\n\t\t\t\t\t\t\tif (step > 1) setAdWizardStep(form, step - 1);\n\t\t\t\t\t\t});\n\t\t\t\t\t}\n\n\t\t\t\t\tform.addEventListener('submit', function (e) {\n\t\t\t\t\t\tconst step = parseInt(form.dataset.adsCurrentStep || '1', 10);\n\t\t\t\t\t\tif (step < 3) {\n\t\t\t\t\t\t\te.preventDefault();\n\t\t\t\t\t\t\tif (step === 1 && validateAdWizardStep1(form)) {\n\t\t\t\t\t\t\t\tsetAdWizardStep(form, 2);\n\t\t\t\t\t\t\t\tloadAffiliateProductsForForm(form);\n\t\t\t\t\t\t\t} else if (step === 2 && validateAdWizardStep2(form)) {\n\t\t\t\t\t\t\t\tsetAdWizardStep(form, 3);\n\t\t\t\t\t\t\t\tsyncRandomizeVisibility();\n\t\t\t\t\t\t\t\tsyncTimerVisibility();\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\treturn;\n\t\t\t\t\t\t}\n\t\t\t\t\t\tif (!validateAdWizardStep2(form)) {\n\t\t\t\t\t\t\te.preventDefault();\n\t\t\t\t\t\t}\n\t\t\t\t\t});\n\n\t\t\t\t\tfunction appendSelectedProduct(id) {\n\t\t\t\t\t\tif (!selectedInputs || selectedInputs.querySelector('input[value=\"' + id + '\"]')) return;\n\t\t\t\t\t\tconst hidden = document.createElement('input');\n\t\t\t\t\t\thidden.type = 'hidden';\n\t\t\t\t\t\thidden.name = 'affiliate_product_ids';\n\t\t\t\t\t\thidden.value = id;\n\t\t\t\t\t\tselectedInputs.appendChild(hidden);\n\t\t\t\t\t}\n\n\t\t\t\t\tfunction removeSelectedProduct(id) {\n\t\t\t\t\t\tif (!selectedInputs) return;\n\t\t\t\t\t\tconst h = selectedInputs.querySelector('input[value=\"' + id + '\"]');\n\t\t\t\t\t\tif (h) h.remove();\n\t\t\t\t\t}\n\n\t\t\t\t\tconst orientationFilter = form.querySelector('[id$=\"OrientationFilter\"]');\n\t\t\t\t\tif (orientationFilter) {\n\t\t\t\t\t\torientationFilter.addEventListener('change', function () {\n\t\t\t\t\t\t\tloadAffiliateProductsForForm(form);\n\t\t\t\t\t\t});\n\t\t\t\t\t}\n\n\t\t\t\t\tif (selectAllToggle) {\n\t\t\t\t\t\tselectAllToggle.addEventListener('change', async function () {\n\t\t\t\t\t\t\tif (selectAllToggle.dataset.adsSelectAllBusy === '1') return;\n\t\t\t\t\t\t\tselectAllToggle.dataset.adsSelectAllBusy = '1';\n\t\t\t\t\t\t\tconst ids = await fetchAffiliateProductIDsForForm(form);\n\t\t\t\t\t\t\tselectAllToggle.dataset.adsSelectAllBusy = '0';\n\t\t\t\t\t\t\tif (!ids) {\n\t\t\t\t\t\t\t\tselectAllToggle.checked = !selectAllToggle.checked;\n\t\t\t\t\t\t\t\treturn;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tconst idSet = new Set(ids);\n\t\t\t\t\t\t\tif (selectAllToggle.checked) {\n\t\t\t\t\t\t\t\tids.forEach(function (id) { appendSelectedProduct(id); });\n\t\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\t\tids.forEach(function (id) { removeSelectedProduct(id); });\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tif (results) {\n\t\t\t\t\t\t\t\tresults.querySelectorAll('.ads-product-checkbox').forEach(function (cb) {\n\t\t\t\t\t\t\t\t\tif (idSet.has(cb.value)) cb.checked = selectAllToggle.checked;\n\t\t\t\t\t\t\t\t});\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tsyncRandomizeVisibility();\n\t\t\t\t\t\t\tsyncAdSelectionCount(form);\n\t\t\t\t\t\t\tsyncAdWizardNextButton(form);\n\t\t\t\t\t\t\tconst hint = form.querySelector('[id$=\"ProductsHint\"]');\n\t\t\t\t\t\t\tif (hint && selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length > 0) {\n\t\t\t\t\t\t\t\thint.hidden = true;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t});\n\t\t\t\t\t}\n\n\t\t\t\t\tif (results) {\n\t\t\t\t\t\tresults.addEventListener('change', function (e) {\n\t\t\t\t\t\t\tconst cb = e.target;\n\t\t\t\t\t\t\tif (!cb || !cb.classList || !cb.classList.contains('ads-product-checkbox')) return;\n\t\t\t\t\t\t\tconst id = cb.value;\n\t\t\t\t\t\t\tif (cb.checked) {\n\t\t\t\t\t\t\t\tappendSelectedProduct(id);\n\t\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\t\tremoveSelectedProduct(id);\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tsyncRandomizeVisibility();\n\t\t\t\t\t\t\tsyncAdSelectionCount(form);\n\t\t\t\t\t\t\tsyncAdWizardNextButton(form);\n\t\t\t\t\t\t\tconst hint = form.querySelector('[id$=\"ProductsHint\"]');\n\t\t\t\t\t\t\tif (hint && selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length > 0) {\n\t\t\t\t\t\t\t\thint.hidden = true;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t});\n\t\t\t\t\t}\n\t\t\t\t\tsyncAdSelectionCount(form);\n\t\t\t\t});\n\t\t\t}\n\n\t\t\tinitAdForms(document);\n\t\t})();\n\t</script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 218, "<script>\n\t\t(function () {\n\t\t\tfunction wireModal(modal, closeSelector) {\n\t\t\t\tif (!modal) return;\n\t\t\t\tfunction closeModal() {\n\t\t\t\t\tmodal.hidden = true;\n\t\t\t\t\tdocument.body.classList.remove('modal-open');\n\t\t\t\t}\n\t\t\t\tmodal.querySelectorAll(closeSelector).forEach(function (btn) {\n\t\t\t\t\tbtn.addEventListener('click', closeModal);\n\t\t\t\t});\n\t\t\t\tmodal.addEventListener('click', function (e) {\n\t\t\t\t\tif (e.target === modal) closeModal();\n\t\t\t\t});\n\t\t\t\tif (!modal.hidden) document.body.classList.add('modal-open');\n\t\t\t\treturn { open: function () { modal.hidden = false; document.body.classList.add('modal-open'); }, close: closeModal };\n\t\t\t}\n\n\t\t\tconst createModal = document.getElementById('adCreateModal');\n\t\t\tconst createCtl = wireModal(createModal, '.ad-create-modal-close, .ad-form-modal-close');\n\t\t\tconst openCreateBtn = document.getElementById('openAdCreateModalBtn');\n\t\t\tif (openCreateBtn && createCtl) {\n\t\t\t\topenCreateBtn.addEventListener('click', function () {\n\t\t\t\t\tconst form = document.getElementById('adCreateForm');\n\t\t\t\t\tif (form) resetAdWizard(form);\n\t\t\t\t\tcreateCtl.open();\n\t\t\t\t});\n\t\t\t}\n\t\t\tif (createModal && !createModal.hidden) document.body.classList.add('modal-open');\n\n\t\t\twireModal(document.getElementById('adEditModal'), '.ad-edit-modal-close, .ad-form-modal-close');\n\t\t\twireModal(document.getElementById('adViewModal'), '.ad-view-modal-close');\n\t\t\twireModal(document.getElementById('adDeleteModal'), '.ad-delete-modal-close');\n\n\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (e) {\n\t\t\t\tconst t = e.detail.target;\n\t\t\t\tif (!t) return;\n\t\t\t\tif (t.id === 'adEditModalHost' || t.id === 'adViewModalHost' || t.id === 'adDeleteModalHost') {\n\t\t\t\t\tconst modal = t.querySelector('.modal-overlay');\n\t\t\t\t\tif (modal) {\n\t\t\t\t\t\tmodal.hidden = false;\n\t\t\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t\t\t\twireModal(modal, '.modal-close, .ad-view-modal-close, .ad-delete-modal-close, .ad-edit-modal-close, .ad-form-modal-close');\n\t\t\t\t\t\tinitAdForms(modal);\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t});\n\n\t\t\tfunction resetAdWizard(form) {\n\t\t\t\tif (!form || form.dataset.adWizard !== '1') return;\n\t\t\t\tform.dataset.adsCurrentStep = '1';\n\t\t\t\tsetAdWizardStep(form, 1);\n\t\t\t\tconst hint = form.querySelector('[id$=\"ProductsHint\"]');\n\t\t\t\tif (hint) hint.hidden = true;\n\t\t\t}\n\n\t\t\tfunction adWizardStepLabel(form) {\n\t\t\t\tif (!form || !form.id) return null;\n\t\t\t\treturn document.getElementById(form.id + 'StepLabel');\n\t\t\t}\n\n\t\t\tfunction setAdWizardNavButton(btn, hide) {\n\t\t\t\tif (!btn) return;\n\t\t\t\tbtn.classList.toggle('ads-wizard-nav-hidden', hide);\n\t\t\t\tbtn.hidden = hide;\n\t\t\t\tbtn.setAttribute('aria-hidden', hide ? 'true' : 'false');\n\t\t\t}\n\n\t\t\tfunction isAdWizardStep1Complete(form) {\n\t\t\t\tconst step = form.querySelector('.ads-wizard-step[data-ad-step=\"1\"]');\n\t\t\t\tif (!step) return false;\n\t\t\t\tconst fields = step.querySelectorAll('input, select, textarea');\n\t\t\t\tfor (let i = 0; i < fields.length; i++) {\n\t\t\t\t\tconst field = fields[i];\n\t\t\t\t\tif (field.disabled || field.type === 'hidden') continue;\n\t\t\t\t\tif (!field.checkValidity()) return false;\n\t\t\t\t}\n\t\t\t\treturn true;\n\t\t\t}\n\n\t\t\tfunction syncAdWizardNextButton(form) {\n\t\t\t\tconst nextBtn = form.querySelector('.ads-wizard-next');\n\t\t\t\tif (!nextBtn) return;\n\t\t\t\tconst step = parseInt(form.dataset.adsCurrentStep || '1', 10);\n\t\t\t\tif (step === 1) {\n\t\t\t\t\tnextBtn.disabled = !isAdWizardStep1Complete(form);\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tif (step === 2) {\n\t\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\t\tnextBtn.disabled = count < 1;\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tnextBtn.disabled = false;\n\t\t\t}\n\n\t\t\tfunction setAdWizardStep(form, step) {\n\t\t\t\tconst total = 3;\n\t\t\t\tstep = step < 1 ? 1 : step > total ? total : step;\n\t\t\t\tform.dataset.adsCurrentStep = String(step);\n\t\t\t\tform.querySelectorAll('.ads-wizard-step').forEach(function (el) {\n\t\t\t\t\tconst n = parseInt(el.getAttribute('data-ad-step'), 10);\n\t\t\t\t\tconst active = n === step;\n\t\t\t\t\tel.classList.toggle('is-active', active);\n\t\t\t\t\tel.hidden = !active;\n\t\t\t\t});\n\t\t\t\tconst label = adWizardStepLabel(form);\n\t\t\t\tif (label) label.textContent = 'Step ' + step + ' of ' + total;\n\t\t\t\tconst prevBtn = form.querySelector('.ads-wizard-prev');\n\t\t\t\tconst nextBtn = form.querySelector('.ads-wizard-next');\n\t\t\t\tconst saveBtn = form.querySelector('.ads-wizard-save');\n\t\t\t\tsetAdWizardNavButton(prevBtn, step <= 1);\n\t\t\t\tsetAdWizardNavButton(nextBtn, step >= total);\n\t\t\t\tsetAdWizardNavButton(saveBtn, step < total);\n\t\t\t\tsyncAdWizardNextButton(form);\n\t\t\t}\n\n\t\t\tfunction validateAdWizardStep1(form) {\n\t\t\t\tconst step = form.querySelector('.ads-wizard-step[data-ad-step=\"1\"]');\n\t\t\t\tif (!step) return true;\n\t\t\t\tconst fields = step.querySelectorAll('input, select, textarea');\n\t\t\t\tfor (let i = 0; i < fields.length; i++) {\n\t\t\t\t\tconst field = fields[i];\n\t\t\t\t\tif (field.disabled || field.type === 'hidden') continue;\n\t\t\t\t\tif (!field.checkValidity()) {\n\t\t\t\t\t\tfield.reportValidity();\n\t\t\t\t\t\treturn false;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\treturn true;\n\t\t\t}\n\n\t\t\tfunction validateAdWizardStep2(form) {\n\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\tconst hint = form.querySelector('[id$=\"ProductsHint\"]');\n\t\t\t\tif (count < 1) {\n\t\t\t\t\tif (hint) hint.hidden = false;\n\t\t\t\t\treturn false;\n\t\t\t\t}\n\t\t\t\tif (hint) hint.hidden = true;\n\t\t\t\treturn true;\n\t\t\t}\n\n\t\t\tfunction syncAdSelectionCount(form) {\n\t\t\t\tif (!form) return;\n\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\tconst countRoot = form.querySelector('[id$=\"SelectionCount\"]');\n\t\t\t\tif (countRoot) {\n\t\t\t\t\tconst nSpan = countRoot.querySelector('.ads-selection-count-n');\n\t\t\t\t\tif (nSpan) nSpan.textContent = String(count);\n\t\t\t\t}\n\t\t\t\tsyncAdSelectAllToggle(form);\n\t\t\t}\n\n\t\t\tfunction syncAdSelectAllToggle(form) {\n\t\t\t\tconst toggle = form.querySelector('.ads-select-all-checkbox');\n\t\t\t\tconst totalSpan = form.querySelector('[id$=\"SelectionCount\"] .ads-selection-count-total');\n\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\tif (!toggle || !totalSpan || toggle.disabled) return;\n\t\t\t\tconst totalRaw = totalSpan.textContent.trim();\n\t\t\t\tconst total = parseInt(totalRaw, 10);\n\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\tif (totalRaw === '-' || isNaN(total) || total <= 0) {\n\t\t\t\t\ttoggle.checked = false;\n\t\t\t\t\ttoggle.indeterminate = false;\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\ttoggle.checked = count >= total;\n\t\t\t\ttoggle.indeterminate = count > 0 && count < total;\n\t\t\t}\n\n\t\t\tasync function fetchAffiliateProductIDsForForm(form) {\n\t\t\t\tconst toggle = form.querySelector('.ads-select-all-checkbox');\n\t\t\t\tconst search = form.querySelector('[id$=\"ProductSearch\"]');\n\t\t\t\tif (!toggle || !toggle.dataset.idsUrl) return null;\n\t\t\t\tconst q = search ? search.value.trim() : '';\n\t\t\t\tconst orientationEl = form.querySelector('[id$=\"OrientationFilter\"]');\n\t\t\t\tconst orientation = orientationEl ? orientationEl.value.trim() : '';\n\t\t\t\tlet url = toggle.dataset.idsUrl;\n\t\t\t\tconst params = new URLSearchParams();\n\t\t\t\tif (q) params.set('q', q);\n\t\t\t\tif (orientation) params.set('orientation', orientation);\n\t\t\t\tconst qs = params.toString();\n\t\t\t\tif (qs) url += '?' + qs;\n\t\t\t\tconst res = await fetch(url, { credentials: 'same-origin' });\n\t\t\t\tif (!res.ok) return null;\n\t\t\t\tconst data = await res.json();\n\t\t\t\treturn data && Array.isArray(data.ids) ? data.ids : null;\n\t\t\t}\n\n\t\t\tfunction syncAdSearchTotalFromPanel(form, panelEl) {\n\t\t\t\tif (!form || !panelEl) return;\n\t\t\t\tconst total = panelEl.getAttribute('data-total');\n\t\t\t\tconst totalSpan = form.querySelector('[id$=\"SelectionCount\"] .ads-selection-count-total');\n\t\t\t\tif (totalSpan && total) totalSpan.textContent = total;\n\t\t\t\tconst orientation = panelEl.getAttribute('data-orientation-filter');\n\t\t\t\tconst orientationEl = form.querySelector('[id$=\"OrientationFilter\"]');\n\t\t\t\tif (orientationEl && orientation != null) {\n\t\t\t\t\torientationEl.value = orientation;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tfunction selectedAffiliateProductIDSet(form) {\n\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\tconst set = new Set();\n\t\t\t\tif (!selectedInputs) return set;\n\t\t\t\tselectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').forEach(function (inp) {\n\t\t\t\t\tif (inp.value) set.add(inp.value);\n\t\t\t\t});\n\t\t\t\treturn set;\n\t\t\t}\n\n\t\t\tfunction syncAdSearchCheckboxesFromSelected(form, root) {\n\t\t\t\tif (!form || !root) return;\n\t\t\t\tconst idSet = selectedAffiliateProductIDSet(form);\n\t\t\t\troot.querySelectorAll('.ads-product-checkbox').forEach(function (cb) {\n\t\t\t\t\tcb.checked = idSet.has(cb.value);\n\t\t\t\t});\n\t\t\t}\n\n\t\t\tfunction loadAffiliateProductsForForm(form) {\n\t\t\t\tif (!form || typeof htmx === 'undefined') return;\n\t\t\t\tconst body = document.body;\n\t\t\t\tif (body) htmx.trigger(body, 'loadAffiliateProducts');\n\t\t\t}\n\n\t\t\tfunction syncAdSingleProductNote(form) {\n\t\t\t\tconst note = form.querySelector('[id$=\"SingleProductNote\"]');\n\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\tif (note) note.hidden = count !== 1;\n\t\t\t}\n\n\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (e) {\n\t\t\t\tconst t = e.detail.target;\n\t\t\t\tif (!t || !t.id || t.id.indexOf('SearchResults') < 0) return;\n\t\t\t\tconst form = t.closest('form.ads-form-wizard');\n\t\t\t\tif (!form) return;\n\t\t\t\tconst panel = t.querySelector('.ads-search-panel');\n\t\t\t\tsyncAdSearchTotalFromPanel(form, panel);\n\t\t\t\tsyncAdSearchCheckboxesFromSelected(form, t);\n\t\t\t\tsyncAdSelectionCount(form);\n\t\t\t\tsyncAdSelectAllToggle(form);\n\t\t\t\tsyncAdWizardNextButton(form);\n\t\t\t});\n\n\t\t\tfunction initAdForms(root) {\n\t\t\t\tconst forms = (root || document).querySelectorAll('.ads-form-wizard');\n\t\t\t\tforms.forEach(function (form) {\n\t\t\t\t\tif (form.dataset.adsWired === '1') return;\n\t\t\t\t\tform.dataset.adsWired = '1';\n\t\t\t\t\tresetAdWizard(form);\n\n\t\t\t\t\tconst randomizeFields = form.querySelector('[id$=\"RandomizeFields\"]');\n\t\t\t\t\tconst timerGroup = form.querySelector('[id$=\"TimerIntervalGroup\"]');\n\t\t\t\t\tconst kindSelect = form.querySelector('[id$=\"RandomizeKind\"]');\n\t\t\t\t\tconst selectedInputs = form.querySelector('[id$=\"SelectedIDs\"]');\n\t\t\t\t\tconst results = form.querySelector('[id$=\"SearchResults\"]');\n\t\t\t\t\tconst nextBtn = form.querySelector('.ads-wizard-next');\n\t\t\t\t\tconst prevBtn = form.querySelector('.ads-wizard-prev');\n\t\t\t\t\tconst selectAllToggle = form.querySelector('.ads-select-all-checkbox');\n\n\t\t\t\t\tfunction syncRandomizeVisibility() {\n\t\t\t\t\t\tconst count = selectedInputs ? selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length : 0;\n\t\t\t\t\t\tif (randomizeFields) randomizeFields.hidden = count <= 1;\n\t\t\t\t\t\tsyncAdSingleProductNote(form);\n\t\t\t\t\t}\n\t\t\t\t\tconst timerSelect = form.querySelector('[id$=\"TimerInterval\"]');\n\t\t\t\t\tfunction syncTimerVisibility() {\n\t\t\t\t\t\tif (!kindSelect) return;\n\t\t\t\t\t\tconst isTimer = kindSelect.value === 'timer';\n\t\t\t\t\t\tif (timerGroup) timerGroup.hidden = !isTimer;\n\t\t\t\t\t\tif (timerSelect) timerSelect.disabled = dataIsDeleted(form) || !isTimer;\n\t\t\t\t\t}\n\t\t\t\t\tfunction dataIsDeleted(formEl) {\n\t\t\t\t\t\tconst status = formEl.querySelector('[name=\"status\"]');\n\t\t\t\t\t\treturn status && status.tagName === 'INPUT' && status.readOnly;\n\t\t\t\t\t}\n\t\t\t\t\tif (kindSelect) kindSelect.addEventListener('change', syncTimerVisibility);\n\t\t\t\t\tsyncRandomizeVisibility();\n\t\t\t\t\tsyncTimerVisibility();\n\n\t\t\t\t\tconst step1 = form.querySelector('.ads-wizard-step[data-ad-step=\"1\"]');\n\t\t\t\t\tif (step1) {\n\t\t\t\t\t\tstep1.addEventListener('input', function () { syncAdWizardNextButton(form); });\n\t\t\t\t\t\tstep1.addEventListener('change', function () { syncAdWizardNextButton(form); });\n\t\t\t\t\t}\n\t\t\t\t\tsyncAdWizardNextButton(form);\n\n\t\t\t\t\tif (nextBtn) {\n\t\t\t\t\t\tnextBtn.addEventListener('click', function () {\n\t\t\t\t\t\t\tconst step = parseInt(form.dataset.adsCurrentStep || '1', 10);\n\t\t\t\t\t\t\tif (step === 1) {\n\t\t\t\t\t\t\t\tif (!validateAdWizardStep1(form)) return;\n\t\t\t\t\t\t\t\tsetAdWizardStep(form, 2);\n\t\t\t\t\t\t\t\tloadAffiliateProductsForForm(form);\n\t\t\t\t\t\t\t\treturn;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tif (step === 2) {\n\t\t\t\t\t\t\t\tif (!validateAdWizardStep2(form)) return;\n\t\t\t\t\t\t\t\tsetAdWizardStep(form, 3);\n\t\t\t\t\t\t\t\tsyncRandomizeVisibility();\n\t\t\t\t\t\t\t\tsyncTimerVisibility();\n\t\t\t\t\t\t\t\treturn;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t});\n\t\t\t\t\t}\n\t\t\t\t\tif (prevBtn) {\n\t\t\t\t\t\tprevBtn.addEventListener('click', function () {\n\t\t\t\t\t\t\tconst step = parseInt(form.dataset.adsCurrentStep || '1', 10);\n\t\t\t\t\t\t\tif (step > 1) setAdWizardStep(form, step - 1);\n\t\t\t\t\t\t});\n\t\t\t\t\t}\n\n\t\t\t\t\tform.addEventListener('submit', function (e) {\n\t\t\t\t\t\tconst step = parseInt(form.dataset.adsCurrentStep || '1', 10);\n\t\t\t\t\t\tif (step < 3) {\n\t\t\t\t\t\t\te.preventDefault();\n\t\t\t\t\t\t\tif (step === 1 && validateAdWizardStep1(form)) {\n\t\t\t\t\t\t\t\tsetAdWizardStep(form, 2);\n\t\t\t\t\t\t\t\tloadAffiliateProductsForForm(form);\n\t\t\t\t\t\t\t} else if (step === 2 && validateAdWizardStep2(form)) {\n\t\t\t\t\t\t\t\tsetAdWizardStep(form, 3);\n\t\t\t\t\t\t\t\tsyncRandomizeVisibility();\n\t\t\t\t\t\t\t\tsyncTimerVisibility();\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\treturn;\n\t\t\t\t\t\t}\n\t\t\t\t\t\tif (!validateAdWizardStep2(form)) {\n\t\t\t\t\t\t\te.preventDefault();\n\t\t\t\t\t\t}\n\t\t\t\t\t});\n\n\t\t\t\t\tfunction appendSelectedProduct(id) {\n\t\t\t\t\t\tif (!selectedInputs || selectedInputs.querySelector('input[value=\"' + id + '\"]')) return;\n\t\t\t\t\t\tconst hidden = document.createElement('input');\n\t\t\t\t\t\thidden.type = 'hidden';\n\t\t\t\t\t\thidden.name = 'affiliate_product_ids';\n\t\t\t\t\t\thidden.value = id;\n\t\t\t\t\t\tselectedInputs.appendChild(hidden);\n\t\t\t\t\t}\n\n\t\t\t\t\tfunction removeSelectedProduct(id) {\n\t\t\t\t\t\tif (!selectedInputs) return;\n\t\t\t\t\t\tconst h = selectedInputs.querySelector('input[value=\"' + id + '\"]');\n\t\t\t\t\t\tif (h) h.remove();\n\t\t\t\t\t}\n\n\t\t\t\t\tconst orientationFilter = form.querySelector('[id$=\"OrientationFilter\"]');\n\t\t\t\t\tif (orientationFilter) {\n\t\t\t\t\t\torientationFilter.addEventListener('change', function () {\n\t\t\t\t\t\t\tloadAffiliateProductsForForm(form);\n\t\t\t\t\t\t});\n\t\t\t\t\t}\n\n\t\t\t\t\tif (selectAllToggle) {\n\t\t\t\t\t\tselectAllToggle.addEventListener('change', async function () {\n\t\t\t\t\t\t\tif (selectAllToggle.dataset.adsSelectAllBusy === '1') return;\n\t\t\t\t\t\t\tselectAllToggle.dataset.adsSelectAllBusy = '1';\n\t\t\t\t\t\t\tconst ids = await fetchAffiliateProductIDsForForm(form);\n\t\t\t\t\t\t\tselectAllToggle.dataset.adsSelectAllBusy = '0';\n\t\t\t\t\t\t\tif (!ids) {\n\t\t\t\t\t\t\t\tselectAllToggle.checked = !selectAllToggle.checked;\n\t\t\t\t\t\t\t\treturn;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tconst idSet = new Set(ids);\n\t\t\t\t\t\t\tif (selectAllToggle.checked) {\n\t\t\t\t\t\t\t\tids.forEach(function (id) { appendSelectedProduct(id); });\n\t\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\t\tids.forEach(function (id) { removeSelectedProduct(id); });\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tif (results) {\n\t\t\t\t\t\t\t\tresults.querySelectorAll('.ads-product-checkbox').forEach(function (cb) {\n\t\t\t\t\t\t\t\t\tif (idSet.has(cb.value)) cb.checked = selectAllToggle.checked;\n\t\t\t\t\t\t\t\t});\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tsyncRandomizeVisibility();\n\t\t\t\t\t\t\tsyncAdSelectionCount(form);\n\t\t\t\t\t\t\tsyncAdWizardNextButton(form);\n\t\t\t\t\t\t\tconst hint = form.querySelector('[id$=\"ProductsHint\"]');\n\t\t\t\t\t\t\tif (hint && selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length > 0) {\n\t\t\t\t\t\t\t\thint.hidden = true;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t});\n\t\t\t\t\t}\n\n\t\t\t\t\tif (results) {\n\t\t\t\t\t\tresults.addEventListener('change', function (e) {\n\t\t\t\t\t\t\tconst cb = e.target;\n\t\t\t\t\t\t\tif (!cb || !cb.classList || !cb.classList.contains('ads-product-checkbox')) return;\n\t\t\t\t\t\t\tconst id = cb.value;\n\t\t\t\t\t\t\tif (cb.checked) {\n\t\t\t\t\t\t\t\tappendSelectedProduct(id);\n\t\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\t\tremoveSelectedProduct(id);\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tsyncRandomizeVisibility();\n\t\t\t\t\t\t\tsyncAdSelectionCount(form);\n\t\t\t\t\t\t\tsyncAdWizardNextButton(form);\n\t\t\t\t\t\t\tconst hint = form.querySelector('[id$=\"ProductsHint\"]');\n\t\t\t\t\t\t\tif (hint && selectedInputs.querySelectorAll('input[name=\"affiliate_product_ids\"]').length > 0) {\n\t\t\t\t\t\t\t\thint.hidden = true;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t});\n\t\t\t\t\t}\n\t\t\t\t\tsyncAdSelectionCount(form);\n\t\t\t\t});\n\t\t\t}\n\n\t\t\tinitAdForms(document);\n\t\t})();\n\t</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
