@@ -328,12 +328,6 @@ func handleAdAffiliateSearch(w http.ResponseWriter, r *http.Request) {
 			page = n
 		}
 	}
-	selected := r.URL.Query()["affiliate_product_ids"]
-	selectedSet := make(map[string]struct{}, len(selected))
-	for _, id := range selected {
-		selectedSet[strings.TrimSpace(id)] = struct{}{}
-	}
-
 	orientation := adAffiliateOrientationFilter(r)
 	total, err := dbRO.GetQueries().CountAffiliateProductsForAds(ctx, adAffiliateProductsForAdsCountParams(q, orientation))
 	if err != nil {
@@ -366,7 +360,6 @@ func handleAdAffiliateSearch(w http.ResponseWriter, r *http.Request) {
 	items := make([]frontend.AdAffiliateSearchItem, 0, len(rows))
 	for _, row := range rows {
 		idStr := strconv.FormatInt(row.ID, 10)
-		_, checked := selectedSet[idStr]
 		items = append(items, frontend.AdAffiliateSearchItem{
 			ID:           idStr,
 			Name:         row.Name,
@@ -375,7 +368,6 @@ func handleAdAffiliateSearch(w http.ResponseWriter, r *http.Request) {
 			ThumbnailURL: affiliateThumbnailFromRow(row.ID, row.Provider, row.ItemID, row.ProgramID, row.ThumbnailUrl),
 			Provider:     constants.AffiliateProvider(row.Provider),
 			Orientation:  constants.ThumbnailOrientation(row.ThumbnailOrientation),
-			Checked:      checked,
 		})
 	}
 
@@ -385,7 +377,6 @@ func handleAdAffiliateSearch(w http.ResponseWriter, r *http.Request) {
 		Page:              page,
 		TotalPages:        totalPages,
 		Total:             total,
-		SelectedCount:     len(selectedSet),
 		FormID:            formID,
 		OrientationFilter: orientation,
 	}

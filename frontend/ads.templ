@@ -6,6 +6,12 @@ import (
 	"zion-english/internal/utils"
 )
 
+// adAffiliateSearchHxInclude lists HTMX request fields for affiliate product search.
+// Selected product IDs are not included: large selections would exceed URL limits on GET.
+func adAffiliateSearchHxInclude(formID string) string {
+	return "#" + formID + "ProductSearch, #" + formID + "OrientationFilter"
+}
+
 type AdListItem struct {
 	ID               string
 	Name             string
@@ -60,7 +66,6 @@ type AdAffiliateSearchItem struct {
 	ThumbnailURL string
 	Provider     constants.AffiliateProvider
 	Orientation  constants.ThumbnailOrientation
-	Checked      bool
 }
 
 type AdAffiliateSearchPanelData struct {
@@ -69,7 +74,6 @@ type AdAffiliateSearchPanelData struct {
 	Page              int
 	TotalPages        int
 	Total             int64
-	SelectedCount     int
 	FormID            string
 	OrientationFilter string
 }
@@ -298,7 +302,7 @@ templ AdForm(data AdFormData, formID string) {
 							hx-get={ utils.URL("/ads/partials/affiliate-search?form_id=" + formID) }
 							hx-trigger="input changed delay:300ms, loadAffiliateProducts from:body"
 							hx-target={ "#" + formID + "SearchResults" }
-							hx-include={ "#" + formID + "ProductSearch, #" + formID + "SelectedIDs, #" + formID + "OrientationFilter" }
+							hx-include={ adAffiliateSearchHxInclude(formID) }
 						/>
 					</div>
 					<div class="ads-selection-row">
@@ -416,7 +420,7 @@ templ AdAffiliateSearchPanel(data AdAffiliateSearchPanelData) {
 				for _, item := range data.Items {
 					<li class="ads-search-item">
 						<label class="ads-search-item-label">
-							<input type="checkbox" class="ads-product-checkbox" name="pick" value={ item.ID } data-name={ item.Name } data-shop={ item.ShopName } checked?={ item.Checked }/>
+							<input type="checkbox" class="ads-product-checkbox" name="pick" value={ item.ID } data-name={ item.Name } data-shop={ item.ShopName }/>
 							if item.ThumbnailURL != "" {
 								<img src={ item.ThumbnailURL } alt="" class="ads-search-thumb" referrerpolicy="no-referrer"/>
 							}
@@ -444,7 +448,7 @@ templ AdAffiliateSearchPanel(data AdAffiliateSearchPanelData) {
 						type="button"
 						class="pagination-btn"
 						hx-get={ utils.URL("/ads/partials/affiliate-search?form_id=" + data.FormID) }
-						hx-include={ "#" + data.FormID + "ProductSearch, #" + data.FormID + "SelectedIDs, #" + data.FormID + "OrientationFilter" }
+						hx-include={ adAffiliateSearchHxInclude(data.FormID) }
 						hx-vals={ fmt.Sprintf(`{"page": %d}`, data.Page-1) }
 						hx-target={ "#" + data.FormID + "SearchResults" }
 						hx-swap={ HxSwapInnerHTML }
@@ -460,7 +464,7 @@ templ AdAffiliateSearchPanel(data AdAffiliateSearchPanelData) {
 						type="button"
 						class="pagination-btn"
 						hx-get={ utils.URL("/ads/partials/affiliate-search?form_id=" + data.FormID) }
-						hx-include={ "#" + data.FormID + "ProductSearch, #" + data.FormID + "SelectedIDs, #" + data.FormID + "OrientationFilter" }
+						hx-include={ adAffiliateSearchHxInclude(data.FormID) }
 						hx-vals={ fmt.Sprintf(`{"page": %d}`, data.Page+1) }
 						hx-target={ "#" + data.FormID + "SearchResults" }
 						hx-swap={ HxSwapInnerHTML }
@@ -889,6 +893,24 @@ templ AdsPageScripts(openCreate bool) {
 				}
 			}
 
+			function selectedAffiliateProductIDSet(form) {
+				const selectedInputs = form.querySelector('[id$="SelectedIDs"]');
+				const set = new Set();
+				if (!selectedInputs) return set;
+				selectedInputs.querySelectorAll('input[name="affiliate_product_ids"]').forEach(function (inp) {
+					if (inp.value) set.add(inp.value);
+				});
+				return set;
+			}
+
+			function syncAdSearchCheckboxesFromSelected(form, root) {
+				if (!form || !root) return;
+				const idSet = selectedAffiliateProductIDSet(form);
+				root.querySelectorAll('.ads-product-checkbox').forEach(function (cb) {
+					cb.checked = idSet.has(cb.value);
+				});
+			}
+
 			function loadAffiliateProductsForForm(form) {
 				if (!form || typeof htmx === 'undefined') return;
 				const body = document.body;
@@ -909,6 +931,7 @@ templ AdsPageScripts(openCreate bool) {
 				if (!form) return;
 				const panel = t.querySelector('.ads-search-panel');
 				syncAdSearchTotalFromPanel(form, panel);
+				syncAdSearchCheckboxesFromSelected(form, t);
 				syncAdSelectionCount(form);
 				syncAdSelectAllToggle(form);
 				syncAdWizardNextButton(form);
