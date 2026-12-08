@@ -20,10 +20,15 @@ const (
 	fetchMaxBodyBytes = 512 * 1024
 	fetchTimeout      = 15 * time.Second
 	fetchUserAgent    = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-	// Shopee serves product og:image and SSR meta only to link-preview crawlers.
-	fetchProductPageUserAgent = "facebookexternalhit/1.1"
-	fetchMaxAttempts          = 3
+	fetchMaxAttempts  = 3
 )
+
+// Shopee PH serves og:image to some link-preview bots only; order is tried until one returns 2xx HTML.
+var fetchProductPageUserAgents = []string{
+	"WhatsApp/2.0",
+	"facebookexternalhit/1.1",
+	fetchUserAgent,
+}
 
 type PreviewResult struct {
 	AffiliateURL string
@@ -212,11 +217,23 @@ func fetchPageHTML(ctx context.Context, pageURL string) (string, error) {
 }
 
 func fetchPageHTMLOnce(ctx context.Context, pageURL string) (string, error) {
+	var lastErr error
+	for _, ua := range fetchProductPageUserAgents {
+		html, err := fetchPageHTMLWithUA(ctx, pageURL, ua)
+		if err == nil {
+			return html, nil
+		}
+		lastErr = err
+	}
+	return "", lastErr
+}
+
+func fetchPageHTMLWithUA(ctx context.Context, pageURL, userAgent string) (string, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, pageURL, nil)
 	if err != nil {
 		return "", err
 	}
-	req.Header.Set("User-Agent", fetchProductPageUserAgent)
+	req.Header.Set("User-Agent", userAgent)
 	req.Header.Set("Accept", "text/html,application/xhtml+xml,application/json")
 	req.Header.Set("Accept-Language", "en-US,en;q=0.9")
 	req.Header.Set("Referer", "https://shopee.ph/")
