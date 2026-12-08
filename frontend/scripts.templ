@@ -374,12 +374,13 @@ templ ScrFloatingTooltips() {
 }
 
 templ ScrMeetingLinkTracking() {
+	{{ meetingLinkEventsURL := utils.URL("/api/meeting-link-events") }}
 	<script>
 		(function () {
 			if (window.__meetingLinkTrackingReady) return;
 			window.__meetingLinkTrackingReady = true;
 
-			const apiURL = { "'" + utils.URL("/api/meeting-link-events") + "'" };
+			const apiURL = {{ meetingLinkEventsURL }};
 
 			function postMeetingLinkEvent(scheduledClassID, provider, action) {
 				if (!scheduledClassID || !provider || !action) return;
@@ -499,12 +500,13 @@ templ ScrDashboardSearch() {
 }
 
 templ ScrTeacherActivityTracking() {
+	{{ teacherActivityEventsURL := utils.URL("/api/teacher-activity-events") }}
 	<script>
 		(function () {
 			if (window.__teacherActivityTrackingReady) return;
 			window.__teacherActivityTrackingReady = true;
 
-			const apiURL = { "'" + utils.URL("/api/teacher-activity-events") + "'" };
+			const apiURL = {{ teacherActivityEventsURL }};
 			const MAX_QUEUE = 20;
 			const FLUSH_MS = 2000;
 			const DEBOUNCE_MS = 1000;
