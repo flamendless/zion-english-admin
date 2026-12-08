@@ -22,6 +22,7 @@ const (
 	NavIconAnalytics           NavIconKind = "analytics"
 	NavIconAffiliateAdsReports NavIconKind = "affiliate-ads-reports"
 	NavIconMeetingLinkTracking NavIconKind = "meeting-link-tracking"
+	NavIconTeacherActivity     NavIconKind = "teacher-activity"
 	NavIconPayments            NavIconKind = "payments"
 	NavIconMyEarnings          NavIconKind = "my-earnings"
 	NavIconTeachersEarnings    NavIconKind = "teachers-earnings"
@@ -72,6 +73,7 @@ var navIconByPath = map[string]NavIconKind{
 	"/reports/history":       NavIconReportsHistory,
 	"/affiliate-ads/reports": NavIconAffiliateAdsReports,
 	"/meeting-link-tracking": NavIconMeetingLinkTracking,
+	"/teacher-activity":      NavIconTeacherActivity,
 	"/analytics":             NavIconAnalytics,
 	"/payments":              NavIconPayments,
 	"/my-earnings":           NavIconMyEarnings,
