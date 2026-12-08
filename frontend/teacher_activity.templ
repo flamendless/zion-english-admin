@@ -1,0 +1,203 @@
+package frontend
+
+import "fmt"
+import "strconv"
+import "zion-english/internal/constants"
+
+templ TeacherActivity(data TeacherActivityData) {
+	<!DOCTYPE html>
+	<html lang="en">
+	<head>
+		@AdminPageHead("Teacher activity - Zion English Admin Tool")
+		@AvatarStyles()
+		@ScrChartJS()
+		<style>
+			.teacher-activity-summary {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+				gap: var(--space-4);
+				margin-bottom: var(--space-6);
+			}
+			.teacher-activity-chart-card {
+				background: var(--color-surface);
+				border: 1px solid var(--color-border);
+				border-radius: var(--radius-lg);
+				box-shadow: var(--shadow-sm);
+				padding: var(--space-4);
+				margin-bottom: var(--space-6);
+			}
+			.teacher-activity-chart-wrap {
+				position: relative;
+				height: 280px;
+			}
+		</style>
+	</head>
+	<body>
+		@HeaderSimple()
+		<div class="app-page__body">
+			@HubHeaderWithDesc("Teacher activity", "Engagement metrics for teacher and tester accounts: page views and selected UI clicks. Stored separately from audit logs.", "", "", false)
+			<div class="teacher-activity-summary">
+				<div class="stat-card">
+					<div class="stat-label">Total events</div>
+					<div class="stat-value">{ strconv.FormatInt(data.TotalEvents, 10) }</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-label">Teachers</div>
+					<div class="stat-value">{ strconv.FormatInt(data.DistinctTeachers, 10) }</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-label">Page views</div>
+					<div class="stat-value">{ strconv.FormatInt(data.PageViews, 10) }</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-label">Clicks</div>
+					<div class="stat-value">{ strconv.FormatInt(data.Clicks, 10) }</div>
+				</div>
+			</div>
+			<div class="teacher-activity-chart-card">
+				<h3 class="hub-panel-title">Events per day</h3>
+				<p class="analytics-hint">Counts respect the filters below (page views and clicks).</p>
+				<div class="teacher-activity-chart-wrap">
+					<canvas id="teacherActivityChart" role="img" aria-label="Teacher activity events per day"></canvas>
+				</div>
+			</div>
+			<form class="toolbar" method="GET" action={ data.FilterURL }>
+				<div class="form-group">
+					<label for="teacherActivityTeacherId">Teacher ID</label>
+					<input
+						type="number"
+						id="teacherActivityTeacherId"
+						name="teacherId"
+						min="1"
+						step="1"
+						placeholder="All teachers"
+						value={ teacherActivityTeacherIDValue(data.TeacherID) }
+					/>
+				</div>
+				<div class="form-group">
+					<label for="teacherActivityEventType">Event type</label>
+					<select id="teacherActivityEventType" name="eventType">
+						for _, opt := range TeacherActivityEventTypeFilterOptions() {
+							<option value={ opt.Value } selected?={ string(data.EventType) == opt.Value }>{ opt.Label }</option>
+						}
+					</select>
+				</div>
+				<div class="form-group">
+					<label for="teacherActivityPagePath">Page path contains</label>
+					<input
+						type="text"
+						id="teacherActivityPagePath"
+						name="pagePath"
+						placeholder="/schedule"
+						value={ data.PagePathQuery }
+					/>
+				</div>
+				<div class="form-group">
+					<label for="teacherActivityStartDate">From</label>
+					<input type="date" id="teacherActivityStartDate" name="startDate" value={ data.StartDate }/>
+				</div>
+				<div class="form-group">
+					<label for="teacherActivityEndDate">To</label>
+					<input type="date" id="teacherActivityEndDate" name="endDate" value={ data.EndDate }/>
+				</div>
+				<div class="form-group">
+					<label class="sr-only" for="teacherActivityFilterSubmit">Filter</label>
+					<button type="submit" id="teacherActivityFilterSubmit" class="btn">Filter</button>
+				</div>
+			</form>
+			<div class="table-wrapper data-list-view-root">
+				<table class="table-stack-mobile">
+					<thead>
+						<tr>
+							<th>When</th>
+							<th>Teacher</th>
+							<th>Type</th>
+							<th>Page</th>
+							<th>Kind</th>
+							<th>Label</th>
+							<th>Target</th>
+						</tr>
+					</thead>
+					<tbody>
+						if len(data.Items) == 0 {
+							<tr>
+								<td colspan="7" class="empty-state">No teacher activity events match these filters.</td>
+							</tr>
+						}
+						for _, row := range data.Items {
+							<tr>
+								<td data-label="When">{ row.CreatedAtLabel }</td>
+								<td data-label="Teacher">
+									@TeacherNameCell(row.TeacherName, row.TeacherAvatar)
+								</td>
+								<td data-label="Type">
+									@Pill(row.EventType.Label(), TeacherActivityEventTypePillTone(row.EventType))
+								</td>
+								<td data-label="Page">{ row.PagePath }</td>
+								<td data-label="Kind">
+									if row.ElementKind != "" {
+										@Pill(row.ElementKind.Label(), TeacherActivityElementKindPillTone(row.ElementKind))
+									} else {
+										{ constants.DisplayNotSet }
+									}
+								</td>
+								<td data-label="Label">{ row.Label }</td>
+								<td data-label="Target">{ row.TargetPath }</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+			@PaginationBar(data.Pagination.HasPrev, data.PrevURL, data.Pagination.HasNext, data.NextURL, data.Pagination.Number, data.Pagination.TotalPages, data.Pagination.Total)
+		</div>
+		<script type="application/json" id="teacherActivityChartData">{ data.ChartDataJSON }</script>
+		<script>
+			(function () {
+				const canvas = document.getElementById('teacherActivityChart');
+				if (!canvas || typeof Chart === 'undefined') return;
+				let points = [];
+				try {
+					const dataEl = document.getElementById('teacherActivityChartData');
+					points = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+				} catch (e) {
+					points = [];
+				}
+				const labels = points.map(function (p) { return p.day || ''; });
+				new Chart(canvas, {
+					type: 'bar',
+					data: {
+						labels: labels,
+						datasets: [
+							{
+								label: 'Page views',
+								data: points.map(function (p) { return p.page_views || 0; }),
+								backgroundColor: 'rgba(14, 165, 233, 0.65)',
+							},
+							{
+								label: 'Clicks',
+								data: points.map(function (p) { return p.clicks || 0; }),
+								backgroundColor: 'rgba(144, 192, 32, 0.75)',
+							},
+						],
+					},
+					options: {
+						responsive: true,
+						maintainAspectRatio: false,
+						scales: {
+							x: { stacked: true },
+							y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } },
+						},
+					},
+				});
+			})();
+		</script>
+	</body>
+	</html>
+}
+
+func teacherActivityTeacherIDValue(id int64) string {
+	if id <= 0 {
+		return ""
+	}
+	return fmt.Sprintf("%d", id)
+}

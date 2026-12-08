@@ -490,6 +490,18 @@ type TblTeacher struct {
 	RateDurationMinutes int64
 }
 
+type TblTeacherActivityEvent struct {
+	ID          int64
+	TeacherID   int64
+	EventType   string
+	PagePath    string
+	ElementKind sql.NullString
+	Label       string
+	TargetPath  sql.NullString
+	Metadata    sql.NullString
+	CreatedAt   string
+}
+
 type TblTeacherAdminRoleRequest struct {
 	ID                   int64
 	TargetTeacherID      int64

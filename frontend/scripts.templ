@@ -497,3 +497,198 @@ templ ScrDashboardSearch() {
 		})();
 	</script>
 }
+
+templ ScrTeacherActivityTracking() {
+	<script>
+		(function () {
+			if (window.__teacherActivityTrackingReady) return;
+			window.__teacherActivityTrackingReady = true;
+
+			const apiURL = { "'" + utils.URL("/api/teacher-activity-events") + "'" };
+			const MAX_QUEUE = 20;
+			const FLUSH_MS = 2000;
+			const DEBOUNCE_MS = 1000;
+			const queue = [];
+			let flushTimer = null;
+			const recentKeys = new Map();
+
+			function pagePath() {
+				return window.location.pathname || '';
+			}
+
+			function trimLabel(text) {
+				const t = String(text || '').replace(/\s+/g, ' ').trim();
+				if (!t) return '';
+				return t.length > 200 ? t.slice(0, 200) : t;
+			}
+
+			function sameOriginPath(href) {
+				if (!href) return '';
+				try {
+					const u = new URL(href, window.location.origin);
+					if (u.origin !== window.location.origin) return '';
+					return u.pathname || '';
+				} catch (e) {
+					return '';
+				}
+			}
+
+			function isExcludedClick(el) {
+				if (!el) return true;
+				if (el.closest('.modal-close, .btn-secondary, .chip-remove, .lm-tag-chip-remove')) return true;
+				if (el.closest('.pagination-bar, .pagination-links')) return true;
+				return false;
+			}
+
+			function debounceKey(ev) {
+				return ev.event_type + '|' + ev.page_path + '|' + (ev.label || '');
+			}
+
+			function shouldSkipDuplicate(ev) {
+				const key = debounceKey(ev);
+				const now = Date.now();
+				const last = recentKeys.get(key);
+				if (last && now - last < DEBOUNCE_MS) return true;
+				recentKeys.set(key, now);
+				if (recentKeys.size > 200) {
+					for (const [k, t] of recentKeys) {
+						if (now - t > DEBOUNCE_MS * 2) recentKeys.delete(k);
+					}
+				}
+				return false;
+			}
+
+			function enqueue(ev) {
+				if (!ev || !ev.event_type || !ev.page_path || !ev.label) return;
+				if (shouldSkipDuplicate(ev)) return;
+				queue.push(ev);
+				if (queue.length >= MAX_QUEUE) {
+					flush();
+					return;
+				}
+				if (!flushTimer) {
+					flushTimer = window.setTimeout(function () {
+						flushTimer = null;
+						flush();
+					}, FLUSH_MS);
+				}
+			}
+
+			function flush() {
+				if (flushTimer) {
+					window.clearTimeout(flushTimer);
+					flushTimer = null;
+				}
+				if (!queue.length) return;
+				const batch = queue.splice(0, MAX_QUEUE);
+				const headers = Object.assign(
+					{ 'Content-Type': 'application/json' },
+					typeof window.getCSRFHeaders === 'function' ? window.getCSRFHeaders() : {}
+				);
+				fetch(apiURL, {
+					method: 'POST',
+					headers: headers,
+					body: JSON.stringify({ events: batch }),
+					credentials: 'same-origin',
+					keepalive: true,
+				}).catch(function () {});
+				if (queue.length) {
+					if (!flushTimer) {
+						flushTimer = window.setTimeout(function () {
+							flushTimer = null;
+							flush();
+						}, FLUSH_MS);
+					}
+				}
+			}
+
+			function iconKindFromButton(el) {
+				if (!el || !el.classList) return '';
+				for (const cls of el.classList) {
+					if (cls.indexOf('icon-action-btn--') === 0) {
+						return cls.slice('icon-action-btn--'.length);
+					}
+				}
+				return '';
+			}
+
+			function recordPageView() {
+				const path = pagePath();
+				const label = trimLabel(document.title) || path || 'Page view';
+				enqueue({
+					event_type: 'page_view',
+					page_path: path,
+					label: label,
+				});
+			}
+
+			function resolveClick(el) {
+				const path = pagePath();
+				const iconBtn = el.closest('.icon-action-btn');
+				if (iconBtn && !isExcludedClick(iconBtn)) {
+					const label = trimLabel(iconBtn.getAttribute('aria-label') || iconBtn.getAttribute('data-tooltip'));
+					const iconKind = iconKindFromButton(iconBtn);
+					const meta = iconKind ? { icon_kind: iconKind } : null;
+					enqueue({
+						event_type: 'click',
+						page_path: path,
+						element_kind: 'icon_action',
+						label: label || 'Icon action',
+						metadata: meta,
+					});
+					return;
+				}
+
+				const hubTile = el.closest('.hub-nav-tile');
+				if (hubTile) {
+					const titleEl = hubTile.querySelector('.hub-nav-tile__title');
+					enqueue({
+						event_type: 'click',
+						page_path: path,
+						element_kind: 'nav',
+						label: trimLabel(titleEl ? titleEl.textContent : '') || 'Hub section',
+						target_path: hubTile.getAttribute('href') || '',
+					});
+					return;
+				}
+
+				const navLink = el.closest('#primaryNav a.nav-link');
+				if (navLink) {
+					enqueue({
+						event_type: 'click',
+						page_path: path,
+						element_kind: 'nav',
+						label: trimLabel(navLink.textContent) || 'Navigation',
+						target_path: sameOriginPath(navLink.getAttribute('href')),
+					});
+					return;
+				}
+
+				const btn = el.closest('button.btn, a.btn');
+				if (btn && !isExcludedClick(btn)) {
+					const isLink = btn.tagName === 'A';
+					enqueue({
+						event_type: 'click',
+						page_path: path,
+						element_kind: isLink ? 'link' : 'button',
+						label: trimLabel(btn.getAttribute('aria-label') || btn.textContent) || 'Action',
+						target_path: isLink ? sameOriginPath(btn.getAttribute('href')) : '',
+					});
+				}
+			}
+
+			document.addEventListener('click', function (e) {
+				if (!e.target || e.target.closest('input, textarea, select, label')) return;
+				resolveClick(e.target);
+			});
+
+			window.addEventListener('pagehide', flush);
+
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', recordPageView);
+			} else {
+				recordPageView();
+			}
+		})();
+	</script>
+}
