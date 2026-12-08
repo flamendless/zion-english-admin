@@ -426,3 +426,74 @@ templ ScrMeetingLinkTracking() {
 		})();
 	</script>
 }
+
+templ ScrDashboardSearch() {
+	<script>
+		(function () {
+			if (window.__dashboardSearchReady) return;
+			window.__dashboardSearchReady = true;
+
+			const input = document.getElementById('dashboardSearch');
+			if (!input) return;
+
+			const emptyEl = document.getElementById('dashboardSearchEmpty');
+			const sectionItemQueries = {
+				metrics: '.kpi-card',
+				setup: '.onboarding-item',
+				actions: '.cards-grid > .card',
+			};
+			let debounceTimer = null;
+
+			function normalizeQuery(raw) {
+				return (raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
+			}
+
+			function itemHaystack(el) {
+				const extra = el.getAttribute('data-dashboard-search-haystack');
+				if (extra) {
+					return extra;
+				}
+				return (el.textContent || '').trim().toLowerCase().replace(/\s+/g, ' ');
+			}
+
+			function sectionItems(section) {
+				const kind = section.getAttribute('data-dashboard-search-section');
+				const selector = sectionItemQueries[kind];
+				if (!selector) return [];
+				return Array.from(section.querySelectorAll(selector));
+			}
+
+			function applyFilter() {
+				const query = normalizeQuery(input.value);
+				let visibleTotal = 0;
+
+				document.querySelectorAll('[data-dashboard-search-section]').forEach(function (section) {
+					const items = sectionItems(section);
+					let visibleInSection = 0;
+					items.forEach(function (item) {
+						const matches = query === '' || itemHaystack(item).indexOf(query) !== -1;
+						item.classList.toggle('dashboard-search-hidden', !matches);
+						if (matches) {
+							visibleInSection += 1;
+							visibleTotal += 1;
+						}
+					});
+					const title = section.querySelector('.dashboard-section-title');
+					if (title) {
+						title.classList.toggle('dashboard-search-section-title-hidden', query !== '' && visibleInSection === 0);
+					}
+				});
+
+				if (emptyEl) {
+					emptyEl.hidden = query === '' || visibleTotal > 0;
+				}
+			}
+
+			input.addEventListener('input', function () {
+				clearTimeout(debounceTimer);
+				debounceTimer = setTimeout(applyFilter, 150);
+			});
+			input.addEventListener('search', applyFilter);
+		})();
+	</script>
+}
