@@ -109,6 +109,39 @@ func payrollSessionIDRowFromActive(row queries.GetActivePayrollSessionRow) queri
 	}
 }
 
+func payrollSessionIDRowFromLatestFinished(row queries.GetLatestFinishedPayrollSessionRow) queries.GetPayrollSessionByIDRow {
+	return queries.GetPayrollSessionByIDRow{
+		ID:                    row.ID,
+		PeriodStart:           row.PeriodStart,
+		PeriodEnd:             row.PeriodEnd,
+		RoleTeacher:           row.RoleTeacher,
+		RoleAdmin:             row.RoleAdmin,
+		Status:                row.Status,
+		ReceivePaymentsStatus: row.ReceivePaymentsStatus,
+		StartedByTeacherID:    row.StartedByTeacherID,
+		StartedAt:             row.StartedAt,
+		FinishedAt:            row.FinishedAt,
+		CreatedAt:             row.CreatedAt,
+		UpdatedAt:             row.UpdatedAt,
+	}
+}
+
+func loadPayrollSessionForReceivePayments(ctx context.Context) (queries.GetPayrollSessionByIDRow, bool, error) {
+	if active, err := dbRO.GetQueries().GetActivePayrollSession(ctx); err == nil {
+		return payrollSessionIDRowFromActive(active), true, nil
+	} else if !errors.Is(err, sql.ErrNoRows) {
+		return queries.GetPayrollSessionByIDRow{}, false, err
+	}
+	finished, err := dbRO.GetQueries().GetLatestFinishedPayrollSession(ctx)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return queries.GetPayrollSessionByIDRow{}, false, nil
+		}
+		return queries.GetPayrollSessionByIDRow{}, false, err
+	}
+	return payrollSessionIDRowFromLatestFinished(finished), true, nil
+}
+
 func payrollSessionFromIDRow(row queries.GetPayrollSessionByIDRow) queries.TblPayrollSession {
 	return queries.TblPayrollSession{
 		ID:                    row.ID,
@@ -538,19 +571,23 @@ func buildPayrollSessionData(ctx context.Context, sessionID int64) (frontend.Pay
 		rpStatus = constants.PayrollReceivePaymentsStatusNotStarted
 	}
 	canOpenRP := receivePaymentsToolbarCanOpen(sessionRow)
+	sessionStatus := constants.PayrollSessionStatus(session.Status)
+	showReceivePayments := sessionStatus == constants.PayrollSessionStatusActive ||
+		sessionStatus == constants.PayrollSessionStatusFinished
 	return frontend.PayrollSessionData{
 		SessionID:                   strconv.FormatInt(session.ID, 10),
 		PeriodLabel:                 payroll.CutoffLabel(session.PeriodStart, session.PeriodEnd),
 		StartDate:                   session.PeriodStart,
 		EndDate:                     session.PeriodEnd,
-		Status:                      constants.PayrollSessionStatus(session.Status),
+		Status:                      sessionStatus,
 		ReceivePaymentsStatus:       rpStatus,
 		ReceivePaymentsWizard:       receivePaymentsWizardData(ctx, sessionRow),
 		CanOpenReceivePayments:      canOpenRP,
 		ReceivePaymentsCompletedTip: "Parent payments already recorded for this session.",
 		RoleTeacher:                 session.RoleTeacher == 1,
 		RoleAdmin:                   session.RoleAdmin == 1,
-		IsActive:                    session.Status == string(constants.PayrollSessionStatusActive),
+		IsActive:                    sessionStatus == constants.PayrollSessionStatusActive,
+		ShowReceivePayments:         showReceivePayments,
 		CanFinish:                   canFinish,
 		FinishBlockedReason:         finishBlocked,
 		Teachers:                    teacherRows,

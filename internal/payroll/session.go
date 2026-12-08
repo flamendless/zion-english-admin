@@ -16,6 +16,15 @@ type RoleFilters struct {
 	Admin   bool
 }
 
+func sessionAllowsReceivePayments(status string) bool {
+	switch constants.PayrollSessionStatus(status) {
+	case constants.PayrollSessionStatusActive, constants.PayrollSessionStatusFinished:
+		return true
+	default:
+		return false
+	}
+}
+
 func StartSession(
 	ctx context.Context,
 	q *queries.Queries,

@@ -3,8 +3,6 @@ package cmd
 import (
 	"bytes"
 	"context"
-	"database/sql"
-	"errors"
 	"io"
 	"net/http"
 	"strings"
@@ -64,16 +62,14 @@ func handleParentPaymentOCRTool(w http.ResponseWriter, r *http.Request) {
 		TesseractLanguages:             parentpaymentocr.ResolvedTesseractLanguages(),
 		ReceivePaymentsDisabledTooltip: "Parent payments already recorded for this session.",
 	}
-	if active, err := dbRO.GetQueries().GetActivePayrollSession(ctx); err == nil {
+	if idRow, ok, err := loadPayrollSessionForReceivePayments(ctx); err != nil {
+		logs.Log().Error("load payroll session for parent payment OCR", zap.Error(err))
+	} else if ok {
 		data.HasActivePayrollSession = true
-		idRow := payrollSessionIDRowFromActive(active)
-		data.CanOpenReceivePayments = activePayrollSessionAllowsReceivePayments(idRow)
-		if data.CanOpenReceivePayments {
+		if payrollSessionAllowsReceivePaymentsWizard(idRow) {
 			data.ShowReceiveWizard = true
 			data.ReceivePaymentsWizard = receivePaymentsWizardDataForOCR(ctx, idRow)
 		}
-	} else if !errors.Is(err, sql.ErrNoRows) {
-		logs.Log().Error("load active payroll session for parent payment OCR", zap.Error(err))
 	}
 
 	if err := frontend.ParentPaymentOCRTool(data).Render(ctx, w); err != nil {

@@ -2097,11 +2097,11 @@ templ GuidePayrollWizard() {
 					"payroll-receive-payments",
 					"Receive Payments",
 					utils.URL("/payroll"),
-					"On an active session workspace, use Receive Payments to OCR a parent banking screenshot and record student parent payments for that cutoff.",
+					"On a payroll session workspace (active or after Finish payroll), use Receive Payments to OCR a parent banking screenshot and record student parent payments for that cutoff.",
 					[]string{
 						"Step 1 scans the image with Tesseract (same rules as Parent payment OCR).",
 						"Step 2 lists OCR errors and parsed rows; step 3 maps each row to a student and confirm or discard.",
-						"Finish writes confirmed rows to the parent payment ledger and locks Receive Payments as completed for the session.",
+						"Finish writes confirmed rows to the parent payment ledger. On an active session, Receive Payments locks as completed until you finish payroll; on a finished session you can run additional batches anytime.",
 					},
 					true,
 				)

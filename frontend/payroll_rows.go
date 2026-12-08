@@ -43,6 +43,7 @@ type PayrollSessionData struct {
 	RoleTeacher                 bool
 	RoleAdmin                   bool
 	IsActive                    bool
+	ShowReceivePayments         bool
 	CanFinish                   bool
 	FinishBlockedReason         string
 	Teachers                    []PayrollTeacherRow
