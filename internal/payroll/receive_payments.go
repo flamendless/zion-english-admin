@@ -96,7 +96,7 @@ func FinishReceivePayments(
 		}
 		return 0, err
 	}
-	if session.Status != string(constants.PayrollSessionStatusActive) {
+	if !sessionAllowsReceivePayments(session.Status) {
 		return 0, ErrSessionNotActive
 	}
 	importRow, err := q.GetPayrollParentPaymentImportBySessionID(ctx, sessionID)

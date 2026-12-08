@@ -57,6 +57,25 @@ FROM tbl_payroll_sessions
 WHERE status = 'active'
 LIMIT 1;
 
+-- name: GetLatestFinishedPayrollSession :one
+SELECT
+	id,
+	period_start,
+	period_end,
+	role_teacher,
+	role_admin,
+	status,
+	receive_payments_status,
+	started_by_teacher_id,
+	started_at,
+	finished_at,
+	created_at,
+	updated_at
+FROM tbl_payroll_sessions
+WHERE status = 'finished'
+ORDER BY id DESC
+LIMIT 1;
+
 -- name: CountPayrollSessions :one
 SELECT COUNT(*) FROM tbl_payroll_sessions;
 

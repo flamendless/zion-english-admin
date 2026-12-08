@@ -243,6 +243,61 @@ func (q *Queries) GetActivePayrollSessionTeacherRow(ctx context.Context, teacher
 	return i, err
 }
 
+const getLatestFinishedPayrollSession = `-- name: GetLatestFinishedPayrollSession :one
+SELECT
+	id,
+	period_start,
+	period_end,
+	role_teacher,
+	role_admin,
+	status,
+	receive_payments_status,
+	started_by_teacher_id,
+	started_at,
+	finished_at,
+	created_at,
+	updated_at
+FROM tbl_payroll_sessions
+WHERE status = 'finished'
+ORDER BY id DESC
+LIMIT 1
+`
+
+type GetLatestFinishedPayrollSessionRow struct {
+	ID                    int64
+	PeriodStart           string
+	PeriodEnd             string
+	RoleTeacher           int64
+	RoleAdmin             int64
+	Status                string
+	ReceivePaymentsStatus string
+	StartedByTeacherID    int64
+	StartedAt             string
+	FinishedAt            sql.NullString
+	CreatedAt             string
+	UpdatedAt             string
+}
+
+func (q *Queries) GetLatestFinishedPayrollSession(ctx context.Context) (GetLatestFinishedPayrollSessionRow, error) {
+	row := q.db.QueryRowContext(ctx, getLatestFinishedPayrollSession)
+	var i GetLatestFinishedPayrollSessionRow
+	err := row.Scan(
+		&i.ID,
+		&i.PeriodStart,
+		&i.PeriodEnd,
+		&i.RoleTeacher,
+		&i.RoleAdmin,
+		&i.Status,
+		&i.ReceivePaymentsStatus,
+		&i.StartedByTeacherID,
+		&i.StartedAt,
+		&i.FinishedAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
 const getPayrollSessionByID = `-- name: GetPayrollSessionByID :one
 SELECT
 	id,

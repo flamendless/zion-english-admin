@@ -63,7 +63,7 @@ func handleReceivePaymentsRowSubpath(w http.ResponseWriter, r *http.Request, ses
 	}
 }
 
-func requireActiveReceivePaymentsSession(ctx context.Context, sessionID int64) (queries.GetPayrollSessionByIDRow, error) {
+func requireReceivePaymentsSession(ctx context.Context, sessionID int64) (queries.GetPayrollSessionByIDRow, error) {
 	session, err := dbRO.GetQueries().GetPayrollSessionByID(ctx, sessionID)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
@@ -71,10 +71,19 @@ func requireActiveReceivePaymentsSession(ctx context.Context, sessionID int64) (
 		}
 		return queries.GetPayrollSessionByIDRow{}, err
 	}
-	if session.Status != string(constants.PayrollSessionStatusActive) {
+	if !payrollSessionAllowsReceivePayments(session) {
 		return queries.GetPayrollSessionByIDRow{}, payroll.ErrSessionNotActive
 	}
 	return session, nil
+}
+
+func payrollSessionAllowsReceivePayments(session queries.GetPayrollSessionByIDRow) bool {
+	switch constants.PayrollSessionStatus(session.Status) {
+	case constants.PayrollSessionStatusActive, constants.PayrollSessionStatusFinished:
+		return true
+	default:
+		return false
+	}
 }
 
 func handleReceivePaymentsScan(w http.ResponseWriter, r *http.Request, sessionID int64) {
@@ -83,7 +92,7 @@ func handleReceivePaymentsScan(w http.ResponseWriter, r *http.Request, sessionID
 	}
 	ctx := r.Context()
 	user := auth.GetUser(ctx)
-	if _, err := requireActiveReceivePaymentsSession(ctx, sessionID); err != nil {
+	if _, err := requireReceivePaymentsSession(ctx, sessionID); err != nil {
 		sendErrorLog(w, err.Error())
 		return
 	}
@@ -146,7 +155,7 @@ func handleReceivePaymentsStep2Partial(w http.ResponseWriter, r *http.Request, s
 		return
 	}
 	ctx := r.Context()
-	if _, err := requireActiveReceivePaymentsSession(ctx, sessionID); err != nil {
+	if _, err := requireReceivePaymentsSession(ctx, sessionID); err != nil {
 		sendErrorLog(w, err.Error())
 		return
 	}
@@ -217,7 +226,7 @@ func handleReceivePaymentsStep3Partial(w http.ResponseWriter, r *http.Request, s
 		return
 	}
 	ctx := r.Context()
-	if _, err := requireActiveReceivePaymentsSession(ctx, sessionID); err != nil {
+	if _, err := requireReceivePaymentsSession(ctx, sessionID); err != nil {
 		sendErrorLog(w, err.Error())
 		return
 	}
@@ -358,7 +367,7 @@ func handleReceivePaymentsStudentSearch(w http.ResponseWriter, r *http.Request, 
 		return
 	}
 	ctx := r.Context()
-	if _, err := requireActiveReceivePaymentsSession(ctx, sessionID); err != nil {
+	if _, err := requireReceivePaymentsSession(ctx, sessionID); err != nil {
 		sendErrorLog(w, err.Error())
 		return
 	}
@@ -393,7 +402,7 @@ func handleReceivePaymentsRowConfirm(w http.ResponseWriter, r *http.Request, ses
 	}
 	ctx := r.Context()
 	user := auth.GetUser(ctx)
-	if _, err := requireActiveReceivePaymentsSession(ctx, sessionID); err != nil {
+	if _, err := requireReceivePaymentsSession(ctx, sessionID); err != nil {
 		sendErrorLog(w, err.Error())
 		return
 	}
@@ -445,7 +454,7 @@ func handleReceivePaymentsRowDiscard(w http.ResponseWriter, r *http.Request, ses
 	}
 	ctx := r.Context()
 	user := auth.GetUser(ctx)
-	if _, err := requireActiveReceivePaymentsSession(ctx, sessionID); err != nil {
+	if _, err := requireReceivePaymentsSession(ctx, sessionID); err != nil {
 		sendErrorLog(w, err.Error())
 		return
 	}
@@ -488,6 +497,11 @@ func handleReceivePaymentsFinish(w http.ResponseWriter, r *http.Request, session
 	}
 	ctx := r.Context()
 	user := auth.GetUser(ctx)
+	if _, err := requireReceivePaymentsSession(ctx, sessionID); err != nil {
+		setErrorFlash(w, err.Error())
+		HttpRedirect(w, r, fmt.Sprintf("/payroll/sessions/%d", sessionID))
+		return
+	}
 	n, err := payroll.FinishReceivePayments(ctx, dbRW.GetQueries(), sessionID, user.ID)
 	if err != nil {
 		if errors.Is(err, payroll.ErrReceivePaymentsNotReady) {
@@ -503,13 +517,13 @@ func handleReceivePaymentsFinish(w http.ResponseWriter, r *http.Request, session
 	HttpRedirect(w, r, fmt.Sprintf("/payroll/sessions/%d", sessionID))
 }
 
-func activePayrollSessionAllowsReceivePayments(session queries.GetPayrollSessionByIDRow) bool {
-	return session.Status == string(constants.PayrollSessionStatusActive)
+func payrollSessionAllowsReceivePaymentsWizard(session queries.GetPayrollSessionByIDRow) bool {
+	return payrollSessionAllowsReceivePayments(session)
 }
 
 func receivePaymentsWizardDataForOCR(ctx context.Context, session queries.GetPayrollSessionByIDRow) frontend.ReceivePaymentsWizardData {
 	data := receivePaymentsWizardData(ctx, session)
-	data.CanOpenReceivePayments = activePayrollSessionAllowsReceivePayments(session)
+	data.CanOpenReceivePayments = payrollSessionAllowsReceivePaymentsWizard(session)
 	return data
 }
 
@@ -535,6 +549,9 @@ func receivePaymentsWizardData(ctx context.Context, session queries.GetPayrollSe
 }
 
 func receivePaymentsToolbarCanOpen(session queries.GetPayrollSessionByIDRow) bool {
+	if session.Status == string(constants.PayrollSessionStatusFinished) {
+		return true
+	}
 	return session.Status == string(constants.PayrollSessionStatusActive) &&
 		session.ReceivePaymentsStatus != string(constants.PayrollReceivePaymentsStatusCompleted)
 }

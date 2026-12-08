@@ -69,7 +69,7 @@ func ParentPaymentOCRTool(data ParentPaymentOCRToolData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"app-page__body\"><div class=\"ppo-page-header\"><div><h1>Parent payment OCR</h1><p class=\"page-subtitle\">Test Tesseract scan and payment parsing on screenshots. Use Receive Payments on an active payroll session to import and record parent payments.</p></div><div class=\"ppo-header-actions\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"app-page__body\"><div class=\"ppo-page-header\"><div><h1>Parent payment OCR</h1><p class=\"page-subtitle\">Test Tesseract scan and payment parsing on screenshots. Use Receive Payments on the active payroll session, or the most recent finished session, to import and record parent payments.</p></div><div class=\"ppo-header-actions\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

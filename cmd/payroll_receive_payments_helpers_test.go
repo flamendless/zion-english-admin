@@ -7,30 +7,50 @@ import (
 	"zion-english/internal/database/queries"
 )
 
-func TestActivePayrollSessionAllowsReceivePayments(t *testing.T) {
+func TestPayrollSessionAllowsReceivePayments(t *testing.T) {
 	active := queries.GetPayrollSessionByIDRow{
 		Status: string(constants.PayrollSessionStatusActive),
 	}
-	if !activePayrollSessionAllowsReceivePayments(active) {
-		t.Fatal("expected active payroll session to allow receive payments on OCR page")
+	if !payrollSessionAllowsReceivePayments(active) {
+		t.Fatal("expected active payroll session to allow receive payments")
 	}
 	finished := queries.GetPayrollSessionByIDRow{
 		Status: string(constants.PayrollSessionStatusFinished),
 	}
-	if activePayrollSessionAllowsReceivePayments(finished) {
-		t.Fatal("expected non-active session to block receive payments")
+	if !payrollSessionAllowsReceivePayments(finished) {
+		t.Fatal("expected finished payroll session to allow receive payments")
 	}
 }
 
-func TestReceivePaymentsToolbarCanOpenExcludesCompleted(t *testing.T) {
-	session := queries.GetPayrollSessionByIDRow{
+func TestPayrollSessionAllowsReceivePaymentsWizard(t *testing.T) {
+	finished := queries.GetPayrollSessionByIDRow{
+		Status: string(constants.PayrollSessionStatusFinished),
+	}
+	if !payrollSessionAllowsReceivePaymentsWizard(finished) {
+		t.Fatal("expected finished session to allow receive payments wizard")
+	}
+}
+
+func TestReceivePaymentsToolbarCanOpen(t *testing.T) {
+	activeNotCompleted := queries.GetPayrollSessionByIDRow{
+		Status:                string(constants.PayrollSessionStatusActive),
+		ReceivePaymentsStatus: string(constants.PayrollReceivePaymentsStatusNotStarted),
+	}
+	if !receivePaymentsToolbarCanOpen(activeNotCompleted) {
+		t.Fatal("expected active not-completed session to open toolbar")
+	}
+	activeCompleted := queries.GetPayrollSessionByIDRow{
 		Status:                string(constants.PayrollSessionStatusActive),
 		ReceivePaymentsStatus: string(constants.PayrollReceivePaymentsStatusCompleted),
 	}
-	if receivePaymentsToolbarCanOpen(session) {
-		t.Fatal("payroll session toolbar should stay closed after completed")
+	if receivePaymentsToolbarCanOpen(activeCompleted) {
+		t.Fatal("payroll session toolbar should stay closed on active session after completed")
 	}
-	if !activePayrollSessionAllowsReceivePayments(session) {
-		t.Fatal("OCR page should still allow reopen when session is active")
+	finishedCompleted := queries.GetPayrollSessionByIDRow{
+		Status:                string(constants.PayrollSessionStatusFinished),
+		ReceivePaymentsStatus: string(constants.PayrollReceivePaymentsStatusCompleted),
+	}
+	if !receivePaymentsToolbarCanOpen(finishedCompleted) {
+		t.Fatal("finished session should always allow receive payments toolbar")
 	}
 }
