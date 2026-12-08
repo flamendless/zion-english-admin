@@ -137,44 +137,82 @@ templ Home(data DashboardData) {
 			.dashboard-setup-section {
 				margin-bottom: var(--space-6);
 			}
+
+			.dashboard-search-toolbar {
+				max-width: 42rem;
+				margin-bottom: var(--space-5);
+			}
+
+			.dashboard-search-toolbar .form-group {
+				margin-bottom: 0;
+			}
+
+			.dashboard-search-empty {
+				margin: var(--space-4) 0 var(--space-6);
+				padding: var(--space-4) var(--space-5);
+				border: 1px solid var(--color-border-subtle);
+				border-radius: var(--radius-md);
+				background: var(--color-muted);
+				color: var(--color-muted-foreground);
+				font-size: 0.9375rem;
+				line-height: 1.45;
+			}
+
+			.dashboard-search-empty[hidden] {
+				display: none;
+			}
+
+			.dashboard-search-hidden {
+				display: none !important;
+			}
+
+			.dashboard-search-section-title-hidden {
+				display: none !important;
+			}
 		</style>
 	</head>
 	<body class="dashboard-page">
 		@HeaderSimple()
 		<div class="app-page__body dashboard-page__body">
 		@PageHero("Dashboard", "Key metrics, alerts, and shortcuts for your role in one place.", "", "", false)
-		if data.ShowPayrollDailyLogs {
-			@PayrollDailyLogsDashboardReminder(data.PayrollDailyLogs)
-		}
+			@DashboardSearchToolbar()
+			if data.ShowPayrollDailyLogs {
+				@PayrollDailyLogsDashboardReminder(data.PayrollDailyLogs)
+			}
 
 			@DashboardStats(data)
 
 			if data.ShowOnboarding {
-				<section class="dashboard-setup-section">
+				<section class="dashboard-setup-section dashboard-search-section" data-dashboard-search-section="setup" id="dashboardSearchSetup">
 					<h2 class="dashboard-section-title">Complete your setup</h2>
 					@OnboardingChecklist(data.Onboarding)
 				</section>
 			}
 
-			<h2 class="dashboard-section-title">Quick actions</h2>
-			<div class="cards-grid">
-				for _, entry := range DashboardQuickActionEntries(data.Role) {
-					switch entry.Kind {
-					case NavBarEntryLink:
-						if entry.Item.FeatureCard {
-							@ActionCardFeature(entry.Item)
-						} else {
-							@ActionCard(entry.Item)
+			<section class="dashboard-search-section" data-dashboard-search-section="actions" id="dashboardSearchActions">
+				<h2 class="dashboard-section-title">Quick actions</h2>
+				<div class="cards-grid">
+					for _, entry := range DashboardQuickActionEntries(data.Role) {
+						switch entry.Kind {
+						case NavBarEntryLink:
+							if entry.Item.FeatureCard {
+								@ActionCardFeature(entry.Item)
+							} else {
+								@ActionCard(entry.Item)
+							}
+						case NavBarEntryGroup:
+							@NavGroupActionCard(entry.Group)
 						}
-					case NavBarEntryGroup:
-						@NavGroupActionCard(entry.Group)
 					}
-				}
-				for _, item := range DashboardExtraItems(data.Role) {
-					@ActionCard(item)
-				}
-			</div>
+					for _, item := range DashboardExtraItems(data.Role) {
+						@ActionCard(item)
+					}
+				</div>
+			</section>
 
+			<p id="dashboardSearchEmpty" class="dashboard-search-empty" hidden role="status" aria-live="polite">No dashboard items match your search.</p>
+
+			@ScrDashboardSearch()
 			@NavGroupChoiceModals(NavGroups(data.Role))
 			@RecordClassFlowModals(ClassWizardPageDataForContext(ctx))
 			if data.ShowPaymentReceipt {
@@ -347,9 +385,26 @@ templ DashboardParentGapStatCard(withoutParent int64, withoutParentRate int64) {
 	</div>
 }
 
+templ DashboardSearchToolbar() {
+	<div class="dashboard-search-toolbar">
+		<div class="form-group">
+			<label for="dashboardSearch">Search dashboard</label>
+			<input
+				type="search"
+				id="dashboardSearch"
+				name="dashboardSearch"
+				placeholder="Search metrics, shortcuts, and setup steps..."
+				autocomplete="off"
+				aria-controls="dashboardSearchMetrics dashboardSearchSetup dashboardSearchActions"
+			/>
+		</div>
+	</div>
+}
+
 templ DashboardStats(data DashboardData) {
-	<h2 class="dashboard-section-title">Key metrics</h2>
-	<div class="kpi-grid dashboard-stats">
+	<section class="dashboard-search-section" data-dashboard-search-section="metrics" id="dashboardSearchMetrics">
+		<h2 class="dashboard-section-title">Key metrics</h2>
+		<div class="kpi-grid dashboard-stats">
 		if auth.HasAdminAccess(data.Role) {
 			<div class="kpi-card">
 				@AdminOnlyStatLabel("Students")
@@ -448,5 +503,6 @@ templ DashboardStats(data DashboardData) {
 				{Title: "Second cutoff", Totals: data.SecondCutoffTotals},
 			})
 		}
-	</div>
+		</div>
+	</section>
 }

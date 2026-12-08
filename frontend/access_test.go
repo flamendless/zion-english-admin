@@ -1,6 +1,7 @@
 package frontend
 
 import (
+	"strings"
 	"testing"
 
 	"zion-english/internal/auth"
@@ -48,6 +49,26 @@ func TestIsNavAccessibleTeacherResources(t *testing.T) {
 	for _, path := range []string{"/learning-materials", "/training-materials", "/documents", "/intro-videos"} {
 		if !IsNavAccessible(auth.RoleTeacher, path) {
 			t.Fatalf("teacher should access %s", path)
+		}
+	}
+}
+
+func TestNavGroupDashboardSearchHaystack(t *testing.T) {
+	group := NavGroup{
+		Label:       "Classes",
+		Description: "Schedule and records",
+		Items: []NavItem{
+			{Title: "My Classes", Description: "View conducted classes"},
+			{Title: "Record Classes", Description: "Log or schedule"},
+		},
+	}
+	haystack := NavGroupDashboardSearchHaystack(group)
+	if haystack == "" {
+		t.Fatal("haystack should not be empty")
+	}
+	for _, want := range []string{"classes", "my classes", "record classes"} {
+		if !strings.Contains(haystack, want) {
+			t.Fatalf("haystack %q should contain %q", haystack, want)
 		}
 	}
 }

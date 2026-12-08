@@ -107,7 +107,12 @@ templ NavGroupCardTitle(group NavGroup) {
 
 templ NavGroupActionCard(group NavGroup) {
 	if group.FeatureCard {
-		<button type="button" class="card card-feature" data-open-nav-group-modal={ group.ID }>
+		<button
+			type="button"
+			class="card card-feature"
+			data-open-nav-group-modal={ group.ID }
+			data-dashboard-search-haystack={ NavGroupDashboardSearchHaystack(group) }
+		>
 			<div class="card__head">
 				@NavIconBadge(group.Icon)
 				@NavGroupCardTitle(group)
@@ -115,7 +120,12 @@ templ NavGroupActionCard(group NavGroup) {
 			<p>{ group.Description }</p>
 		</button>
 	} else {
-		<button type="button" class="card" data-open-nav-group-modal={ group.ID }>
+		<button
+			type="button"
+			class="card"
+			data-open-nav-group-modal={ group.ID }
+			data-dashboard-search-haystack={ NavGroupDashboardSearchHaystack(group) }
+		>
 			<div class="card__head">
 				@NavIconBadge(group.Icon)
 				@NavGroupCardTitle(group)

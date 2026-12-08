@@ -423,4 +423,33 @@ func ScrMeetingLinkTracking() templ.Component {
 	})
 }
 
+func ScrDashboardSearch() templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
+		}
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
+		}
+		ctx = templ.InitializeContext(ctx)
+		templ_7745c5c3_Var18 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var18 == nil {
+			templ_7745c5c3_Var18 = templ.NopComponent
+		}
+		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<script>\n\t\t(function () {\n\t\t\tif (window.__dashboardSearchReady) return;\n\t\t\twindow.__dashboardSearchReady = true;\n\n\t\t\tconst input = document.getElementById('dashboardSearch');\n\t\t\tif (!input) return;\n\n\t\t\tconst emptyEl = document.getElementById('dashboardSearchEmpty');\n\t\t\tconst sectionItemQueries = {\n\t\t\t\tmetrics: '.kpi-card',\n\t\t\t\tsetup: '.onboarding-item',\n\t\t\t\tactions: '.cards-grid > .card',\n\t\t\t};\n\t\t\tlet debounceTimer = null;\n\n\t\t\tfunction normalizeQuery(raw) {\n\t\t\t\treturn (raw || '').trim().toLowerCase().replace(/\\s+/g, ' ');\n\t\t\t}\n\n\t\t\tfunction itemHaystack(el) {\n\t\t\t\tconst extra = el.getAttribute('data-dashboard-search-haystack');\n\t\t\t\tif (extra) {\n\t\t\t\t\treturn extra;\n\t\t\t\t}\n\t\t\t\treturn (el.textContent || '').trim().toLowerCase().replace(/\\s+/g, ' ');\n\t\t\t}\n\n\t\t\tfunction sectionItems(section) {\n\t\t\t\tconst kind = section.getAttribute('data-dashboard-search-section');\n\t\t\t\tconst selector = sectionItemQueries[kind];\n\t\t\t\tif (!selector) return [];\n\t\t\t\treturn Array.from(section.querySelectorAll(selector));\n\t\t\t}\n\n\t\t\tfunction applyFilter() {\n\t\t\t\tconst query = normalizeQuery(input.value);\n\t\t\t\tlet visibleTotal = 0;\n\n\t\t\t\tdocument.querySelectorAll('[data-dashboard-search-section]').forEach(function (section) {\n\t\t\t\t\tconst items = sectionItems(section);\n\t\t\t\t\tlet visibleInSection = 0;\n\t\t\t\t\titems.forEach(function (item) {\n\t\t\t\t\t\tconst matches = query === '' || itemHaystack(item).indexOf(query) !== -1;\n\t\t\t\t\t\titem.classList.toggle('dashboard-search-hidden', !matches);\n\t\t\t\t\t\tif (matches) {\n\t\t\t\t\t\t\tvisibleInSection += 1;\n\t\t\t\t\t\t\tvisibleTotal += 1;\n\t\t\t\t\t\t}\n\t\t\t\t\t});\n\t\t\t\t\tconst title = section.querySelector('.dashboard-section-title');\n\t\t\t\t\tif (title) {\n\t\t\t\t\t\ttitle.classList.toggle('dashboard-search-section-title-hidden', query !== '' && visibleInSection === 0);\n\t\t\t\t\t}\n\t\t\t\t});\n\n\t\t\t\tif (emptyEl) {\n\t\t\t\t\temptyEl.hidden = query === '' || visibleTotal > 0;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tinput.addEventListener('input', function () {\n\t\t\t\tclearTimeout(debounceTimer);\n\t\t\t\tdebounceTimer = setTimeout(applyFilter, 150);\n\t\t\t});\n\t\t\tinput.addEventListener('search', applyFilter);\n\t\t})();\n\t</script>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		return nil
+	})
+}
+
 var _ = templruntime.GeneratedTemplate

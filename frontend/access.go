@@ -1,6 +1,11 @@
 package frontend
 
-import "zion-english/internal/auth"
+import (
+	"strings"
+	"unicode"
+
+	"zion-english/internal/auth"
+)
 
 type NavItemActionKind string
 
@@ -42,6 +47,31 @@ type NavGroup struct {
 	AdminOnlyCard     bool
 	SuperuserOnlyCard bool
 	Items             []NavItem
+}
+
+func NavGroupDashboardSearchHaystack(group NavGroup) string {
+	var parts []string
+	parts = append(parts, group.Label, group.Description)
+	for _, item := range group.Items {
+		parts = append(parts, item.Title, item.Description)
+	}
+	var b strings.Builder
+	for _, part := range parts {
+		part = strings.TrimSpace(part)
+		if part == "" {
+			continue
+		}
+		if b.Len() > 0 {
+			b.WriteByte(' ')
+		}
+		b.WriteString(part)
+	}
+	return strings.Map(func(r rune) rune {
+		if unicode.IsSpace(r) {
+			return ' '
+		}
+		return unicode.ToLower(r)
+	}, b.String())
 }
 
 type navItemDef struct {
