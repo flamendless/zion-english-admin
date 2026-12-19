@@ -1,16 +1,17 @@
 package frontend
 
 type ParentPaymentOCRUploadFormParams struct {
-	FormID       string
-	PostURL      string
-	TargetID     string
-	Include      string
-	InputID      string
-	ZoneID       string
-	FilenameID   string
-	SubmitID     string
-	SubmitLabel  string
-	FieldHint    string
+	FormID        string
+	PostURL       string
+	TargetID      string
+	Include       string
+	InputID       string
+	ZoneID        string
+	FilenameID    string
+	SubmitID      string
+	SubmitLabel   string
+	FieldHint     string
+	AllowMultiple bool
 }
 
 type ParentPaymentOCRStep2Row struct {
