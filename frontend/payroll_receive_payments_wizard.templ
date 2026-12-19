@@ -16,7 +16,7 @@ templ ReceivePaymentsWizard(data ReceivePaymentsWizardData) {
 			</div>
 			<div
 				id="receivePaymentsWizardForm"
-				class="receive-payments-wizard-form"
+				class="receive-payments-wizard-form class-wizard-form"
 				data-session-id={ data.SessionID }
 				data-has-import={ fmt.Sprintf("%t", data.HasImport) }
 				data-import-id={ data.ImportID }
@@ -29,22 +29,23 @@ templ ReceivePaymentsWizard(data ReceivePaymentsWizardData) {
 						if data.ReceivePaymentsStatus == constants.PayrollReceivePaymentsStatusCompleted {
 							<p class="wizard-step-lead">Scan a new image to record another batch of parent payments for this payroll session.</p>
 						} else {
-							<p class="wizard-step-lead">Check OCR environment, then upload and scan a parent payment screenshot.</p>
+							<p class="wizard-step-lead">Check OCR environment, then upload one or more parent payment screenshots and scan them in one batch.</p>
 						}
 						@ParentPaymentOCREnvironmentCard(ParentPaymentOCRToolData{
 							TesseractInstalled: data.TesseractInstalled,
 							TesseractLanguages: data.TesseractLanguages,
 						})
 						@ParentPaymentOCRUploadForm(ParentPaymentOCRUploadFormParams{
-							FormID:      "receivePaymentsScanForm",
-							PostURL:     utils.URL("/payroll/sessions/" + data.SessionID + "/receive-payments/scan"),
-							TargetID:    "receivePaymentsStep2Host",
-							InputID:     "receivePaymentsImageInput",
-							ZoneID:      "receivePaymentsUploadZone",
-							FilenameID:  "receivePaymentsFilename",
-							SubmitID:    "receivePaymentsScanSubmit",
-							SubmitLabel: "Scan image",
-							FieldHint:   "PNG or JPEG, up to 5 MB.",
+							FormID:         "receivePaymentsScanForm",
+							PostURL:        utils.URL("/payroll/sessions/" + data.SessionID + "/receive-payments/scan"),
+							TargetID:       "receivePaymentsStep2Host",
+							InputID:        "receivePaymentsImageInput",
+							ZoneID:         "receivePaymentsUploadZone",
+							FilenameID:     "receivePaymentsFilename",
+							SubmitID:       "receivePaymentsScanSubmit",
+							SubmitLabel:    "Scan images",
+							FieldHint:      "PNG or JPEG, up to 5 MB per image. You can select multiple files.",
+							AllowMultiple:  true,
 						})
 					</div>
 
@@ -262,6 +263,11 @@ templ ReceivePaymentsStudentSearchResults(items []ReceivePaymentsStudentSearchIt
 templ ReceivePaymentsWizardStyles() {
 	@ClassWizardStyles()
 	<style>
+		#receivePaymentsWizardForm .modal-body.class-wizard-body {
+			flex: 1;
+			min-height: 0;
+			overflow-y: auto;
+		}
 		.receive-payments-wizard-footer {
 			display: flex;
 			flex-wrap: wrap;

@@ -1,12 +1,10 @@
 package cmd
 
 import (
-	"bytes"
 	"context"
 	"database/sql"
 	"errors"
 	"fmt"
-	"io"
 	"net/http"
 	"strconv"
 	"strings"
@@ -97,37 +95,15 @@ func handleReceivePaymentsScan(w http.ResponseWriter, r *http.Request, sessionID
 		return
 	}
 	writeHTML(w)
-	if err := r.ParseMultipartForm(maxDocumentBytes); err != nil {
-		renderReceivePaymentsStep2Wrap(w, r, sessionID, 0, buildParentPaymentOCRStep2Data(parentPaymentScanResult{
-			OCRFailed: true,
-			OCRMsg:    "Upload failed or file is too large",
-		}))
-		return
-	}
-	file, header, err := r.FormFile("image")
+	scan, err := receivePaymentsScanFromRequest(ctx, r)
 	if err != nil {
-		renderReceivePaymentsStep2Wrap(w, r, sessionID, 0, buildParentPaymentOCRStep2Data(parentPaymentScanResult{
-			OCRFailed: true,
-			OCRMsg:    "Please choose an image to upload",
-		}))
+		sendErrorLog(w, "Failed to process uploaded images")
 		return
 	}
-	defer file.Close()
-	imageBytes, err := io.ReadAll(file)
-	if err != nil {
-		sendErrorLog(w, "Failed to read uploaded image")
+	if scan.OCRFailed && len(scan.Entries) == 0 {
+		renderReceivePaymentsStep2Wrap(w, r, sessionID, 0, buildParentPaymentOCRStep2Data(scan))
 		return
 	}
-	reader := bytes.NewReader(imageBytes)
-	ext, err := validateDocumentUpload(reader, header.Filename, int64(len(imageBytes)))
-	if err != nil {
-		renderReceivePaymentsStep2Wrap(w, r, sessionID, 0, buildParentPaymentOCRStep2Data(parentPaymentScanResult{
-			OCRFailed: true,
-			OCRMsg:    userFacingUploadError(err),
-		}))
-		return
-	}
-	scan := scanParentPaymentImage(ctx, imageBytes, ext)
 	importID, err := payroll.ReplaceParentPaymentImport(ctx, dbRW.GetQueries(), sessionID, user.ID, payroll.ReceivePaymentsScan{
 		RawText:   scan.RawText,
 		OCRFailed: scan.OCRFailed,
