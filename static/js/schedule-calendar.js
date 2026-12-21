@@ -28,6 +28,12 @@
 		return dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 	}
 
+	function earliestIsoDate(dates, fallback) {
+		var sorted = (dates || []).slice().sort();
+		if (sorted.length) return sorted[0];
+		return fallback || '';
+	}
+
 	function dayCellClassesSchedule(isoDate, ctx) {
 		var classes = ['calendar-day'];
 		var count = (ctx.recordsByDate[isoDate] || []).length;
@@ -51,6 +57,22 @@
 		return classes;
 	}
 
+	function sharedCalendarOptions(overrides) {
+		return Object.assign({
+			timeZone: TIMEZONE,
+			height: 'auto',
+			fixedWeekCount: false,
+			buttonText: {
+				today: 'Today',
+			},
+			headerToolbar: overrides.headerToolbar || {
+				start: 'prev,today,next',
+				center: 'title',
+				end: '',
+			},
+		}, overrides);
+	}
+
 	function createScheduleCalendar(el, options) {
 		if (!el || typeof FullCalendar === 'undefined') {
 			return null;
@@ -60,6 +82,7 @@
 		var activeDate = options.activeDate || '';
 		var calendar = null;
 		var loadGeneration = 0;
+		var datesSetGuard = 0;
 
 		function todayStr() {
 			if (options.todayStr) return options.todayStr;
@@ -78,10 +101,21 @@
 			if (options.setLoading) options.setLoading(active);
 		}
 
+		function refreshDayCells() {
+			if (!calendar) return;
+			datesSetGuard += 1;
+			try {
+				calendar.render();
+			} finally {
+				datesSetGuard -= 1;
+			}
+		}
+
 		async function loadRange(startIso, endIso) {
 			if (options.canLoadCalendar && !options.canLoadCalendar()) {
 				recordsByDate = {};
-				if (calendar) calendar.render();
+				setLoading(false);
+				refreshDayCells();
 				return;
 			}
 			var params = new URLSearchParams({
@@ -112,23 +146,15 @@
 				if (options.onLoadError) options.onLoadError(err);
 				recordsByDate = {};
 			} finally {
-				if (gen === loadGeneration) setLoading(false);
+				setLoading(false);
 			}
-			if (calendar) {
-				calendar.render();
+			if (gen === loadGeneration) {
+				refreshDayCells();
 			}
 		}
 
-		calendar = new FullCalendar.Calendar(el, {
+		calendar = new FullCalendar.Calendar(el, sharedCalendarOptions({
 			initialView: 'dayGridMonth',
-			timeZone: TIMEZONE,
-			height: 'auto',
-			fixedWeekCount: false,
-			headerToolbar: {
-				start: 'prev,today,next',
-				center: 'title',
-				end: '',
-			},
 			dayMaxEvents: false,
 			navLinks: false,
 			dayCellClassNames: function (arg) {
@@ -158,17 +184,18 @@
 				if (options.canLoadCalendar && !options.canLoadCalendar()) return;
 				var iso = formatIsoDate(info.date, TIMEZONE);
 				activeDate = iso;
-				calendar.render();
+				refreshDayCells();
 				if (options.onDateClick) options.onDateClick(iso, info.dayEl);
 			},
 			datesSet: function (info) {
+				if (datesSetGuard > 0) return;
 				var startIso = formatIsoDate(info.start, TIMEZONE);
 				var endDate = new Date(info.end);
 				endDate.setDate(endDate.getDate() - 1);
 				var endIso = formatIsoDate(endDate, TIMEZONE);
 				loadRange(startIso, endIso);
 			},
-		});
+		}));
 
 		calendar.render();
 
@@ -185,7 +212,7 @@
 			},
 			setActiveDate: function (iso) {
 				activeDate = iso || '';
-				calendar.render();
+				refreshDayCells();
 			},
 			getActiveDate: function () {
 				return activeDate;
@@ -284,6 +311,10 @@
 			if (added) activeInput.value = added;
 		}
 
+		function refreshPickerCells() {
+			if (calendar) calendar.render();
+		}
+
 		function toggleDate(dateStr) {
 			if (readonly || dateStr < todayPHT) return;
 			if (selected.has(dateStr)) {
@@ -294,17 +325,14 @@
 			syncHiddenInputs();
 			syncChips();
 			syncActiveDateField();
-			if (calendar) calendar.render();
+			refreshPickerCells();
 		}
 
-		var initialParts = parseDateParts(todayPHT);
+		var initialFocusDate = earliestIsoDate(Array.from(selected), todayPHT) || todayPHT;
 
-		calendar = new FullCalendar.Calendar(fcEl, {
+		calendar = new FullCalendar.Calendar(fcEl, sharedCalendarOptions({
 			initialView: 'dayGridMonth',
-			timeZone: TIMEZONE,
-			height: 'auto',
-			fixedWeekCount: false,
-			initialDate: initialParts ? todayPHT : undefined,
+			initialDate: initialFocusDate || undefined,
 			headerToolbar: {
 				start: 'prev,next',
 				center: 'title',
@@ -326,7 +354,7 @@
 				var iso = formatIsoDate(info.date, TIMEZONE);
 				toggleDate(iso);
 			},
-		});
+		}));
 
 		calendar.render();
 
@@ -344,7 +372,7 @@
 			setReadonly: function (flag) {
 				readonly = !!flag;
 				root.dataset.readonly = readonly ? 'true' : 'false';
-				calendar.render();
+				refreshPickerCells();
 			},
 			getSelected: function () {
 				return Array.from(selected).sort();
@@ -357,7 +385,11 @@
 				syncHiddenInputs();
 				syncChips();
 				syncActiveDateField();
-				calendar.render();
+				var focus = earliestIsoDate(Array.from(selected), todayPHT);
+				if (focus) {
+					calendar.gotoDate(focus);
+				}
+				refreshPickerCells();
 			},
 			toggleDate: toggleDate,
 		};

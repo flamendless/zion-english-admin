@@ -67,7 +67,7 @@ func Schedule(data ScheduleData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\t\t\t.day-class-item.is-overdue {\n\t\t\t\tborder-color: var(--color-destructive);\n\t\t\t\tbackground: var(--color-error-bg);\n\t\t\t}\n\t\t\t.day-class-item.is-overdue .status-pill--error {\n\t\t\t\tbackground: var(--color-destructive);\n\t\t\t\tcolor: var(--color-on-primary);\n\t\t\t\tletter-spacing: 0.03em;\n\t\t\t}\n\t\t\t.modal-overlay-zoom {\n\t\t\t\tz-index: 1100;\n\t\t\t}\n\t\t\t.modal-dialog-zoom {\n\t\t\t\twidth: min(100%, 28rem);\n\t\t\t}\n\t\t\t.modal-header-zoom {\n\t\t\t\tjustify-content: flex-end;\n\t\t\t\tborder-bottom: none;\n\t\t\t\tpadding-bottom: 0;\n\t\t\t}\n\t\t\t.zoom-meeting-sr-title {\n\t\t\t\tposition: absolute;\n\t\t\t\twidth: 1px;\n\t\t\t\theight: 1px;\n\t\t\t\tpadding: 0;\n\t\t\t\tmargin: -1px;\n\t\t\t\toverflow: hidden;\n\t\t\t\tclip: rect(0, 0, 0, 0);\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tborder: 0;\n\t\t\t}\n\t\t\t.zoom-meeting-body {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-5);\n\t\t\t\tpadding: 0 var(--space-5) var(--space-5);\n\t\t\t}\n\t\t\t.zoom-meeting-logo {\n\t\t\t\twidth: 48px;\n\t\t\t\theight: 48px;\n\t\t\t}\n\t\t\t.zoom-meeting-field {\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t.zoom-meeting-label {\n\t\t\t\tdisplay: block;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tmargin-bottom: var(--space-2);\n\t\t\t\ttext-transform: uppercase;\n\t\t\t\tletter-spacing: 0.04em;\n\t\t\t}\n\t\t\t.zoom-meeting-row {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tpadding: var(--space-3);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-muted);\n\t\t\t}\n\t\t\t.zoom-meeting-url {\n\t\t\t\tflex: 1;\n\t\t\t\tmin-width: 0;\n\t\t\t\toverflow: hidden;\n\t\t\t\ttext-overflow: ellipsis;\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tcolor: var(--color-accent);\n\t\t\t\ttext-decoration: none;\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t}\n\t\t\t.zoom-meeting-url:hover {\n\t\t\t\ttext-decoration: underline;\n\t\t\t}\n\t\t\t.zoom-meeting-passcode {\n\t\t\t\tflex: 1;\n\t\t\t\tmin-width: 0;\n\t\t\t\tfont-size: 0.9375rem;\n\t\t\t\tfont-weight: 500;\n\t\t\t\tletter-spacing: 0.06em;\n\t\t\t\tfont-family: 'Fira Code', monospace;\n\t\t\t}\n\t\t\t@media (max-width: 640px) {\n\t\t\t\t.schedule-page .schedule-layout {\n\t\t\t\t\tgap: var(--space-4);\n\t\t\t\t}\n\t\t\t\t.schedule-page .day-class-item {\n\t\t\t\t\tflex-direction: column;\n\t\t\t\t\talign-items: stretch;\n\t\t\t\t}\n\t\t\t\t.schedule-page .day-class-actions {\n\t\t\t\t\tflex-direction: row;\n\t\t\t\t\tjustify-content: flex-end;\n\t\t\t\t\twidth: 100%;\n\t\t\t\t}\n\t\t\t\t.schedule-page .day-class-actions .btn {\n\t\t\t\t\twidth: 100%;\n\t\t\t\t\tjustify-content: center;\n\t\t\t\t\ttext-align: center;\n\t\t\t\t}\n\t\t\t\t.schedule-page .day-class-actions .icon-action-btn {\n\t\t\t\t\twidth: 40px;\n\t\t\t\t\theight: 40px;\n\t\t\t\t}\n\t\t\t\t.schedule-page .schedule-modal-form .form-row {\n\t\t\t\t\tflex-direction: column;\n\t\t\t\t}\n\t\t\t\t.schedule-page .calendar-header {\n\t\t\t\t\tflex-wrap: wrap;\n\t\t\t\t}\n\t\t\t}\n\t\t\t.modal-dialog-schedule-day {\n\t\t\t\twidth: min(100%, 56rem);\n\t\t\t}\n\t\t\t.day-timeline {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-1);\n\t\t\t\toverflow-x: auto;\n\t\t\t\tpadding-bottom: var(--space-1);\n\t\t\t}\n\t\t\t.day-timeline-axis,\n\t\t\t.day-timeline-row {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-columns: 2rem minmax(36rem, 1fr);\n\t\t\t\tgap: var(--space-2);\n\t\t\t\talign-items: center;\n\t\t\t\tmin-width: 40rem;\n\t\t\t}\n\t\t\t.day-timeline-axis {\n\t\t\t\tposition: sticky;\n\t\t\t\ttop: 0;\n\t\t\t\tz-index: 2;\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tpadding-bottom: var(--space-2);\n\t\t\t\tborder-bottom: 1px solid var(--color-border-subtle);\n\t\t\t}\n\t\t\t.day-timeline-axis-spacer {\n\t\t\t\twidth: 2rem;\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\t\t\t.day-timeline-hours {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-columns: repeat(var(--timeline-hour-count, 19), minmax(0, 1fr));\n\t\t\t\tgap: 0;\n\t\t\t\tborder-bottom: 1px solid var(--color-border-subtle);\n\t\t\t}\n\t\t\t.day-timeline-hour {\n\t\t\t\tfont-size: 0.625rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\ttext-align: center;\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tpadding-bottom: var(--space-1);\n\t\t\t\tborder-left: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);\n\t\t\t}\n\t\t\t.day-timeline-hour:first-child {\n\t\t\t\tborder-left: none;\n\t\t\t}\n\t\t\t.day-timeline-rows {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-1);\n\t\t\t}\n\t\t\t.day-timeline-row {\n\t\t\t\tborder-radius: var(--radius-sm);\n\t\t\t\ttransition: background-color var(--transition-fast);\n\t\t\t}\n\t\t\t.day-timeline-row:hover {\n\t\t\t\tbackground: color-mix(in srgb, var(--color-muted) 45%, transparent);\n\t\t\t}\n\t\t\t.day-timeline-teacher {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\tposition: sticky;\n\t\t\t\tleft: 0;\n\t\t\t\tz-index: 1;\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tpadding: var(--space-1) 0;\n\t\t\t}\n\t\t\t.day-timeline-row:hover .day-timeline-teacher {\n\t\t\t\tbackground: color-mix(in srgb, var(--color-muted) 45%, var(--color-surface));\n\t\t\t}\n\t\t\t.day-timeline-teacher .avatar {\n\t\t\t\tborder-width: 1px;\n\t\t\t\tbox-shadow: none;\n\t\t\t}\n\t\t\t.day-timeline-track {\n\t\t\t\tposition: relative;\n\t\t\t\theight: 2rem;\n\t\t\t\tborder: 1px solid var(--color-border-subtle);\n\t\t\t\tborder-radius: var(--radius-sm);\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\toverflow: hidden;\n\t\t\t}\n\t\t\t.day-timeline-grid {\n\t\t\t\tposition: absolute;\n\t\t\t\tinset: 0;\n\t\t\t\tbackground-image: linear-gradient(to right, color-mix(in srgb, var(--color-border) 35%, transparent) 1px, transparent 1px);\n\t\t\t\tbackground-size: calc(100% / var(--timeline-segment-count, 18)) 100%;\n\t\t\t\tpointer-events: none;\n\t\t\t}\n\t\t\t.day-timeline-bar {\n\t\t\t\tposition: absolute;\n\t\t\t\ttop: 0.1875rem;\n\t\t\t\tbottom: 0.1875rem;\n\t\t\t\tmin-width: 0.375rem;\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tmargin: 0;\n\t\t\t\tmargin-top: 0;\n\t\t\t\tpadding: 0 0.375rem 0 0.25rem;\n\t\t\t\tborder: 1px solid color-mix(in srgb, var(--color-primary) 50%, var(--color-border));\n\t\t\t\tborder-left-width: 3px;\n\t\t\t\tborder-radius: var(--radius-sm);\n\t\t\t\tbackground: color-mix(in srgb, var(--color-primary-light) 85%, var(--color-surface));\n\t\t\t\tbackground-color: color-mix(in srgb, var(--color-primary-light) 85%, var(--color-surface));\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\toverflow: hidden;\n\t\t\t\tz-index: 1;\n\t\t\t\tcursor: pointer;\n\t\t\t\ttext-align: left;\n\t\t\t\tfont-family: inherit;\n\t\t\t\ttransition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);\n\t\t\t}\n\t\t\t.day-timeline-bar:hover {\n\t\t\t\tborder-color: var(--color-primary);\n\t\t\t\tbox-shadow: var(--shadow-sm);\n\t\t\t}\n\t\t\t@media (prefers-reduced-motion: no-preference) {\n\t\t\t\t.day-timeline-bar:hover {\n\t\t\t\t\ttransform: translateY(-1px);\n\t\t\t\t}\n\t\t\t\t.day-timeline-bar:active {\n\t\t\t\t\ttransform: translateY(0);\n\t\t\t\t}\n\t\t\t}\n\t\t\t.day-timeline-bar:focus-visible {\n\t\t\t\toutline: 2px solid var(--color-ring);\n\t\t\t\toutline-offset: 1px;\n\t\t\t}\n\t\t\t.day-timeline-bar.is-overdue {\n\t\t\t\tbackground: color-mix(in srgb, var(--color-error-bg) 90%, var(--color-surface));\n\t\t\t\tbackground-color: color-mix(in srgb, var(--color-error-bg) 90%, var(--color-surface));\n\t\t\t\tborder-color: var(--color-destructive);\n\t\t\t\tborder-left-color: var(--color-destructive);\n\t\t\t}\n\t\t\t.day-timeline-bar-label {\n\t\t\t\tfont-size: 0.6875rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tline-height: 1.2;\n\t\t\t\toverflow: hidden;\n\t\t\t\ttext-overflow: ellipsis;\n\t\t\t\twhite-space: nowrap;\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t.day-timeline-bar-sr {\n\t\t\t\tposition: absolute;\n\t\t\t\twidth: 1px;\n\t\t\t\theight: 1px;\n\t\t\t\tpadding: 0;\n\t\t\t\tmargin: -1px;\n\t\t\t\toverflow: hidden;\n\t\t\t\tclip: rect(0, 0, 0, 0);\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tborder: 0;\n\t\t\t}\n\t\t\t.day-timeline-outside-window {\n\t\t\t\tmargin-top: var(--space-4);\n\t\t\t}\n\t\t\t.day-timeline-outside-window-lead {\n\t\t\t\tmargin-bottom: var(--space-2);\n\t\t\t}\n\t\t\t@media (max-width: 768px) {\n\t\t\t\t.day-timeline-axis,\n\t\t\t\t.day-timeline-row {\n\t\t\t\t\tgrid-template-columns: 1.75rem minmax(28rem, 1fr);\n\t\t\t\t\tmin-width: 32rem;\n\t\t\t\t}\n\t\t\t\t.day-timeline-axis-spacer {\n\t\t\t\t\twidth: 1.75rem;\n\t\t\t\t}\n\t\t\t}\n\t\t</style></head><body>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\t\t\t.day-class-item.is-overdue {\n\t\t\t\tborder-color: var(--color-destructive);\n\t\t\t\tbackground: var(--color-error-bg);\n\t\t\t}\n\t\t\t.day-class-item.is-overdue .status-pill--error {\n\t\t\t\tbackground: var(--color-destructive);\n\t\t\t\tcolor: var(--color-on-primary);\n\t\t\t\tletter-spacing: 0.03em;\n\t\t\t}\n\t\t\t.modal-overlay-zoom {\n\t\t\t\tz-index: 1100;\n\t\t\t}\n\t\t\t.modal-dialog-zoom {\n\t\t\t\twidth: min(100%, 28rem);\n\t\t\t}\n\t\t\t.modal-header-zoom {\n\t\t\t\tjustify-content: flex-end;\n\t\t\t\tborder-bottom: none;\n\t\t\t\tpadding-bottom: 0;\n\t\t\t}\n\t\t\t.zoom-meeting-sr-title {\n\t\t\t\tposition: absolute;\n\t\t\t\twidth: 1px;\n\t\t\t\theight: 1px;\n\t\t\t\tpadding: 0;\n\t\t\t\tmargin: -1px;\n\t\t\t\toverflow: hidden;\n\t\t\t\tclip: rect(0, 0, 0, 0);\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tborder: 0;\n\t\t\t}\n\t\t\t.zoom-meeting-body {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-5);\n\t\t\t\tpadding: 0 var(--space-5) var(--space-5);\n\t\t\t}\n\t\t\t.zoom-meeting-logo {\n\t\t\t\twidth: 48px;\n\t\t\t\theight: 48px;\n\t\t\t}\n\t\t\t.zoom-meeting-field {\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t.zoom-meeting-label {\n\t\t\t\tdisplay: block;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tmargin-bottom: var(--space-2);\n\t\t\t\ttext-transform: uppercase;\n\t\t\t\tletter-spacing: 0.04em;\n\t\t\t}\n\t\t\t.zoom-meeting-row {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\tpadding: var(--space-3);\n\t\t\t\tborder: 1px solid var(--color-border);\n\t\t\t\tborder-radius: var(--radius-md);\n\t\t\t\tbackground: var(--color-muted);\n\t\t\t}\n\t\t\t.zoom-meeting-url {\n\t\t\t\tflex: 1;\n\t\t\t\tmin-width: 0;\n\t\t\t\toverflow: hidden;\n\t\t\t\ttext-overflow: ellipsis;\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tcolor: var(--color-accent);\n\t\t\t\ttext-decoration: none;\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t}\n\t\t\t.zoom-meeting-url:hover {\n\t\t\t\ttext-decoration: underline;\n\t\t\t}\n\t\t\t.zoom-meeting-passcode {\n\t\t\t\tflex: 1;\n\t\t\t\tmin-width: 0;\n\t\t\t\tfont-size: 0.9375rem;\n\t\t\t\tfont-weight: 500;\n\t\t\t\tletter-spacing: 0.06em;\n\t\t\t\tfont-family: 'Fira Code', monospace;\n\t\t\t}\n\t\t\t@media (max-width: 640px) {\n\t\t\t\t.schedule-page .schedule-layout {\n\t\t\t\t\tgap: var(--space-4);\n\t\t\t\t}\n\t\t\t\t.schedule-page .day-class-item {\n\t\t\t\t\tflex-direction: column;\n\t\t\t\t\talign-items: stretch;\n\t\t\t\t}\n\t\t\t\t.schedule-page .day-class-actions {\n\t\t\t\t\tflex-direction: row;\n\t\t\t\t\tjustify-content: flex-end;\n\t\t\t\t\twidth: 100%;\n\t\t\t\t}\n\t\t\t\t.schedule-page .day-class-actions .btn {\n\t\t\t\t\twidth: 100%;\n\t\t\t\t\tjustify-content: center;\n\t\t\t\t\ttext-align: center;\n\t\t\t\t}\n\t\t\t\t.schedule-page .day-class-actions .icon-action-btn {\n\t\t\t\t\twidth: 40px;\n\t\t\t\t\theight: 40px;\n\t\t\t\t}\n\t\t\t\t.schedule-page .schedule-modal-form .form-row {\n\t\t\t\t\tflex-direction: column;\n\t\t\t\t}\n\t\t\t}\n\t\t\t.modal-dialog-schedule-day {\n\t\t\t\twidth: min(100%, 56rem);\n\t\t\t}\n\t\t\t.day-timeline {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-1);\n\t\t\t\toverflow-x: auto;\n\t\t\t\tpadding-bottom: var(--space-1);\n\t\t\t}\n\t\t\t.day-timeline-axis,\n\t\t\t.day-timeline-row {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-columns: 2rem minmax(36rem, 1fr);\n\t\t\t\tgap: var(--space-2);\n\t\t\t\talign-items: center;\n\t\t\t\tmin-width: 40rem;\n\t\t\t}\n\t\t\t.day-timeline-axis {\n\t\t\t\tposition: sticky;\n\t\t\t\ttop: 0;\n\t\t\t\tz-index: 2;\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tpadding-bottom: var(--space-2);\n\t\t\t\tborder-bottom: 1px solid var(--color-border-subtle);\n\t\t\t}\n\t\t\t.day-timeline-axis-spacer {\n\t\t\t\twidth: 2rem;\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\t\t\t.day-timeline-hours {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-columns: repeat(var(--timeline-hour-count, 19), minmax(0, 1fr));\n\t\t\t\tgap: 0;\n\t\t\t\tborder-bottom: 1px solid var(--color-border-subtle);\n\t\t\t}\n\t\t\t.day-timeline-hour {\n\t\t\t\tfont-size: 0.625rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\ttext-align: center;\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tpadding-bottom: var(--space-1);\n\t\t\t\tborder-left: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);\n\t\t\t}\n\t\t\t.day-timeline-hour:first-child {\n\t\t\t\tborder-left: none;\n\t\t\t}\n\t\t\t.day-timeline-rows {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\tgap: var(--space-1);\n\t\t\t}\n\t\t\t.day-timeline-row {\n\t\t\t\tborder-radius: var(--radius-sm);\n\t\t\t\ttransition: background-color var(--transition-fast);\n\t\t\t}\n\t\t\t.day-timeline-row:hover {\n\t\t\t\tbackground: color-mix(in srgb, var(--color-muted) 45%, transparent);\n\t\t\t}\n\t\t\t.day-timeline-teacher {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\tposition: sticky;\n\t\t\t\tleft: 0;\n\t\t\t\tz-index: 1;\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\tpadding: var(--space-1) 0;\n\t\t\t}\n\t\t\t.day-timeline-row:hover .day-timeline-teacher {\n\t\t\t\tbackground: color-mix(in srgb, var(--color-muted) 45%, var(--color-surface));\n\t\t\t}\n\t\t\t.day-timeline-teacher .avatar {\n\t\t\t\tborder-width: 1px;\n\t\t\t\tbox-shadow: none;\n\t\t\t}\n\t\t\t.day-timeline-track {\n\t\t\t\tposition: relative;\n\t\t\t\theight: 2rem;\n\t\t\t\tborder: 1px solid var(--color-border-subtle);\n\t\t\t\tborder-radius: var(--radius-sm);\n\t\t\t\tbackground: var(--color-surface);\n\t\t\t\toverflow: hidden;\n\t\t\t}\n\t\t\t.day-timeline-grid {\n\t\t\t\tposition: absolute;\n\t\t\t\tinset: 0;\n\t\t\t\tbackground-image: linear-gradient(to right, color-mix(in srgb, var(--color-border) 35%, transparent) 1px, transparent 1px);\n\t\t\t\tbackground-size: calc(100% / var(--timeline-segment-count, 18)) 100%;\n\t\t\t\tpointer-events: none;\n\t\t\t}\n\t\t\t.day-timeline-bar {\n\t\t\t\tposition: absolute;\n\t\t\t\ttop: 0.1875rem;\n\t\t\t\tbottom: 0.1875rem;\n\t\t\t\tmin-width: 0.375rem;\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tmargin: 0;\n\t\t\t\tmargin-top: 0;\n\t\t\t\tpadding: 0 0.375rem 0 0.25rem;\n\t\t\t\tborder: 1px solid color-mix(in srgb, var(--color-primary) 50%, var(--color-border));\n\t\t\t\tborder-left-width: 3px;\n\t\t\t\tborder-radius: var(--radius-sm);\n\t\t\t\tbackground: color-mix(in srgb, var(--color-primary-light) 85%, var(--color-surface));\n\t\t\t\tbackground-color: color-mix(in srgb, var(--color-primary-light) 85%, var(--color-surface));\n\t\t\t\tcolor: var(--color-foreground);\n\t\t\t\toverflow: hidden;\n\t\t\t\tz-index: 1;\n\t\t\t\tcursor: pointer;\n\t\t\t\ttext-align: left;\n\t\t\t\tfont-family: inherit;\n\t\t\t\ttransition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);\n\t\t\t}\n\t\t\t.day-timeline-bar:hover {\n\t\t\t\tborder-color: var(--color-primary);\n\t\t\t\tbox-shadow: var(--shadow-sm);\n\t\t\t}\n\t\t\t@media (prefers-reduced-motion: no-preference) {\n\t\t\t\t.day-timeline-bar:hover {\n\t\t\t\t\ttransform: translateY(-1px);\n\t\t\t\t}\n\t\t\t\t.day-timeline-bar:active {\n\t\t\t\t\ttransform: translateY(0);\n\t\t\t\t}\n\t\t\t}\n\t\t\t.day-timeline-bar:focus-visible {\n\t\t\t\toutline: 2px solid var(--color-ring);\n\t\t\t\toutline-offset: 1px;\n\t\t\t}\n\t\t\t.day-timeline-bar.is-overdue {\n\t\t\t\tbackground: color-mix(in srgb, var(--color-error-bg) 90%, var(--color-surface));\n\t\t\t\tbackground-color: color-mix(in srgb, var(--color-error-bg) 90%, var(--color-surface));\n\t\t\t\tborder-color: var(--color-destructive);\n\t\t\t\tborder-left-color: var(--color-destructive);\n\t\t\t}\n\t\t\t.day-timeline-bar-label {\n\t\t\t\tfont-size: 0.6875rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tline-height: 1.2;\n\t\t\t\toverflow: hidden;\n\t\t\t\ttext-overflow: ellipsis;\n\t\t\t\twhite-space: nowrap;\n\t\t\t\twidth: 100%;\n\t\t\t}\n\t\t\t.day-timeline-bar-sr {\n\t\t\t\tposition: absolute;\n\t\t\t\twidth: 1px;\n\t\t\t\theight: 1px;\n\t\t\t\tpadding: 0;\n\t\t\t\tmargin: -1px;\n\t\t\t\toverflow: hidden;\n\t\t\t\tclip: rect(0, 0, 0, 0);\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tborder: 0;\n\t\t\t}\n\t\t\t.day-timeline-outside-window {\n\t\t\t\tmargin-top: var(--space-4);\n\t\t\t}\n\t\t\t.day-timeline-outside-window-lead {\n\t\t\t\tmargin-bottom: var(--space-2);\n\t\t\t}\n\t\t\t@media (max-width: 768px) {\n\t\t\t\t.day-timeline-axis,\n\t\t\t\t.day-timeline-row {\n\t\t\t\t\tgrid-template-columns: 1.75rem minmax(28rem, 1fr);\n\t\t\t\t\tmin-width: 32rem;\n\t\t\t\t}\n\t\t\t\t.day-timeline-axis-spacer {\n\t\t\t\t\twidth: 1.75rem;\n\t\t\t\t}\n\t\t\t}\n\t\t</style></head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -82,7 +82,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.ResolveAttributeValue(fmt.Sprintf("%t", data.ShowAllTeachers))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 319, Col: 67}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 316, Col: 67}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 		if templ_7745c5c3_Err != nil {
@@ -95,7 +95,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var3 string
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.ResolveAttributeValue(fmt.Sprintf("%t", data.LockTeacher))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 320, Col: 58}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 317, Col: 58}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 		if templ_7745c5c3_Err != nil {
@@ -108,7 +108,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var4 string
 		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.TeacherID)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 321, Col: 35}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 318, Col: 35}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 		if templ_7745c5c3_Err != nil {
@@ -121,7 +121,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var5 string
 		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.TeacherName)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 322, Col: 39}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 319, Col: 39}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 		if templ_7745c5c3_Err != nil {
@@ -134,7 +134,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var6 string
 		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/static/zoom-logo.svg"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 323, Col: 58}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 320, Col: 58}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 		if templ_7745c5c3_Err != nil {
@@ -147,7 +147,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var7 string
 		templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.TodayDate)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 324, Col: 34}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 321, Col: 34}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
 		if templ_7745c5c3_Err != nil {
@@ -194,7 +194,7 @@ func Schedule(data ScheduleData) templ.Component {
 			var templ_7745c5c3_Var8 string
 			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.TeacherID)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 338, Col: 82}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 335, Col: 82}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 			if templ_7745c5c3_Err != nil {
@@ -207,7 +207,7 @@ func Schedule(data ScheduleData) templ.Component {
 			var templ_7745c5c3_Var9 string
 			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.TeacherName)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 341, Col: 49}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 338, Col: 49}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
 			if templ_7745c5c3_Err != nil {
@@ -230,7 +230,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var10 string
 		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.TodayDate)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 348, Col: 83}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 345, Col: 83}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
 		if templ_7745c5c3_Err != nil {
@@ -243,7 +243,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var11 string
 		templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.TodayDate)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 349, Col: 79}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 346, Col: 79}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var11)
 		if templ_7745c5c3_Err != nil {
@@ -256,7 +256,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var12 string
 		templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.ScheduledClassStatusScheduled))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 350, Col: 114}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 347, Col: 114}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var12)
 		if templ_7745c5c3_Err != nil {
@@ -269,7 +269,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var13 string
 		templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.ResolveAttributeValue(string(constants.ScheduledClassStatusScheduled))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 353, Col: 112}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 350, Col: 112}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var13)
 		if templ_7745c5c3_Err != nil {
@@ -282,7 +282,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var14 string
 		templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/schedule/partials/list"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 364, Col: 51}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 361, Col: 51}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
 		if templ_7745c5c3_Err != nil {
@@ -295,7 +295,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var15 string
 		templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 367, Col: 31}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 364, Col: 31}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var15)
 		if templ_7745c5c3_Err != nil {
@@ -316,7 +316,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var16 string
 		templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/schedule/partials/day-timeline"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 410, Col: 61}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 407, Col: 61}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var16)
 		if templ_7745c5c3_Err != nil {
@@ -329,7 +329,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var17 string
 		templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 413, Col: 33}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 410, Col: 33}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var17)
 		if templ_7745c5c3_Err != nil {
@@ -347,7 +347,7 @@ func Schedule(data ScheduleData) templ.Component {
 			var templ_7745c5c3_Var18 string
 			templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.TeacherID)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 419, Col: 85}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 416, Col: 85}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var18)
 			if templ_7745c5c3_Err != nil {
@@ -406,7 +406,7 @@ func Schedule(data ScheduleData) templ.Component {
 		var templ_7745c5c3_Var19 string
 		templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/static/zoom-logo.svg"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 456, Col: 47}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/schedule.templ`, Line: 453, Col: 47}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var19)
 		if templ_7745c5c3_Err != nil {
