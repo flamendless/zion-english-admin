@@ -23,6 +23,15 @@
 			'background-color:var(--color-muted)!important;' +
 			'border-color:var(--color-border)!important;' +
 			'color:var(--color-foreground)!important;}' +
+			'#scheduleCalendar.fc .fc-button-primary.fc-button-active,' +
+			'.schedule-fullcalendar.fc .fc-button-primary.fc-button-active{' +
+			'background-color:var(--color-primary-light)!important;' +
+			'border-color:var(--color-primary)!important;' +
+			'color:var(--color-foreground)!important;' +
+			'font-weight:700!important;}' +
+			'#scheduleCalendar.fc .fc-timeGridWeek-view table.fc-scrollgrid,' +
+			'#scheduleCalendar.fc .fc-timeGridWeek-view .fc-scrollgrid-sync-table{' +
+			'width:100%!important;table-layout:fixed!important;}' +
 			'#scheduleCalendar.fc .fc-dayGridMonth-view table.fc-scrollgrid,' +
 			'#scheduleCalendar.fc .fc-dayGridMonth-view .fc-scrollgrid-sync-table,' +
 			'.schedule-fullcalendar.fc .fc-dayGridMonth-view table.fc-scrollgrid,' +
@@ -50,6 +59,16 @@
 		).forEach(function (node) {
 			node.style.width = '100%';
 		});
+		var weekRoot = root.querySelector('.fc-timeGridWeek-view');
+		var weekWidth = weekRoot ? weekRoot.clientWidth : root.clientWidth;
+		if (weekWidth > 0) {
+			root.querySelectorAll(
+				'.fc-timeGridWeek-view table.fc-scrollgrid, .fc-timeGridWeek-view .fc-scrollgrid-sync-table, .fc-timeGridWeek-view .fc-col-header, .fc-timeGridWeek-view .fc-timegrid-body'
+			).forEach(function (node) {
+				node.style.width = weekWidth + 'px';
+				node.style.maxWidth = '100%';
+			});
+		}
 	}
 
 	function updateCalendarSize(calendar, rootEl) {
@@ -57,7 +76,10 @@
 		var root = rootEl || calendar.el;
 		requestAnimationFrame(function () {
 			calendar.updateSize();
-			if (calendar.view && calendar.view.type === 'dayGridMonth') {
+			if (
+				calendar.view &&
+				(calendar.view.type === 'dayGridMonth' || calendar.view.type === 'timeGridWeek')
+			) {
 				stretchCalendarTables(root);
 			}
 		});
@@ -288,8 +310,8 @@
 			initialView: 'dayGridMonth',
 			navLinks: false,
 			headerToolbar: {
-				left: 'today prev,next',
-				center: 'title',
+				left: 'today prev,next title',
+				center: '',
 				right: 'timeGridWeek,dayGridMonth,listWeek',
 			},
 			buttonText: {
@@ -362,6 +384,16 @@
 				pinZionFcTheme();
 				requestAnimationFrame(function () {
 					updateCalendarSize(calendar, el);
+					if (info.view.type === 'timeGridWeek') {
+						requestAnimationFrame(function () {
+							calendar.updateSize();
+							stretchCalendarTables(el);
+						});
+						setTimeout(function () {
+							calendar.updateSize();
+							stretchCalendarTables(el);
+						}, 150);
+					}
 				});
 				if (rangeKey === activeRangeKey) {
 					return;
