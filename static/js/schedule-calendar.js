@@ -4,6 +4,66 @@
 
 	var TIMEZONE = 'Asia/Manila';
 
+	var ZION_FC_THEME_STYLE_ID = 'zion-fc-theme-overrides';
+
+	function pinZionFcTheme() {
+		var css =
+			'#scheduleCalendar.fc .fc-button-primary,' +
+			'.schedule-fullcalendar.fc .fc-button-primary,' +
+			'.schedule-repeat-fc.fc .fc-button-primary{' +
+			'background-color:var(--color-surface)!important;' +
+			'border-color:var(--color-border)!important;' +
+			'color:var(--color-foreground)!important;}' +
+			'#scheduleCalendar.fc .fc-button-primary:hover,' +
+			'#scheduleCalendar.fc .fc-button-primary:focus,' +
+			'.schedule-fullcalendar.fc .fc-button-primary:hover,' +
+			'.schedule-fullcalendar.fc .fc-button-primary:focus,' +
+			'.schedule-repeat-fc.fc .fc-button-primary:hover,' +
+			'.schedule-repeat-fc.fc .fc-button-primary:focus{' +
+			'background-color:var(--color-muted)!important;' +
+			'border-color:var(--color-border)!important;' +
+			'color:var(--color-foreground)!important;}' +
+			'#scheduleCalendar.fc table.fc-scrollgrid,' +
+			'#scheduleCalendar.fc .fc-scrollgrid-sync-table,' +
+			'.schedule-fullcalendar.fc table.fc-scrollgrid,' +
+			'.schedule-fullcalendar.fc .fc-scrollgrid-sync-table,' +
+			'.schedule-repeat-fc.fc table.fc-scrollgrid,' +
+			'.schedule-repeat-fc.fc .fc-scrollgrid-sync-table{' +
+			'width:100%!important;table-layout:fixed!important;}';
+
+		var el = document.getElementById(ZION_FC_THEME_STYLE_ID);
+		if (!el) {
+			el = document.createElement('style');
+			el.id = ZION_FC_THEME_STYLE_ID;
+			el.textContent = css;
+			document.head.appendChild(el);
+			return;
+		}
+		el.textContent = css;
+		document.head.appendChild(el);
+	}
+
+	function stretchCalendarTables(root) {
+		if (!root || !root.querySelectorAll) return;
+		root.querySelectorAll(
+			'table.fc-scrollgrid, table.fc-scrollgrid-sync-table, .fc-col-header, .fc-daygrid-body, .fc-scrollgrid-section-body table'
+		).forEach(function (node) {
+			node.style.width = '100%';
+		});
+	}
+
+	function updateCalendarSize(calendar, rootEl) {
+		if (!calendar || typeof calendar.updateSize !== 'function') return;
+		requestAnimationFrame(function () {
+			calendar.updateSize();
+			stretchCalendarTables(rootEl || calendar.el);
+			requestAnimationFrame(function () {
+				calendar.updateSize();
+				stretchCalendarTables(rootEl || calendar.el);
+			});
+		});
+	}
+
 	function formatIsoDate(date, timeZone) {
 		return new Intl.DateTimeFormat('en-CA', {
 			timeZone: timeZone || TIMEZONE,
@@ -82,7 +142,15 @@
 		var activeDate = options.activeDate || '';
 		var calendar = null;
 		var loadGeneration = 0;
-		var datesSetGuard = 0;
+		var SCHEDULE_DAY_STATE_CLASSES = [
+			'calendar-day',
+			'has-scheduled',
+			'is-vacant',
+			'is-today',
+			'is-past',
+			'is-active',
+			'is-disabled',
+		];
 
 		function todayStr() {
 			if (options.todayStr) return options.todayStr;
@@ -101,14 +169,46 @@
 			if (options.setLoading) options.setLoading(active);
 		}
 
-		function refreshDayCells() {
+		function paintScheduleDayCells() {
 			if (!calendar) return;
-			datesSetGuard += 1;
-			try {
-				calendar.render();
-			} finally {
-				datesSetGuard -= 1;
-			}
+			var c = ctx();
+			el.querySelectorAll('.fc-daygrid-day[data-date]').forEach(function (dayEl) {
+				var iso = dayEl.getAttribute('data-date');
+				if (!iso) return;
+				var classes =
+					options.canLoadCalendar && !options.canLoadCalendar()
+						? ['calendar-day', 'is-disabled']
+						: dayCellClassesSchedule(iso, c);
+				SCHEDULE_DAY_STATE_CLASSES.forEach(function (name) {
+					dayEl.classList.remove(name);
+				});
+				classes.forEach(function (name) {
+					dayEl.classList.add(name);
+				});
+
+				var top = dayEl.querySelector('.fc-daygrid-day-top');
+				if (!top) return;
+				var parts = parseDateParts(iso);
+				var count = (c.recordsByDate[iso] || []).length;
+				top.innerHTML = '';
+				var inner = document.createElement('div');
+				inner.className = 'calendar-day-inner';
+				var num = document.createElement('span');
+				num.className = 'calendar-day-num';
+				num.textContent = parts ? String(parts.d) : iso.slice(-2);
+				inner.appendChild(num);
+				if (count > 0) {
+					var badge = document.createElement('span');
+					badge.className = 'badge-count badge-count--primary';
+					badge.textContent = String(count);
+					inner.appendChild(badge);
+				}
+				top.appendChild(inner);
+			});
+		}
+
+		function refreshDayCells() {
+			paintScheduleDayCells();
 		}
 
 		async function loadRange(startIso, endIso) {
@@ -157,29 +257,6 @@
 			initialView: 'dayGridMonth',
 			dayMaxEvents: false,
 			navLinks: false,
-			dayCellClassNames: function (arg) {
-				if (options.canLoadCalendar && !options.canLoadCalendar()) {
-					return ['calendar-day', 'is-disabled'];
-				}
-				return dayCellClassesSchedule(formatIsoDate(arg.date, TIMEZONE), ctx());
-			},
-			dayCellContent: function (arg) {
-				var iso = formatIsoDate(arg.date, TIMEZONE);
-				var count = (recordsByDate[iso] || []).length;
-				var wrap = document.createElement('div');
-				wrap.className = 'calendar-day-inner';
-				var num = document.createElement('span');
-				num.className = 'calendar-day-num';
-				num.textContent = arg.dayNumberText;
-				wrap.appendChild(num);
-				if (count > 0) {
-					var badge = document.createElement('span');
-					badge.className = 'badge-count badge-count--primary';
-					badge.textContent = String(count);
-					wrap.appendChild(badge);
-				}
-				return { domNodes: [wrap] };
-			},
 			dateClick: function (info) {
 				if (options.canLoadCalendar && !options.canLoadCalendar()) return;
 				var iso = formatIsoDate(info.date, TIMEZONE);
@@ -188,7 +265,11 @@
 				if (options.onDateClick) options.onDateClick(iso, info.dayEl);
 			},
 			datesSet: function (info) {
-				if (datesSetGuard > 0) return;
+				pinZionFcTheme();
+				updateCalendarSize(calendar, el);
+				requestAnimationFrame(function () {
+					paintScheduleDayCells();
+				});
 				var startIso = formatIsoDate(info.start, TIMEZONE);
 				var endDate = new Date(info.end);
 				endDate.setDate(endDate.getDate() - 1);
@@ -198,6 +279,18 @@
 		}));
 
 		calendar.render();
+		pinZionFcTheme();
+		updateCalendarSize(calendar, el);
+		paintScheduleDayCells();
+		if (typeof ResizeObserver !== 'undefined') {
+			var ro = new ResizeObserver(function () {
+				updateCalendarSize(calendar, el);
+			});
+			ro.observe(el);
+		}
+		window.addEventListener('resize', function () {
+			updateCalendarSize(calendar, el);
+		});
 
 		return {
 			calendar: calendar,
@@ -311,8 +404,15 @@
 			if (added) activeInput.value = added;
 		}
 
-		function refreshPickerCells() {
-			if (calendar) calendar.render();
+		function syncPickerDayClasses() {
+			if (!fcEl) return;
+			fcEl.querySelectorAll('.fc-daygrid-day[data-date]').forEach(function (cell) {
+				var iso = cell.getAttribute('data-date');
+				if (!iso) return;
+				cell.classList.add('schedule-repeat-day');
+				cell.classList.toggle('is-disabled', iso < todayPHT);
+				cell.classList.toggle('is-selected', selected.has(iso));
+			});
 		}
 
 		function toggleDate(dateStr) {
@@ -325,7 +425,7 @@
 			syncHiddenInputs();
 			syncChips();
 			syncActiveDateField();
-			refreshPickerCells();
+			syncPickerDayClasses();
 		}
 
 		var initialFocusDate = earliestIsoDate(Array.from(selected), todayPHT) || todayPHT;
@@ -354,9 +454,17 @@
 				var iso = formatIsoDate(info.date, TIMEZONE);
 				toggleDate(iso);
 			},
+			datesSet: function () {
+				syncPickerDayClasses();
+				pinZionFcTheme();
+				updateCalendarSize(calendar, fcEl);
+			},
 		}));
 
 		calendar.render();
+		pinZionFcTheme();
+		updateCalendarSize(calendar, fcEl);
+		syncPickerDayClasses();
 
 		if (form) {
 			form.addEventListener('submit', function (e) {
@@ -372,7 +480,7 @@
 			setReadonly: function (flag) {
 				readonly = !!flag;
 				root.dataset.readonly = readonly ? 'true' : 'false';
-				refreshPickerCells();
+				syncPickerDayClasses();
 			},
 			getSelected: function () {
 				return Array.from(selected).sort();
@@ -389,7 +497,7 @@
 				if (focus) {
 					calendar.gotoDate(focus);
 				}
-				refreshPickerCells();
+				syncPickerDayClasses();
 			},
 			toggleDate: toggleDate,
 		};
