@@ -7,11 +7,12 @@ import (
 )
 
 type ScheduleData struct {
-	LockTeacher     bool
-	ShowAllTeachers bool
-	TeacherID       string
-	TeacherName     string
-	TodayDate       string
+	LockTeacher                 bool
+	ShowAllTeachers             bool
+	TeacherID                   string
+	TeacherName                 string
+	TodayDate                   string
+	OverdueGracePeriodMinutes   int64
 }
 
 templ Schedule(data ScheduleData) {
@@ -319,6 +320,7 @@ templ Schedule(data ScheduleData) {
 			data-teacher-name={ data.TeacherName }
 			data-zoom-logo-url={ utils.URL("/static/zoom-logo.svg") }
 			data-today-pht={ data.TodayDate }
+			data-overdue-grace={ fmt.Sprintf("%d", data.OverdueGracePeriodMinutes) }
 		>
 			@SuccessBanner()
 			@ErrorBanner()
@@ -370,9 +372,9 @@ templ Schedule(data ScheduleData) {
 				<div class="schedule-section schedule-calendar-section" aria-labelledby="calendarHeading">
 					<div class="schedule-section-head">
 						<h3 id="calendarHeading">Calendar</h3>
-						<div class="calendar-legend" aria-hidden="true">
-							<span class="legend-item"><span class="legend-swatch legend-vacant"></span> Vacant</span>
-							<span class="legend-item"><span class="legend-swatch legend-scheduled"></span> Has class</span>
+						<div class="calendar-legend calendar-legend--forma" aria-hidden="true">
+							<span class="legend-item"><span class="legend-swatch legend-scheduled"></span> Scheduled</span>
+							<span class="legend-item"><span class="legend-swatch legend-overdue"></span> Overdue</span>
 							<span class="legend-item"><span class="legend-swatch legend-today"></span> Today</span>
 						</div>
 					</div>
@@ -384,7 +386,7 @@ templ Schedule(data ScheduleData) {
 								<span>Loading schedule…</span>
 							</div>
 							<p class="calendar-empty-msg" id="calendarEmptyMsg" hidden>Select a teacher to view the calendar.</p>
-							<div id="scheduleCalendar" class="schedule-fullcalendar"></div>
+							<div id="scheduleCalendar" class="schedule-fullcalendar schedule-fc-forma"></div>
 						</div>
 					</div>
 				</div>
@@ -886,6 +888,7 @@ templ Schedule(data ScheduleData) {
 			if (scheduleCalendarEl && window.initSchedulePageCalendar) {
 				scheduleCalendarApi = window.initSchedulePageCalendar(scheduleCalendarEl, {
 					todayStr: todayPHT,
+					overdueGraceMinutes: parseInt(pageRoot.dataset.overdueGrace || '0', 10),
 					getTeacherId: getTeacherId,
 					canLoadCalendar: canLoadCalendar,
 					buildURL: buildURL,

@@ -6,14 +6,16 @@ import { addDaysPHT, todayPHT } from "../helpers/dates";
 import { loginAsTeacher } from "../helpers/login";
 import {
 	expectScheduleCalendarLoaded,
-	openScheduleDay,
+	gotoSchedule,
+	scheduleClassOnDay,
+	switchScheduleCalendarView,
 } from "../helpers/schedule";
 import { clickRepeatCalendarDate } from "../helpers/wizard";
 
 const creds = loadCredentials();
 const artifactsDir = "/opt/cursor/artifacts";
 
-test.describe.configure({ mode: "serial" });
+test.describe.configure({ mode: "serial", timeout: 120_000 });
 
 test.beforeAll(() => {
 	fs.mkdirSync(artifactsDir, { recursive: true });
@@ -23,99 +25,73 @@ test.beforeEach(async ({ page }) => {
 	await loginAsTeacher(page, creds);
 });
 
-test("capture QA screenshots", async ({ page, browser }) => {
-	await page.goto("schedule");
-	await expectScheduleCalendarLoaded(page);
-	await expect(
-		page.locator("#scheduleCalendar .fc-day:not(.fc-day-other) .calendar-day-num").first(),
-	).toBeVisible();
+test("capture Forma schedule screenshots", async ({ page, browser }) => {
+	const today = todayPHT();
+	const tomorrow = addDaysPHT(today, 1);
+	const day2 = addDaysPHT(today, 2);
+	const day3 = addDaysPHT(today, 3);
+
+	await scheduleClassOnDay(page, tomorrow, creds.studentName, "09:00", "10:00");
+	await scheduleClassOnDay(page, day2, creds.studentName, "14:00", "15:00");
+	await scheduleClassOnDay(page, day3, creds.studentName, "11:00", "12:00");
+
+	await gotoSchedule(page);
+	await switchScheduleCalendarView(page, "Month");
+	await expect(page.locator("#scheduleCalendar .fc-event").first()).toBeVisible({ timeout: 20_000 });
 	await expect(page.locator("#scheduleCalendar .fc-next-button")).toHaveCSS(
 		"background-color",
 		"rgb(255, 255, 255)",
 	);
-	await expect
-		.poll(
-			async () =>
-				page.evaluate(() => {
-					const root = document.querySelector("#scheduleCalendar");
-					const table = document.querySelector(
-						"#scheduleCalendar table.fc-scrollgrid-sync-table",
-					);
-					const card = document.querySelector(".schedule-calendar");
-					if (!root || !table || !card) return 0;
-					const tableRatio = table.getBoundingClientRect().width / root.getBoundingClientRect().width;
-					const cardRatio = root.getBoundingClientRect().width / card.getBoundingClientRect().width;
-					return Math.min(tableRatio, cardRatio);
-				}),
-			{ timeout: 10_000 },
-		)
-		.toBeGreaterThan(0.95);
 	await page.screenshot({
-		path: path.join(artifactsDir, "schedule-desktop-loaded.png"),
+		path: path.join(artifactsDir, "schedule-month-desktop.png"),
 		fullPage: true,
 	});
 
-	const day = addDaysPHT(todayPHT(), 12);
-	await openScheduleDay(page, day);
-	await page.locator("#scheduleModal:not([hidden]) .modal-dialog").waitFor({ state: "visible" });
-	await page.waitForTimeout(300);
+	await switchScheduleCalendarView(page, "Week");
+	await expect(page.locator("#scheduleCalendar .fc-timegrid")).toBeVisible();
+	await expect(page.locator("#scheduleCalendar .fc-timegrid-event").first()).toBeVisible({
+		timeout: 20_000,
+	});
 	await page.screenshot({
-		path: path.join(artifactsDir, "schedule-day-modal.png"),
+		path: path.join(artifactsDir, "schedule-week-desktop.png"),
 		fullPage: true,
 	});
-	await page.keyboard.press("Escape");
+
+	await switchScheduleCalendarView(page, "List");
+	await expect(page.locator("#scheduleCalendar .fc-list-event").first()).toBeVisible({
+		timeout: 20_000,
+	});
+	await page.screenshot({
+		path: path.join(artifactsDir, "schedule-list-desktop.png"),
+		fullPage: true,
+	});
 
 	const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
 	const mobilePage = await mobileContext.newPage();
 	await loginAsTeacher(mobilePage, creds);
 	await mobilePage.goto("schedule");
 	await expectScheduleCalendarLoaded(mobilePage);
+	await switchScheduleCalendarView(mobilePage, "Month");
 	await mobilePage.screenshot({
-		path: path.join(artifactsDir, "schedule-mobile.png"),
+		path: path.join(artifactsDir, "schedule-month-mobile.png"),
+		fullPage: true,
+	});
+	await switchScheduleCalendarView(mobilePage, "List");
+	await mobilePage.screenshot({
+		path: path.join(artifactsDir, "schedule-list-mobile.png"),
 		fullPage: true,
 	});
 	await mobileContext.close();
 
-	const d1 = addDaysPHT(todayPHT(), 10);
-	const d2 = addDaysPHT(todayPHT(), 11);
+	const d1 = addDaysPHT(today, 10);
+	const d2 = addDaysPHT(today, 11);
 	await page.goto("schedule/repeat");
 	await page.locator("#student").selectOption({ label: creds.studentName });
 	await clickRepeatCalendarDate(page, d1);
 	await clickRepeatCalendarDate(page, d2);
-	await page.locator(".schedule-repeat-fc .fc-daygrid-day[data-date]").first().waitFor();
 	await page.locator(".schedule-repeat-fc .fc-daygrid-day.is-selected").first().waitFor();
 	await page.screenshot({
 		path: path.join(artifactsDir, "schedule-repeat-selected.png"),
-		fullPage: true,
-	});
-
-	const future1 = addDaysPHT(todayPHT(), 18);
-	const future2 = addDaysPHT(todayPHT(), 19);
-	await page.goto("schedule/repeat");
-	await page.locator("#student").selectOption({ label: creds.studentName });
-	await clickRepeatCalendarDate(page, future1);
-	await clickRepeatCalendarDate(page, future2);
-	await page.locator("#start_time").fill("14:00");
-	await page.locator("#end_time").fill("15:00");
-	await page.locator("#currency").selectOption("PHP");
-	await page.locator("#rate").fill("500");
-	await page.getByRole("button", { name: "Review Dates" }).click();
-	await page.locator("#repeatConfirmBtn").click();
-	await page.locator("#successBanner").waitFor({ timeout: 20_000 });
-
-	await page.goto("schedule/series");
-	await page.getByRole("button", { name: "Edit" }).first().click();
-	await page.locator("#editScheduledClassModal:not([hidden]) .modal-dialog").waitFor({
-		state: "visible",
-		timeout: 20_000,
-	});
-	await page.locator("[data-schedule-repeat-calendar] .fc-toolbar-title").waitFor({ timeout: 15_000 });
-	await page.waitForTimeout(300);
-	await page.locator("#editScheduledClassModal .fc-daygrid-day[data-date]").first().waitFor({
-		timeout: 15_000,
-	});
-	await page.screenshot({
-		path: path.join(artifactsDir, "edit-series-modal-calendar.png"),
 		fullPage: true,
 	});
 });

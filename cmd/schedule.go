@@ -63,7 +63,8 @@ func handleSchedule(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodGet:
 		data := frontend.ScheduleData{
-			TodayDate: utils.TodayPHT(),
+			TodayDate:                 utils.TodayPHT(),
+			OverdueGracePeriodMinutes: classOverdueGracePeriodMinutes(r.Context()),
 		}
 		role := auth.GetRole(r.Context())
 		if auth.IsTeacherScoped(role) {

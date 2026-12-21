@@ -33,6 +33,7 @@ function scheduleMonthTitle(page: Page) {
 
 /** Schedule calendar only renders the visible month; jump prev/next until isoDate is on screen. */
 async function ensureScheduleCalendarShowsDate(page: Page, isoDate: string) {
+	await switchScheduleCalendarView(page, "Month");
 	const [targetYear, targetMonth] = isoDate.split("-").map((v) => parseInt(v, 10));
 	const dayCell = scheduleDayCell(page, isoDate);
 	const monthLabel = scheduleMonthTitle(page);
@@ -54,11 +55,66 @@ async function ensureScheduleCalendarShowsDate(page: Page, isoDate: string) {
 	await expect(dayCell).toBeVisible({ timeout: 15_000 });
 }
 
+const scheduleViewButtons = {
+	Month: "#scheduleCalendar .fc-dayGridMonth-button",
+	Week: "#scheduleCalendar .fc-timeGridWeek-button",
+	List: "#scheduleCalendar .fc-listWeek-button",
+} as const;
+
+export type ScheduleCalendarView = keyof typeof scheduleViewButtons;
+
+export async function switchScheduleCalendarView(page: Page, view: ScheduleCalendarView) {
+	await expect(page.locator("#calendarLoading")).toBeHidden({ timeout: 20_000 });
+	const btn = page.locator(scheduleViewButtons[view]);
+	if ((await btn.getAttribute("aria-pressed")) === "true") {
+		await expect(page.locator("#scheduleCalendar .fc-view")).toBeVisible({ timeout: 15_000 });
+		return;
+	}
+	const apiWait = page
+		.waitForResponse((r) => r.url().includes("/api/scheduled-classes") && r.ok(), {
+			timeout: 25_000,
+		})
+		.catch(() => undefined);
+	await btn.click();
+	await apiWait;
+	await expect(btn).toHaveAttribute("aria-pressed", "true", { timeout: 15_000 });
+	await expect(page.locator("#calendarLoading")).toBeHidden({ timeout: 25_000 });
+	await expect(page.locator("#scheduleCalendar .fc-view")).toBeVisible({ timeout: 15_000 });
+}
+
 export async function expectScheduleCalendarLoaded(page: Page) {
 	await expect(page.locator("#calendarLoading")).toBeHidden({ timeout: 20_000 });
-	await expect(page.locator("#scheduleCalendar .fc-daygrid-day").first()).toBeVisible({
-		timeout: 15_000,
-	});
+	await expect(page.locator("#scheduleCalendar .fc-view")).toBeVisible({ timeout: 15_000 });
+}
+
+export async function scheduleClassOnDay(
+	page: Page,
+	isoDate: string,
+	studentName: string,
+	start: string,
+	end: string,
+) {
+	await gotoSchedule(page);
+	await ensureScheduleCalendarShowsDate(page, isoDate);
+	const dayCell = scheduleDayCell(page, isoDate);
+	await dayCell.click();
+	await expect(page.locator("#scheduleModal")).toBeVisible({ timeout: 15_000 });
+	const studentField = page.locator('#scheduleModalForm [name="student"]');
+	await studentField.selectOption({ label: studentName });
+	await page.locator("#start_time").fill(start);
+	await page.locator("#end_time").fill(end);
+	await page.locator("#currency").selectOption("PHP");
+	await page.locator("#rate").fill("500");
+	await Promise.all([
+		page.waitForResponse(
+			(r) => r.url().includes("/schedule") && r.request().method() === "POST" && r.ok(),
+		),
+		page.locator("#modalSubmitBtn").click(),
+	]);
+	await expect(page.locator("#successBanner")).toContainText(/scheduled/i, { timeout: 20_000 });
+	await page.keyboard.press("Escape");
+	await expect(page.locator("#scheduleModal")).toBeHidden();
+	await expect(page.locator("#calendarLoading")).toBeHidden({ timeout: 20_000 });
 }
 
 export async function gotoSchedule(page: Page) {
@@ -69,6 +125,7 @@ export async function gotoSchedule(page: Page) {
 
 export async function expectCalendarMonthChanges(page: Page) {
 	await gotoSchedule(page);
+	await switchScheduleCalendarView(page, "Month");
 	const label = scheduleMonthTitle(page);
 	const before = (await label.textContent())?.trim() ?? "";
 	await page.locator("#scheduleCalendar .fc-next-button").click();
