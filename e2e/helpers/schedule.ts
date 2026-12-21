@@ -54,10 +54,17 @@ async function ensureScheduleCalendarShowsDate(page: Page, isoDate: string) {
 	await expect(dayCell).toBeVisible({ timeout: 15_000 });
 }
 
+export async function expectScheduleCalendarLoaded(page: Page) {
+	await expect(page.locator("#calendarLoading")).toBeHidden({ timeout: 20_000 });
+	await expect(page.locator("#scheduleCalendar .fc-daygrid-day").first()).toBeVisible({
+		timeout: 15_000,
+	});
+}
+
 export async function gotoSchedule(page: Page) {
 	await page.goto("schedule");
 	await expect(page.getByRole("heading", { name: "Class Schedule" })).toBeVisible();
-	await page.locator("#scheduleCalendar .fc-daygrid-day").first().waitFor({ timeout: 15_000 });
+	await expectScheduleCalendarLoaded(page);
 }
 
 export async function expectCalendarMonthChanges(page: Page) {

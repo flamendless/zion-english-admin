@@ -10,7 +10,14 @@ import {
 	openScheduleWizard,
 } from "../helpers/wizard";
 import { classTableRowWithStatus, filterClassesTable } from "../helpers/classes";
-import { clickScheduleAction, gotoSchedule, scheduleRowForStudent } from "../helpers/schedule";
+import {
+	clickScheduleAction,
+	expectCalendarMonthChanges,
+	expectScheduleCalendarLoaded,
+	gotoSchedule,
+	openScheduleDay,
+	scheduleRowForStudent,
+} from "../helpers/schedule";
 
 const creds = loadCredentials();
 
@@ -83,7 +90,16 @@ test("schedule repeating classes", async ({ page }) => {
 	await page.locator("#repeatConfirmBtn").click();
 	await expect(page.locator("#successBanner")).toContainText(/created/i, { timeout: 20_000 });
 	await gotoSchedule(page);
-	await expect(page.locator("#calendarGrid")).toBeVisible();
+	await expect(page.locator("#scheduleCalendar")).toBeVisible();
+	await expectScheduleCalendarLoaded(page);
+});
+
+test("schedule calendar navigation and day modal", async ({ page }) => {
+	const day = addDaysPHT(todayPHT(), 12);
+	await expectCalendarMonthChanges(page);
+	await openScheduleDay(page, day);
+	await expect(page.locator("#scheduleModal")).toBeVisible();
+	await expect(page.locator("#calendarLoading")).toBeHidden();
 });
 
 test("repeating series list", async ({ page }) => {

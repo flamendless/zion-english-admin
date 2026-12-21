@@ -107,15 +107,34 @@ export async function fillScheduleWizard(page: Page, opts: { studentName: string
 	await expect(page.locator("#successBanner")).toContainText(/class scheduled/i, { timeout: 15_000 });
 }
 
+function repeatCalendarDayCell(page: Page, isoDate: string) {
+	return page.locator(
+		`[data-schedule-repeat-calendar] .fc-daygrid-day[data-date="${isoDate}"]:not(.is-disabled)`,
+	);
+}
+
 export async function clickRepeatCalendarDate(page: Page, isoDate: string) {
-	const day = parseInt(isoDate.split("-")[2], 10);
-	const grid = page.locator("[data-cal-grid]");
-	const btn = grid.locator("button.schedule-repeat-day:not(.is-disabled)").filter({ hasText: String(day) });
-	const count = await btn.count();
-	if (count === 0) {
-		await page.locator("[data-cal-next]").click();
-		await grid.locator("button.schedule-repeat-day:not(.is-disabled)").filter({ hasText: String(day) }).click();
-	} else {
-		await btn.first().click();
+	const [targetYear, targetMonth] = isoDate.split("-").map((v) => parseInt(v, 10));
+	const dayCell = repeatCalendarDayCell(page, isoDate);
+	const monthLabel = page.locator("[data-schedule-repeat-calendar] .fc-toolbar-title");
+	for (let i = 0; i < 24; i++) {
+		if (await dayCell.isVisible()) {
+			await dayCell.click();
+			return;
+		}
+		const text = (await monthLabel.textContent())?.trim() ?? "";
+		const parts = text.trim().split(/\s+/);
+		const year = parseInt(parts[parts.length - 1], 10);
+		const monthNames = [
+			"January", "February", "March", "April", "May", "June",
+			"July", "August", "September", "October", "November", "December",
+		];
+		const month = monthNames.indexOf(parts[0]) + 1;
+		const nav =
+			targetYear > year || (targetYear === year && targetMonth > month)
+				? page.locator("[data-schedule-repeat-calendar] .fc-next-button")
+				: page.locator("[data-schedule-repeat-calendar] .fc-prev-button");
+		await nav.click();
 	}
+	await repeatCalendarDayCell(page, isoDate).click();
 }
