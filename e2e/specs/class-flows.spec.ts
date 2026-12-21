@@ -109,6 +109,13 @@ test("schedule calendar month week list views", async ({ page }) => {
 	await expectScheduleMonthShowsTodayDayNumber(page);
 	await switchScheduleCalendarView(page, "Week");
 	await expect(page.locator("#scheduleCalendar .fc-timegrid")).toBeVisible();
+	const weekFill = await page.evaluate(() => {
+		const wrap = document.querySelector(".calendar-grid-wrap");
+		const grid = document.querySelector("#scheduleCalendar .fc-timegrid-body");
+		if (!wrap || !grid) return 0;
+		return grid.getBoundingClientRect().width / wrap.getBoundingClientRect().width;
+	});
+	expect(weekFill).toBeGreaterThan(0.92);
 	await switchScheduleCalendarView(page, "List");
 	await expect(page.locator("#scheduleCalendar .fc-list")).toBeVisible();
 	await switchScheduleCalendarView(page, "Month");
