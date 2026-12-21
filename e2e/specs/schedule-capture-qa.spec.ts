@@ -33,13 +33,23 @@ test("capture QA screenshots", async ({ page, browser }) => {
 		"background-color",
 		"rgb(255, 255, 255)",
 	);
-	const calendarWidthRatio = await page.evaluate(() => {
-		const root = document.querySelector("#scheduleCalendar");
-		const table = document.querySelector("#scheduleCalendar table.fc-scrollgrid-sync-table");
-		if (!root || !table) return 0;
-		return table.getBoundingClientRect().width / root.getBoundingClientRect().width;
-	});
-	expect(calendarWidthRatio).toBeGreaterThan(0.95);
+	await expect
+		.poll(
+			async () =>
+				page.evaluate(() => {
+					const root = document.querySelector("#scheduleCalendar");
+					const table = document.querySelector(
+						"#scheduleCalendar table.fc-scrollgrid-sync-table",
+					);
+					const card = document.querySelector(".schedule-calendar");
+					if (!root || !table || !card) return 0;
+					const tableRatio = table.getBoundingClientRect().width / root.getBoundingClientRect().width;
+					const cardRatio = root.getBoundingClientRect().width / card.getBoundingClientRect().width;
+					return Math.min(tableRatio, cardRatio);
+				}),
+			{ timeout: 10_000 },
+		)
+		.toBeGreaterThan(0.95);
 	await page.screenshot({
 		path: path.join(artifactsDir, "schedule-desktop-loaded.png"),
 		fullPage: true,
