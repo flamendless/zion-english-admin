@@ -19,6 +19,7 @@ templ Schedule(data ScheduleData) {
 	<html lang="en">
 	<head>
 		@AdminPageHead("Class Schedule - Zion English Admin")
+		@ScrFullCalendar()
 		@ScrTimeRangeJS()
 		@ScrMeetingLinkTracking()
 		@AvatarStyles()
@@ -320,6 +321,7 @@ templ Schedule(data ScheduleData) {
 			data-teacher-id={ data.TeacherID }
 			data-teacher-name={ data.TeacherName }
 			data-zoom-logo-url={ utils.URL("/static/zoom-logo.svg") }
+			data-today-pht={ data.TodayDate }
 		>
 			@SuccessBanner()
 			@ErrorBanner()
@@ -379,29 +381,15 @@ templ Schedule(data ScheduleData) {
 					</div>
 
 					<div class="schedule-calendar schedule-calendar-full" role="application" aria-label="Class schedule calendar">
-					<div class="calendar-header">
-						<button type="button" class="calendar-nav-btn" id="calPrev" data-tooltip="Previous month" aria-label="Previous month">&lsaquo;</button>
-						<span class="calendar-month-label" id="calMonthLabel"></span>
-						<button type="button" class="calendar-nav-btn" id="calNext" data-tooltip="Next month" aria-label="Next month">&rsaquo;</button>
-						<button type="button" class="calendar-today-btn" id="calToday" aria-label="Jump to today">Today</button>
-					</div>
-					<div class="calendar-weekdays" aria-hidden="true">
-						<span class="calendar-weekday">Sun</span>
-						<span class="calendar-weekday">Mon</span>
-						<span class="calendar-weekday">Tue</span>
-						<span class="calendar-weekday">Wed</span>
-						<span class="calendar-weekday">Thu</span>
-						<span class="calendar-weekday">Fri</span>
-						<span class="calendar-weekday">Sat</span>
-					</div>
-					<div class="calendar-grid-wrap">
-						<div class="calendar-loading" id="calendarLoading" hidden aria-live="polite">
-							<span class="loading-spinner" aria-hidden="true"></span>
-							<span>Loading schedule…</span>
+						<div class="calendar-grid-wrap">
+							<div class="calendar-loading" id="calendarLoading" hidden aria-live="polite">
+								<span class="loading-spinner" aria-hidden="true"></span>
+								<span>Loading schedule…</span>
+							</div>
+							<p class="calendar-empty-msg" id="calendarEmptyMsg" hidden>Select a teacher to view the calendar.</p>
+							<div id="scheduleCalendar" class="schedule-fullcalendar"></div>
 						</div>
-						<div class="calendar-grid calendar-grid-full" id="calendarGrid"></div>
 					</div>
-				</div>
 				</div>
 			</div>
 
@@ -494,11 +482,8 @@ templ Schedule(data ScheduleData) {
 			const showAllTeachers = pageRoot.dataset.showAllTeachers === 'true';
 			const lockTeacher = pageRoot.dataset.lockTeacher === 'true';
 			const listTeacher = document.getElementById('listTeacher');
-			const calendarGrid = document.getElementById('calendarGrid');
-			const calMonthLabel = document.getElementById('calMonthLabel');
-			const calPrev = document.getElementById('calPrev');
-			const calNext = document.getElementById('calNext');
-			const calToday = document.getElementById('calToday');
+			const scheduleCalendarEl = document.getElementById('scheduleCalendar');
+			const calendarEmptyMsg = document.getElementById('calendarEmptyMsg');
 			const calendarLoading = document.getElementById('calendarLoading');
 			const scheduleModal = document.getElementById('scheduleModal');
 			const modalCloseBtn = document.getElementById('modalCloseBtn');
@@ -695,15 +680,11 @@ templ Schedule(data ScheduleData) {
 				return params;
 			}
 
-			let calendarMonth = new Date();
-			calendarMonth.setDate(1);
 			let activeDate = '';
-			let monthRecordsByDate = {};
-			let monthRecordsFlat = [];
+			let scheduleCalendarApi = null;
 			let modalTriggerEl = null;
 			let calendarLoadingCount = 0;
-
-			const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+			const todayPHT = pageRoot ? pageRoot.dataset.todayPht || '' : '';
 
 			function getBaseURL() {
 				const banner = document.getElementById('errorBanner');
@@ -747,13 +728,19 @@ templ Schedule(data ScheduleData) {
 				return showAllTeachers || lockTeacher || (teacherId !== '' && teacherId !== null);
 			}
 
+			function syncCalendarEmptyState() {
+				const blocked = !canLoadCalendar();
+				if (scheduleCalendarEl) scheduleCalendarEl.hidden = blocked;
+				if (calendarEmptyMsg) calendarEmptyMsg.hidden = !blocked;
+			}
+
 			const todayListStart = document.getElementById('todayListStart');
 			const todayListEnd = document.getElementById('todayListEnd');
 			const dayListStart = document.getElementById('dayListStart');
 			const dayListEnd = document.getElementById('dayListEnd');
 
 			function refreshTodayList() {
-				const todayStr = formatDate(new Date());
+				const todayStr = todayPHT || formatDate(new Date());
 				if (todayDateLabel) {
 					todayDateLabel.textContent = formatDisplayDate(todayStr);
 				}
@@ -810,113 +797,6 @@ templ Schedule(data ScheduleData) {
 				return listTeacher ? listTeacher.value : '';
 			}
 
-			async function loadMonthData() {
-				if (!canLoadCalendar()) {
-					monthRecordsByDate = {};
-					monthRecordsFlat = [];
-					return;
-				}
-
-				const year = calendarMonth.getFullYear();
-				const month = calendarMonth.getMonth();
-				const start = formatDate(new Date(year, month, 1));
-				const end = formatDate(new Date(year, month + 1, 0));
-
-				const params = new URLSearchParams({
-					teacherId: getTeacherId() || '0',
-					startDate: start,
-					endDate: end,
-					page: '1',
-					pageSize: '500',
-					status: 'scheduled',
-				});
-
-				setCalendarLoading(true);
-				try {
-					const response = await fetch(buildURL('/api/scheduled-classes?' + params.toString()));
-					const data = await response.json();
-					if (!response.ok) throw new Error(data.message || 'Failed to load schedule');
-
-					monthRecordsByDate = {};
-					monthRecordsFlat = data.records || [];
-					monthRecordsFlat.forEach(record => {
-						const key = record.scheduledDate;
-						if (!monthRecordsByDate[key]) monthRecordsByDate[key] = [];
-						monthRecordsByDate[key].push(record);
-					});
-				} catch (err) {
-					console.error(err);
-					showErrorBanner(err.message);
-					monthRecordsByDate = {};
-					monthRecordsFlat = [];
-				} finally {
-					setCalendarLoading(false);
-				}
-			}
-
-			function renderCalendar() {
-				if (!calendarGrid || !calMonthLabel) return;
-
-				const year = calendarMonth.getFullYear();
-				const month = calendarMonth.getMonth();
-				calMonthLabel.textContent = monthNames[month] + ' ' + year;
-				calendarGrid.innerHTML = '';
-
-				if (!canLoadCalendar()) {
-					const msg = document.createElement('p');
-					msg.className = 'calendar-empty-msg';
-					msg.textContent = 'Select a teacher to view the calendar.';
-					calendarGrid.appendChild(msg);
-					return;
-				}
-
-				const firstDay = new Date(year, month, 1).getDay();
-				const daysInMonth = new Date(year, month + 1, 0).getDate();
-				const todayStr = formatDate(new Date());
-
-				for (let i = 0; i < firstDay; i++) {
-					const empty = document.createElement('span');
-					empty.className = 'calendar-day is-empty';
-					empty.setAttribute('aria-hidden', 'true');
-					calendarGrid.appendChild(empty);
-				}
-
-				for (let day = 1; day <= daysInMonth; day++) {
-					const dateStr = formatDate(new Date(year, month, day));
-					const count = (monthRecordsByDate[dateStr] || []).length;
-					const btn = document.createElement('button');
-					btn.type = 'button';
-					btn.className = 'calendar-day';
-					btn.dataset.date = dateStr;
-
-					const num = document.createElement('span');
-					num.className = 'calendar-day-num';
-					num.textContent = String(day);
-					btn.appendChild(num);
-
-					if (count > 0) {
-						btn.classList.add('has-scheduled');
-						const badge = document.createElement('span');
-						badge.className = 'badge-count badge-count--primary';
-						badge.textContent = String(count);
-						btn.appendChild(badge);
-					} else {
-						btn.classList.add('is-vacant');
-					}
-
-					if (dateStr === todayStr) btn.classList.add('is-today');
-					if (dateStr < todayStr) btn.classList.add('is-past');
-					if (dateStr === activeDate) btn.classList.add('is-active');
-
-					btn.setAttribute('aria-label', formatDisplayDate(dateStr) + (count ? ', ' + count + ' scheduled' : ', vacant'));
-					btn.addEventListener('click', () => {
-						modalTriggerEl = btn;
-						openDayModal(dateStr);
-					});
-					calendarGrid.appendChild(btn);
-				}
-			}
-
 			function openDayModal(dateStr) {
 				activeDate = dateStr;
 				if (scheduledDateInput) scheduledDateInput.value = dateStr;
@@ -927,11 +807,11 @@ templ Schedule(data ScheduleData) {
 				if (typeof htmx !== 'undefined') {
 					htmx.trigger(document.body, 'scheduleDayOpen');
 				}
-				renderCalendar();
+				if (scheduleCalendarApi) scheduleCalendarApi.setActiveDate(dateStr);
 
-				const todayStr = formatDate(new Date());
+				const compareToday = todayPHT || formatDate(new Date());
 				const formSection = scheduleModalForm;
-				const isPast = dateStr < todayStr;
+				const isPast = dateStr < compareToday;
 				if (formSection) formSection.style.display = isPast ? 'none' : '';
 				if (modalSubmitBtn) modalSubmitBtn.disabled = isPast;
 
@@ -957,7 +837,7 @@ templ Schedule(data ScheduleData) {
 					modalSubmitBtn.disabled = false;
 					modalSubmitBtn.classList.remove('is-loading');
 				}
-				renderCalendar();
+				if (scheduleCalendarApi) scheduleCalendarApi.setActiveDate('');
 				if (modalTriggerEl && typeof modalTriggerEl.focus === 'function') {
 					modalTriggerEl.focus();
 				}
@@ -969,9 +849,11 @@ templ Schedule(data ScheduleData) {
 			};
 
 			async function refreshCalendar() {
-				await loadMonthData();
+				syncCalendarEmptyState();
 				refreshTodayList();
-				renderCalendar();
+				if (scheduleCalendarApi) {
+					await scheduleCalendarApi.refresh();
+				}
 			}
 			window.refreshCalendar = refreshCalendar;
 
@@ -1004,23 +886,22 @@ templ Schedule(data ScheduleData) {
 				});
 			}
 
-			if (calToday) {
-				calToday.addEventListener('click', async () => {
-					calendarMonth = new Date();
-					calendarMonth.setDate(1);
-					await refreshCalendar();
-				});
-			}
-			if (calPrev) {
-				calPrev.addEventListener('click', async () => {
-					calendarMonth.setMonth(calendarMonth.getMonth() - 1);
-					await refreshCalendar();
-				});
-			}
-			if (calNext) {
-				calNext.addEventListener('click', async () => {
-					calendarMonth.setMonth(calendarMonth.getMonth() + 1);
-					await refreshCalendar();
+			if (scheduleCalendarEl && window.initSchedulePageCalendar) {
+				scheduleCalendarApi = window.initSchedulePageCalendar(scheduleCalendarEl, {
+					todayStr: todayPHT,
+					getTeacherId: getTeacherId,
+					canLoadCalendar: canLoadCalendar,
+					buildURL: buildURL,
+					setLoading: setCalendarLoading,
+					activeDate: activeDate,
+					onLoadError: function (err) {
+						showErrorBanner(err.message);
+					},
+					onDateClick: function (dateStr, dayEl) {
+						modalTriggerEl = dayEl;
+						activeDate = dateStr;
+						openDayModal(dateStr);
+					},
 				});
 			}
 			document.body.addEventListener('click', function (e) {
@@ -1174,6 +1055,7 @@ templ Schedule(data ScheduleData) {
 				}
 			});
 
+			syncCalendarEmptyState();
 			refreshCalendar();
 			updateTimeRangePreview();
 			updateScheduleZoomWarning();

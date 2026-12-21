@@ -2685,6 +2685,80 @@ templ GlobalIncludes() {
 			max-width: 100%;
 		}
 
+		.schedule-fullcalendar .fc,
+		.schedule-repeat-fc .fc {
+			--fc-border-color: var(--color-border);
+			--fc-page-bg-color: var(--color-surface);
+			--fc-neutral-bg-color: var(--color-muted);
+			--fc-today-bg-color: transparent;
+			--fc-button-bg-color: var(--color-surface);
+			--fc-button-border-color: var(--color-border);
+			--fc-button-text-color: var(--color-foreground);
+			--fc-button-hover-bg-color: var(--color-muted);
+			--fc-button-hover-border-color: var(--color-border);
+			--fc-button-active-bg-color: var(--color-primary-light);
+			--fc-button-active-border-color: var(--color-primary);
+			font-family: inherit;
+			font-size: 0.875rem;
+		}
+
+		.schedule-fullcalendar .fc-toolbar-title,
+		.schedule-repeat-fc .fc-toolbar-title {
+			font-size: 1rem;
+			font-weight: 600;
+		}
+
+		.schedule-fullcalendar .fc .fc-button,
+		.schedule-repeat-fc .fc .fc-button {
+			margin-top: 0;
+			padding: 0.35rem 0.65rem;
+			font-size: 0.8125rem;
+			box-shadow: none;
+		}
+
+		.schedule-fullcalendar .fc-daygrid-day.calendar-day {
+			cursor: pointer;
+		}
+
+		.schedule-fullcalendar .fc-daygrid-day-frame {
+			min-height: 4.5rem;
+		}
+
+		.schedule-fullcalendar .calendar-day-inner {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: flex-start;
+			width: 100%;
+			padding: 0.35rem 0.25rem;
+		}
+
+		.schedule-repeat-fc .fc-daygrid-day.schedule-repeat-day {
+			cursor: pointer;
+		}
+
+		.schedule-repeat-fc .fc-daygrid-day.schedule-repeat-day.is-disabled {
+			cursor: not-allowed;
+			opacity: 0.45;
+		}
+
+		.schedule-repeat-fc .fc-daygrid-day.schedule-repeat-day.is-disabled .fc-daygrid-day-number {
+			color: var(--color-muted-foreground);
+		}
+
+		.schedule-repeat-fc .fc-daygrid-day.schedule-repeat-day.is-selected {
+			background: var(--color-primary-light);
+		}
+
+		.schedule-repeat-fc .fc-daygrid-day.schedule-repeat-day.is-selected .fc-daygrid-day-frame {
+			box-shadow: inset 0 0 0 2px var(--color-primary);
+			border-radius: var(--radius-sm);
+		}
+
+		.schedule-repeat-fc .fc-daygrid-day.schedule-repeat-day:not(.is-disabled):hover {
+			background: var(--color-muted);
+		}
+
 		.schedule-calendar-section {
 			padding: var(--space-4);
 		}
@@ -2760,18 +2834,8 @@ templ GlobalIncludes() {
 			box-shadow: inset 0 0 0 2px var(--color-accent);
 		}
 
-		.calendar-grid-full {
-			gap: 6px;
-		}
-
-		.calendar-grid-full .calendar-day {
-			aspect-ratio: auto;
-			min-height: 4.5rem;
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			justify-content: flex-start;
-			padding: 0.35rem 0.25rem;
+		.schedule-fullcalendar .fc-daygrid-day.calendar-day,
+		.schedule-calendar-full .calendar-day {
 			position: relative;
 		}
 
@@ -2816,34 +2880,32 @@ templ GlobalIncludes() {
 			opacity: 0.85;
 		}
 
+		.schedule-fullcalendar .fc-daygrid-day.calendar-day,
 		.schedule-calendar-full .calendar-day {
 			border: 1px solid transparent;
 			border-radius: var(--radius-sm);
 			background: var(--color-surface);
 			color: var(--color-foreground);
 			font-size: 0.875rem;
-			cursor: pointer;
 			transition: background 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
 		}
 
+		.schedule-fullcalendar .fc-daygrid-day.calendar-day:hover,
 		.schedule-calendar-full .calendar-day:hover:not(:disabled) {
 			border-color: var(--color-border);
 		}
 
+		.schedule-fullcalendar .fc-daygrid-day.calendar-day.has-scheduled:hover,
 		.schedule-calendar-full .calendar-day.has-scheduled:hover {
 			border-color: var(--color-primary);
 		}
 
+		.schedule-fullcalendar .fc-daygrid-day.calendar-day.is-vacant:hover,
 		.schedule-calendar-full .calendar-day.is-vacant:hover {
 			border-color: var(--color-border);
 		}
 
-		.schedule-calendar-full .calendar-day.is-past {
-			cursor: pointer;
-		}
-
 		.calendar-empty-msg {
-			grid-column: 1 / -1;
 			text-align: center;
 			color: var(--color-muted-foreground);
 			padding: var(--space-6);
@@ -4955,9 +5017,8 @@ templ GlobalIncludes() {
 				grid-template-columns: 1fr;
 			}
 
-			.calendar-grid-full .calendar-day {
+			.schedule-fullcalendar .fc-daygrid-day-frame {
 				min-height: 3.25rem;
-				padding: 0.25rem;
 			}
 
 			.calendar-day-num {
@@ -5680,7 +5741,7 @@ templ GlobalIncludes() {
 				gap: var(--space-4);
 			}
 
-			.calendar-grid-full .calendar-day {
+			.schedule-fullcalendar .fc-daygrid-day-frame {
 				min-height: 3.5rem;
 			}
 		}
