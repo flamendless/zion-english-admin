@@ -14,6 +14,7 @@ import {
 	clickScheduleAction,
 	expectCalendarMonthChanges,
 	expectScheduleCalendarLoaded,
+	expectScheduleMonthShowsTodayDayNumber,
 	gotoSchedule,
 	openScheduleDay,
 	scheduleRowForStudent,
@@ -105,6 +106,7 @@ test("schedule calendar navigation and day modal", async ({ page }) => {
 
 test("schedule calendar month week list views", async ({ page }) => {
 	await gotoSchedule(page);
+	await expectScheduleMonthShowsTodayDayNumber(page);
 	await switchScheduleCalendarView(page, "Week");
 	await expect(page.locator("#scheduleCalendar .fc-timegrid")).toBeVisible();
 	await switchScheduleCalendarView(page, "List");

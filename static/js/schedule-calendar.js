@@ -23,10 +23,10 @@
 			'background-color:var(--color-muted)!important;' +
 			'border-color:var(--color-border)!important;' +
 			'color:var(--color-foreground)!important;}' +
-			'#scheduleCalendar.fc table.fc-scrollgrid,' +
-			'#scheduleCalendar.fc .fc-scrollgrid-sync-table,' +
-			'.schedule-fullcalendar.fc table.fc-scrollgrid,' +
-			'.schedule-fullcalendar.fc .fc-scrollgrid-sync-table,' +
+			'#scheduleCalendar.fc .fc-dayGridMonth-view table.fc-scrollgrid,' +
+			'#scheduleCalendar.fc .fc-dayGridMonth-view .fc-scrollgrid-sync-table,' +
+			'.schedule-fullcalendar.fc .fc-dayGridMonth-view table.fc-scrollgrid,' +
+			'.schedule-fullcalendar.fc .fc-dayGridMonth-view .fc-scrollgrid-sync-table,' +
 			'.schedule-repeat-fc.fc table.fc-scrollgrid,' +
 			'.schedule-repeat-fc.fc .fc-scrollgrid-sync-table{' +
 			'width:100%!important;table-layout:fixed!important;}';
@@ -46,7 +46,7 @@
 	function stretchCalendarTables(root) {
 		if (!root || !root.querySelectorAll) return;
 		root.querySelectorAll(
-			'table.fc-scrollgrid, table.fc-scrollgrid-sync-table, .fc-col-header, .fc-daygrid-body, .fc-scrollgrid-section-body table'
+			'.fc-dayGridMonth-view table.fc-scrollgrid, .fc-dayGridMonth-view table.fc-scrollgrid-sync-table, .fc-dayGridMonth-view .fc-daygrid-body'
 		).forEach(function (node) {
 			node.style.width = '100%';
 		});
@@ -318,13 +318,25 @@
 			},
 			dayCellContent: function (arg) {
 				if (arg.view.type !== 'dayGridMonth') {
-					return { html: arg.dayNumberText };
+					return true;
 				}
+				var link = document.createElement('a');
+				link.className = 'fc-daygrid-day-number';
+				link.href = '#';
+				link.setAttribute('aria-label', arg.dayNumberText);
+				link.addEventListener('click', function (e) {
+					e.preventDefault();
+				});
 				var iso = formatIsoDate(arg.date, TIMEZONE);
 				if (iso === todayStr()) {
-					return { html: '<span class="schedule-fc-today-pill">' + arg.dayNumberText + '</span>' };
+					var pill = document.createElement('span');
+					pill.className = 'schedule-fc-today-pill';
+					pill.textContent = arg.dayNumberText;
+					link.appendChild(pill);
+				} else {
+					link.textContent = arg.dayNumberText;
 				}
-				return { html: arg.dayNumberText };
+				return { domNodes: [link] };
 			},
 			eventContent: function (arg) {
 				if (arg.view.type === 'dayGridMonth') {
