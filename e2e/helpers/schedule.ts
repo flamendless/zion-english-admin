@@ -23,50 +23,59 @@ function parseCalMonthLabel(label: string): { year: number; month: number } {
 	return { year, month };
 }
 
+function scheduleDayCell(page: Page, isoDate: string) {
+	return page.locator(`#scheduleCalendar .fc-daygrid-day[data-date="${isoDate}"]`);
+}
+
+function scheduleMonthTitle(page: Page) {
+	return page.locator("#scheduleCalendar .fc-toolbar-title");
+}
+
 /** Schedule calendar only renders the visible month; jump prev/next until isoDate is on screen. */
 async function ensureScheduleCalendarShowsDate(page: Page, isoDate: string) {
 	const [targetYear, targetMonth] = isoDate.split("-").map((v) => parseInt(v, 10));
-	const dayBtn = page.locator(`#calendarGrid button.calendar-day[data-date="${isoDate}"]`);
-	const monthLabel = page.locator("#calMonthLabel");
+	const dayCell = scheduleDayCell(page, isoDate);
+	const monthLabel = scheduleMonthTitle(page);
 	for (let i = 0; i < 24; i++) {
-		if (await dayBtn.isVisible()) {
+		if (await dayCell.isVisible()) {
 			return;
 		}
 		const text = (await monthLabel.textContent())?.trim() ?? "";
 		const { year, month } = parseCalMonthLabel(text);
-		const nav = targetYear > year || (targetYear === year && targetMonth > month)
-			? page.locator("#calNext")
-			: page.locator("#calPrev");
+		const nav =
+			targetYear > year || (targetYear === year && targetMonth > month)
+				? page.locator("#scheduleCalendar .fc-next-button")
+				: page.locator("#scheduleCalendar .fc-prev-button");
 		await Promise.all([
 			page.waitForResponse((r) => r.url().includes("/api/scheduled-classes") && r.ok()),
 			nav.click(),
 		]);
 	}
-	await expect(dayBtn).toBeVisible({ timeout: 15_000 });
+	await expect(dayCell).toBeVisible({ timeout: 15_000 });
 }
 
 export async function gotoSchedule(page: Page) {
 	await page.goto("schedule");
 	await expect(page.getByRole("heading", { name: "Class Schedule" })).toBeVisible();
-	await page.locator("#calendarGrid button.calendar-day").first().waitFor({ timeout: 15_000 });
+	await page.locator("#scheduleCalendar .fc-daygrid-day").first().waitFor({ timeout: 15_000 });
 }
 
 export async function expectCalendarMonthChanges(page: Page) {
 	await gotoSchedule(page);
-	const label = page.locator("#calMonthLabel");
+	const label = scheduleMonthTitle(page);
 	const before = (await label.textContent())?.trim() ?? "";
-	await page.locator("#calNext").click();
+	await page.locator("#scheduleCalendar .fc-next-button").click();
 	await expect(label).not.toHaveText(before, { timeout: 15_000 });
 	const afterNext = (await label.textContent())?.trim() ?? "";
-	await page.locator("#calPrev").click();
+	await page.locator("#scheduleCalendar .fc-prev-button").click();
 	await expect(label).not.toHaveText(afterNext, { timeout: 15_000 });
 }
 
 export async function openScheduleDay(page: Page, isoDate: string) {
 	await gotoSchedule(page);
 	await ensureScheduleCalendarShowsDate(page, isoDate);
-	const dayBtn = page.locator(`#calendarGrid button.calendar-day[data-date="${isoDate}"]`);
-	await dayBtn.click();
+	const dayCell = scheduleDayCell(page, isoDate);
+	await dayCell.click();
 	await expect(page.locator("#scheduleModal")).toBeVisible({ timeout: 20_000 });
 	await page
 		.waitForResponse((r) => r.url().includes("/schedule/partials/day-timeline") && r.ok(), {

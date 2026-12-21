@@ -73,7 +73,7 @@ templ ScheduleRepeat(data ScheduleRepeatData) {
 	<head>
 		@AdminPageHead("Schedule Repeating Classes - Zion English Admin")
 		@ScrTimeRangeJS()
-		@ScrScheduleRepeatCalendarJS()
+		@ScrFullCalendar()
 	</head>
 	<body>
 		@HeaderSimple()
@@ -161,12 +161,7 @@ templ ScheduleRepeatDatePicker(cfg ScheduleRepeatDatePickerConfig) {
 		<label>Dates *</label>
 		<p class="field-hint">{ cfg.Hint }</p>
 		<div class="schedule-repeat-calendar">
-			<div class="schedule-repeat-calendar-nav">
-				<button type="button" class="btn btn-secondary btn-sm" data-cal-prev aria-label="Previous month">&larr;</button>
-				<span data-cal-month-label class="schedule-repeat-calendar-label"></span>
-				<button type="button" class="btn btn-secondary btn-sm" data-cal-next aria-label="Next month">&rarr;</button>
-			</div>
-			<div class="schedule-repeat-calendar-grid" data-cal-grid role="grid" aria-label="Select class dates"></div>
+			<div data-cal-fc class="schedule-repeat-fc" role="application" aria-label="Select class dates"></div>
 		</div>
 		<div data-cal-selected class="schedule-repeat-selected-dates" aria-live="polite"></div>
 		<div data-cal-inputs></div>
@@ -184,61 +179,7 @@ templ ScheduleRepeatDatePickerStyles() {
 			border-radius: var(--radius-md);
 			background: var(--color-surface);
 			padding: var(--space-3);
-			max-width: 24rem;
-		}
-		.schedule-repeat-calendar-nav {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: var(--space-2);
-			margin-bottom: var(--space-3);
-		}
-		.schedule-repeat-calendar-label {
-			font-weight: 600;
-			font-size: 0.9375rem;
-		}
-		.schedule-repeat-calendar-grid {
-			display: grid;
-			grid-template-columns: repeat(7, 1fr);
-			gap: 0.25rem;
-		}
-		.schedule-repeat-weekday {
-			text-align: center;
-			font-size: 0.75rem;
-			color: var(--color-muted-foreground);
-			padding: 0.25rem 0;
-		}
-		.schedule-repeat-day {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			min-height: 2rem;
-			border: 1px solid transparent;
-			border-radius: var(--radius-sm);
-			background: transparent;
-			color: inherit;
-			font-size: 0.875rem;
-			cursor: pointer;
-			padding: 0;
-			margin: 0;
-			margin-top: 0;
-		}
-		.schedule-repeat-day.is-empty {
-			visibility: hidden;
-			pointer-events: none;
-		}
-		.schedule-repeat-day.is-disabled {
-			color: var(--color-muted-foreground);
-			cursor: not-allowed;
-			opacity: 0.45;
-		}
-		.schedule-repeat-day.is-selected {
-			background: var(--color-primary-light);
-			border-color: var(--color-primary);
-			font-weight: 600;
-		}
-		.schedule-repeat-day:not(.is-disabled):not(.is-empty):hover {
-			background: var(--color-muted);
+			max-width: 28rem;
 		}
 		.schedule-repeat-selected-dates {
 			display: flex;
