@@ -2685,6 +2685,47 @@ templ GlobalIncludes() {
 			max-width: 100%;
 		}
 
+		#scheduleCalendar.fc table,
+		.schedule-fullcalendar.fc table,
+		.schedule-repeat-fc.fc table {
+			width: auto;
+			margin-bottom: 0;
+		}
+
+		#scheduleCalendar.fc th,
+		.schedule-fullcalendar.fc th,
+		.schedule-repeat-fc.fc th {
+			background: transparent;
+			background-color: transparent;
+			color: inherit;
+			padding: 0;
+			text-transform: none;
+			letter-spacing: normal;
+			font-weight: inherit;
+			font-size: inherit;
+			border-bottom: none;
+			white-space: normal;
+		}
+
+		#scheduleCalendar.fc td,
+		.schedule-fullcalendar.fc td,
+		.schedule-repeat-fc.fc td {
+			padding: 0;
+			border-bottom: none;
+		}
+
+		#scheduleCalendar.fc .fc-scrollgrid-section > th[role="presentation"],
+		.schedule-fullcalendar.fc .fc-scrollgrid-section > th[role="presentation"],
+		.schedule-repeat-fc.fc .fc-scrollgrid-section > th[role="presentation"],
+		#scheduleCalendar.fc .fc-scrollgrid-section > td[role="presentation"],
+		.schedule-fullcalendar.fc .fc-scrollgrid-section > td[role="presentation"],
+		.schedule-repeat-fc.fc .fc-scrollgrid-section > td[role="presentation"] {
+			background: transparent !important;
+			background-color: transparent !important;
+			padding: 0 !important;
+			border: none !important;
+		}
+
 		#scheduleCalendar.fc,
 		.schedule-fullcalendar.fc,
 		.schedule-repeat-fc.fc {
@@ -2817,10 +2858,15 @@ templ GlobalIncludes() {
 			flex-grow: 1;
 		}
 
-		.schedule-fullcalendar.fc .fc-scrollgrid-section,
-		.schedule-repeat-fc.fc .fc-scrollgrid-section,
-		#scheduleCalendar.fc .fc-scrollgrid-section {
+		.schedule-fullcalendar.fc .fc-dayGridMonth-view .fc-scrollgrid-section,
+		#scheduleCalendar.fc .fc-dayGridMonth-view .fc-scrollgrid-section,
+		.schedule-repeat-fc.fc .fc-scrollgrid-section {
 			width: 100% !important;
+		}
+
+		.schedule-fc-forma.fc .fc-timeGridWeek-view .fc-scrollgrid-sync-table {
+			table-layout: auto !important;
+			width: auto !important;
 		}
 
 		.schedule-fullcalendar.fc .fc-col-header-cell,
@@ -3073,17 +3119,24 @@ templ GlobalIncludes() {
 			line-height: 1;
 		}
 
-		.schedule-fc-forma.fc .fc-timegrid .fc-col-header-cell,
-		.schedule-fc-forma.fc .fc-timegrid .fc-timegrid-axis,
-		.schedule-fc-forma.fc .fc-timegrid .fc-timegrid-axis-cushion {
-			background: var(--color-muted);
+		.schedule-fc-forma.fc .fc-timeGridWeek-view .fc-col-header-cell,
+		.schedule-fc-forma.fc .fc-timeGridWeek-view .fc-timegrid-axis,
+		.schedule-fc-forma.fc .fc-timeGridWeek-view .fc-timegrid-axis-frame,
+		.schedule-fc-forma.fc .fc-timeGridWeek-view .fc-timegrid-axis-cushion {
+			background: var(--color-muted) !important;
+			background-color: var(--color-muted) !important;
 			border-color: var(--color-border);
 		}
 
-		.schedule-fc-forma.fc .fc-timegrid .fc-timegrid-divider {
-			background: var(--color-border-subtle);
+		.schedule-fc-forma.fc .fc-timeGridWeek-view .fc-timegrid-divider,
+		.schedule-fc-forma.fc .fc-timeGridWeek-view .fc-timegrid-divider.fc-cell-shaded,
+		.schedule-fc-forma.fc .fc-timeGridWeek-view .fc-timegrid-divider .fc-timegrid-axis-frame {
+			background: var(--color-border-subtle) !important;
+			background-color: var(--color-border-subtle) !important;
 			border: none;
 			padding: 0;
+			height: 1px;
+			min-height: 1px;
 		}
 
 		.schedule-fc-event--scheduled {

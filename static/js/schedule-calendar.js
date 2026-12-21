@@ -57,7 +57,9 @@
 		var root = rootEl || calendar.el;
 		requestAnimationFrame(function () {
 			calendar.updateSize();
-			stretchCalendarTables(root);
+			if (calendar.view && calendar.view.type === 'dayGridMonth') {
+				stretchCalendarTables(root);
+			}
 		});
 	}
 
