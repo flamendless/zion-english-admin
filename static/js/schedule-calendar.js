@@ -54,14 +54,24 @@
 
 	function updateCalendarSize(calendar, rootEl) {
 		if (!calendar || typeof calendar.updateSize !== 'function') return;
+		var root = rootEl || calendar.el;
 		requestAnimationFrame(function () {
 			calendar.updateSize();
-			stretchCalendarTables(rootEl || calendar.el);
-			requestAnimationFrame(function () {
-				calendar.updateSize();
-				stretchCalendarTables(rootEl || calendar.el);
-			});
+			stretchCalendarTables(root);
 		});
+	}
+
+	function debounce(fn, ms) {
+		var timer = null;
+		return function () {
+			var args = arguments;
+			var ctx = this;
+			if (timer) clearTimeout(timer);
+			timer = setTimeout(function () {
+				timer = null;
+				fn.apply(ctx, args);
+			}, ms);
+		};
 	}
 
 	function formatIsoDate(date, timeZone) {
@@ -94,33 +104,84 @@
 		return fallback || '';
 	}
 
-	function dayCellClassesSchedule(isoDate, ctx) {
-		var classes = ['calendar-day'];
-		var count = (ctx.recordsByDate[isoDate] || []).length;
-		var todayStr = ctx.todayStr;
-		var active = ctx.activeDate;
+	function inclusiveEndIso(exclusiveEnd) {
+		var d = new Date(exclusiveEnd.getTime());
+		d.setDate(d.getDate() - 1);
+		return formatIsoDate(d, TIMEZONE);
+	}
 
-		if (count > 0) {
-			classes.push('has-scheduled');
-		} else {
-			classes.push('is-vacant');
+	function parseTimeHM(value) {
+		if (!value) return null;
+		var parts = value.split(':').map(Number);
+		if (parts.length < 2 || parts.some(function (n) { return Number.isNaN(n); })) return null;
+		return { h: parts[0], m: parts[1] };
+	}
+
+	function scheduledEndAtMs(record) {
+		var p = parseDateParts(record.scheduledDate);
+		if (!p) return null;
+		var t = parseTimeHM(record.startTime);
+		if (t && record.durationMinutes > 0) {
+			var start = new Date(p.y, p.m - 1, p.d, t.h, t.m, 0);
+			return start.getTime() + record.durationMinutes * 60 * 1000;
 		}
-		if (isoDate === todayStr) {
-			classes.push('is-today');
-		}
-		if (isoDate < todayStr) {
-			classes.push('is-past');
-		}
-		if (isoDate === active) {
-			classes.push('is-active');
-		}
-		return classes;
+		return new Date(p.y, p.m - 1, p.d, 23, 59, 59).getTime();
+	}
+
+	function isRecordOverdue(record, graceMinutes) {
+		if (record.status !== 'scheduled') return false;
+		var endMs = scheduledEndAtMs(record);
+		if (endMs == null) return false;
+		var grace = Math.max(0, graceMinutes || 0);
+		return Date.now() > endMs + grace * 60 * 1000;
+	}
+
+	function eventTone(record, graceMinutes) {
+		if (record.status === 'cancelled') return 'cancelled';
+		if (record.status === 'conducted') return 'conducted';
+		if (isRecordOverdue(record, graceMinutes)) return 'overdue';
+		return 'scheduled';
+	}
+
+	function formatShortTime(hm) {
+		if (!hm) return '';
+		var parts = hm.split(':');
+		var h = parseInt(parts[0], 10);
+		var m = parts[1];
+		var ap = h >= 12 ? 'p' : 'a';
+		var h12 = h % 12 || 12;
+		if (m === '00') return String(h12) + ap;
+		return h12 + ':' + m + ap;
+	}
+
+	function eventIsoDateTime(dateIso, timeHm) {
+		var hm = timeHm || '00:00';
+		return dateIso + 'T' + hm + ':00';
+	}
+
+	function recordToEvent(record, graceMinutes) {
+		var tone = eventTone(record, graceMinutes);
+		var start = eventIsoDateTime(record.scheduledDate, record.startTime);
+		var end = record.endTime
+			? eventIsoDateTime(record.scheduledDate, record.endTime)
+			: start;
+		return {
+			id: String(record.id),
+			title: record.studentName,
+			start: start,
+			end: end,
+			classNames: ['schedule-fc-event', 'schedule-fc-event--' + tone],
+			extendedProps: {
+				record: record,
+				scheduledDate: record.scheduledDate,
+				tone: tone,
+			},
+		};
 	}
 
 	function sharedCalendarOptions(overrides) {
 		return Object.assign({
 			timeZone: TIMEZONE,
-			height: 'auto',
 			fixedWeekCount: false,
 			buttonText: {
 				today: 'Today',
@@ -138,84 +199,53 @@
 			return null;
 		}
 
-		var recordsByDate = {};
 		var activeDate = options.activeDate || '';
 		var calendar = null;
 		var loadGeneration = 0;
-		var SCHEDULE_DAY_STATE_CLASSES = [
-			'calendar-day',
-			'has-scheduled',
-			'is-vacant',
-			'is-today',
-			'is-past',
-			'is-active',
-			'is-disabled',
-		];
+		var graceMinutes = options.overdueGraceMinutes || 0;
+		var activeRangeKey = '';
 
 		function todayStr() {
 			if (options.todayStr) return options.todayStr;
 			return formatIsoDate(new Date(), TIMEZONE);
 		}
 
-		function ctx() {
-			return {
-				recordsByDate: recordsByDate,
-				todayStr: todayStr(),
-				activeDate: activeDate,
-			};
-		}
-
 		function setLoading(active) {
 			if (options.setLoading) options.setLoading(active);
 		}
 
-		function paintScheduleDayCells() {
+		function applyRecords(records) {
 			if (!calendar) return;
-			var c = ctx();
-			el.querySelectorAll('.fc-daygrid-day[data-date]').forEach(function (dayEl) {
-				var iso = dayEl.getAttribute('data-date');
-				if (!iso) return;
-				var classes =
-					options.canLoadCalendar && !options.canLoadCalendar()
-						? ['calendar-day', 'is-disabled']
-						: dayCellClassesSchedule(iso, c);
-				SCHEDULE_DAY_STATE_CLASSES.forEach(function (name) {
-					dayEl.classList.remove(name);
-				});
-				classes.forEach(function (name) {
-					dayEl.classList.add(name);
-				});
-
-				var top = dayEl.querySelector('.fc-daygrid-day-top');
-				if (!top) return;
-				var parts = parseDateParts(iso);
-				var count = (c.recordsByDate[iso] || []).length;
-				top.innerHTML = '';
-				var inner = document.createElement('div');
-				inner.className = 'calendar-day-inner';
-				var num = document.createElement('span');
-				num.className = 'calendar-day-num';
-				num.textContent = parts ? String(parts.d) : iso.slice(-2);
-				inner.appendChild(num);
-				if (count > 0) {
-					var badge = document.createElement('span');
-					badge.className = 'badge-count badge-count--primary';
-					badge.textContent = String(count);
-					inner.appendChild(badge);
-				}
-				top.appendChild(inner);
+			calendar.removeAllEvents();
+			(records || []).forEach(function (record) {
+				calendar.addEvent(recordToEvent(record, graceMinutes));
 			});
 		}
 
-		function refreshDayCells() {
-			paintScheduleDayCells();
+		function monthEventContent(arg) {
+			var record = arg.event.extendedProps.record;
+			var tone = arg.event.extendedProps.tone || 'scheduled';
+			var wrap = document.createElement('div');
+			wrap.className = 'schedule-fc-month-event';
+			var dot = document.createElement('span');
+			dot.className = 'schedule-fc-event-dot schedule-fc-event-dot--' + tone;
+			dot.setAttribute('aria-hidden', 'true');
+			var time = document.createElement('span');
+			time.className = 'schedule-fc-event-time';
+			time.textContent = formatShortTime(record && record.startTime);
+			var title = document.createElement('span');
+			title.className = 'schedule-fc-event-title';
+			title.textContent = arg.event.title || '';
+			wrap.appendChild(dot);
+			wrap.appendChild(time);
+			wrap.appendChild(title);
+			return { domNodes: [wrap] };
 		}
 
 		async function loadRange(startIso, endIso) {
 			if (options.canLoadCalendar && !options.canLoadCalendar()) {
-				recordsByDate = {};
+				applyRecords([]);
 				setLoading(false);
-				refreshDayCells();
 				return;
 			}
 			var params = new URLSearchParams({
@@ -234,46 +264,95 @@
 				var data = await response.json();
 				if (!response.ok) throw new Error(data.message || 'Failed to load schedule');
 				if (gen !== loadGeneration) return;
-				recordsByDate = {};
-				(data.records || []).forEach(function (record) {
-					var key = record.scheduledDate;
-					if (!recordsByDate[key]) recordsByDate[key] = [];
-					recordsByDate[key].push(record);
-				});
+				applyRecords(data.records || []);
 			} catch (err) {
 				if (gen !== loadGeneration) return;
 				console.error(err);
 				if (options.onLoadError) options.onLoadError(err);
-				recordsByDate = {};
+				applyRecords([]);
 			} finally {
 				setLoading(false);
 			}
-			if (gen === loadGeneration) {
-				refreshDayCells();
-			}
+		}
+
+		function openDateFromCalendar(iso, el) {
+			if (!iso) return;
+			activeDate = iso;
+			if (options.onDateClick) options.onDateClick(iso, el);
 		}
 
 		calendar = new FullCalendar.Calendar(el, sharedCalendarOptions({
+			height: 'auto',
 			initialView: 'dayGridMonth',
-			dayMaxEvents: false,
 			navLinks: false,
+			headerToolbar: {
+				left: 'today prev,next',
+				center: 'title',
+				right: 'timeGridWeek,dayGridMonth,listWeek',
+			},
+			buttonText: {
+				today: 'Today',
+				timeGridWeek: 'Week',
+				dayGridMonth: 'Month',
+				listWeek: 'List',
+			},
+			views: {
+				dayGridMonth: {
+					height: 'auto',
+					dayMaxEvents: 3,
+					moreLinkClick: 'popover',
+				},
+				timeGridWeek: {
+					height: 640,
+					slotMinTime: '06:00:00',
+					slotMaxTime: '22:00:00',
+					scrollTime: '07:00:00',
+					allDaySlot: false,
+					nowIndicator: true,
+				},
+				listWeek: {
+					height: 'auto',
+					listDayFormat: { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' },
+					listDaySideFormat: false,
+				},
+			},
+			dayCellContent: function (arg) {
+				if (arg.view.type !== 'dayGridMonth') {
+					return { html: arg.dayNumberText };
+				}
+				var iso = formatIsoDate(arg.date, TIMEZONE);
+				if (iso === todayStr()) {
+					return { html: '<span class="schedule-fc-today-pill">' + arg.dayNumberText + '</span>' };
+				}
+				return { html: arg.dayNumberText };
+			},
+			eventContent: function (arg) {
+				if (arg.view.type === 'dayGridMonth') {
+					return monthEventContent(arg);
+				}
+				return true;
+			},
+			eventClick: function (info) {
+				info.jsEvent.preventDefault();
+				var iso = info.event.extendedProps.scheduledDate || formatIsoDate(info.event.start, TIMEZONE);
+				openDateFromCalendar(iso, info.el);
+			},
 			dateClick: function (info) {
 				if (options.canLoadCalendar && !options.canLoadCalendar()) return;
-				var iso = formatIsoDate(info.date, TIMEZONE);
-				activeDate = iso;
-				refreshDayCells();
-				if (options.onDateClick) options.onDateClick(iso, info.dayEl);
+				openDateFromCalendar(formatIsoDate(info.date, TIMEZONE), info.dayEl);
 			},
 			datesSet: function (info) {
-				pinZionFcTheme();
-				updateCalendarSize(calendar, el);
-				requestAnimationFrame(function () {
-					paintScheduleDayCells();
-				});
 				var startIso = formatIsoDate(info.start, TIMEZONE);
-				var endDate = new Date(info.end);
-				endDate.setDate(endDate.getDate() - 1);
-				var endIso = formatIsoDate(endDate, TIMEZONE);
+				var endIso = inclusiveEndIso(info.end);
+				var rangeKey = startIso + '\0' + endIso;
+				pinZionFcTheme();
+				requestAnimationFrame(function () {
+					updateCalendarSize(calendar, el);
+				});
+				if (rangeKey === activeRangeKey) {
+					return;
+				}
+				activeRangeKey = rangeKey;
 				loadRange(startIso, endIso);
 			},
 		}));
@@ -281,31 +360,30 @@
 		calendar.render();
 		pinZionFcTheme();
 		updateCalendarSize(calendar, el);
-		paintScheduleDayCells();
 		if (typeof ResizeObserver !== 'undefined') {
-			var ro = new ResizeObserver(function () {
-				updateCalendarSize(calendar, el);
-			});
+			var onContainerResize = debounce(function () {
+				stretchCalendarTables(el);
+			}, 120);
+			var ro = new ResizeObserver(onContainerResize);
 			ro.observe(el);
 		}
-		window.addEventListener('resize', function () {
-			updateCalendarSize(calendar, el);
-		});
+		window.addEventListener(
+			'resize',
+			debounce(function () {
+				updateCalendarSize(calendar, el);
+			}, 120)
+		);
 
 		return {
 			calendar: calendar,
 			refresh: function () {
 				var view = calendar.view;
 				if (!view) return Promise.resolve();
-				var startIso = formatIsoDate(view.activeStart, TIMEZONE);
-				var endDate = new Date(view.activeEnd);
-				endDate.setDate(endDate.getDate() - 1);
-				var endIso = formatIsoDate(endDate, TIMEZONE);
-				return loadRange(startIso, endIso);
+				activeRangeKey = '';
+				return loadRange(formatIsoDate(view.activeStart, TIMEZONE), inclusiveEndIso(view.activeEnd));
 			},
 			setActiveDate: function (iso) {
 				activeDate = iso || '';
-				refreshDayCells();
 			},
 			getActiveDate: function () {
 				return activeDate;
@@ -318,6 +396,9 @@
 		var api = createScheduleCalendar(el, options);
 		if (api) {
 			el._schedulePageCalendar = api;
+			if (api.calendar) {
+				window.__zionScheduleCal = api.calendar;
+			}
 		}
 		return api;
 	}
@@ -431,6 +512,7 @@
 		var initialFocusDate = earliestIsoDate(Array.from(selected), todayPHT) || todayPHT;
 
 		calendar = new FullCalendar.Calendar(fcEl, sharedCalendarOptions({
+			height: 'auto',
 			initialView: 'dayGridMonth',
 			initialDate: initialFocusDate || undefined,
 			headerToolbar: {

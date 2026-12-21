@@ -17,6 +17,7 @@ import {
 	gotoSchedule,
 	openScheduleDay,
 	scheduleRowForStudent,
+	switchScheduleCalendarView,
 } from "../helpers/schedule";
 
 const creds = loadCredentials();
@@ -100,6 +101,16 @@ test("schedule calendar navigation and day modal", async ({ page }) => {
 	await openScheduleDay(page, day);
 	await expect(page.locator("#scheduleModal")).toBeVisible();
 	await expect(page.locator("#calendarLoading")).toBeHidden();
+});
+
+test("schedule calendar month week list views", async ({ page }) => {
+	await gotoSchedule(page);
+	await switchScheduleCalendarView(page, "Week");
+	await expect(page.locator("#scheduleCalendar .fc-timegrid")).toBeVisible();
+	await switchScheduleCalendarView(page, "List");
+	await expect(page.locator("#scheduleCalendar .fc-list")).toBeVisible();
+	await switchScheduleCalendarView(page, "Month");
+	await expect(page.locator("#scheduleCalendar .fc-daygrid")).toBeVisible();
 });
 
 test("repeating series list", async ({ page }) => {
