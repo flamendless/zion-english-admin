@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { loadCredentials } from "../helpers/credentials";
 import { addDaysPHT, todayPHT } from "../helpers/dates";
 import { loginAsTeacher } from "../helpers/login";
@@ -26,6 +26,20 @@ test.beforeEach(async ({ page }) => {
 test("capture QA screenshots", async ({ page, browser }) => {
 	await page.goto("schedule");
 	await expectScheduleCalendarLoaded(page);
+	await expect(
+		page.locator("#scheduleCalendar .fc-day:not(.fc-day-other) .calendar-day-num").first(),
+	).toBeVisible();
+	await expect(page.locator("#scheduleCalendar .fc-next-button")).toHaveCSS(
+		"background-color",
+		"rgb(255, 255, 255)",
+	);
+	const calendarWidthRatio = await page.evaluate(() => {
+		const root = document.querySelector("#scheduleCalendar");
+		const table = document.querySelector("#scheduleCalendar table.fc-scrollgrid-sync-table");
+		if (!root || !table) return 0;
+		return table.getBoundingClientRect().width / root.getBoundingClientRect().width;
+	});
+	expect(calendarWidthRatio).toBeGreaterThan(0.95);
 	await page.screenshot({
 		path: path.join(artifactsDir, "schedule-desktop-loaded.png"),
 		fullPage: true,
@@ -33,6 +47,8 @@ test("capture QA screenshots", async ({ page, browser }) => {
 
 	const day = addDaysPHT(todayPHT(), 12);
 	await openScheduleDay(page, day);
+	await page.locator("#scheduleModal:not([hidden]) .modal-dialog").waitFor({ state: "visible" });
+	await page.waitForTimeout(300);
 	await page.screenshot({
 		path: path.join(artifactsDir, "schedule-day-modal.png"),
 		fullPage: true,
@@ -56,6 +72,8 @@ test("capture QA screenshots", async ({ page, browser }) => {
 	await page.locator("#student").selectOption({ label: creds.studentName });
 	await clickRepeatCalendarDate(page, d1);
 	await clickRepeatCalendarDate(page, d2);
+	await page.locator(".schedule-repeat-fc .fc-daygrid-day[data-date]").first().waitFor();
+	await page.locator(".schedule-repeat-fc .fc-daygrid-day.is-selected").first().waitFor();
 	await page.screenshot({
 		path: path.join(artifactsDir, "schedule-repeat-selected.png"),
 		fullPage: true,
@@ -77,8 +95,15 @@ test("capture QA screenshots", async ({ page, browser }) => {
 
 	await page.goto("schedule/series");
 	await page.getByRole("button", { name: "Edit" }).first().click();
-	await page.getByRole("heading", { name: "Edit Scheduled Class" }).waitFor({ timeout: 20_000 });
+	await page.locator("#editScheduledClassModal:not([hidden]) .modal-dialog").waitFor({
+		state: "visible",
+		timeout: 20_000,
+	});
 	await page.locator("[data-schedule-repeat-calendar] .fc-toolbar-title").waitFor({ timeout: 15_000 });
+	await page.waitForTimeout(300);
+	await page.locator("#editScheduledClassModal .fc-daygrid-day[data-date]").first().waitFor({
+		timeout: 15_000,
+	});
 	await page.screenshot({
 		path: path.join(artifactsDir, "edit-series-modal-calendar.png"),
 		fullPage: true,

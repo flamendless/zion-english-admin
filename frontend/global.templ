@@ -2685,8 +2685,9 @@ templ GlobalIncludes() {
 			max-width: 100%;
 		}
 
-		.schedule-fullcalendar .fc,
-		.schedule-repeat-fc .fc {
+		#scheduleCalendar.fc,
+		.schedule-fullcalendar.fc,
+		.schedule-repeat-fc.fc {
 			--fc-border-color: var(--color-border);
 			--fc-page-bg-color: var(--color-surface);
 			--fc-neutral-bg-color: var(--color-muted);
@@ -2696,11 +2697,14 @@ templ GlobalIncludes() {
 			--fc-button-text-color: var(--color-foreground);
 			--fc-button-hover-bg-color: var(--color-muted);
 			--fc-button-hover-border-color: var(--color-border);
+			--fc-button-hover-text-color: var(--color-foreground);
 			--fc-button-active-bg-color: var(--color-primary-light);
 			--fc-button-active-border-color: var(--color-primary);
+			--fc-button-active-text-color: var(--color-foreground);
 			font-family: inherit;
 			font-size: 0.875rem;
 			width: 100%;
+			max-width: 100%;
 		}
 
 		.schedule-fullcalendar .fc-header-toolbar,
@@ -2728,8 +2732,8 @@ templ GlobalIncludes() {
 			color: var(--color-foreground);
 		}
 
-		.schedule-fullcalendar .fc .fc-button,
-		.schedule-repeat-fc .fc .fc-button {
+		.schedule-fullcalendar.fc .fc-button,
+		.schedule-repeat-fc.fc .fc-button {
 			margin-top: 0;
 			padding: 0.4rem 0.7rem;
 			font-size: 0.8125rem;
@@ -2740,48 +2744,90 @@ templ GlobalIncludes() {
 			text-transform: none;
 		}
 
-		.schedule-fullcalendar .fc .fc-button-primary,
-		.schedule-repeat-fc .fc .fc-button-primary {
+		#scheduleCalendar.fc .fc-button-primary,
+		.schedule-fullcalendar.fc .fc-button-primary,
+		.schedule-repeat-fc.fc .fc-button-primary {
 			background: var(--color-surface);
+			background-color: var(--color-surface);
 			border-color: var(--color-border);
 			color: var(--color-foreground);
 		}
 
-		.schedule-fullcalendar .fc .fc-button-primary:hover,
-		.schedule-repeat-fc .fc .fc-button-primary:hover,
-		.schedule-fullcalendar .fc .fc-button-primary:focus,
-		.schedule-repeat-fc .fc .fc-button-primary:focus {
+		#scheduleCalendar.fc .fc-button-primary:hover,
+		.schedule-fullcalendar.fc .fc-button-primary:hover,
+		.schedule-repeat-fc.fc .fc-button-primary:hover,
+		#scheduleCalendar.fc .fc-button-primary:focus,
+		.schedule-fullcalendar.fc .fc-button-primary:focus,
+		.schedule-repeat-fc.fc .fc-button-primary:focus {
 			background: var(--color-muted);
+			background-color: var(--color-muted);
 			border-color: var(--color-border);
 			color: var(--color-foreground);
 		}
 
-		.schedule-fullcalendar .fc .fc-button-primary:not(:disabled).fc-button-active,
-		.schedule-repeat-fc .fc .fc-button-primary:not(:disabled).fc-button-active,
-		.schedule-fullcalendar .fc .fc-button-primary:not(:disabled):active,
-		.schedule-repeat-fc .fc .fc-button-primary:not(:disabled):active {
+		#scheduleCalendar.fc .fc-button-primary:not(:disabled).fc-button-active,
+		.schedule-fullcalendar.fc .fc-button-primary:not(:disabled).fc-button-active,
+		.schedule-repeat-fc.fc .fc-button-primary:not(:disabled).fc-button-active,
+		#scheduleCalendar.fc .fc-button-primary:not(:disabled):active,
+		.schedule-fullcalendar.fc .fc-button-primary:not(:disabled):active,
+		.schedule-repeat-fc.fc .fc-button-primary:not(:disabled):active {
 			background: var(--color-primary-light);
+			background-color: var(--color-primary-light);
 			border-color: var(--color-primary);
 			color: var(--color-foreground);
 		}
 
-		.schedule-fullcalendar .fc .fc-scrollgrid,
-		.schedule-repeat-fc .fc .fc-scrollgrid {
+		.schedule-fullcalendar.fc .fc-scrollgrid,
+		.schedule-repeat-fc.fc .fc-scrollgrid,
+		#scheduleCalendar.fc .fc-scrollgrid {
 			border-radius: var(--radius-md);
 			overflow: hidden;
 			border-color: var(--color-border);
-			width: 100%;
+			width: 100% !important;
+			max-width: 100%;
 		}
 
-		.schedule-fullcalendar .fc .fc-col-header-cell,
-		.schedule-repeat-fc .fc .fc-col-header-cell {
+		#scheduleCalendar.fc table.fc-scrollgrid,
+		#scheduleCalendar.fc .fc-scrollgrid-sync-table,
+		.schedule-fullcalendar.fc table.fc-scrollgrid,
+		.schedule-fullcalendar.fc .fc-scrollgrid-sync-table,
+		.schedule-fullcalendar.fc .fc-scrollgrid table,
+		.schedule-fullcalendar.fc .fc-col-header,
+		.schedule-fullcalendar.fc .fc-daygrid-body,
+		.schedule-repeat-fc.fc table.fc-scrollgrid,
+		.schedule-repeat-fc.fc .fc-scrollgrid-sync-table,
+		.schedule-repeat-fc.fc .fc-col-header,
+		.schedule-repeat-fc.fc .fc-daygrid-body {
+			width: 100% !important;
+		}
+
+		#scheduleCalendar.fc .fc-scrollgrid-sync-table,
+		.schedule-fullcalendar.fc .fc-scrollgrid-sync-table {
+			table-layout: fixed !important;
+		}
+
+		.schedule-fullcalendar.fc .fc-view-harness,
+		.schedule-repeat-fc.fc .fc-view-harness,
+		#scheduleCalendar.fc .fc-view-harness {
+			width: 100% !important;
+			flex-grow: 1;
+		}
+
+		.schedule-fullcalendar.fc .fc-scrollgrid-section,
+		.schedule-repeat-fc.fc .fc-scrollgrid-section,
+		#scheduleCalendar.fc .fc-scrollgrid-section {
+			width: 100% !important;
+		}
+
+		.schedule-fullcalendar.fc .fc-col-header-cell,
+		.schedule-repeat-fc.fc .fc-col-header-cell {
 			background: var(--color-muted);
 			border-color: var(--color-border);
 			padding: 0.35rem 0;
 		}
 
-		.schedule-fullcalendar .fc .fc-col-header-cell-cushion,
-		.schedule-repeat-fc .fc .fc-col-header-cell-cushion {
+		.schedule-fullcalendar.fc .fc-col-header-cell-cushion,
+		.schedule-repeat-fc.fc .fc-col-header-cell-cushion {
 			font-size: 0.6875rem;
 			font-weight: 600;
 			letter-spacing: 0.06em;
@@ -2790,12 +2836,33 @@ templ GlobalIncludes() {
 			padding: 0.2rem 0.25rem;
 		}
 
-		.schedule-fullcalendar .fc .fc-daygrid-day-number {
+		.schedule-fullcalendar.fc .fc-daygrid-day-number {
 			display: none;
 		}
 
-		.schedule-fullcalendar .fc .fc-daygrid-day.fc-day-today,
-		.schedule-repeat-fc .fc .fc-daygrid-day.fc-day-today {
+		.schedule-repeat-fc.fc .fc-daygrid-day-number {
+			float: none;
+			display: block;
+			margin: 0.35rem auto 0;
+			width: 1.75rem;
+			height: 1.75rem;
+			line-height: 1.75rem;
+			text-align: center;
+			font-size: 0.8125rem;
+			font-weight: 600;
+			color: var(--color-foreground);
+		}
+
+		.schedule-repeat-fc.fc .fc-daygrid-day.schedule-repeat-day.is-selected .fc-daygrid-day-number {
+			color: var(--color-accent);
+		}
+
+		.schedule-repeat-fc.fc .fc-daygrid-day.schedule-repeat-day.is-disabled .fc-daygrid-day-number {
+			color: var(--color-muted-foreground);
+		}
+
+		.schedule-fullcalendar.fc .fc-daygrid-day.fc-day-today,
+		.schedule-repeat-fc.fc .fc-daygrid-day.fc-day-today {
 			background: transparent;
 		}
 
@@ -2805,6 +2872,10 @@ templ GlobalIncludes() {
 
 		.schedule-fullcalendar .fc-daygrid-day-frame {
 			min-height: 4.5rem;
+		}
+
+		.schedule-fullcalendar.fc .fc-daygrid-day-top {
+			visibility: visible;
 		}
 
 		.schedule-fullcalendar .calendar-day-inner {
@@ -2839,7 +2910,12 @@ templ GlobalIncludes() {
 		}
 
 		.schedule-repeat-fc .fc-daygrid-day-frame {
-			min-height: 2.25rem;
+			min-height: 2.5rem;
+		}
+
+		.schedule-repeat-fc.fc .fc-daygrid-day-events {
+			min-height: 0;
+			margin: 0;
 		}
 
 		#editScheduledClassModal .schedule-repeat-calendar {
@@ -3688,6 +3764,12 @@ templ GlobalIncludes() {
 		.calendar-grid-wrap {
 			position: relative;
 			min-height: 12rem;
+			width: 100%;
+		}
+
+		.schedule-calendar .schedule-fullcalendar.fc,
+		.schedule-calendar #scheduleCalendar.fc {
+			width: 100%;
 		}
 
 		.calendar-loading {
@@ -4758,8 +4840,8 @@ templ GlobalIncludes() {
 			.unapprove-btn,
 			.edit-btn,
 			.pagination-btn,
-			.schedule-fullcalendar .fc .fc-button,
-			.schedule-repeat-fc .fc .fc-button,
+			.schedule-fullcalendar.fc .fc-button,
+			.schedule-repeat-fc.fc .fc-button,
 			.modal-close,
 			.action-btn,
 			#teacherViewModal .profile-tab,
