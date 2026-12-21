@@ -1,5 +1,6 @@
 import { expect, Page } from "@playwright/test";
 import { loadCredentials } from "./credentials";
+import { todayPHT } from "./dates";
 
 const calendarMonthNames = [
 	"January",
@@ -85,6 +86,19 @@ export async function switchScheduleCalendarView(page: Page, view: ScheduleCalen
 export async function expectScheduleCalendarLoaded(page: Page) {
 	await expect(page.locator("#calendarLoading")).toBeHidden({ timeout: 20_000 });
 	await expect(page.locator("#scheduleCalendar .fc-view")).toBeVisible({ timeout: 15_000 });
+}
+
+/** Month view must show visible day numbers; today uses the Zion-green pill inside `.fc-daygrid-day-number`. */
+export async function expectScheduleMonthShowsTodayDayNumber(page: Page) {
+	await switchScheduleCalendarView(page, "Month");
+	const dayNum = String(parseInt(todayPHT().split("-")[2], 10));
+	const todayNumber = page.locator("#scheduleCalendar .fc-daygrid-day-number", {
+		hasText: new RegExp(`^${dayNum}$`),
+	});
+	await expect(todayNumber.first()).toBeVisible({ timeout: 15_000 });
+	const box = await todayNumber.first().boundingBox();
+	expect(box && box.width > 0 && box.height > 0).toBeTruthy();
+	await expect(todayNumber.first().locator(".schedule-fc-today-pill")).toBeVisible();
 }
 
 export async function scheduleClassOnDay(
