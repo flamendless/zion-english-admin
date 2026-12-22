@@ -8,7 +8,6 @@ import (
 	"net"
 	"net/http"
 	"net/mail"
-	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -29,12 +28,12 @@ import (
 	"zion-english/internal/notifications"
 	"zion-english/internal/payroll"
 	"zion-english/internal/processor"
+	"zion-english/internal/securityqa"
 	"zion-english/internal/sheet"
 	"zion-english/internal/startup"
 	"zion-english/internal/storage"
 	"zion-english/internal/utils"
 
-	"github.com/google/uuid"
 	"github.com/spf13/cobra"
 	"go.uber.org/zap"
 	"golang.org/x/crypto/bcrypt"
@@ -89,6 +88,7 @@ var cmdWeb = &cobra.Command{
 		publicMux.HandleFunc(basePath+"/auth/login", handleLogin)
 		publicMux.HandleFunc(basePath+"/auth/logout", handleLogoutWithAccess)
 		publicMux.HandleFunc(basePath+"/auth/forgot-password", handleForgotPassword)
+		publicMux.HandleFunc(basePath+"/auth/forgot-password/verify-security", handleForgotPasswordVerifySecurity)
 		publicMux.HandleFunc(basePath+"/auth/forgot-password/reset", handleResetPassword)
 		publicMux.HandleFunc(basePath+"/teachers/register", handleTeacherRegister)
 		publicMux.HandleFunc(basePath+"/health", handleHealth)
@@ -203,6 +203,8 @@ var cmdWeb = &cobra.Command{
 		authMux.HandleFunc(basePath+"/leave-requests", leaveRequestsRole(handleLeaveRequests))
 		authMux.HandleFunc(basePath+"/leave-requests/", leaveRequestsRole(handleLeaveRequestsPath))
 		authMux.HandleFunc(basePath+"/onboarding/persistent", auth.RequireRole(auth.RoleTeacher)(handlePersistentOnboardingPartial))
+		authMux.HandleFunc(basePath+"/security-qa", auth.RequireRole(auth.RoleTeacher)(handleSecurityQASubmit))
+		authMux.HandleFunc(basePath+"/feature-flags/security-qa/request-all", auth.RequireRole(auth.RoleSuperuser)(handleFeatureFlagsSecurityQARequestAll))
 		authMux.HandleFunc(basePath+"/background-jobs/persistent", auth.RequireRole(auth.RoleTeacher)(handlePersistentBackgroundJobsPartial))
 		authMux.HandleFunc(basePath+"/role", auth.RequireRole(auth.RoleSuperuser, auth.RoleAdmin, auth.RoleTeacher, auth.RoleTester)(handleGetRole))
 		authMux.HandleFunc(basePath+"/header-avatar", auth.RequireRole(auth.RoleSuperuser, auth.RoleAdmin, auth.RoleTeacher, auth.RoleTester)(handleHeaderAvatar))
@@ -274,7 +276,7 @@ var cmdWeb = &cobra.Command{
 		authMux.HandleFunc(basePath+"/notifications/read-all", notificationsRole(handleNotificationsReadAll))
 		authMux.HandleFunc(basePath+"/notifications/", notificationsRole(handleNotificationsPath))
 
-		authHandler := auth.Middleware(cfg, dbRO.GetQueries(), auth.CSRFMiddleware(cfg, payroll.Middleware(dbRO.GetQueries(), announcements.Middleware(dbRO.GetQueries(), authMux))))
+		authHandler := auth.Middleware(cfg, dbRO.GetQueries(), auth.CSRFMiddleware(cfg, securityqa.Middleware(dbRO, payroll.Middleware(dbRO.GetQueries(), announcements.Middleware(dbRO.GetQueries(), authMux)))))
 
 		rootMux := http.NewServeMux()
 
@@ -366,6 +368,8 @@ var cmdWeb = &cobra.Command{
 		rootMux.Handle(basePath+"/hub/partials/", authHandler)
 		rootMux.Handle(basePath+"/hub", authHandler)
 		rootMux.Handle(basePath+"/onboarding/persistent", authHandler)
+		rootMux.Handle(basePath+"/security-qa", authHandler)
+		rootMux.Handle(basePath+"/feature-flags/security-qa/request-all", authHandler)
 		rootMux.Handle(basePath+"/background-jobs/persistent", authHandler)
 		rootMux.Handle(basePath+"/profile", authHandler)
 		rootMux.Handle(basePath+"/profile/", authHandler)
@@ -1372,6 +1376,10 @@ func handleTeacherRegister(w http.ResponseWriter, r *http.Request) {
 		sendErrorLog(w, err.Error())
 		return
 	}
+	if err := validateTeacherSecurityQA(&req, !isSuperuser || !securityQAFieldsEmpty(&req)); err != nil {
+		sendErrorLog(w, err.Error())
+		return
+	}
 
 	rl.add(fmt.Sprintf("Registering teacher: %s", req.Name))
 
@@ -1457,6 +1465,16 @@ func handleTeacherRegister(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if isSuperuser && securityQAFieldsEmpty(&req) {
+		// optional on admin register
+	} else {
+		campaign := securityqa.CampaignTokenForPersist(r.Context(), dbRW)
+		if err := securityqa.Persist(r.Context(), dbRW, insertedTeacher.ID, req.SecurityQuestion, req.SecurityAnswer, req.ConfirmSecurityAnswer, campaign); err != nil {
+			sendErrorLog(w, err.Error())
+			return
+		}
+	}
+
 	if !isSuperuser {
 		auth.RecordRegistration(clientIP(r))
 	}
@@ -1525,6 +1543,9 @@ func parseTeacherForm(r *http.Request, includePassword bool) (models.TeacherRegi
 		req.Password = r.FormValue("password")
 		req.RetypePassword = r.FormValue("retypePassword")
 	}
+	req.SecurityQuestion = r.FormValue("securityQuestion")
+	req.SecurityAnswer = r.FormValue("securityAnswer")
+	req.ConfirmSecurityAnswer = r.FormValue("confirmSecurityAnswer")
 	req.Name = utils.ComposePersonName(req.FirstName, req.MiddleName, req.LastName)
 	return req, nil
 }
@@ -2116,16 +2137,26 @@ func handleForgotPassword(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	resetToken := uuid.New().String()
-	expiresAt := time.Now().Add(passwordResetTokenTTL).Format("2006-01-02 15:04:05")
-	if err := insertPasswordResetEvent(ctx, email, ip, "token_issued", "token_issued", sql.NullInt64{Int64: teacher.ID, Valid: true}, sql.NullString{String: resetToken, Valid: true}, sql.NullString{String: expiresAt, Valid: true}); err != nil {
+	sq, err := dbRO.GetQueries().GetTeacherSecurityQAByEmail(ctx, email)
+	if err != nil {
 		logs.Log().Error(logtag, zap.Error(err))
 		HttpError(w, MsgSomethingWrong, http.StatusInternalServerError)
 		return
 	}
 
-	insertAuditLogAs(ctx, auth.User{ID: teacher.ID, Name: utils.ComposePersonName(teacher.FirstName, teacher.MiddleName, teacher.LastName)}, "auth", fmt.Sprintf("requested password reset for '%s'", email))
-	HttpRedirect(w, r, "/auth/forgot-password/reset?token="+url.QueryEscape(resetToken))
+	if !securityqa.Configured(sq.SecurityQuestion, sq.SecurityAnswerHash) {
+		if err := insertPasswordResetEvent(ctx, email, ip, "requested", "security_qa_not_configured", sql.NullInt64{Int64: teacher.ID, Valid: true}, sql.NullString{}, sql.NullString{}); err != nil {
+			logs.Log().Error(logtag, zap.Error(err))
+		}
+		if err := frontend.ForgotPasswordError(msgForgotPasswordNoSecurityQA).Render(ctx, w); err != nil {
+			HttpError(w, err.Error(), http.StatusInternalServerError)
+		}
+		return
+	}
+
+	if err := frontend.ForgotPasswordSecurityChallenge(email, sq.SecurityQuestion).Render(ctx, w); err != nil {
+		HttpError(w, err.Error(), http.StatusInternalServerError)
+	}
 }
 
 func handleResetPassword(w http.ResponseWriter, r *http.Request) {
@@ -2147,6 +2178,14 @@ func handleResetPassword(w http.ResponseWriter, r *http.Request) {
 			setSuccessFlash(w, "Password reset sent")
 			http.Redirect(w, r, utils.URL("/auth/forgot-password"), http.StatusFound)
 			return
+		}
+		if row.TeacherID.Valid {
+			ok, checkErr := teacherSecurityQAConfigured(ctx, row.TeacherID.Int64)
+			if checkErr != nil || !ok {
+				setErrorFlash(w, msgForgotPasswordNoSecurityQA)
+				HttpRedirect(w, r, "/auth/forgot-password")
+				return
+			}
 		}
 		if err := frontend.ResetPassword(row.Email, token).Render(ctx, w); err != nil {
 			HttpError(w, err.Error(), http.StatusInternalServerError)
@@ -2180,6 +2219,12 @@ func handleResetPassword(w http.ResponseWriter, r *http.Request) {
 	}
 	if !row.TeacherID.Valid {
 		fmt.Fprint(w, MsgInvalidOrExpiredResetLink)
+		return
+	}
+
+	ok, checkErr := teacherSecurityQAConfigured(ctx, row.TeacherID.Int64)
+	if checkErr != nil || !ok {
+		fmt.Fprint(w, msgForgotPasswordNoSecurityQA)
 		return
 	}
 

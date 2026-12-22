@@ -43,15 +43,15 @@ type ReceivePaymentsStudentSearchItem struct {
 }
 
 type ReceivePaymentsConfirmCard struct {
-	RowID          string
-	TxDateTime     string
-	LegalName      string
-	Amount         string
-	OtherDetails   string
-	StudentID      string
-	StudentName    string
-	StudentNumber  string
-	StudentLegal   string
-	Avatar         AvatarProps
-	Confirmed      bool
+	RowID         string
+	TxDateTime    string
+	LegalName     string
+	Amount        string
+	OtherDetails  string
+	StudentID     string
+	StudentName   string
+	StudentNumber string
+	StudentLegal  string
+	Avatar        AvatarProps
+	Confirmed     bool
 }

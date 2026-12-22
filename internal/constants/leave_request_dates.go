@@ -11,9 +11,9 @@ import (
 const LeaveRequestStartBlockedWithinDays = 3
 
 var (
-	ErrLeaveRequestInvalidToday = errors.New("invalid today date")
-	ErrLeaveRequestInvalidStart = errors.New("invalid start date")
-	ErrLeaveRequestInvalidEnd   = errors.New("invalid end date")
+	ErrLeaveRequestInvalidToday   = errors.New("invalid today date")
+	ErrLeaveRequestInvalidStart   = errors.New("invalid start date")
+	ErrLeaveRequestInvalidEnd     = errors.New("invalid end date")
 	ErrLeaveRequestEndBeforeStart = errors.New("end date before start date")
 )
 

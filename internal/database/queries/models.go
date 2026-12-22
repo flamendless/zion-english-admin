@@ -488,6 +488,9 @@ type TblTeacher struct {
 	ResignedAt          sql.NullString
 	ResignedReason      sql.NullString
 	RateDurationMinutes int64
+	SecurityQuestion    string
+	SecurityAnswerHash  string
+	SecurityQaCampaign  string
 }
 
 type TblTeacherActivityEvent struct {

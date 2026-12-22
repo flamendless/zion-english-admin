@@ -17,6 +17,7 @@ import (
 	"zion-english/internal/notifications"
 	"zion-english/internal/onboarding"
 	"zion-english/internal/processor"
+	"zion-english/internal/securityqa"
 	"zion-english/internal/teachers"
 	"zion-english/internal/utils"
 )
@@ -307,7 +308,25 @@ func handleTeacherView(w http.ResponseWriter, r *http.Request, teacherID int64) 
 		CanDownloadFinalReport:           canDownloadFinalReport,
 		FinalReportUnavailableMessage:    finalReportUnavailableMessage,
 		ShowFinalReportDisabledButton:    showFinalReportDisabledButton,
+		SecurityQuestion:                 securityQuestionFromRow(ctx, teacherID),
+		HasSecurityAnswer:                hasSecurityAnswerFromRow(ctx, teacherID),
 	}).Render(ctx, w)
+}
+
+func securityQuestionFromRow(ctx context.Context, teacherID int64) string {
+	row, err := dbRO.GetQueries().GetTeacherSecurityQAByID(ctx, teacherID)
+	if err != nil {
+		return ""
+	}
+	return row.SecurityQuestion
+}
+
+func hasSecurityAnswerFromRow(ctx context.Context, teacherID int64) bool {
+	row, err := dbRO.GetQueries().GetTeacherSecurityQAByID(ctx, teacherID)
+	if err != nil {
+		return false
+	}
+	return securityqa.Configured(row.SecurityQuestion, row.SecurityAnswerHash)
 }
 
 func handleTeachers(w http.ResponseWriter, r *http.Request) {
@@ -547,6 +566,12 @@ func handleTeacherEdit(w http.ResponseWriter, r *http.Request, teacherID int64) 
 		if existing.ResignedReason.Valid {
 			resignedReason = existing.ResignedReason.String
 		}
+		securityQuestion := ""
+		hasSecurityAnswer := false
+		if sqRow, sqErr := dbRO.GetQueries().GetTeacherSecurityQAByID(ctx, teacherID); sqErr == nil {
+			securityQuestion = sqRow.SecurityQuestion
+			hasSecurityAnswer = securityqa.Configured(sqRow.SecurityQuestion, sqRow.SecurityAnswerHash)
+		}
 		writeHTML(w)
 		frontend.EditTeacher(frontend.EditTeacherData{
 			ID:                     strconv.FormatInt(teacherID, 10),
@@ -575,6 +600,8 @@ func handleTeacherEdit(w http.ResponseWriter, r *http.Request, teacherID int64) 
 			Roles:                  existingRoles,
 			RoleOptions:            availableRoleOptions(existingRoles),
 			PendingAdminRoleGrant:  teacherHasPendingAdminRoleGrant(ctx, teacherID),
+			SecurityQuestion:       securityQuestion,
+			HasSecurityAnswer:      hasSecurityAnswer,
 		}).Render(ctx, w)
 		return
 	}
@@ -732,6 +759,16 @@ func handleTeacherEdit(w http.ResponseWriter, r *http.Request, teacherID int64) 
 				return
 			}
 		}
+	}
+
+	existingSQ, sqErr := qtx.GetTeacherSecurityQAByID(ctx, teacherID)
+	if sqErr != nil {
+		sendErrorLog(w, MsgTeacherNotFound)
+		return
+	}
+	if err := applyTeacherSecurityQAFromForm(ctx, qtx, teacherID, &req, existingSQ); err != nil {
+		sendErrorLog(w, err.Error())
+		return
 	}
 
 	if err := tx.Commit(); err != nil {

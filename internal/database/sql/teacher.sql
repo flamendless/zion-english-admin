@@ -96,6 +96,21 @@ WHERE id = ?;
 -- name: GetTeacherPasswordByID :one
 SELECT password FROM tbl_teachers WHERE id = ?;
 
+-- name: GetTeacherSecurityQAByID :one
+SELECT security_question, security_answer_hash, security_qa_campaign
+FROM tbl_teachers
+WHERE id = ? AND deleted = 0;
+
+-- name: GetTeacherSecurityQAByEmail :one
+SELECT id, status, security_question, security_answer_hash, security_qa_campaign
+FROM tbl_teachers
+WHERE email = ? AND deleted = 0;
+
+-- name: UpdateTeacherSecurityQA :exec
+UPDATE tbl_teachers
+SET security_question = ?, security_answer_hash = ?, security_qa_campaign = ?, updated_at = CURRENT_TIMESTAMP
+WHERE id = ?;
+
 -- name: UpdateTeacherMobile :exec
 UPDATE tbl_teachers SET mobile_number = ?, mobile_changed_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP WHERE id = ?;
 

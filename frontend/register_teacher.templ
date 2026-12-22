@@ -113,6 +113,18 @@ templ RegisterTeacherAdmin(role auth.Role) {
 							@ShowPassword("retypePassword")
 						</div>
 					</div>
+					<section class="form-group">
+						<h3 style="margin: var(--space-4) 0 var(--space-2); font-size: 1rem;">Account recovery</h3>
+						<p class="field-hint">Optional. Teachers need a security question and answer to use forgot password.</p>
+						@SecurityQAFormFields(SecurityQAFormParams{
+							RequireQuestion: false,
+							RequireAnswer: false,
+							ShowRecoveryHint: true,
+							QuestionFieldID: "adminRegSecurityQuestion",
+							AnswerFieldID: "adminRegSecurityAnswer",
+							ConfirmFieldID: "adminRegSecurityConfirm",
+						})
+					</section>
 					<div class="form-row-3">
 						@CurrencyDropdown()
 						<div class="form-group">
@@ -291,6 +303,17 @@ templ RegisterTeacherPublic() {
 								})
 							</div>
 						</div>
+					</section>
+					<section class="pf-section">
+						<h2 class="pf-section__title">Account recovery</h2>
+						@SecurityQAFormFields(SecurityQAFormParams{
+							RequireQuestion: true,
+							RequireAnswer: true,
+							ShowRecoveryHint: true,
+							QuestionFieldID: "publicRegSecurityQuestion",
+							AnswerFieldID: "publicRegSecurityAnswer",
+							ConfirmFieldID: "publicRegSecurityConfirm",
+						})
 					</section>
 					<footer class="pf-form-footer">
 						<button type="submit" id="submitBtn" class="landing-btn landing-btn--primary pf-submit" hx-indicator="Registering teacher...">Submit registration</button>

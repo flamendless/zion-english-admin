@@ -639,6 +639,52 @@ func (q *Queries) GetTeacherProfileByID(ctx context.Context, id int64) (GetTeach
 	return i, err
 }
 
+const getTeacherSecurityQAByEmail = `-- name: GetTeacherSecurityQAByEmail :one
+SELECT id, status, security_question, security_answer_hash, security_qa_campaign
+FROM tbl_teachers
+WHERE email = ? AND deleted = 0
+`
+
+type GetTeacherSecurityQAByEmailRow struct {
+	ID                 int64
+	Status             string
+	SecurityQuestion   string
+	SecurityAnswerHash string
+	SecurityQaCampaign string
+}
+
+func (q *Queries) GetTeacherSecurityQAByEmail(ctx context.Context, email string) (GetTeacherSecurityQAByEmailRow, error) {
+	row := q.db.QueryRowContext(ctx, getTeacherSecurityQAByEmail, email)
+	var i GetTeacherSecurityQAByEmailRow
+	err := row.Scan(
+		&i.ID,
+		&i.Status,
+		&i.SecurityQuestion,
+		&i.SecurityAnswerHash,
+		&i.SecurityQaCampaign,
+	)
+	return i, err
+}
+
+const getTeacherSecurityQAByID = `-- name: GetTeacherSecurityQAByID :one
+SELECT security_question, security_answer_hash, security_qa_campaign
+FROM tbl_teachers
+WHERE id = ? AND deleted = 0
+`
+
+type GetTeacherSecurityQAByIDRow struct {
+	SecurityQuestion   string
+	SecurityAnswerHash string
+	SecurityQaCampaign string
+}
+
+func (q *Queries) GetTeacherSecurityQAByID(ctx context.Context, id int64) (GetTeacherSecurityQAByIDRow, error) {
+	row := q.db.QueryRowContext(ctx, getTeacherSecurityQAByID, id)
+	var i GetTeacherSecurityQAByIDRow
+	err := row.Scan(&i.SecurityQuestion, &i.SecurityAnswerHash, &i.SecurityQaCampaign)
+	return i, err
+}
+
 const getTeacherStatusesByIDs = `-- name: GetTeacherStatusesByIDs :many
 SELECT id, status
 FROM tbl_teachers
@@ -1240,6 +1286,29 @@ type UpdateTeacherProfilePictureParams struct {
 
 func (q *Queries) UpdateTeacherProfilePicture(ctx context.Context, arg UpdateTeacherProfilePictureParams) error {
 	_, err := q.db.ExecContext(ctx, updateTeacherProfilePicture, arg.ProfilePicture, arg.ID)
+	return err
+}
+
+const updateTeacherSecurityQA = `-- name: UpdateTeacherSecurityQA :exec
+UPDATE tbl_teachers
+SET security_question = ?, security_answer_hash = ?, security_qa_campaign = ?, updated_at = CURRENT_TIMESTAMP
+WHERE id = ?
+`
+
+type UpdateTeacherSecurityQAParams struct {
+	SecurityQuestion   string
+	SecurityAnswerHash string
+	SecurityQaCampaign string
+	ID                 int64
+}
+
+func (q *Queries) UpdateTeacherSecurityQA(ctx context.Context, arg UpdateTeacherSecurityQAParams) error {
+	_, err := q.db.ExecContext(ctx, updateTeacherSecurityQA,
+		arg.SecurityQuestion,
+		arg.SecurityAnswerHash,
+		arg.SecurityQaCampaign,
+		arg.ID,
+	)
 	return err
 }
 

@@ -8,7 +8,10 @@ package frontend
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import "zion-english/internal/auth"
+import (
+	"zion-english/internal/auth"
+	"zion-english/internal/securityqa"
+)
 
 func LayoutEnd() templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
@@ -35,6 +38,12 @@ func LayoutEnd() templ.Component {
 		loggedIn := role != ""
 		if loggedIn {
 			templ_7745c5c3_Err = AppShellEnd(role).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		if securityqa.Pending(ctx) {
+			templ_7745c5c3_Err = SecurityQABlockingModal().Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

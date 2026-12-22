@@ -20,9 +20,16 @@ type FeatureFlagSelectItem struct {
 	FormFieldName string
 }
 
+type FeatureFlagSecurityQAItem struct {
+	Enabled              FeatureFlagBooleanItem
+	RequestAllEnabled      bool
+	LastCampaignLabel      string
+}
+
 type FeatureFlagsData struct {
 	ClassOverdueGracePeriodMinutes int64
 	PersistentOnboarding           FeatureFlagBooleanItem
+	SecurityQACollection           FeatureFlagSecurityQAItem
 	IntroVideoUploads              FeatureFlagRoleGatedItem
 	IntroVideoCompressPreset       FeatureFlagSelectItem
 	AdsDisplay                     FeatureFlagBooleanItem
@@ -334,6 +341,7 @@ templ FeatureFlags(data FeatureFlagsData) {
 					<h2 class="feature-flags-section-title">Teacher profile</h2>
 					<div class="integration-list">
 						@FeatureFlagBooleanRow(data.PersistentOnboarding)
+						@FeatureFlagSecurityQARow(data.SecurityQACollection)
 						@FeatureFlagRoleGatedRow(data.IntroVideoUploads)
 						@FeatureFlagSelectRow(data.IntroVideoCompressPreset)
 					</div>
@@ -355,6 +363,12 @@ templ FeatureFlags(data FeatureFlagsData) {
 					<button type="submit" class="btn">Save</button>
 				</div>
 			</form>
+			<form
+				id="featureFlagsSecurityQARequestForm"
+				method="POST"
+				action={ utils.URL("/feature-flags/security-qa/request-all") }
+				hidden
+			></form>
 		</div>
 		<script>
 			(function () {
@@ -434,6 +448,51 @@ templ FeatureFlagSelectRow(item FeatureFlagSelectItem) {
 			</select>
 		</div>
 	</div>
+}
+
+templ FeatureFlagSecurityQARow(item FeatureFlagSecurityQAItem) {
+	<div class="integration-row feature-flag-security-qa-row">
+		<div class="integration-row-brand">
+			<div class="integration-info">
+				<span class="integration-name">{ item.Enabled.Name }</span>
+				<p class="integration-desc">{ item.Enabled.Description }</p>
+				if item.LastCampaignLabel != "" {
+					<p class="field-hint feature-flag-security-qa-campaign">Last request for all teachers: { item.LastCampaignLabel }</p>
+				}
+			</div>
+		</div>
+		<div class="integration-row-meta feature-flag-security-qa-meta">
+			<label class="feature-flag-toggle">
+				<input
+					type="checkbox"
+					name={ item.Enabled.FormFieldName }
+					checked?={ item.Enabled.Enabled }
+				/>
+				{ item.Enabled.ToggleLabel }
+			</label>
+			<button
+				type="submit"
+				class="btn btn-secondary feature-flag-request-all-btn"
+				form="featureFlagsSecurityQARequestForm"
+				disabled?={ !item.RequestAllEnabled }
+			>
+				Request from all teachers
+			</button>
+		</div>
+	</div>
+	<style>
+		.feature-flag-security-qa-meta {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			gap: var(--space-3);
+		}
+
+		.feature-flag-request-all-btn {
+			margin-top: 0;
+			white-space: nowrap;
+		}
+	</style>
 }
 
 templ FeatureFlagBooleanRow(item FeatureFlagBooleanItem) {

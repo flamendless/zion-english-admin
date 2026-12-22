@@ -214,16 +214,16 @@ func mapMeetingLinkTrackingItem(row queries.ListTeacherMeetingLinkEventsFiltered
 		classWhen = classWhen + " " + strings.TrimSpace(row.StartTime.String)
 	}
 	return frontend.MeetingLinkTrackingItem{
-		ID:                 strconv.FormatInt(row.ID, 10),
-		TeacherName:        utils.ComposePersonName(row.TeacherFirstName, row.TeacherMiddleName, row.TeacherLastName),
-		TeacherAvatar:      buildTeacherListAvatarProps(row.TeacherID, row.TeacherFirstName, row.TeacherMiddleName, row.TeacherLastName, row.TeacherAssignedColor, row.TeacherProfilePicture),
-		StudentName:        row.StudentName,
-		StudentNumber:      meetingLinkStudentNumber(row.StudentNumber),
-		ScheduledClassID:   strconv.FormatInt(row.ScheduledClassID, 10),
-		ClassWhenLabel:     classWhen,
-		Provider:           provider,
-		Action:             action,
-		ClickedAtLabel:     formatMeetingLinkTimestamp(row.ClickedAt),
+		ID:               strconv.FormatInt(row.ID, 10),
+		TeacherName:      utils.ComposePersonName(row.TeacherFirstName, row.TeacherMiddleName, row.TeacherLastName),
+		TeacherAvatar:    buildTeacherListAvatarProps(row.TeacherID, row.TeacherFirstName, row.TeacherMiddleName, row.TeacherLastName, row.TeacherAssignedColor, row.TeacherProfilePicture),
+		StudentName:      row.StudentName,
+		StudentNumber:    meetingLinkStudentNumber(row.StudentNumber),
+		ScheduledClassID: strconv.FormatInt(row.ScheduledClassID, 10),
+		ClassWhenLabel:   classWhen,
+		Provider:         provider,
+		Action:           action,
+		ClickedAtLabel:   formatMeetingLinkTimestamp(row.ClickedAt),
 	}
 }
 

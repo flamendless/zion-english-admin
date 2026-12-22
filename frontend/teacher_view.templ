@@ -44,6 +44,8 @@ type TeacherViewData struct {
 	CanDownloadFinalReport           bool
 	FinalReportUnavailableMessage    string
 	ShowFinalReportDisabledButton    bool
+	SecurityQuestion                 string
+	HasSecurityAnswer                bool
 }
 
 templ TeacherViewModal(data TeacherViewData) {
@@ -67,6 +69,7 @@ templ TeacherViewModal(data TeacherViewData) {
 						<div class="profile-tablist" role="tablist" aria-label="Teacher profile sections">
 							<button type="button" class="profile-tab is-active" role="tab" aria-selected="true" data-profile-tab="personal" onclick="window.switchTeacherProfileTab('personal')">Personal</button>
 							<button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile-tab="contact" onclick="window.switchTeacherProfileTab('contact')">Contact &amp; work</button>
+							<button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile-tab="security" onclick="window.switchTeacherProfileTab('security')">Account security</button>
 							if data.ShowOnboarding {
 								<button type="button" class="profile-tab" role="tab" aria-selected="false" data-profile-tab="onboarding" onclick="window.switchTeacherProfileTab('onboarding')">Setup</button>
 							}
@@ -117,6 +120,22 @@ templ TeacherViewModal(data TeacherViewData) {
 								</div>
 							</div>
 						}
+						<div class="profile-tab-panel" role="tabpanel" data-profile-panel="security">
+							<h2>Account security</h2>
+							<p class="field-hint">Used when a teacher resets a forgotten password.</p>
+							<div class="profile-details">
+								if data.SecurityQuestion != "" {
+									@ProfileDetailField("Security question", data.SecurityQuestion)
+								} else {
+									@ProfileDetailField("Security question", constants.DisplayNotSet)
+								}
+								if data.HasSecurityAnswer {
+									@ProfileDetailField("Security answer", "Saved")
+								} else {
+									@ProfileDetailField("Security answer", constants.DisplayNotSet)
+								}
+							</div>
+						</div>
 						<div class="profile-tab-panel" role="tabpanel" data-profile-panel="contact">
 							<h2>Contact & work</h2>
 							<div class="profile-details">

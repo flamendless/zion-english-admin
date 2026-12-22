@@ -52,6 +52,8 @@ type TeacherViewData struct {
 	CanDownloadFinalReport           bool
 	FinalReportUnavailableMessage    string
 	ShowFinalReportDisabledButton    bool
+	SecurityQuestion                 string
+	HasSecurityAnswer                bool
 }
 
 func TeacherViewModal(data TeacherViewData) templ.Component {
@@ -98,7 +100,7 @@ func TeacherViewModal(data TeacherViewData) templ.Component {
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(data.Name)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 62, Col: 22}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 64, Col: 22}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
@@ -111,13 +113,13 @@ func TeacherViewModal(data TeacherViewData) templ.Component {
 		var templ_7745c5c3_Var3 string
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(data.Email)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 63, Col: 44}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 65, Col: 44}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</p></div></div><div class=\"profile-card\"><div class=\"profile-tablist\" role=\"tablist\" aria-label=\"Teacher profile sections\"><button type=\"button\" class=\"profile-tab is-active\" role=\"tab\" aria-selected=\"true\" data-profile-tab=\"personal\" onclick=\"window.switchTeacherProfileTab('personal')\">Personal</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"contact\" onclick=\"window.switchTeacherProfileTab('contact')\">Contact &amp; work</button> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</p></div></div><div class=\"profile-card\"><div class=\"profile-tablist\" role=\"tablist\" aria-label=\"Teacher profile sections\"><button type=\"button\" class=\"profile-tab is-active\" role=\"tab\" aria-selected=\"true\" data-profile-tab=\"personal\" onclick=\"window.switchTeacherProfileTab('personal')\">Personal</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"contact\" onclick=\"window.switchTeacherProfileTab('contact')\">Contact &amp; work</button> <button type=\"button\" class=\"profile-tab\" role=\"tab\" aria-selected=\"false\" data-profile-tab=\"security\" onclick=\"window.switchTeacherProfileTab('security')\">Account security</button> ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -212,7 +214,7 @@ func TeacherViewModal(data TeacherViewData) templ.Component {
 				var templ_7745c5c3_Var4 string
 				templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(data.FinalReportStart)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 105, Col: 54}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 108, Col: 54}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 				if templ_7745c5c3_Err != nil {
@@ -225,7 +227,7 @@ func TeacherViewModal(data TeacherViewData) templ.Component {
 				var templ_7745c5c3_Var5 string
 				templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(data.FinalReportEnd)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 105, Col: 86}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 108, Col: 86}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 				if templ_7745c5c3_Err != nil {
@@ -248,7 +250,7 @@ func TeacherViewModal(data TeacherViewData) templ.Component {
 				var templ_7745c5c3_Var6 string
 				templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(data.FinalReportUnavailableMessage)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 110, Col: 106}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 113, Col: 106}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 				if templ_7745c5c3_Err != nil {
@@ -267,7 +269,7 @@ func TeacherViewModal(data TeacherViewData) templ.Component {
 				var templ_7745c5c3_Var7 templ.SafeURL
 				templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/teachers/" + data.ID + "/final-report"))
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 113, Col: 83}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 116, Col: 83}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 				if templ_7745c5c3_Err != nil {
@@ -288,7 +290,33 @@ func TeacherViewModal(data TeacherViewData) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"contact\"><h2>Contact & work</h2><div class=\"profile-details\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"security\"><h2>Account security</h2><p class=\"field-hint\">Used when a teacher resets a forgotten password.</p><div class=\"profile-details\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		if data.SecurityQuestion != "" {
+			templ_7745c5c3_Err = ProfileDetailField("Security question", data.SecurityQuestion).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		} else {
+			templ_7745c5c3_Err = ProfileDetailField("Security question", constants.DisplayNotSet).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		if data.HasSecurityAnswer {
+			templ_7745c5c3_Err = ProfileDetailField("Security answer", "Saved").Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		} else {
+			templ_7745c5c3_Err = ProfileDetailField("Security answer", constants.DisplayNotSet).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</div></div><div class=\"profile-tab-panel\" role=\"tabpanel\" data-profile-panel=\"contact\"><h2>Contact & work</h2><div class=\"profile-details\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -309,7 +337,7 @@ func TeacherViewModal(data TeacherViewData) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		if data.ZoomConfigured && (data.ZoomConnected || data.ZoomIntegrationVisible) {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">Zoom</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">Zoom</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -317,13 +345,13 @@ func TeacherViewModal(data TeacherViewData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</span></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "</span></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
 		if data.GoogleCalendarConfigured && (data.GoogleCalendarConnected || data.GoogleCalendarIntegrationVisible) {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">Google Calendar</span> <span class=\"profile-detail-value\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">Google Calendar</span> <span class=\"profile-detail-value\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -331,12 +359,12 @@ func TeacherViewModal(data TeacherViewData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</span></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "</span></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">Google Sheet</span> <span class=\"profile-detail-value\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">Google Sheet</span> <span class=\"profile-detail-value\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -344,33 +372,33 @@ func TeacherViewModal(data TeacherViewData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Assigned color</span> <span class=\"profile-detail-value\"><div class=\"color-cell\"><div class=\"color-box\" style=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</span></div><div class=\"profile-detail\"><span class=\"profile-detail-label\">Assigned color</span> <span class=\"profile-detail-value\"><div class=\"color-cell\"><div class=\"color-box\" style=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var8 string
 		templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.SanitizeStyleAttributeValues("background-color: " + data.AssignedColor)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 153, Col: 83}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 172, Col: 83}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "\"></div><span>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "\"></div><span>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var9 string
 		templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(data.AssignedColor)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 154, Col: 37}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 173, Col: 37}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "</span></div></span></div></div></div></div></div></div></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "</span></div></span></div></div></div></div></div></div></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -399,33 +427,33 @@ func ProfileDetailField(label, value string) templ.Component {
 			templ_7745c5c3_Var10 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "<div class=\"profile-detail\"><span class=\"profile-detail-label\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var11 string
 		templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(label)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 169, Col: 44}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 188, Col: 44}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "</span> <span class=\"profile-detail-value\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "</span> <span class=\"profile-detail-value\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var12 string
 		templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(value)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 170, Col: 44}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/teacher_view.templ`, Line: 189, Col: 44}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "</span></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "</span></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -454,7 +482,7 @@ func TeacherViewProfileStyles() templ.Component {
 			templ_7745c5c3_Var13 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<style>\r\n\t\t.teacher-view-body {\r\n\t\t\tpadding: var(--space-4);\r\n\t\t}\r\n\r\n\t\t.teacher-view-layout {\r\n\t\t\tdisplay: grid;\r\n\t\t\tgap: var(--space-4);\r\n\t\t}\r\n\r\n\t\t@media (min-width: 768px) {\r\n\t\t\t.teacher-view-layout {\r\n\t\t\t\tgrid-template-columns: 220px 1fr;\r\n\t\t\t\talign-items: start;\r\n\t\t\t}\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-card {\r\n\t\t\tbackground: var(--color-muted);\r\n\t\t\tborder: 1px solid var(--color-border-subtle);\r\n\t\t\tborder-radius: var(--radius-lg);\r\n\t\t\tpadding: var(--space-4);\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-card h2 {\r\n\t\t\tmargin-bottom: var(--space-4);\r\n\t\t\tfont-size: 1.125rem;\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-identity {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-direction: column;\r\n\t\t\talign-items: center;\r\n\t\t\ttext-align: center;\r\n\t\t\tgap: var(--space-3);\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-identity h2 {\r\n\t\t\tmargin: 0;\r\n\t\t\tfont-size: 1rem;\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-email {\r\n\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\tfont-size: 0.875rem;\r\n\t\t\tword-break: break-all;\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-details {\r\n\t\t\tdisplay: grid;\r\n\t\t\tgap: var(--space-4);\r\n\t\t}\r\n\r\n\t\t@media (min-width: 640px) {\r\n\t\t\t.teacher-view-body .profile-details {\r\n\t\t\t\tgrid-template-columns: 1fr 1fr;\r\n\t\t\t}\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-detail {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-direction: column;\r\n\t\t\tgap: var(--space-1);\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-detail-label {\r\n\t\t\tfont-size: 0.75rem;\r\n\t\t\tfont-weight: 600;\r\n\t\t\ttext-transform: uppercase;\r\n\t\t\tletter-spacing: 0.04em;\r\n\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-detail-value {\r\n\t\t\tfont-size: 0.9375rem;\r\n\t\t\tcolor: var(--color-foreground);\r\n\t\t\tword-break: break-word;\r\n\t\t}\r\n\r\n\t\t.teacher-resignation-report-hint {\r\n\t\t\tmargin: var(--space-4) 0 0;\r\n\t\t\tfont-size: 0.875rem;\r\n\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t}\r\n\r\n\t\t.teacher-resignation-report-actions {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-wrap: wrap;\r\n\t\t\talign-items: center;\r\n\t\t\tgap: var(--space-2);\r\n\t\t\tmargin-top: var(--space-4);\r\n\t\t}\r\n\r\n\t\t.teacher-resignation-report-actions .btn {\r\n\t\t\tmargin-top: 0;\r\n\t\t}\r\n\r\n\t\t.teacher-resignation-report-warning {\r\n\t\t\tmargin: 0;\r\n\t\t\tflex: 1 1 100%;\r\n\t\t\tpadding: var(--space-3);\r\n\t\t\tfont-size: 0.875rem;\r\n\t\t\tline-height: 1.45;\r\n\t\t\tcolor: var(--color-warning-foreground);\r\n\t\t\tbackground: var(--color-warning-bg);\r\n\t\t\tborder: 1px solid var(--color-warning);\r\n\t\t\tborder-radius: var(--radius-md);\r\n\t\t}\r\n\r\n\t\t.teacher-resignation-report-btn-disabled {\r\n\t\t\topacity: 0.55;\r\n\t\t\tcursor: not-allowed;\r\n\t\t\tpointer-events: none;\r\n\t\t}\r\n\t</style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<style>\r\n\t\t.teacher-view-body {\r\n\t\t\tpadding: var(--space-4);\r\n\t\t}\r\n\r\n\t\t.teacher-view-layout {\r\n\t\t\tdisplay: grid;\r\n\t\t\tgap: var(--space-4);\r\n\t\t}\r\n\r\n\t\t@media (min-width: 768px) {\r\n\t\t\t.teacher-view-layout {\r\n\t\t\t\tgrid-template-columns: 220px 1fr;\r\n\t\t\t\talign-items: start;\r\n\t\t\t}\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-card {\r\n\t\t\tbackground: var(--color-muted);\r\n\t\t\tborder: 1px solid var(--color-border-subtle);\r\n\t\t\tborder-radius: var(--radius-lg);\r\n\t\t\tpadding: var(--space-4);\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-card h2 {\r\n\t\t\tmargin-bottom: var(--space-4);\r\n\t\t\tfont-size: 1.125rem;\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-identity {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-direction: column;\r\n\t\t\talign-items: center;\r\n\t\t\ttext-align: center;\r\n\t\t\tgap: var(--space-3);\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-identity h2 {\r\n\t\t\tmargin: 0;\r\n\t\t\tfont-size: 1rem;\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-email {\r\n\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\tfont-size: 0.875rem;\r\n\t\t\tword-break: break-all;\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-details {\r\n\t\t\tdisplay: grid;\r\n\t\t\tgap: var(--space-4);\r\n\t\t}\r\n\r\n\t\t@media (min-width: 640px) {\r\n\t\t\t.teacher-view-body .profile-details {\r\n\t\t\t\tgrid-template-columns: 1fr 1fr;\r\n\t\t\t}\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-detail {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-direction: column;\r\n\t\t\tgap: var(--space-1);\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-detail-label {\r\n\t\t\tfont-size: 0.75rem;\r\n\t\t\tfont-weight: 600;\r\n\t\t\ttext-transform: uppercase;\r\n\t\t\tletter-spacing: 0.04em;\r\n\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t}\r\n\r\n\t\t.teacher-view-body .profile-detail-value {\r\n\t\t\tfont-size: 0.9375rem;\r\n\t\t\tcolor: var(--color-foreground);\r\n\t\t\tword-break: break-word;\r\n\t\t}\r\n\r\n\t\t.teacher-resignation-report-hint {\r\n\t\t\tmargin: var(--space-4) 0 0;\r\n\t\t\tfont-size: 0.875rem;\r\n\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t}\r\n\r\n\t\t.teacher-resignation-report-actions {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-wrap: wrap;\r\n\t\t\talign-items: center;\r\n\t\t\tgap: var(--space-2);\r\n\t\t\tmargin-top: var(--space-4);\r\n\t\t}\r\n\r\n\t\t.teacher-resignation-report-actions .btn {\r\n\t\t\tmargin-top: 0;\r\n\t\t}\r\n\r\n\t\t.teacher-resignation-report-warning {\r\n\t\t\tmargin: 0;\r\n\t\t\tflex: 1 1 100%;\r\n\t\t\tpadding: var(--space-3);\r\n\t\t\tfont-size: 0.875rem;\r\n\t\t\tline-height: 1.45;\r\n\t\t\tcolor: var(--color-warning-foreground);\r\n\t\t\tbackground: var(--color-warning-bg);\r\n\t\t\tborder: 1px solid var(--color-warning);\r\n\t\t\tborder-radius: var(--radius-md);\r\n\t\t}\r\n\r\n\t\t.teacher-resignation-report-btn-disabled {\r\n\t\t\topacity: 0.55;\r\n\t\t\tcursor: not-allowed;\r\n\t\t\tpointer-events: none;\r\n\t\t}\r\n\t</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

@@ -1,6 +1,9 @@
 package frontend
 
-import "zion-english/internal/auth"
+import (
+	"zion-english/internal/auth"
+	"zion-english/internal/securityqa"
+)
 
 templ LayoutEnd() {
 	{{
@@ -9,6 +12,9 @@ templ LayoutEnd() {
 	}}
 	if loggedIn {
 		@AppShellEnd(role)
+	}
+	if securityqa.Pending(ctx) {
+		@SecurityQABlockingModal()
 	}
 	@AnnouncementModals()
 	@AdPlacementBottom()

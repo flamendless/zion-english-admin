@@ -61,6 +61,12 @@ func handleGuides(w http.ResponseWriter, r *http.Request) {
 				Access:      "teacher",
 			},
 			{
+				Slug:        constants.GuideSlugSecurityQA,
+				Title:       "Security question and answer",
+				Description: "Set recovery Q&A, respond to admin campaigns, and use forgot password.",
+				Access:      "teacher",
+			},
+			{
 				Slug:        constants.GuideSlugFAQ,
 				Title:       "FAQ",
 				Description: "Answers about scheduled vs recorded classes, absences, earnings, and more.",
@@ -126,6 +132,8 @@ func handleGuidesPath(w http.ResponseWriter, r *http.Request) {
 		handleGuidePayments(w, r)
 	case constants.GuideSlugLeaveRequests:
 		handleGuideLeaveRequests(w, r)
+	case constants.GuideSlugSecurityQA:
+		handleGuideSecurityQA(w, r)
 	case constants.GuideSlugFAQ:
 		handleGuideFAQ(w, r)
 	case constants.GuideSlugReportsAndGeneration:
@@ -212,6 +220,16 @@ func handleGuideLeaveRequests(w http.ResponseWriter, r *http.Request) {
 
 	if err := frontend.GuideLeaveRequests().Render(r.Context(), w); err != nil {
 		logs.Log().Error("failed to render leave requests guide", zap.Error(err))
+	}
+}
+
+func handleGuideSecurityQA(w http.ResponseWriter, r *http.Request) {
+	if !requireMethod(w, r, http.MethodGet) {
+		return
+	}
+
+	if err := frontend.GuideSecurityQA().Render(r.Context(), w); err != nil {
+		logs.Log().Error("failed to render security Q&A guide", zap.Error(err))
 	}
 }
 

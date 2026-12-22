@@ -179,6 +179,22 @@ func PersistentOnboardingEnabled(ctx context.Context, db database.Service) bool 
 	return err == nil && enabled
 }
 
+func SecurityQACollectionEnabled(ctx context.Context, db database.Service) bool {
+	enabled, _, err := GetFlagDefault(ctx, db, constants.FeatureFlagSecurityQACollection, false)
+	return err == nil && enabled
+}
+
+func SecurityQACampaign(ctx context.Context, db database.Service) string {
+	if !SecurityQACollectionEnabled(ctx, db) {
+		return ""
+	}
+	return GetStringValue(ctx, db, constants.FeatureFlagSecurityQACollection, "")
+}
+
+func BumpSecurityQACampaign(ctx context.Context, db database.Service, token string) error {
+	return SetStringValue(ctx, db, constants.FeatureFlagSecurityQACollection, token)
+}
+
 func AdsDisplayEnabled(ctx context.Context, db database.Service) bool {
 	enabled, _, err := GetFlagDefault(ctx, db, constants.FeatureFlagAdsDisplay, true)
 	return err == nil && enabled

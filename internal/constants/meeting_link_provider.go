@@ -3,8 +3,8 @@ package constants
 type MeetingLinkProvider string
 
 const (
-	MeetingLinkProviderZoom            MeetingLinkProvider = "zoom"
-	MeetingLinkProviderGoogleCalendar  MeetingLinkProvider = "google_calendar"
+	MeetingLinkProviderZoom           MeetingLinkProvider = "zoom"
+	MeetingLinkProviderGoogleCalendar MeetingLinkProvider = "google_calendar"
 )
 
 func (p MeetingLinkProvider) String() string {

@@ -9,6 +9,7 @@ const (
 	FeatureFlagIntroVideoUploads         FeatureFlagKey = "intro_video.uploads"
 	FeatureFlagIntroVideoCompressPreset  FeatureFlagKey = "intro_video.compress_preset"
 	FeatureFlagPersistentOnboarding      FeatureFlagKey = "onboarding.persistent"
+	FeatureFlagSecurityQACollection      FeatureFlagKey = "security_qa.collection"
 	FeatureFlagAdsDisplay                FeatureFlagKey = "ads.display"
 )
 

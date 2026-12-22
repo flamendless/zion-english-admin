@@ -1,0 +1,238 @@
+package frontend
+
+import (
+	"strconv"
+	"zion-english/internal/securityqa"
+	"zion-english/internal/utils"
+)
+
+type SecurityQAFormParams struct {
+	QuestionValue       string
+	RequireQuestion     bool
+	RequireAnswer       bool
+	EditMode            bool
+	HasExistingAnswer   bool
+	ShowRecoveryHint    bool
+	QuestionFieldID     string
+	AnswerFieldID       string
+	ConfirmFieldID      string
+}
+
+templ SecurityQAFormFields(p SecurityQAFormParams) {
+	if p.ShowRecoveryHint {
+		<p class="field-hint security-qa-recovery-hint">
+			Set a security question and answer so you can recover your account if you forget your login credentials.
+		</p>
+	}
+	<div class="form-group">
+		<label for={ p.QuestionFieldID }>Security question{ " " }
+			if p.RequireQuestion {
+				<span class="pf-required" aria-hidden="true">*</span>
+			}
+		</label>
+		<textarea
+			id={ p.QuestionFieldID }
+			name="securityQuestion"
+			class="security-qa-question-input"
+			rows="2"
+			maxlength={ strconv.Itoa(securityqa.MaxQuestionLen) }
+			placeholder="e.g. What was the name of your first school?"
+			required?={ p.RequireQuestion }
+		>{ p.QuestionValue }</textarea>
+		<p class="field-hint">{ strconv.Itoa(securityqa.MinQuestionLen) }-{ strconv.Itoa(securityqa.MaxQuestionLen) } characters.</p>
+	</div>
+	<div class="form-group">
+		<label for={ p.AnswerFieldID }>Security answer{ " " }
+			if p.RequireAnswer || !p.EditMode || !p.HasExistingAnswer {
+				<span class="pf-required" aria-hidden="true">*</span>
+			}
+		</label>
+		if p.EditMode && p.HasExistingAnswer {
+			<p class="field-hint">Leave blank to keep the current answer. Letters and numbers only (special characters are removed).</p>
+		} else {
+			<p class="field-hint">{ strconv.Itoa(securityqa.MinAnswerLen) }-{ strconv.Itoa(securityqa.MaxAnswerLen) } letters and numbers, with at least one lowercase letter. Non-alphanumeric characters are removed.</p>
+		}
+		<div class="password-wrapper">
+			<input
+				type="password"
+				id={ p.AnswerFieldID }
+				name="securityAnswer"
+				maxlength={ strconv.Itoa(securityqa.MaxAnswerLen + 16) }
+				autocomplete="new-password"
+				required?={ p.RequireAnswer }
+				placeholder="Your secret answer"
+			/>
+			@ShowPassword(p.AnswerFieldID)
+		</div>
+	</div>
+	<div class="form-group">
+		<label for={ p.ConfirmFieldID }>Confirm security answer{ " " }
+			if p.RequireAnswer || !p.EditMode || !p.HasExistingAnswer {
+				<span class="pf-required" aria-hidden="true">*</span>
+			}
+		</label>
+		<div class="password-wrapper">
+			<input
+				type="password"
+				id={ p.ConfirmFieldID }
+				name="confirmSecurityAnswer"
+				maxlength={ strconv.Itoa(securityqa.MaxAnswerLen + 16) }
+				autocomplete="new-password"
+				required?={ p.RequireAnswer }
+				placeholder="Re-enter your secret answer"
+			/>
+			@ShowPassword(p.ConfirmFieldID)
+		</div>
+	</div>
+}
+
+templ SecurityAnswerVerifyField(answerFieldID string) {
+	<div class="form-group">
+		<label for={ answerFieldID }>Security answer <span class="pf-required" aria-hidden="true">*</span></label>
+		<p class="field-hint">Letters and numbers only. Special characters are removed automatically.</p>
+		<div class="password-wrapper">
+			<input
+				type="password"
+				id={ answerFieldID }
+				name="securityAnswer"
+				required
+				maxlength={ strconv.Itoa(securityqa.MaxAnswerLen + 16) }
+				autocomplete="off"
+				placeholder="Your secret answer"
+			/>
+			@ShowPassword(answerFieldID)
+		</div>
+	</div>
+}
+
+templ SecurityQABlockingModal() {
+	<div class="modal-overlay modal-overlay-front security-qa-blocking-overlay" id="securityQABlockingModal" role="presentation">
+		<div class="modal-dialog security-qa-blocking-dialog" role="dialog" aria-modal="true" aria-labelledby="securityQABlockingTitle">
+			<div class="modal-header">
+				<h3 id="securityQABlockingTitle">Security question required</h3>
+			</div>
+			<form
+				class="security-qa-blocking-form"
+				hx-post={ utils.URL("/security-qa") }
+				hx-swap={ HxSwapNone }
+			>
+				<div class="modal-body">
+					<p class="security-qa-blocking-lead">
+						Your administrator asked all teachers to set a security question and answer. This helps you recover your account if you forget your login credentials.
+					</p>
+					<div id="securityQAFormError" class="security-qa-form-error" hidden role="alert"></div>
+					@SecurityQAFormFields(SecurityQAFormParams{
+						RequireQuestion:   true,
+						RequireAnswer:     true,
+						ShowRecoveryHint:  false,
+						QuestionFieldID: "securityQABlockingQuestion",
+						AnswerFieldID:   "securityQABlockingAnswer",
+						ConfirmFieldID:  "securityQABlockingConfirm",
+					})
+				</div>
+				<div class="modal-footer security-qa-blocking-footer">
+					<button type="submit" class="btn" style="margin-top: 0;">Save and continue</button>
+				</div>
+			</form>
+		</div>
+	</div>
+	@SecurityQABlockingStyles()
+	@SecurityQABlockingScript()
+}
+
+templ ForgotPasswordSecurityChallenge(email string, question string) {
+	<div class="forgot-security-challenge">
+		<p class="field-hint">Verify your security answer to continue resetting your password.</p>
+		<p class="forgot-security-question"><strong>Your security question:</strong> { question }</p>
+		<form
+			class="public-form"
+			hx-post={ utils.URL("/auth/forgot-password/verify-security") }
+			hx-target="#forgotResult"
+			hx-swap={ HxSwapInnerHTML }
+		>
+			<input type="hidden" name="email" value={ email }/>
+			@SecurityAnswerVerifyField("forgotSecurityAnswer")
+			<div class="form-group">
+				<button type="submit" class="landing-btn landing-btn--primary" style="width: 100%;">Verify and continue</button>
+			</div>
+		</form>
+	</div>
+}
+
+templ SecurityQABlockingStyles() {
+	<style>
+		.security-qa-blocking-overlay {
+			display: flex;
+			z-index: 1200;
+		}
+
+		.security-qa-blocking-dialog {
+			max-width: 28rem;
+			width: min(100%, 28rem);
+		}
+
+		.security-qa-blocking-lead {
+			margin: 0 0 var(--space-4);
+			color: var(--color-muted-foreground);
+			font-size: 0.875rem;
+		}
+
+		.security-qa-question-input {
+			width: 100%;
+			min-height: 4rem;
+			resize: vertical;
+		}
+
+		.security-qa-form-error {
+			margin: 0 0 var(--space-3);
+			padding: var(--space-2) var(--space-3);
+			border-radius: var(--radius-md);
+			background: var(--color-warning-bg);
+			color: var(--color-destructive);
+			font-size: 0.875rem;
+		}
+
+		.security-qa-form-error[hidden] {
+			display: none !important;
+		}
+
+		.security-qa-blocking-footer {
+			display: flex;
+			align-items: center;
+			gap: var(--space-2);
+		}
+
+		.security-qa-blocking-footer .btn {
+			margin-top: 0;
+		}
+
+		.forgot-security-question {
+			margin: 0 0 var(--space-4);
+			font-size: 0.9375rem;
+		}
+	</style>
+}
+
+templ SecurityQABlockingScript() {
+	<script>
+		(function () {
+			if (window.__securityQABlockingReady) return;
+			window.__securityQABlockingReady = true;
+			document.body.classList.add('modal-open');
+			document.addEventListener('htmx:responseError', function (evt) {
+				const form = evt.detail.elt;
+				if (!form || !form.classList.contains('security-qa-blocking-form')) return;
+				const errEl = document.getElementById('securityQAFormError');
+				if (!errEl) return;
+				const msg = (evt.detail.xhr && evt.detail.xhr.responseText) || 'Failed to save. Try again.';
+				errEl.textContent = msg.trim();
+				errEl.hidden = false;
+			});
+			document.body.addEventListener('htmx:beforeSwap', function (evt) {
+				if (evt.detail.successful && evt.detail.elt && evt.detail.elt.classList.contains('security-qa-blocking-form')) {
+					evt.detail.shouldSwap = false;
+				}
+			});
+		})();
+	</script>
+}

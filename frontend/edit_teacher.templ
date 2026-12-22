@@ -30,6 +30,8 @@ type EditTeacherData struct {
 	Roles                  []constants.TeacherRole
 	RoleOptions            []constants.TeacherRole
 	PendingAdminRoleGrant  bool
+	SecurityQuestion       string
+	HasSecurityAnswer      bool
 }
 
 templ EditTeacher(data EditTeacherData) {
@@ -176,6 +178,18 @@ templ EditTeacher(data EditTeacherData) {
 						<p class="field-hint">An admin role grant for this teacher is pending superuser approval. The admin role is not active until approved.</p>
 					</div>
 				}
+				<section class="form-group">
+					<h3 style="margin: var(--space-4) 0 var(--space-2); font-size: 1rem;">Account recovery</h3>
+					@SecurityQAFormFields(SecurityQAFormParams{
+						QuestionValue: data.SecurityQuestion,
+						EditMode: true,
+						HasExistingAnswer: data.HasSecurityAnswer,
+						ShowRecoveryHint: true,
+						QuestionFieldID: "editSecurityQuestion",
+						AnswerFieldID: "editSecurityAnswer",
+						ConfirmFieldID: "editSecurityConfirm",
+					})
+				</section>
 				if data.CanManageRoles {
 					@TeacherRoleEditor(data.Roles, data.RoleOptions)
 				} else if len(data.Roles) > 0 {

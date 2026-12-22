@@ -3,8 +3,8 @@ package constants
 type PayrollParentPaymentReviewStatus string
 
 const (
-	PayrollParentPaymentReviewPending    PayrollParentPaymentReviewStatus = "pending"
-	PayrollParentPaymentReviewConfirmed  PayrollParentPaymentReviewStatus = "confirmed"
+	PayrollParentPaymentReviewPending   PayrollParentPaymentReviewStatus = "pending"
+	PayrollParentPaymentReviewConfirmed PayrollParentPaymentReviewStatus = "confirmed"
 	PayrollParentPaymentReviewDiscarded PayrollParentPaymentReviewStatus = "discarded"
 )
 

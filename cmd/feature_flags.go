@@ -49,6 +49,8 @@ func handleFeatureFlagsGet(w http.ResponseWriter, r *http.Request) {
 	introVideoEnabled, introVideoVisibleRoles, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagIntroVideoUploads, false)
 	introVideoCompressPreset := featureflags.IntroVideoCompressPreset(ctx, dbRO)
 	persistentOnboardingEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagPersistentOnboarding, false)
+	securityQAEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagSecurityQACollection, false)
+	securityQACampaign := featureflags.SecurityQACampaign(ctx, dbRO)
 	adsDisplayEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagAdsDisplay, true)
 	roleOptions := constants.AllTeacherRoles()
 	introVideoCompressPresetOptions := make([]frontend.FeatureFlagSelectOption, 0, len(constants.IntroVideoCompressPresetOptions()))
@@ -67,6 +69,17 @@ func handleFeatureFlagsGet(w http.ResponseWriter, r *http.Request) {
 			Enabled:       persistentOnboardingEnabled,
 			FormFieldName: "persistent_onboarding_enabled",
 			ToggleLabel:   "Enabled",
+		},
+		SecurityQACollection: frontend.FeatureFlagSecurityQAItem{
+			Enabled: frontend.FeatureFlagBooleanItem{
+				Name:          "Security question and answer",
+				Description:   "Require teachers to set a security question and answer for account recovery. Use Request from all teachers after enabling to prompt everyone who has not completed the current campaign.",
+				Enabled:       securityQAEnabled,
+				FormFieldName: "security_qa_collection_enabled",
+				ToggleLabel:   "Enabled",
+			},
+			RequestAllEnabled: securityQAEnabled,
+			LastCampaignLabel: formatSecurityQACampaignLabel(securityQACampaign),
 		},
 		IntroVideoUploads: frontend.FeatureFlagRoleGatedItem{
 			Name:          "Intro video uploads",
@@ -142,6 +155,7 @@ func handleFeatureFlagsUpdate(w http.ResponseWriter, r *http.Request) {
 	googleEnabled := r.FormValue("google_calendar_enabled") == "on"
 	introVideoEnabled := r.FormValue("intro_video_uploads_enabled") == "on"
 	persistentOnboardingEnabled := r.FormValue("persistent_onboarding_enabled") == "on"
+	securityQAEnabled := r.FormValue("security_qa_collection_enabled") == "on"
 	adsDisplayEnabled := r.FormValue("ads_display_enabled") == "on"
 
 	zoomRoles, err := parseFeatureFlagRolesFromForm(r, "zoom")
@@ -168,6 +182,7 @@ func handleFeatureFlagsUpdate(w http.ResponseWriter, r *http.Request) {
 	prevIntroVideoEnabled, prevIntroVideoRoles, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagIntroVideoUploads, false)
 	prevIntroVideoCompressPreset := featureflags.IntroVideoCompressPreset(ctx, dbRO)
 	prevPersistentOnboardingEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagPersistentOnboarding, false)
+	prevSecurityQAEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagSecurityQACollection, false)
 	prevAdsDisplayEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagAdsDisplay, true)
 	prevGracePeriod := classOverdueGracePeriodMinutes(ctx)
 
@@ -202,6 +217,11 @@ func handleFeatureFlagsUpdate(w http.ResponseWriter, r *http.Request) {
 	}
 	if err := featureflags.SetFlag(ctx, dbRW, constants.FeatureFlagPersistentOnboarding, persistentOnboardingEnabled, featureflags.DefaultVisibleRoles()); err != nil {
 		setErrorFlash(w, fmt.Sprintf("Failed to update persistent onboarding flag: %v", err))
+		HttpRedirect(w, r, "/feature-flags")
+		return
+	}
+	if err := featureflags.SetFlag(ctx, dbRW, constants.FeatureFlagSecurityQACollection, securityQAEnabled, featureflags.DefaultVisibleRoles()); err != nil {
+		setErrorFlash(w, fmt.Sprintf("Failed to update security question and answer flag: %v", err))
 		HttpRedirect(w, r, "/feature-flags")
 		return
 	}
@@ -257,6 +277,13 @@ func handleFeatureFlagsUpdate(w http.ResponseWriter, r *http.Request) {
 			insertAuditLogAs(ctx, user, "feature-flags", "enabled persistent onboarding")
 		} else {
 			insertAuditLogAs(ctx, user, "feature-flags", "disabled persistent onboarding")
+		}
+	}
+	if prevSecurityQAEnabled != securityQAEnabled {
+		if securityQAEnabled {
+			insertAuditLogAs(ctx, user, "feature-flags", "enabled security question and answer collection")
+		} else {
+			insertAuditLogAs(ctx, user, "feature-flags", "disabled security question and answer collection")
 		}
 	}
 	if prevAdsDisplayEnabled != adsDisplayEnabled {

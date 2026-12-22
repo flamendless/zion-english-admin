@@ -930,6 +930,69 @@ templ GuidePayments() {
 	</html>
 }
 
+templ GuideSecurityQA() {
+	<!DOCTYPE html>
+	<html lang="en">
+	<head>
+		@AdminPageHead("Security question and answer - Guides - Zion English Admin Tool")
+		@GuideStyles()
+	</head>
+	<body>
+		@HeaderSimple()
+		<div class="app-page__body guides-page">
+			<nav class="guides-breadcrumb" aria-label="Breadcrumb">
+				<a href={ utils.URL("/guides") } class="guides-breadcrumb-link">Guides</a>
+				<span class="guides-breadcrumb-sep" aria-hidden="true">/</span>
+				<span class="guides-breadcrumb-current" aria-current="page">Security question and answer</span>
+			</nav>
+			@HubHeader("Security question and answer", "", "", false)
+			<div class="guides-hero">
+				<p class="guides-subtitle">
+					Security Q&amp;A helps you recover your account if you forget your login credentials. Self-service forgot password requires a saved question and answer.
+				</p>
+			</div>
+			<div class="guide-content">
+				@GuideSection(
+					"security-qa-teacher",
+					"Teachers",
+					utils.URL("/dashboard"),
+					"When prompted, complete the blocking modal on any page until you save your question and answer.",
+					[]string{
+						"Choose a memorable question (8-200 characters) and an answer (4-32 characters, letters and numbers only, with at least one lowercase letter).",
+						"Use the visibility toggle to check your answer and confirmation before submitting.",
+						"New teachers set Q&A during public registration.",
+					},
+					false,
+				)
+				@GuideSection(
+					"security-qa-forgot",
+					"Forgot password",
+					utils.URL("/auth/forgot-password"),
+					"Enter your email, then answer your security question before choosing a new password.",
+					[]string{
+						"If no security Q&A is on file, self-service reset is unavailable. Contact an administrator.",
+						"Incorrect answers are rate limited like other reset attempts.",
+					},
+					false,
+				)
+				@GuideSection(
+					"security-qa-admin",
+					"Superusers",
+					utils.URL("/feature-flags"),
+					"Enable Security question and answer on Feature Flags, then use Request from all teachers to open the campaign modal for teachers who have not completed the current round.",
+					[]string{
+						"View or edit a teacher question on Teachers (view modal Account security tab, or edit page Account recovery section).",
+					},
+					true,
+				)
+			</div>
+		</div>
+		@GuideAnchorScript()
+	@LayoutEnd()
+	</body>
+	</html>
+}
+
 templ GuideLeaveRequests() {
 	<!DOCTYPE html>
 	<html lang="en">

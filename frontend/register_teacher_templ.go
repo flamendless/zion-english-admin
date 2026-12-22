@@ -144,7 +144,22 @@ func RegisterTeacherAdmin(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div></div><div class=\"form-row-3\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div></div><section class=\"form-group\"><h3 style=\"margin: var(--space-4) 0 var(--space-2); font-size: 1rem;\">Account recovery</h3><p class=\"field-hint\">Optional. Teachers need a security question and answer to use forgot password.</p>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = SecurityQAFormFields(SecurityQAFormParams{
+			RequireQuestion:  false,
+			RequireAnswer:    false,
+			ShowRecoveryHint: true,
+			QuestionFieldID:  "adminRegSecurityQuestion",
+			AnswerFieldID:    "adminRegSecurityAnswer",
+			ConfirmFieldID:   "adminRegSecurityConfirm",
+		}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</section><div class=\"form-row-3\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -152,7 +167,7 @@ func RegisterTeacherAdmin(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<div class=\"form-group\"><label for=\"ratePerClass\">Rate Per Class *</label> <input type=\"number\" id=\"ratePerClass\" name=\"ratePerClass\" required step=\"0.01\" min=\"0\" placeholder=\"0.00\"></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"form-group\"><label for=\"ratePerClass\">Rate Per Class *</label> <input type=\"number\" id=\"ratePerClass\" name=\"ratePerClass\" required step=\"0.01\" min=\"0\" placeholder=\"0.00\"></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -160,7 +175,7 @@ func RegisterTeacherAdmin(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"form-group\"><label for=\"assignedColor\">Assigned Color (optional)</label>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "<div class=\"form-group\"><label for=\"assignedColor\">Assigned Color (optional)</label>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -172,7 +187,7 @@ func RegisterTeacherAdmin(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</div></div><button type=\"submit\" id=\"submitBtn\" hx-indicator=\"Registering teacher...\">Register Teacher</button></form><div class=\"logs-section\"><h3>Logs and Errors</h3><div id=\"logOutput\">Waiting for submission...</div></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</div></div><button type=\"submit\" id=\"submitBtn\" hx-indicator=\"Registering teacher...\">Register Teacher</button></form><div class=\"logs-section\"><h3>Logs and Errors</h3><div id=\"logOutput\">Waiting for submission...</div></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -180,7 +195,7 @@ func RegisterTeacherAdmin(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "</body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "</body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -209,7 +224,7 @@ func RegisterTeacherPublic() templ.Component {
 			templ_7745c5c3_Var5 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<!doctype html><html lang=\"en\" class=\"landing-html\"><head>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<!doctype html><html lang=\"en\" class=\"landing-html\"><head>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -217,7 +232,7 @@ func RegisterTeacherPublic() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</head><body class=\"landing-page landing-page--v3 public-auth-page\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</head><body class=\"landing-page landing-page--v3 public-auth-page\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -225,7 +240,7 @@ func RegisterTeacherPublic() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<main class=\"public-register-page\"><header class=\"public-register-header\"><h1 class=\"public-register-title\">Teacher registration</h1><p class=\"public-register-lead\">Submit your details for review. An administrator will approve your account before you can sign in.</p></header>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<main class=\"public-register-page\"><header class=\"public-register-header\"><h1 class=\"public-register-title\">Teacher registration</h1><p class=\"public-register-lead\">Submit your details for review. An administrator will approve your account before you can sign in.</p></header>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -237,33 +252,33 @@ func RegisterTeacherPublic() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "<form id=\"registerForm\" class=\"public-form public-register-form public-auth-card\" hx-post=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<form id=\"registerForm\" class=\"public-form public-register-form public-auth-card\" hx-post=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var6 string
 		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/teachers/register"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/register_teacher.templ`, Line: 162, Col: 46}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/register_teacher.templ`, Line: 174, Col: 46}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var7 string
 		templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/register_teacher.templ`, Line: 163, Col: 30}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/register_teacher.templ`, Line: 175, Col: 30}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "\" hx-target=\"#logOutput\"><section class=\"pf-section\"><h2 class=\"pf-section__title\">Personal details</h2><div class=\"pf-grid pf-grid--3\"><div class=\"form-group\"><label for=\"firstName\">First name <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"text\" id=\"firstName\" name=\"firstName\" required pattern=\".*\\S.*\" title=\"First name cannot be empty or whitespace only\" placeholder=\"Legal first name\" autocomplete=\"given-name\"><div class=\"pf-error\">First name is required</div></div><div class=\"form-group\"><label for=\"middleName\">Middle name</label> <input type=\"text\" id=\"middleName\" name=\"middleName\" placeholder=\"Optional\" autocomplete=\"additional-name\"></div><div class=\"form-group\"><label for=\"lastName\">Last name <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"text\" id=\"lastName\" name=\"lastName\" required pattern=\".*\\S.*\" title=\"Last name cannot be empty or whitespace only\" placeholder=\"Legal last name\" autocomplete=\"family-name\"><div class=\"pf-error\">Last name is required</div></div></div><div class=\"pf-grid\"><div class=\"form-group pf-select-wrap\"><label for=\"sex\">Sex</label> <select id=\"sex\" name=\"sex\"><option value=\"\">Select sex</option> <option value=\"M\">M</option> <option value=\"F\">F</option></select></div><div class=\"form-group\"><label for=\"birthdate\">Birthdate <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"date\" id=\"birthdate\" name=\"birthdate\" required><div class=\"pf-error\">Birthdate is required</div></div><div class=\"form-group\"><label for=\"joiningDate\">Date joined</label> <input type=\"date\" id=\"joiningDate\" name=\"joiningDate\"></div></div></section><section class=\"pf-section\"><h2 class=\"pf-section__title\">Contact</h2><div class=\"pf-grid\"><div class=\"form-group pf-span-full\"><label for=\"address\">Address <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"text\" id=\"address\" name=\"address\" placeholder=\"City, region, country\" required autocomplete=\"street-address\"><div class=\"pf-error\">Address is required</div></div><div class=\"form-group\"><label for=\"mobileNumber\">Mobile number <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"tel\" id=\"mobileNumber\" name=\"mobileNumber\" inputmode=\"tel\" autocomplete=\"tel\" placeholder=\"+63 …\" required><div class=\"pf-error\">Mobile number is required</div></div><div class=\"form-group\"><label for=\"email\">Email <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"email\" id=\"email\" name=\"email\" autocomplete=\"email\" placeholder=\"you@example.com\" required><div class=\"pf-error\">A valid email is required</div></div></div></section><section class=\"pf-section\"><h2 class=\"pf-section__title\">Teaching and Google Sheet</h2><div class=\"pf-grid\"><div class=\"form-group pf-span-full\"><label for=\"driveUrl\">Google Sheet URL <span class=\"pf-required\" aria-hidden=\"true\">*</span></label><p class=\"pf-hint\">Spreadsheet you use to track class rows for payroll import.</p><input type=\"url\" id=\"driveUrl\" name=\"driveUrl\" required placeholder=\"https://docs.google.com/spreadsheets/…\"><div class=\"pf-error\" id=\"driveUrlError\">Google Sheet URL is required</div></div><div class=\"form-group pf-span-full\"><label for=\"certifications\">Certifications</label><p class=\"pf-hint\">Comma-separated, e.g. TESOL, CELTA</p><input type=\"text\" id=\"certifications\" name=\"certifications\" placeholder=\"TESOL, CELTA, Bachelor in Education\"></div></div></section><section class=\"pf-section\"><h2 class=\"pf-section__title\">Account</h2><div class=\"pf-grid\"><div class=\"form-group\"><label for=\"password\">Password <span class=\"pf-required\" aria-hidden=\"true\">*</span></label><div class=\"password-wrapper\"><input type=\"password\" id=\"password\" name=\"password\" required minlength=\"8\" maxlength=\"32\" placeholder=\"8-32 chars, mixed case, digit, symbol\" autocomplete=\"new-password\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "\" hx-target=\"#logOutput\"><section class=\"pf-section\"><h2 class=\"pf-section__title\">Personal details</h2><div class=\"pf-grid pf-grid--3\"><div class=\"form-group\"><label for=\"firstName\">First name <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"text\" id=\"firstName\" name=\"firstName\" required pattern=\".*\\S.*\" title=\"First name cannot be empty or whitespace only\" placeholder=\"Legal first name\" autocomplete=\"given-name\"><div class=\"pf-error\">First name is required</div></div><div class=\"form-group\"><label for=\"middleName\">Middle name</label> <input type=\"text\" id=\"middleName\" name=\"middleName\" placeholder=\"Optional\" autocomplete=\"additional-name\"></div><div class=\"form-group\"><label for=\"lastName\">Last name <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"text\" id=\"lastName\" name=\"lastName\" required pattern=\".*\\S.*\" title=\"Last name cannot be empty or whitespace only\" placeholder=\"Legal last name\" autocomplete=\"family-name\"><div class=\"pf-error\">Last name is required</div></div></div><div class=\"pf-grid\"><div class=\"form-group pf-select-wrap\"><label for=\"sex\">Sex</label> <select id=\"sex\" name=\"sex\"><option value=\"\">Select sex</option> <option value=\"M\">M</option> <option value=\"F\">F</option></select></div><div class=\"form-group\"><label for=\"birthdate\">Birthdate <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"date\" id=\"birthdate\" name=\"birthdate\" required><div class=\"pf-error\">Birthdate is required</div></div><div class=\"form-group\"><label for=\"joiningDate\">Date joined</label> <input type=\"date\" id=\"joiningDate\" name=\"joiningDate\"></div></div></section><section class=\"pf-section\"><h2 class=\"pf-section__title\">Contact</h2><div class=\"pf-grid\"><div class=\"form-group pf-span-full\"><label for=\"address\">Address <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"text\" id=\"address\" name=\"address\" placeholder=\"City, region, country\" required autocomplete=\"street-address\"><div class=\"pf-error\">Address is required</div></div><div class=\"form-group\"><label for=\"mobileNumber\">Mobile number <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"tel\" id=\"mobileNumber\" name=\"mobileNumber\" inputmode=\"tel\" autocomplete=\"tel\" placeholder=\"+63 …\" required><div class=\"pf-error\">Mobile number is required</div></div><div class=\"form-group\"><label for=\"email\">Email <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"email\" id=\"email\" name=\"email\" autocomplete=\"email\" placeholder=\"you@example.com\" required><div class=\"pf-error\">A valid email is required</div></div></div></section><section class=\"pf-section\"><h2 class=\"pf-section__title\">Teaching and Google Sheet</h2><div class=\"pf-grid\"><div class=\"form-group pf-span-full\"><label for=\"driveUrl\">Google Sheet URL <span class=\"pf-required\" aria-hidden=\"true\">*</span></label><p class=\"pf-hint\">Spreadsheet you use to track class rows for payroll import.</p><input type=\"url\" id=\"driveUrl\" name=\"driveUrl\" required placeholder=\"https://docs.google.com/spreadsheets/…\"><div class=\"pf-error\" id=\"driveUrlError\">Google Sheet URL is required</div></div><div class=\"form-group pf-span-full\"><label for=\"certifications\">Certifications</label><p class=\"pf-hint\">Comma-separated, e.g. TESOL, CELTA</p><input type=\"text\" id=\"certifications\" name=\"certifications\" placeholder=\"TESOL, CELTA, Bachelor in Education\"></div></div></section><section class=\"pf-section\"><h2 class=\"pf-section__title\">Account</h2><div class=\"pf-grid\"><div class=\"form-group\"><label for=\"password\">Password <span class=\"pf-required\" aria-hidden=\"true\">*</span></label><div class=\"password-wrapper\"><input type=\"password\" id=\"password\" name=\"password\" required minlength=\"8\" maxlength=\"32\" placeholder=\"8-32 chars, mixed case, digit, symbol\" autocomplete=\"new-password\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -271,7 +286,7 @@ func RegisterTeacherPublic() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</div><div class=\"pf-error\">Password must meet the requirements</div></div><div class=\"form-group\"><label for=\"retypePassword\">Confirm password <span class=\"pf-required\" aria-hidden=\"true\">*</span></label><div class=\"password-wrapper\"><input type=\"password\" id=\"retypePassword\" name=\"retypePassword\" required minlength=\"8\" maxlength=\"32\" placeholder=\"Re-enter password\" autocomplete=\"new-password\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</div><div class=\"pf-error\">Password must meet the requirements</div></div><div class=\"form-group\"><label for=\"retypePassword\">Confirm password <span class=\"pf-required\" aria-hidden=\"true\">*</span></label><div class=\"password-wrapper\"><input type=\"password\" id=\"retypePassword\" name=\"retypePassword\" required minlength=\"8\" maxlength=\"32\" placeholder=\"Re-enter password\" autocomplete=\"new-password\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -279,53 +294,53 @@ func RegisterTeacherPublic() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</div><div class=\"pf-error\">Passwords must match</div></div><div class=\"form-group pf-select-wrap\"><label for=\"currency\">Currency <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <select id=\"currency\" name=\"currency\" required><option value=\"\">Select currency</option> <option value=\"KRW\">KRW (Korean Won)</option> <option value=\"CAD\">CAD (Canadian Dollar)</option> <option value=\"YEN\">YEN (Japanese Yen)</option> <option value=\"PHP\">PHP (Philippine Peso)</option></select><div class=\"pf-error\">Currency is required</div></div><div class=\"form-group\"><label for=\"ratePerClass\">Rate per class <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"number\" id=\"ratePerClass\" name=\"ratePerClass\" required step=\"0.01\" min=\"0\" placeholder=\"0.00\"><div class=\"pf-error\">Rate is required</div></div><div class=\"form-group pf-select-wrap\"><label for=\"rateDurationMinutes\">Rate duration <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <select id=\"rateDurationMinutes\" name=\"rateDurationMinutes\" required>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</div><div class=\"pf-error\">Passwords must match</div></div><div class=\"form-group pf-select-wrap\"><label for=\"currency\">Currency <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <select id=\"currency\" name=\"currency\" required><option value=\"\">Select currency</option> <option value=\"KRW\">KRW (Korean Won)</option> <option value=\"CAD\">CAD (Canadian Dollar)</option> <option value=\"YEN\">YEN (Japanese Yen)</option> <option value=\"PHP\">PHP (Philippine Peso)</option></select><div class=\"pf-error\">Currency is required</div></div><div class=\"form-group\"><label for=\"ratePerClass\">Rate per class <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <input type=\"number\" id=\"ratePerClass\" name=\"ratePerClass\" required step=\"0.01\" min=\"0\" placeholder=\"0.00\"><div class=\"pf-error\">Rate is required</div></div><div class=\"form-group pf-select-wrap\"><label for=\"rateDurationMinutes\">Rate duration <span class=\"pf-required\" aria-hidden=\"true\">*</span></label> <select id=\"rateDurationMinutes\" name=\"rateDurationMinutes\" required>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, opt := range constants.RateDurationOptions() {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "<option value=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<option value=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var8 string
 			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.ResolveAttributeValue(strconv.Itoa(opt.Value))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/register_teacher.templ`, Line: 279, Col: 49}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/register_teacher.templ`, Line: 291, Col: 49}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if int64(opt.Value) == int64(constants.DefaultRateDurationMinutes) {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, " selected")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, " selected")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, ">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, ">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var9 string
 			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(opt.Label)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/register_teacher.templ`, Line: 279, Col: 141}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/register_teacher.templ`, Line: 291, Col: 141}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</option>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</option>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</select><div class=\"pf-error\">Rate duration is required</div></div><div class=\"form-group pf-span-full\"><label for=\"assignedColor\">Calendar color</label><p class=\"pf-hint\">Optional color on schedule views.</p>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "</select><div class=\"pf-error\">Rate duration is required</div></div><div class=\"form-group pf-span-full\"><label for=\"assignedColor\">Calendar color</label><p class=\"pf-hint\">Optional color on schedule views.</p>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -337,20 +352,35 @@ func RegisterTeacherPublic() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "</div></div></section><footer class=\"pf-form-footer\"><button type=\"submit\" id=\"submitBtn\" class=\"landing-btn landing-btn--primary pf-submit\" hx-indicator=\"Registering teacher...\">Submit registration</button><p class=\"pf-back-link\">Already have an account? <a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "</div></div></section><section class=\"pf-section\"><h2 class=\"pf-section__title\">Account recovery</h2>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = SecurityQAFormFields(SecurityQAFormParams{
+			RequireQuestion:  true,
+			RequireAnswer:    true,
+			ShowRecoveryHint: true,
+			QuestionFieldID:  "publicRegSecurityQuestion",
+			AnswerFieldID:    "publicRegSecurityAnswer",
+			ConfirmFieldID:   "publicRegSecurityConfirm",
+		}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "</section><footer class=\"pf-form-footer\"><button type=\"submit\" id=\"submitBtn\" class=\"landing-btn landing-btn--primary pf-submit\" hx-indicator=\"Registering teacher...\">Submit registration</button><p class=\"pf-back-link\">Already have an account? <a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var10 templ.SafeURL
 		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/auth/login"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/register_teacher.templ`, Line: 298, Col: 66}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/register_teacher.templ`, Line: 321, Col: 66}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "\">Sign in</a></p></footer></form><div id=\"logOutput\" style=\"display: none;\"></div></main>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "\">Sign in</a></p></footer></form><div id=\"logOutput\" style=\"display: none;\"></div></main>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -358,7 +388,7 @@ func RegisterTeacherPublic() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "</body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

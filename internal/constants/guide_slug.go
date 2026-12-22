@@ -17,4 +17,5 @@ const (
 	GuideSlugFAQ                   GuideSlug = "faq"
 	GuideSlugInstallTesseract      GuideSlug = "install-tesseract"
 	GuideSlugLeaveRequests         GuideSlug = "leave-requests"
+	GuideSlugSecurityQA            GuideSlug = "security-qa"
 )

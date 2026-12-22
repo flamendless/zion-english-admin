@@ -77,24 +77,27 @@ type StudentRegisterResponse struct {
 }
 
 type TeacherRegisterRequest struct {
-	FirstName           string  `json:"firstName"`
-	MiddleName          string  `json:"middleName"`
-	LastName            string  `json:"lastName"`
-	Name                string  `json:"name"`
-	Birthdate           string  `json:"birthdate"`
-	Address             string  `json:"address"`
-	JoiningDate         string  `json:"joiningDate"`
-	MobileNumber        string  `json:"mobileNumber"`
-	Email               string  `json:"email"`
-	Certifications      string  `json:"certifications"`
-	AssignedColor       string  `json:"assignedColor"`
-	RatePerClass        float64 `json:"ratePerClass"`
-	RateDurationMinutes int64   `json:"rateDurationMinutes"`
-	Currency            string  `json:"currency"`
-	DriveUrl            string  `json:"driveUrl"`
-	Sex                 string  `json:"sex"`
-	Password            string  `json:"password"`
-	RetypePassword      string  `json:"retypePassword"`
+	FirstName             string  `json:"firstName"`
+	MiddleName            string  `json:"middleName"`
+	LastName              string  `json:"lastName"`
+	Name                  string  `json:"name"`
+	Birthdate             string  `json:"birthdate"`
+	Address               string  `json:"address"`
+	JoiningDate           string  `json:"joiningDate"`
+	MobileNumber          string  `json:"mobileNumber"`
+	Email                 string  `json:"email"`
+	Certifications        string  `json:"certifications"`
+	AssignedColor         string  `json:"assignedColor"`
+	RatePerClass          float64 `json:"ratePerClass"`
+	RateDurationMinutes   int64   `json:"rateDurationMinutes"`
+	Currency              string  `json:"currency"`
+	DriveUrl              string  `json:"driveUrl"`
+	Sex                   string  `json:"sex"`
+	Password              string  `json:"password"`
+	RetypePassword        string  `json:"retypePassword"`
+	SecurityQuestion      string  `json:"securityQuestion"`
+	SecurityAnswer        string  `json:"securityAnswer"`
+	ConfirmSecurityAnswer string  `json:"confirmSecurityAnswer"`
 }
 
 type TeacherRegisterResponse struct {
