@@ -98,7 +98,8 @@ SELECT
 	p.period_end,
 	p.sent_at,
 	p.dismissed_access_id,
-	p.receipt_nudge
+	p.receipt_nudge,
+	p.last_edit_reason
 FROM tbl_teacher_payments p
 WHERE p.teacher_id = ?
 	AND p.status = 'pending'
@@ -129,7 +130,9 @@ SELECT
 	dismissed_access_id,
 	receipt_nudge,
 	sent_at,
-	received_at
+	received_at,
+	last_edit_reason,
+	last_edited_at
 FROM tbl_teacher_payments
 WHERE id = ?
 LIMIT 1;
@@ -149,10 +152,28 @@ SET
 	status = 'received',
 	receipt_nudge = 0,
 	received_at = datetime('now'),
+	last_edit_reason = NULL,
+	last_edited_at = NULL,
 	updated_at = datetime('now')
 WHERE id = ?
 	AND teacher_id = ?
 	AND status = 'pending';
+
+-- name: UpdateTeacherPaymentDetails :exec
+UPDATE tbl_teacher_payments
+SET
+	payment_method = ?,
+	reference_number = ?,
+	amount = ?,
+	currency = ?,
+	status = 'pending',
+	received_at = NULL,
+	receipt_nudge = 0,
+	dismissed_access_id = NULL,
+	last_edit_reason = ?,
+	last_edited_at = datetime('now'),
+	updated_at = datetime('now')
+WHERE id = ?;
 
 -- name: NudgeTeacherPaymentReceipt :exec
 UPDATE tbl_teacher_payments

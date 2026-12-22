@@ -1,63 +1,91 @@
 package frontend
 
+import "strconv"
 import "zion-english/internal/constants"
 import "zion-english/internal/utils"
 
 type ReportPaymentFormData struct {
-	TeacherID      string
-	TeacherName    string
-	TeacherAvatar  AvatarProps
-	StartDate      string
-	EndDate        string
-	CutoffLabel    string
-	TotalEarnings  []CurrencyTotal
-	Error          string
+	IsEdit          bool
+	PaymentID       string
+	TeacherID       string
+	TeacherName     string
+	TeacherAvatar   AvatarProps
+	StartDate       string
+	EndDate         string
+	CutoffLabel     string
+	TotalEarnings   []CurrencyTotal
+	PaymentMethod   constants.PaymentMethod
+	ReferenceNumber string
+	AmountValue     string
+	CurrencyValue   string
+	EditReason      string
+	Error           string
 }
 
 templ ReportPaymentModal(data ReportPaymentFormData) {
 	<div class="modal-overlay" id="reportPaymentModal" role="presentation">
 		<div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="reportPaymentTitle">
 			<form
-				hx-post={ utils.URL("/reports/" + data.TeacherID + "/payment") }
-				hx-target="#reportPaymentModalHost"
+				if data.IsEdit {
+					hx-post={ utils.URL("/payments/" + data.PaymentID + "/edit") }
+					hx-target="#paymentReceiptModalHost"
+				} else {
+					hx-post={ utils.URL("/reports/" + data.TeacherID + "/payment") }
+					hx-target="#reportPaymentModalHost"
+				}
 				hx-swap={ HxSwapInnerHTML }
 			>
-				<input type="hidden" name="startDate" value={ data.StartDate }/>
-				<input type="hidden" name="endDate" value={ data.EndDate }/>
+				if !data.IsEdit {
+					<input type="hidden" name="startDate" value={ data.StartDate }/>
+					<input type="hidden" name="endDate" value={ data.EndDate }/>
+				}
 				<div class="modal-header">
-					<h3 id="reportPaymentTitle">Send payment</h3>
-					<button type="button" class="modal-close report-payment-close" data-tooltip="Close" aria-label="Close" onclick="window.closeReportPaymentModal()">&times;</button>
+					if data.IsEdit {
+						<h3 id="reportPaymentTitle">Edit payment</h3>
+					} else {
+						<h3 id="reportPaymentTitle">Send payment</h3>
+					}
+					if data.IsEdit {
+						<button type="button" class="modal-close report-payment-close" data-tooltip="Close" aria-label="Close" onclick="window.closePaymentReceiptModal()">&times;</button>
+					} else {
+						<button type="button" class="modal-close report-payment-close" data-tooltip="Close" aria-label="Close" onclick="window.closeReportPaymentModal()">&times;</button>
+					}
 				</div>
 				<div class="modal-body">
 					@ReportPaymentModalStyles()
 					if data.Error != "" {
 						<p class="form-error">{ data.Error }</p>
 					}
+					if data.IsEdit {
+						<p class="report-payment-edit-hint">Saving resets status to Pending. The teacher must confirm receipt again.</p>
+					}
 					<div class="report-payment-teacher">
 						@TeacherNameCell(data.TeacherName, data.TeacherAvatar)
 					</div>
-					<p class="report-payment-earnings">
-						Total earnings:
-						if len(data.TotalEarnings) > 0 {
-							for i, earning := range data.TotalEarnings {
-								if i > 0 {
-									<br/>
+					if !data.IsEdit {
+						<p class="report-payment-earnings">
+							Total earnings:
+							if len(data.TotalEarnings) > 0 {
+								for i, earning := range data.TotalEarnings {
+									if i > 0 {
+										<br/>
+									}
+									{ utils.FormatCurrency(earning.Total, earning.Currency) }
 								}
-								{ utils.FormatCurrency(earning.Total, earning.Currency) }
+							} else {
+								{ constants.DisplayNotSet }
 							}
-						} else {
-							{ constants.DisplayNotSet }
-						}
-					</p>
+						</p>
+					}
 					<p class="report-payment-period">{ data.CutoffLabel }</p>
 					@PaymentMethodStyles()
 					<div class="form-group">
 						<label id="paymentMethodLabel">Payment method</label>
-						@PaymentMethodPicker("paymentMethod", "")
+						@PaymentMethodPicker("paymentMethod", data.PaymentMethod)
 					</div>
 					<div class="form-group">
 						<label for="referenceNumber">Reference number</label>
-						<input type="text" id="referenceNumber" name="referenceNumber" required placeholder="Transaction reference number"/>
+						<input type="text" id="referenceNumber" name="referenceNumber" required placeholder="Transaction reference number" value={ data.ReferenceNumber }/>
 					</div>
 					@CurrencyAmountField(CurrencyAmountFieldParams{
 						Label:             "Amount",
@@ -65,14 +93,33 @@ templ ReportPaymentModal(data ReportPaymentFormData) {
 						AmountName:        "amount",
 						CurrencyID:        "currency",
 						CurrencyName:      "currency",
-						CurrencyValue:     string(constants.TrialClassCurrency),
+						AmountValue:       data.AmountValue,
+						CurrencyValue:     data.CurrencyValue,
 						PlaceholderAmount: "0.00",
 						Required:          true,
 					})
+					if data.IsEdit {
+						<div class="form-group">
+							<label for="paymentEditReason">Edit reason *</label>
+							<input
+								type="text"
+								id="paymentEditReason"
+								name="reason"
+								required
+								placeholder="Why is this payment being updated?"
+								value={ data.EditReason }
+							/>
+						</div>
+					}
 				</div>
 				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary report-payment-close" onclick="window.closeReportPaymentModal()">Cancel</button>
-					<button type="submit" class="btn">Send payment</button>
+					if data.IsEdit {
+						<button type="button" class="btn btn-secondary report-payment-close" onclick="window.closePaymentReceiptModal()">Cancel</button>
+						<button type="submit" class="btn">Save changes</button>
+					} else {
+						<button type="button" class="btn btn-secondary report-payment-close" onclick="window.closeReportPaymentModal()">Cancel</button>
+						<button type="submit" class="btn">Send payment</button>
+					}
 				</div>
 			</form>
 		</div>
@@ -104,5 +151,20 @@ templ ReportPaymentModalStyles() {
 			color: var(--color-muted-foreground);
 			font-size: 0.875rem;
 		}
+
+		.report-payment-edit-hint {
+			margin: 0 0 var(--space-3);
+			padding: var(--space-3);
+			font-size: 0.875rem;
+			border-radius: var(--radius-md);
+			border: var(--pill-border);
+			background: var(--color-warning-bg);
+			color: var(--color-muted-foreground);
+		}
 	</style>
+}
+
+// ponytail: AmountValue helper keeps templ numeric wire in one place for edit prefill.
+func FormatPaymentAmountInput(amount float64) string {
+	return strconv.FormatFloat(amount, 'f', -1, 64)
 }

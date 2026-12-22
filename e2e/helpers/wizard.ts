@@ -2,7 +2,7 @@ import { expect, Locator, Page } from "@playwright/test";
 
 export async function openRecordClassesChoice(page: Page) {
 	await page.goto("classes");
-	await page.getByRole("button", { name: "New Class" }).click();
+	await page.getByRole("button", { name: "Record class" }).click();
 	await expect(page.getByRole("heading", { name: "Record classes" })).toBeVisible();
 }
 

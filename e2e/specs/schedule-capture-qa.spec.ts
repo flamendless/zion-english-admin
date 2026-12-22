@@ -13,11 +13,16 @@ import {
 import { clickRepeatCalendarDate } from "../helpers/wizard";
 
 const creds = loadCredentials();
-const artifactsDir = "/opt/cursor/artifacts";
+const repoRoot = path.resolve(__dirname, "..", "..");
+const artifactsDir = path.join(repoRoot, "e2e", ".artifacts");
+const captureEnabled = process.env.E2E_CAPTURE_QA === "1";
 
 test.describe.configure({ mode: "serial", timeout: 120_000 });
 
 test.beforeAll(() => {
+	if (!captureEnabled) {
+		return;
+	}
 	fs.mkdirSync(artifactsDir, { recursive: true });
 });
 
@@ -26,6 +31,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("capture Forma schedule screenshots", async ({ page, browser }) => {
+	test.skip(!captureEnabled, "Set E2E_CAPTURE_QA=1 to run screenshot capture");
 	const today = todayPHT();
 	const tomorrow = addDaysPHT(today, 1);
 	const day2 = addDaysPHT(today, 2);

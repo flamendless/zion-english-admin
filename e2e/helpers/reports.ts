@@ -36,6 +36,7 @@ export async function submitReportPaymentModal(page: Page, opts: {
 }) {
 	const modal = page.locator("#reportPaymentModal");
 	await modal.locator("#referenceNumber").fill(opts.referenceNumber);
+	await modal.locator("#currency").selectOption("PHP");
 	await modal.locator("#amount").fill(opts.amount);
 	await Promise.all([
 		page.waitForResponse(

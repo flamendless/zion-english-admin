@@ -123,11 +123,12 @@ var (
 
 	ErrReportNoRecords = errors.New(MsgReportNoRecords)
 
-	ErrInvalidPaymentMethod    = errors.New("[PAYMENTS] invalid payment method")
-	ErrReferenceNumberRequired = errors.New("[PAYMENTS] reference number is required")
-	ErrInvalidPaymentAmount    = errors.New("[PAYMENTS] amount must be greater than zero")
-	ErrPaymentAlreadySent      = errors.New("[PAYMENTS] payment already sent for this cutoff period")
-	ErrPaymentNotFound         = errors.New("[PAYMENTS] payment not found")
+	ErrInvalidPaymentMethod      = errors.New("[PAYMENTS] invalid payment method")
+	ErrReferenceNumberRequired   = errors.New("[PAYMENTS] reference number is required")
+	ErrInvalidPaymentAmount      = errors.New("[PAYMENTS] amount must be greater than zero")
+	ErrPaymentAlreadySent        = errors.New("[PAYMENTS] payment already sent for this cutoff period")
+	ErrPaymentNotFound           = errors.New("[PAYMENTS] payment not found")
+	ErrPaymentEditReasonRequired = errors.New("[PAYMENTS] edit reason is required")
 
 	ErrFeatureFlagRoleRequired = errors.New("[FEATURE FLAGS] at least one role must be selected")
 

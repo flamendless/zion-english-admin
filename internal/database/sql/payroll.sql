@@ -267,6 +267,26 @@ INNER JOIN tbl_payroll_sessions s ON s.id = pst.session_id
 WHERE pst.payment_id = ?
 	AND s.status = 'active';
 
+-- name: GetPayrollSessionTeacherRowByPaymentID :one
+SELECT
+	session_id,
+	teacher_id,
+	status,
+	payment_id
+FROM tbl_payroll_session_teachers
+WHERE payment_id = ?
+LIMIT 1;
+
+-- name: RevertPayrollSessionTeacherToSentSalary :exec
+UPDATE tbl_payroll_session_teachers
+SET
+	status = 'sent_salary',
+	updated_at = datetime('now')
+WHERE session_id = ?
+	AND teacher_id = ?
+	AND payment_id = ?
+	AND status = 'salary_received';
+
 -- name: GetActivePayrollSessionTeacherForPeriod :one
 SELECT
 	pst.session_id,

@@ -129,11 +129,11 @@ templ Payments(data PaymentsData) {
 
 			document.body.addEventListener('click', function (e) {
 				if (paymentReceiptModalPersistent()) return;
-				if (e.target.closest('.payment-receipt-close, .payment-view-close')) {
+				if (e.target.closest('.payment-receipt-close, .payment-view-close, .report-payment-close')) {
 					window.closePaymentReceiptModal();
 					return;
 				}
-				const overlay = e.target.closest('#paymentReceiptModal, #paymentViewModal');
+				const overlay = e.target.closest('#paymentReceiptModal, #paymentViewModal, #reportPaymentModal');
 				if (overlay && e.target === overlay) window.closePaymentReceiptModal();
 			});
 

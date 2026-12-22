@@ -38,6 +38,18 @@ func handlePaymentsPath(w http.ResponseWriter, r *http.Request) {
 		handlePaymentDefer(w, r, id)
 		return
 	}
+	if id, ok := extractPathID(r, "payments", "/edit"); ok {
+		if r.Method == http.MethodGet {
+			handlePaymentEditForm(w, r, id)
+			return
+		}
+		if r.Method == http.MethodPost {
+			handlePaymentEditSubmit(w, r, id)
+			return
+		}
+		HttpError(w, MsgMethodNotAllowed, http.StatusMethodNotAllowed)
+		return
+	}
 	HttpError(w, MsgNotFound, http.StatusNotFound)
 }
 
@@ -109,7 +121,8 @@ func handlePaymentsPartial(w http.ResponseWriter, r *http.Request) {
 			scopeTeacherID = parsedID
 		}
 	}
-	allRows, err := loadPaymentRows(r.Context(), scopeTeacherID, startDate, endDate, q, status)
+	allowAdminEdit := auth.HasAdminAccess(role) && scopeTeacherID == 0
+	allRows, err := loadPaymentRows(r.Context(), scopeTeacherID, startDate, endDate, q, status, allowAdminEdit)
 	if err != nil {
 		HttpError(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -148,7 +161,7 @@ func paymentsTeacherScope(role auth.Role, userID int64) int64 {
 	return 0
 }
 
-func loadPaymentRows(ctx context.Context, teacherID int64, startDate, endDate, q, status string) ([]frontend.PaymentRowData, error) {
+func loadPaymentRows(ctx context.Context, teacherID int64, startDate, endDate, q, status string, allowAdminEdit bool) ([]frontend.PaymentRowData, error) {
 	qNull := sql.NullString{String: q, Valid: q != ""}
 	dbRows, err := dbRO.GetQueries().GetTeacherPaymentsFiltered(ctx, queries.GetTeacherPaymentsFilteredParams{
 		Column1:     startDate,
@@ -184,12 +197,12 @@ func loadPaymentRows(ctx context.Context, teacherID int64, startDate, endDate, q
 
 	rows := make([]frontend.PaymentRowData, 0, len(dbRows))
 	for _, row := range dbRows {
-		rows = append(rows, mapPaymentRow(row, rolesMap, statusMap, teacherID))
+		rows = append(rows, mapPaymentRow(row, rolesMap, statusMap, teacherID, allowAdminEdit))
 	}
 	return rows, nil
 }
 
-func mapPaymentRow(row queries.GetTeacherPaymentsFilteredRow, rolesMap map[int64][]constants.TeacherRole, statusMap map[int64]constants.TeacherStatus, scopedTeacherID int64) frontend.PaymentRowData {
+func mapPaymentRow(row queries.GetTeacherPaymentsFilteredRow, rolesMap map[int64][]constants.TeacherRole, statusMap map[int64]constants.TeacherStatus, scopedTeacherID int64, allowAdminEdit bool) frontend.PaymentRowData {
 	teacherName := utils.ComposePersonName(row.TeacherFirstName, row.TeacherMiddleName, row.TeacherLastName)
 	receivedAt := ""
 	if row.ReceivedAt.Valid {
@@ -216,6 +229,7 @@ func mapPaymentRow(row queries.GetTeacherPaymentsFilteredRow, rolesMap map[int64
 		SentAt:             formatPaymentTimestamp(row.SentAt),
 		ReceivedAt:         receivedAt,
 		CanConfirmReceived: scopedTeacherID > 0 && status == constants.PaymentStatusPending,
+		CanEdit:            allowAdminEdit,
 	}
 }
 
@@ -262,7 +276,7 @@ func loadPaymentRow(ctx context.Context, paymentID int64, scopedTeacherID int64)
 	statusMap := map[int64]constants.TeacherStatus{
 		payment.TeacherID: constants.TeacherStatus(profile.Status),
 	}
-	return mapPaymentRow(filteredRow, rolesMap, statusMap, scopedTeacherID), nil
+	return mapPaymentRow(filteredRow, rolesMap, statusMap, scopedTeacherID, false), nil
 }
 
 func teacherHasPaymentForPeriod(ctx context.Context, teacherID int64, startDate, endDate string) (bool, error) {
@@ -361,30 +375,15 @@ func handleReportPaymentSubmit(w http.ResponseWriter, r *http.Request, teacherID
 
 	startDate := strings.TrimSpace(r.FormValue("startDate"))
 	endDate := strings.TrimSpace(r.FormValue("endDate"))
-	paymentMethod := strings.TrimSpace(r.FormValue("paymentMethod"))
-	referenceNumber := strings.TrimSpace(r.FormValue("referenceNumber"))
-	currency := strings.TrimSpace(r.FormValue("currency"))
-	amountRaw := strings.TrimSpace(r.FormValue("amount"))
 
 	if startDate == "" || endDate == "" {
 		renderReportPaymentError(w, r, teacherID, startDate, endDate, ErrMissingDateRange.Error())
 		return
 	}
-	if !constants.ValidPaymentMethod(paymentMethod) {
-		renderReportPaymentError(w, r, teacherID, startDate, endDate, ErrInvalidPaymentMethod.Error())
-		return
-	}
-	if referenceNumber == "" {
-		renderReportPaymentError(w, r, teacherID, startDate, endDate, ErrReferenceNumberRequired.Error())
-		return
-	}
-	if !constants.ValidCurrency(currency) {
-		renderReportPaymentError(w, r, teacherID, startDate, endDate, ErrInvalidCurrency.Error())
-		return
-	}
-	amount, err := strconv.ParseFloat(amountRaw, 64)
-	if err != nil || amount <= 0 {
-		renderReportPaymentError(w, r, teacherID, startDate, endDate, ErrInvalidPaymentAmount.Error())
+
+	fields, err := parseTeacherPaymentForm(r)
+	if err != nil {
+		renderReportPaymentError(w, r, teacherID, startDate, endDate, err.Error())
 		return
 	}
 
@@ -408,10 +407,10 @@ func handleReportPaymentSubmit(w http.ResponseWriter, r *http.Request, teacherID
 		TeacherID:       teacherID,
 		SentByTeacherID: utils.NullInt64(user.ID),
 		SentByName:      user.Name,
-		PaymentMethod:   paymentMethod,
-		ReferenceNumber: referenceNumber,
-		Amount:          amount,
-		Currency:        currency,
+		PaymentMethod:   fields.PaymentMethod,
+		ReferenceNumber: fields.ReferenceNumber,
+		Amount:          fields.Amount,
+		Currency:        fields.Currency,
 		PeriodStart:     startDate,
 		PeriodEnd:       endDate,
 	}); err != nil {
@@ -434,12 +433,12 @@ func handleReportPaymentSubmit(w http.ResponseWriter, r *http.Request, teacherID
 	insertAuditLogAs(ctx, user, "payments", fmt.Sprintf(
 		"sent payment to %s (%s %s, ref %s)",
 		teacherName,
-		utils.FormatCurrency(amount, currency),
-		currency,
-		referenceNumber,
+		utils.FormatCurrency(fields.Amount, fields.Currency),
+		fields.Currency,
+		fields.ReferenceNumber,
 	))
 	notifyTeacher(ctx, teacherID, teacherName, user, notifications.KindPaymentSent,
-		fmt.Sprintf("Payment of %s was sent to you (ref %s)", utils.FormatCurrency(amount, currency), referenceNumber), "")
+		fmt.Sprintf("Payment of %s was sent to you (ref %s)", utils.FormatCurrency(fields.Amount, fields.Currency), fields.ReferenceNumber), "")
 
 	row, err := loadReportRow(ctx, teacherID, startDate, endDate)
 	if err != nil {
@@ -584,6 +583,7 @@ func handlePaymentReceiptForm(w http.ResponseWriter, r *http.Request, paymentID 
 		Currency:        payment.Currency,
 		PeriodLabel:     formatReportCutoffLabel(payment.PeriodStart, payment.PeriodEnd),
 		SentAt:          formatPaymentTimestamp(payment.SentAt),
+		EditReason:      paymentEditReasonString(payment.LastEditReason),
 		ShowDeferAction: !persistent,
 		Persistent:      persistent,
 	}).Render(ctx, w); err != nil {
@@ -754,9 +754,212 @@ func populatePaymentReceipt(ctx context.Context, data *frontend.DashboardData, t
 		Currency:        payment.Currency,
 		PeriodLabel:     formatReportCutoffLabel(payment.PeriodStart, payment.PeriodEnd),
 		SentAt:          formatPaymentTimestamp(payment.SentAt),
+		EditReason:      paymentEditReasonString(payment.LastEditReason),
 		ShowDeferAction: !persistent,
 		Persistent:      persistent,
 	}
+}
+
+type teacherPaymentFormFields struct {
+	PaymentMethod   string
+	ReferenceNumber string
+	Currency        string
+	Amount          float64
+}
+
+func parseTeacherPaymentForm(r *http.Request) (teacherPaymentFormFields, error) {
+	paymentMethod := strings.TrimSpace(r.FormValue("paymentMethod"))
+	referenceNumber := strings.TrimSpace(r.FormValue("referenceNumber"))
+	currency := strings.TrimSpace(r.FormValue("currency"))
+	amountRaw := strings.TrimSpace(r.FormValue("amount"))
+
+	if !constants.ValidPaymentMethod(paymentMethod) {
+		return teacherPaymentFormFields{}, ErrInvalidPaymentMethod
+	}
+	if referenceNumber == "" {
+		return teacherPaymentFormFields{}, ErrReferenceNumberRequired
+	}
+	if !constants.ValidCurrency(currency) {
+		return teacherPaymentFormFields{}, ErrInvalidCurrency
+	}
+	amount, err := strconv.ParseFloat(amountRaw, 64)
+	if err != nil || amount <= 0 {
+		return teacherPaymentFormFields{}, ErrInvalidPaymentAmount
+	}
+	return teacherPaymentFormFields{
+		PaymentMethod:   paymentMethod,
+		ReferenceNumber: referenceNumber,
+		Currency:        currency,
+		Amount:          amount,
+	}, nil
+}
+
+func paymentEditReasonString(reason sql.NullString) string {
+	if reason.Valid {
+		return strings.TrimSpace(reason.String)
+	}
+	return ""
+}
+
+func handlePaymentEditForm(w http.ResponseWriter, r *http.Request, paymentID int64) {
+	if !requireMethod(w, r, http.MethodGet) {
+		return
+	}
+	if !auth.HasAdminAccess(auth.GetRole(r.Context())) {
+		HttpError(w, MsgForbidden, http.StatusForbidden)
+		return
+	}
+
+	ctx := r.Context()
+	payment, err := dbRO.GetQueries().GetTeacherPaymentByID(ctx, paymentID)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			sendErrorLog(w, ErrPaymentNotFound.Error())
+			return
+		}
+		sendErrorLog(w, "failed to load payment")
+		return
+	}
+
+	profile, err := dbRO.GetQueries().GetTeacherProfileByID(ctx, payment.TeacherID)
+	if err != nil {
+		sendErrorLog(w, MsgTeacherNotFound)
+		return
+	}
+
+	writeHTML(w)
+	teacherName := utils.ComposePersonName(profile.FirstName, profile.MiddleName, profile.LastName)
+	if err := frontend.ReportPaymentModal(buildPaymentEditFormData(payment, teacherName, buildReportTeacherAvatarProps(payment.TeacherID, profile), "")).Render(ctx, w); err != nil {
+		HttpError(w, err.Error(), http.StatusInternalServerError)
+	}
+}
+
+func handlePaymentEditSubmit(w http.ResponseWriter, r *http.Request, paymentID int64) {
+	if !requireMethod(w, r, http.MethodPost) {
+		return
+	}
+	if !auth.HasAdminAccess(auth.GetRole(r.Context())) {
+		HttpError(w, MsgForbidden, http.StatusForbidden)
+		return
+	}
+
+	if err := r.ParseForm(); err != nil {
+		sendErrorLog(w, "invalid request")
+		return
+	}
+
+	ctx := r.Context()
+	payment, err := dbRO.GetQueries().GetTeacherPaymentByID(ctx, paymentID)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			sendErrorLog(w, ErrPaymentNotFound.Error())
+			return
+		}
+		sendErrorLog(w, "failed to load payment")
+		return
+	}
+
+	profile, err := dbRO.GetQueries().GetTeacherProfileByID(ctx, payment.TeacherID)
+	if err != nil {
+		sendErrorLog(w, MsgTeacherNotFound)
+		return
+	}
+	teacherName := utils.ComposePersonName(profile.FirstName, profile.MiddleName, profile.LastName)
+	avatar := buildReportTeacherAvatarProps(payment.TeacherID, profile)
+
+	editReason := strings.TrimSpace(r.FormValue("reason"))
+	if editReason == "" {
+		renderPaymentEditError(w, r, payment, teacherName, avatar, ErrPaymentEditReasonRequired.Error())
+		return
+	}
+
+	fields, err := parseTeacherPaymentForm(r)
+	if err != nil {
+		renderPaymentEditError(w, r, payment, teacherName, avatar, err.Error())
+		return
+	}
+
+	if err := dbRW.GetQueries().UpdateTeacherPaymentDetails(ctx, queries.UpdateTeacherPaymentDetailsParams{
+		PaymentMethod:   fields.PaymentMethod,
+		ReferenceNumber: fields.ReferenceNumber,
+		Amount:          fields.Amount,
+		Currency:        fields.Currency,
+		LastEditReason:  sql.NullString{String: editReason, Valid: true},
+		ID:              paymentID,
+	}); err != nil {
+		sendErrorLog(w, "failed to update payment")
+		return
+	}
+
+	user := auth.GetUser(ctx)
+	if err := payroll.OnPaymentEdited(ctx, dbRW.GetQueries(), paymentID, user.ID, user.Name, editReason); err != nil {
+		logs.Log().Warn("payroll on payment edited", zap.Error(err))
+	}
+
+	insertAuditLogAs(ctx, user, "payments", fmt.Sprintf(
+		"edited payment #%d for %s: %s (reason: %s)",
+		paymentID,
+		teacherName,
+		utils.FormatCurrency(fields.Amount, fields.Currency),
+		editReason,
+	))
+	notifyTeacher(ctx, payment.TeacherID, teacherName, user, notifications.KindPaymentSent,
+		fmt.Sprintf("Payment details were updated to %s (ref %s). Please confirm receipt again.", utils.FormatCurrency(fields.Amount, fields.Currency), fields.ReferenceNumber), "")
+
+	row, err := loadPaymentRow(ctx, paymentID, 0)
+	if err != nil {
+		w.Header().Set(headerHXTrigger, `{"showSuccessBanner":"Payment updated"}`)
+		windowClosePaymentEditModal(w)
+		return
+	}
+
+	writeHTML(w)
+	w.Header().Set(headerHXTrigger, `{"showSuccessBanner":"Payment updated"}`)
+	if err := frontend.PaymentEditPostResponse(row, true).Render(ctx, w); err != nil {
+		HttpError(w, err.Error(), http.StatusInternalServerError)
+	}
+}
+
+func buildPaymentEditFormData(payment queries.GetTeacherPaymentByIDRow, teacherName string, avatar frontend.AvatarProps, formErr string) frontend.ReportPaymentFormData {
+	currency := payment.Currency
+	if currency == "" {
+		currency = string(constants.TrialClassCurrency)
+	}
+	return frontend.ReportPaymentFormData{
+		IsEdit:          true,
+		PaymentID:       strconv.FormatInt(payment.ID, 10),
+		TeacherID:       strconv.FormatInt(payment.TeacherID, 10),
+		TeacherName:     teacherName,
+		TeacherAvatar:   avatar,
+		CutoffLabel:     formatReportCutoffLabel(payment.PeriodStart, payment.PeriodEnd),
+		PaymentMethod:   constants.PaymentMethod(payment.PaymentMethod),
+		ReferenceNumber: payment.ReferenceNumber,
+		AmountValue:     frontend.FormatPaymentAmountInput(payment.Amount),
+		CurrencyValue:   currency,
+		Error:           formErr,
+	}
+}
+
+func renderPaymentEditError(w http.ResponseWriter, r *http.Request, payment queries.GetTeacherPaymentByIDRow, teacherName string, avatar frontend.AvatarProps, message string) {
+	ctx := r.Context()
+	editReason := strings.TrimSpace(r.FormValue("reason"))
+	data := buildPaymentEditFormData(payment, teacherName, avatar, message)
+	data.EditReason = editReason
+	if fields, err := parseTeacherPaymentForm(r); err == nil {
+		data.PaymentMethod = constants.PaymentMethod(fields.PaymentMethod)
+		data.ReferenceNumber = fields.ReferenceNumber
+		data.AmountValue = frontend.FormatPaymentAmountInput(fields.Amount)
+		data.CurrencyValue = fields.Currency
+	}
+	writeHTML(w)
+	if err := frontend.ReportPaymentModal(data).Render(ctx, w); err != nil {
+		HttpError(w, err.Error(), http.StatusInternalServerError)
+	}
+}
+
+func windowClosePaymentEditModal(w http.ResponseWriter) {
+	writeHTML(w)
+	fmt.Fprint(w, `<div id="paymentReceiptModalHost" hx-swap-oob="innerHTML"></div>`)
 }
 
 func formatPaymentTimestamp(raw string) string {

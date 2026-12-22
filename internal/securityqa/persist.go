@@ -22,10 +22,10 @@ func Persist(ctx context.Context, db database.Service, teacherID int64, question
 		return err
 	}
 	return db.GetQueries().UpdateTeacherSecurityQA(ctx, queries.UpdateTeacherSecurityQAParams{
-		SecurityQuestion:    q,
-		SecurityAnswerHash:  hashed,
-		SecurityQaCampaign:  campaign,
-		ID:                  teacherID,
+		SecurityQuestion:   q,
+		SecurityAnswerHash: hashed,
+		SecurityQaCampaign: campaign,
+		ID:                 teacherID,
 	})
 }
 

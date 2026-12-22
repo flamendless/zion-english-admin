@@ -1,5 +1,8 @@
 import { RegisterTeacherData } from "./register-teacher";
 
+export const e2eSecurityQuestion = "What is your E2E school name?";
+export const e2eSecurityAnswer = "fluffy1a";
+
 const driveUrl = "https://docs.google.com/spreadsheets/d/e2e-test-sheet-id/edit";
 
 function registration(overrides: Partial<RegisterTeacherData> & Pick<RegisterTeacherData, "email" | "mobileNumber">): RegisterTeacherData {

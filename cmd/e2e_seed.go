@@ -14,6 +14,7 @@ import (
 	"zion-english/internal/constants"
 	"zion-english/internal/database"
 	"zion-english/internal/database/queries"
+	"zion-english/internal/securityqa"
 	"zion-english/internal/utils"
 
 	"github.com/spf13/cobra"
@@ -29,6 +30,8 @@ const (
 	e2eSiblingStudentName = "E2E Sibling Student"
 	e2eParentName         = "E2E Parent"
 	e2eCredentialsFile    = "e2e/.auth-credentials.json"
+	e2eSecurityQuestion   = "What is your E2E school name?"
+	e2eSecurityAnswer     = "fluffy1a"
 )
 
 type e2eCredentials struct {
@@ -46,6 +49,8 @@ type e2eCredentials struct {
 	AdminPassword        string  `json:"adminPassword"`
 	SiblingStudentName   string  `json:"siblingStudentName"`
 	ParentName           string  `json:"parentName"`
+	SecurityQuestion     string  `json:"securityQuestion"`
+	SecurityAnswer       string  `json:"securityAnswer"`
 }
 
 var cmdE2ESeed = &cobra.Command{
@@ -100,6 +105,9 @@ var cmdE2ESeed = &cobra.Command{
 			Role:      string(constants.TeacherRoleTeacher),
 		}); err != nil {
 			panic(fmt.Sprintf("failed to insert teacher role: %v", err))
+		}
+		if err := securityqa.Persist(ctx, dbRW, teacher.ID, e2eSecurityQuestion, e2eSecurityAnswer, e2eSecurityAnswer, ""); err != nil {
+			panic(fmt.Sprintf("failed to seed teacher security Q&A: %v", err))
 		}
 
 		studentID, err := q.InsertStudent(ctx, queries.InsertStudentParams{
@@ -286,6 +294,8 @@ var cmdE2ESeed = &cobra.Command{
 			AdminPassword:        e2eAdminPassword,
 			SiblingStudentName:   e2eSiblingStudentName,
 			ParentName:           e2eParentName,
+			SecurityQuestion:     e2eSecurityQuestion,
+			SecurityAnswer:       e2eSecurityAnswer,
 		}
 		if err := writeE2ECredentials(creds); err != nil {
 			panic(fmt.Sprintf("failed to write credentials: %v", err))

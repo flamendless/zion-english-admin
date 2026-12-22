@@ -24,6 +24,7 @@ Browser tests against an isolated SQLite database (`e2e/.data/e2e.db`): class/sc
 | Parent name (relationship diagram) | `E2E Parent` |
 | Superuser email / password | From `.env` (`SUPERUSER_USERNAME`, `SUPERUSER_PASSWORD`) |
 | `overdueScheduledDate` | Yesterday (PHT) ISO date for the seeded overdue scheduled class |
+| `securityQuestion` / `securityAnswer` | Seeded account recovery Q&A for forgot-password tests |
 
 Seeded teacher has **Teacher Pro** (lifetime) for export tests.
 
@@ -48,6 +49,8 @@ The same values are written to `e2e/.auth-credentials.json` for tests.
 | `specs/profile-flows.spec.ts` | Profile middle name |
 | `specs/resources-gaps-flows.spec.ts` | LM edit/delete, training material, profile password |
 | `specs/schedule-flows2.spec.ts` | Overdue conduct, edit move date, series delete (after `class-flows`) |
+| `specs/schedule-capture-qa.spec.ts` | Forma schedule screenshots (skipped unless `E2E_CAPTURE_QA=1`) |
+| `specs/security-qa-flows.spec.ts` | Security Q&A guide and feature-flag campaign blocking modal |
 | `specs/settings-flows.spec.ts` | Settings SECRET reveal (uses `.env` `SECRET`) |
 | `specs/student-relationships-flows.spec.ts` | Relationship diagram search and graph |
 | `specs/students-flows.spec.ts` | Teacher register student, superuser list |
@@ -56,7 +59,9 @@ The same values are written to `e2e/.auth-credentials.json` for tests.
 
 Playwright runs spec files in **alphabetical order**: `auth-flows.spec.ts` before `auth-flows2.spec.ts` so `e2e-auth-register@zion-english.test` is approved before extended tests. `payments-flows` and `insights-gaps-flows` run after `class-flows` and expect conducted classes from that file.
 
-Password reset in `auth-flows2` only changes the auth-register teacher password, not the seeded class teacher (`e2e-teacher@zion-english.test`).
+Password reset in `auth-flows2` changes the auth-register teacher password (security answer from registration fixtures). `security-qa-flows` may reset the seeded class teacher password and restores it in `afterAll` via `e2e-restore-teacher-password`.
+
+Public teacher registration requires a security question and answer. Forgot password is email, then verify security answer, then reset.
 
 ## Run
 
@@ -93,3 +98,4 @@ Environment:
 - Playwright `webServer` runs `e2e-seed` before starting the app so the DB is never reset while the server holds the file open.
 - The E2E server sets `ZION_DB_PATH` to that same file only on `E2E_PORT`.
 - `E2E_PORT` defaults to `18080` so local `8080` dev server can stay up. `./run.sh e2e` stops anything on that port unless `E2E_REUSE_SERVER=1` (also sets `webServer.reuseExistingServer`). Do not use `E2E_REUSE_SERVER=1` with a stale server: `globalSetup` replaces `e2e.db` and needs the port free. Do not `rm` `e2e/.data/e2e.db` while an E2E or dev server on `18080` is running (causes `database disk image is malformed`).
+- `E2E_CAPTURE_QA=1` runs `schedule-capture-qa.spec.ts` and writes PNGs under `e2e/.artifacts/`.

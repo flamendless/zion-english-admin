@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"strings"
 
 	"zion-english/internal/constants"
 	"zion-english/internal/database/queries"
@@ -219,6 +220,35 @@ func OnPaymentReceived(ctx context.Context, q *queries.Queries, paymentID, chang
 		return err
 	}
 	return RecordTeacherStatusEvent(ctx, q, row.SessionID, row.TeacherID, changedByTeacherID, changedByName, prevStatus, constants.PayrollTeacherStatusSalaryReceived, StatusEventSalaryReceived)
+}
+
+func OnPaymentEdited(ctx context.Context, q *queries.Queries, paymentID, changedByTeacherID int64, changedByName, editReason string) error {
+	row, err := q.GetPayrollSessionTeacherRowByPaymentID(ctx, sql.NullInt64{Int64: paymentID, Valid: true})
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil
+		}
+		return err
+	}
+	if row.Status != string(constants.PayrollTeacherStatusSalaryReceived) {
+		return nil
+	}
+	if !row.PaymentID.Valid || row.PaymentID.Int64 != paymentID {
+		return nil
+	}
+	if err := q.RevertPayrollSessionTeacherToSentSalary(ctx, queries.RevertPayrollSessionTeacherToSentSalaryParams{
+		SessionID: row.SessionID,
+		TeacherID: row.TeacherID,
+		PaymentID: utils.NullInt64(paymentID),
+	}); err != nil {
+		return err
+	}
+	action := StatusEventPaymentEdited
+	if strings.TrimSpace(editReason) != "" {
+		action = StatusEventPaymentEdited + ": " + strings.TrimSpace(editReason)
+	}
+	return RecordTeacherStatusEvent(ctx, q, row.SessionID, row.TeacherID, changedByTeacherID, changedByName,
+		string(constants.PayrollTeacherStatusSalaryReceived), constants.PayrollTeacherStatusSentSalary, action)
 }
 
 func NudgeSalaryReceipt(ctx context.Context, q *queries.Queries, sessionID, teacherID, changedByTeacherID int64, changedByName string) error {

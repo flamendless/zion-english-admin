@@ -486,6 +486,36 @@ func (q *Queries) GetPayrollSessionTeacherForDailyLogsPrompt(ctx context.Context
 	return i, err
 }
 
+const getPayrollSessionTeacherRowByPaymentID = `-- name: GetPayrollSessionTeacherRowByPaymentID :one
+SELECT
+	session_id,
+	teacher_id,
+	status,
+	payment_id
+FROM tbl_payroll_session_teachers
+WHERE payment_id = ?
+LIMIT 1
+`
+
+type GetPayrollSessionTeacherRowByPaymentIDRow struct {
+	SessionID int64
+	TeacherID int64
+	Status    string
+	PaymentID sql.NullInt64
+}
+
+func (q *Queries) GetPayrollSessionTeacherRowByPaymentID(ctx context.Context, paymentID sql.NullInt64) (GetPayrollSessionTeacherRowByPaymentIDRow, error) {
+	row := q.db.QueryRowContext(ctx, getPayrollSessionTeacherRowByPaymentID, paymentID)
+	var i GetPayrollSessionTeacherRowByPaymentIDRow
+	err := row.Scan(
+		&i.SessionID,
+		&i.TeacherID,
+		&i.Status,
+		&i.PaymentID,
+	)
+	return i, err
+}
+
 const insertPayrollSession = `-- name: InsertPayrollSession :one
 INSERT INTO tbl_payroll_sessions (
 	period_start,
@@ -833,6 +863,28 @@ func (q *Queries) ListPayrollSessions(ctx context.Context, arg ListPayrollSessio
 		return nil, err
 	}
 	return items, nil
+}
+
+const revertPayrollSessionTeacherToSentSalary = `-- name: RevertPayrollSessionTeacherToSentSalary :exec
+UPDATE tbl_payroll_session_teachers
+SET
+	status = 'sent_salary',
+	updated_at = datetime('now')
+WHERE session_id = ?
+	AND teacher_id = ?
+	AND payment_id = ?
+	AND status = 'salary_received'
+`
+
+type RevertPayrollSessionTeacherToSentSalaryParams struct {
+	SessionID int64
+	TeacherID int64
+	PaymentID sql.NullInt64
+}
+
+func (q *Queries) RevertPayrollSessionTeacherToSentSalary(ctx context.Context, arg RevertPayrollSessionTeacherToSentSalaryParams) error {
+	_, err := q.db.ExecContext(ctx, revertPayrollSessionTeacherToSentSalary, arg.SessionID, arg.TeacherID, arg.PaymentID)
+	return err
 }
 
 const setPayrollSessionReceivePaymentsStatus = `-- name: SetPayrollSessionReceivePaymentsStatus :exec

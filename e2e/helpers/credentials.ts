@@ -16,6 +16,8 @@ export type E2ECredentials = {
 	adminPassword?: string;
 	siblingStudentName?: string;
 	parentName?: string;
+	securityQuestion?: string;
+	securityAnswer?: string;
 };
 
 export function loadCredentials(): E2ECredentials {

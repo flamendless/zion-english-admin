@@ -1,5 +1,6 @@
 import { test } from "@playwright/test";
 import {
+	e2eSecurityAnswer,
 	passwordResetNewPassword,
 	pendingTeacherForDelete,
 	pendingTeacherForUnapprove,
@@ -60,7 +61,7 @@ test("unapprove teacher", async ({ page }) => {
 });
 
 test("forgot password and reset", async ({ page }) => {
-	await requestPasswordReset(page, pendingTeacherRegistration.email);
+	await requestPasswordReset(page, pendingTeacherRegistration.email, e2eSecurityAnswer);
 	await completePasswordReset(page, passwordResetNewPassword);
 	await login(page, pendingTeacherRegistration.email, passwordResetNewPassword);
 });

@@ -608,6 +608,8 @@ type TblTeacherPayment struct {
 	CreatedAt         string
 	UpdatedAt         string
 	ReceiptNudge      int64
+	LastEditReason    sql.NullString
+	LastEditedAt      sql.NullString
 }
 
 type TblTeacherPlanTransaction struct {

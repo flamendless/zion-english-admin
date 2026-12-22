@@ -7,4 +7,5 @@ const (
 	StatusEventSendSalary       = "Send salary"
 	StatusEventSalaryReceived   = "Confirm salary received"
 	StatusEventNudge            = "Nudge"
+	StatusEventPaymentEdited    = "Payment edited"
 )

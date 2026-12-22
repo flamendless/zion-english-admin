@@ -11,6 +11,7 @@ type PaymentReceiptData struct {
 	Currency        string
 	PeriodLabel     string
 	SentAt          string
+	EditReason      string
 	ShowDeferAction bool
 	Persistent      bool
 }
@@ -35,6 +36,12 @@ templ PaymentReceiptModal(data PaymentReceiptData) {
 			<div class="modal-body">
 				@PaymentReceiptModalStyles()
 				@PaymentMethodStyles()
+				if data.EditReason != "" {
+					<p class="payment-receipt-edit-notice">
+						An administrator updated this payment. Please review the details below and tap <strong>Received</strong> again when the funds are in your account.
+						<span class="payment-receipt-edit-reason">Reason: { data.EditReason }</span>
+					</p>
+				}
 				if data.Persistent {
 					<p class="payment-receipt-intro">Your administrator is waiting for you to confirm this payment. You must tap Received once the funds are in your account.</p>
 				} else {
@@ -135,6 +142,11 @@ templ PaymentReceivedPostResponse(row PaymentRowData, showTeacherColumn bool) {
 	<div id="paymentReceiptModalHost" hx-swap-oob={ HxSwapInnerHTML }></div>
 }
 
+templ PaymentEditPostResponse(row PaymentRowData, showTeacherColumn bool) {
+	@PaymentTableRow(row, showTeacherColumn, true)
+	<div id="paymentReceiptModalHost" hx-swap-oob={ HxSwapInnerHTML }></div>
+}
+
 templ PaymentReceiptModalStyles() {
 	<style>
 		#paymentReceiptModal.modal-overlay {
@@ -143,6 +155,23 @@ templ PaymentReceiptModalStyles() {
 
 		.payment-receipt-intro {
 			margin: 0 0 var(--space-4);
+		}
+
+		.payment-receipt-edit-notice {
+			margin: 0 0 var(--space-4);
+			padding: var(--space-3);
+			font-size: 0.875rem;
+			border-radius: var(--radius-md);
+			border: var(--pill-border);
+			background: var(--color-warning-bg);
+			color: var(--color-muted-foreground);
+		}
+
+		.payment-receipt-edit-reason {
+			display: block;
+			margin-top: var(--space-2);
+			font-weight: 500;
+			color: var(--color-foreground, inherit);
 		}
 
 		.payment-receipt-details {

@@ -5,7 +5,7 @@ import { expectPageLoads } from "../helpers/nav";
 
 const creds = loadCredentials();
 
-const superuserRoutes: { path: string; heading: RegExp | string; hubTitle?: boolean }[] = [
+const superuserRoutes: { path: string; heading: RegExp | string }[] = [
 	{ path: "teachers", heading: "Teachers" },
 	{ path: "reports/history", heading: "Reports History" },
 	{ path: "teachers-earnings", heading: "Teachers Earnings" },
@@ -14,7 +14,7 @@ const superuserRoutes: { path: string; heading: RegExp | string; hubTitle?: bool
 	{ path: "affiliate-ads/reports", heading: "Ads/Affiliates reports" },
 	{ path: "feature-flags", heading: "Feature Flags" },
 	{ path: "settings", heading: "Settings" },
-	{ path: "meta", heading: "Meta", hubTitle: true },
+	{ path: "meta", heading: "Meta" },
 	{ path: "affiliates", heading: "Affiliates" },
 	{ path: "ads", heading: "Ads" },
 	{ path: "plans", heading: "Plans" },
@@ -30,9 +30,7 @@ test.beforeEach(async ({ page }) => {
 
 test("superuser nav pages load", async ({ page }) => {
 	for (const route of superuserRoutes) {
-		await expectPageLoads(page, route.path, route.heading, {
-			hubTitle: route.hubTitle,
-		});
+		await expectPageLoads(page, route.path, route.heading);
 	}
 });
 

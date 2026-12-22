@@ -67,7 +67,8 @@ SELECT
 	p.period_end,
 	p.sent_at,
 	p.dismissed_access_id,
-	p.receipt_nudge
+	p.receipt_nudge,
+	p.last_edit_reason
 FROM tbl_teacher_payments p
 WHERE p.teacher_id = ?
 	AND p.status = 'pending'
@@ -101,6 +102,7 @@ type GetPendingPaymentForTeacherReceiptRow struct {
 	SentAt            string
 	DismissedAccessID sql.NullInt64
 	ReceiptNudge      int64
+	LastEditReason    sql.NullString
 }
 
 func (q *Queries) GetPendingPaymentForTeacherReceipt(ctx context.Context, arg GetPendingPaymentForTeacherReceiptParams) (GetPendingPaymentForTeacherReceiptRow, error) {
@@ -118,6 +120,7 @@ func (q *Queries) GetPendingPaymentForTeacherReceipt(ctx context.Context, arg Ge
 		&i.SentAt,
 		&i.DismissedAccessID,
 		&i.ReceiptNudge,
+		&i.LastEditReason,
 	)
 	return i, err
 }
@@ -138,7 +141,9 @@ SELECT
 	dismissed_access_id,
 	receipt_nudge,
 	sent_at,
-	received_at
+	received_at,
+	last_edit_reason,
+	last_edited_at
 FROM tbl_teacher_payments
 WHERE id = ?
 LIMIT 1
@@ -160,6 +165,8 @@ type GetTeacherPaymentByIDRow struct {
 	ReceiptNudge      int64
 	SentAt            string
 	ReceivedAt        sql.NullString
+	LastEditReason    sql.NullString
+	LastEditedAt      sql.NullString
 }
 
 func (q *Queries) GetTeacherPaymentByID(ctx context.Context, id int64) (GetTeacherPaymentByIDRow, error) {
@@ -181,6 +188,8 @@ func (q *Queries) GetTeacherPaymentByID(ctx context.Context, id int64) (GetTeach
 		&i.ReceiptNudge,
 		&i.SentAt,
 		&i.ReceivedAt,
+		&i.LastEditReason,
+		&i.LastEditedAt,
 	)
 	return i, err
 }
@@ -422,6 +431,8 @@ SET
 	status = 'received',
 	receipt_nudge = 0,
 	received_at = datetime('now'),
+	last_edit_reason = NULL,
+	last_edited_at = NULL,
 	updated_at = datetime('now')
 WHERE id = ?
 	AND teacher_id = ?
@@ -480,4 +491,42 @@ func (q *Queries) TeacherHasPaymentForPeriod(ctx context.Context, arg TeacherHas
 	var has_payment bool
 	err := row.Scan(&has_payment)
 	return has_payment, err
+}
+
+const updateTeacherPaymentDetails = `-- name: UpdateTeacherPaymentDetails :exec
+UPDATE tbl_teacher_payments
+SET
+	payment_method = ?,
+	reference_number = ?,
+	amount = ?,
+	currency = ?,
+	status = 'pending',
+	received_at = NULL,
+	receipt_nudge = 0,
+	dismissed_access_id = NULL,
+	last_edit_reason = ?,
+	last_edited_at = datetime('now'),
+	updated_at = datetime('now')
+WHERE id = ?
+`
+
+type UpdateTeacherPaymentDetailsParams struct {
+	PaymentMethod   string
+	ReferenceNumber string
+	Amount          float64
+	Currency        string
+	LastEditReason  sql.NullString
+	ID              int64
+}
+
+func (q *Queries) UpdateTeacherPaymentDetails(ctx context.Context, arg UpdateTeacherPaymentDetailsParams) error {
+	_, err := q.db.ExecContext(ctx, updateTeacherPaymentDetails,
+		arg.PaymentMethod,
+		arg.ReferenceNumber,
+		arg.Amount,
+		arg.Currency,
+		arg.LastEditReason,
+		arg.ID,
+	)
+	return err
 }

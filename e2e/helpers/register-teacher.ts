@@ -1,4 +1,5 @@
 import { expect, Page } from "@playwright/test";
+import { fillRegistrationSecurityQA } from "./security-qa";
 import { expectTeachersListReady } from "./teachers-admin";
 
 export type RegisterTeacherData = {
@@ -32,6 +33,7 @@ export async function fillRegisterTeacherForm(page: Page, data: RegisterTeacherD
 export async function registerTeacher(page: Page, data: RegisterTeacherData) {
 	await page.goto("teachers/register");
 	await fillRegisterTeacherForm(page, data);
+	await fillRegistrationSecurityQA(page, "public");
 	await page.locator("#submitBtn").click();
 	await page.waitForURL("**/auth/login**", { timeout: 30_000 });
 	await expect(page.locator("#successBanner")).toContainText(/admin approval/i, { timeout: 15_000 });
@@ -40,6 +42,7 @@ export async function registerTeacher(page: Page, data: RegisterTeacherData) {
 export async function registerTeacherExpectError(page: Page, data: RegisterTeacherData, error: RegExp) {
 	await page.goto("teachers/register");
 	await fillRegisterTeacherForm(page, data);
+	await fillRegistrationSecurityQA(page, "public");
 	await page.locator("#submitBtn").click();
 	await expect(page.locator("#logOutput")).toContainText(error, { timeout: 15_000 });
 }
