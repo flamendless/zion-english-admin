@@ -65,6 +65,9 @@ templ GlobalIncludes() {
 
 			--app-sidebar-width: 280px;
 			--app-sidebar-width-collapsed: 72px;
+			--ad-rail-width: 11.5rem;
+			--ad-rail-padding-left: 0px;
+			--ad-rail-padding-right: 0px;
 		}
 
 		@media (prefers-reduced-motion: reduce) {
@@ -5542,9 +5545,15 @@ templ GlobalIncludes() {
 		}
 
 		@media (min-width: 1025px) {
+			html:has(body.has-app-shell) {
+				overflow-x: clip;
+			}
+
 			body.has-app-shell {
 				padding-left: var(--app-sidebar-width);
 				transition: padding-left var(--transition-base);
+				max-width: 100vw;
+				overflow-x: clip;
 			}
 
 			html.app-sidebar-collapsed body.has-app-shell {
@@ -5694,6 +5703,28 @@ templ GlobalIncludes() {
 			min-height: 0;
 			overflow-y: auto;
 			padding: var(--space-3) var(--space-3) var(--space-5);
+			scrollbar-width: thin;
+			scrollbar-color: var(--color-border-subtle) transparent;
+		}
+
+		.app-sidebar__nav::-webkit-scrollbar {
+			width: 6px;
+		}
+
+		.app-sidebar__nav::-webkit-scrollbar-track {
+			background: transparent;
+		}
+
+		.app-sidebar__nav::-webkit-scrollbar-thumb {
+			background: var(--color-border-subtle);
+			border-radius: var(--radius-full);
+			border: 2px solid transparent;
+			background-clip: padding-box;
+		}
+
+		.app-sidebar__nav::-webkit-scrollbar-thumb:hover {
+			background: var(--color-border);
+			background-clip: padding-box;
 		}
 
 		.app-sidebar__group-label {
@@ -5805,12 +5836,22 @@ templ GlobalIncludes() {
 
 		@media (min-width: 1025px) {
 			.app-page__body {
-				max-width: min(1280px, calc(100vw - var(--app-sidebar-width) - var(--space-12)));
+				max-width: min(
+					1280px,
+					calc(
+						100vw - var(--app-sidebar-width) - var(--ad-rail-padding-left) - var(--ad-rail-padding-right) - var(--space-12)
+					)
+				);
 				transition: max-width var(--transition-base);
 			}
 
 			html.app-sidebar-collapsed .app-page__body {
-				max-width: min(1280px, calc(100vw - var(--app-sidebar-width-collapsed) - var(--space-12)));
+				max-width: min(
+					1280px,
+					calc(
+						100vw - var(--app-sidebar-width-collapsed) - var(--ad-rail-padding-left) - var(--ad-rail-padding-right) - var(--space-12)
+					)
+				);
 			}
 		}
 

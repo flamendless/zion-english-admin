@@ -9,39 +9,14 @@ templ AdPlacementChrome() {
 	{{
 		slots := ads.GetResolvedSlots(ctx)
 		fastRefreshSeconds := ads.CatalogFastTimerRefreshSeconds(ads.GetCatalog(ctx))
-		bodyClass := ""
-		if slots.HasSideRails {
-			bodyClass = "has-ad-rails"
-		}
+		hasLeftRail := len(slots.Left) > 0
+		hasRightRail := len(slots.Right) > 0
 	}}
 	if fastRefreshSeconds > 0 {
 		@ScrAdFastRotation(fastRefreshSeconds)
 	}
-	if bodyClass != "" {
-		<script>
-			document.documentElement.classList.add('has-ad-rails');
-			(function () {
-				function syncAdSideRailOffset() {
-					var headerTop = document.querySelector('.header-top');
-					var header = document.querySelector('.header-section');
-					var topbar = document.querySelector('.app-topbar');
-					var anchor = headerTop || header || topbar;
-					if (!anchor) return;
-					var inset = Math.max(0, anchor.getBoundingClientRect().bottom);
-					document.documentElement.style.setProperty('--ad-side-rail-inset', inset + 'px');
-				}
-				syncAdSideRailOffset();
-				window.addEventListener('resize', syncAdSideRailOffset);
-				window.addEventListener('scroll', syncAdSideRailOffset, { passive: true });
-				if (typeof ResizeObserver !== 'undefined') {
-					var header = document.querySelector('.header-section');
-					var topbar = document.querySelector('.app-topbar');
-					var ro = new ResizeObserver(syncAdSideRailOffset);
-					if (header) ro.observe(header);
-					if (topbar) ro.observe(topbar);
-				}
-			})();
-		</script>
+	if hasLeftRail || hasRightRail {
+		@ScrAdSideRailLayout(hasLeftRail, hasRightRail)
 	}
 	@AffiliateProductCardStyles()
 	@AdPlacementChromeStyles()
@@ -98,6 +73,52 @@ templ AdPlacementBottomInner(slots ads.ResolvedSlots) {
 	</div>
 }
 
+templ ScrAdSideRailLayout(hasLeftRail, hasRightRail bool) {
+	<script>
+		(function () {
+			function syncAdRailClasses() {
+				var root = document.documentElement;
+				var hasLeft = !!document.querySelector('.ad-zone--left');
+				var hasRight = !!document.querySelector('.ad-zone--right');
+				root.classList.toggle('has-ad-rail-left', hasLeft);
+				root.classList.toggle('has-ad-rail-right', hasRight);
+				root.classList.remove('has-ad-rails');
+			}
+			function syncAdSideRailOffset() {
+				if (!document.documentElement.classList.contains('has-ad-rail-left') &&
+					!document.documentElement.classList.contains('has-ad-rail-right')) {
+					return;
+				}
+				var headerTop = document.querySelector('.header-top');
+				var header = document.querySelector('.header-section');
+				var topbar = document.querySelector('.app-topbar');
+				var anchor = headerTop || header || topbar;
+				if (!anchor) return;
+				var inset = Math.max(0, anchor.getBoundingClientRect().bottom);
+				document.documentElement.style.setProperty('--ad-side-rail-inset', inset + 'px');
+			}
+			var root = document.documentElement;
+			if ({ fmt.Sprintf("%t", hasLeftRail) }) {
+				root.classList.add('has-ad-rail-left');
+			}
+			if ({ fmt.Sprintf("%t", hasRightRail) }) {
+				root.classList.add('has-ad-rail-right');
+			}
+			syncAdSideRailOffset();
+			window.addEventListener('resize', syncAdSideRailOffset);
+			window.addEventListener('scroll', syncAdSideRailOffset, { passive: true });
+			window.syncAdRailClasses = syncAdRailClasses;
+			if (typeof ResizeObserver !== 'undefined') {
+				var header = document.querySelector('.header-section');
+				var topbar = document.querySelector('.app-topbar');
+				var ro = new ResizeObserver(syncAdSideRailOffset);
+				if (header) ro.observe(header);
+				if (topbar) ro.observe(topbar);
+			}
+		})();
+	</script>
+}
+
 templ ScrAdFastRotation(intervalSeconds int) {
 	<span id="adFastRotationConfig" data-interval-ms={ fmt.Sprintf("%d", intervalSeconds*1000) } hidden aria-hidden="true"></span>
 	<script>
@@ -122,7 +143,8 @@ templ ScrAdFastRotation(intervalSeconds int) {
 				var header = document.querySelector('.header-section');
 				var topbar = document.querySelector('.app-topbar');
 				var anchor = headerTop || header || topbar;
-				if (!anchor || !document.documentElement.classList.contains('has-ad-rails')) return;
+				var htmlRoot = document.documentElement;
+				if (!anchor || (!htmlRoot.classList.contains('has-ad-rail-left') && !htmlRoot.classList.contains('has-ad-rail-right'))) return;
 				var inset = Math.max(0, anchor.getBoundingClientRect().bottom);
 				document.documentElement.style.setProperty('--ad-side-rail-inset', inset + 'px');
 			}
@@ -146,6 +168,9 @@ templ ScrAdFastRotation(intervalSeconds int) {
 					document.body.appendChild(nextBottom);
 				} else if (!nextBottom && bottom) {
 					bottom.remove();
+				}
+				if (typeof window.syncAdRailClasses === 'function') {
+					window.syncAdRailClasses();
 				}
 				syncAdSideRailOffset();
 			}
@@ -550,9 +575,17 @@ templ AdPlacementChromeStyles() {
 		.ad-zone [data-tooltip]::after {
 			content: none;
 		}
-		html.has-ad-rails body {
-			padding-left: 11.5rem;
-			padding-right: 11.5rem;
+		html.has-ad-rail-left {
+			--ad-rail-padding-left: var(--ad-rail-width);
+		}
+		html.has-ad-rail-right {
+			--ad-rail-padding-right: var(--ad-rail-width);
+		}
+		html.has-ad-rail-left body:not(.has-app-shell) {
+			padding-left: var(--ad-rail-width);
+		}
+		html.has-ad-rail-right body:not(.has-app-shell) {
+			padding-right: var(--ad-rail-width);
 		}
 		@media (min-width: 1025px) {
 			body.has-app-shell .ad-zone--left {
@@ -565,12 +598,14 @@ templ AdPlacementChromeStyles() {
 			body.has-app-shell .ad-zone--right {
 				z-index: 150;
 			}
-			html.has-ad-rails body.has-app-shell {
-				padding-left: calc(var(--app-sidebar-width) + 11.5rem);
-				padding-right: 11.5rem;
+			html.has-ad-rail-left body.has-app-shell {
+				padding-left: calc(var(--app-sidebar-width) + var(--ad-rail-width));
 			}
-			html.has-ad-rails.app-sidebar-collapsed body.has-app-shell {
-				padding-left: calc(var(--app-sidebar-width-collapsed) + 11.5rem);
+			html.has-ad-rail-left.app-sidebar-collapsed body.has-app-shell {
+				padding-left: calc(var(--app-sidebar-width-collapsed) + var(--ad-rail-width));
+			}
+			html.has-ad-rail-right body.has-app-shell {
+				padding-right: var(--ad-rail-width);
 			}
 		}
 		@media (max-width: 960px) {
@@ -658,9 +693,15 @@ templ AdPlacementChromeStyles() {
 				overflow: visible;
 				height: auto;
 			}
-			html.has-ad-rails body {
+			html.has-ad-rail-left body,
+			html.has-ad-rail-right body {
 				padding-left: 0;
 				padding-right: 0;
+			}
+			html.has-ad-rail-left,
+			html.has-ad-rail-right {
+				--ad-rail-padding-left: 0px;
+				--ad-rail-padding-right: 0px;
 			}
 		}
 	</style>
