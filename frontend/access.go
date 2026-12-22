@@ -107,7 +107,7 @@ var dashboardNavItem = NavItem{
 	LinkID:      "dashboardLink",
 	Title:       "Dashboard",
 	Description: "Overview and quick actions",
-	Icon:        NavIconDefault,
+	Icon:        NavIconHome,
 }
 
 var navItemDefs = []navItemDef{

@@ -88,7 +88,7 @@ templ AppTopBar(role auth.Role) {
 templ AppMobileDock(role auth.Role) {
 	<nav class="app-mobile-dock" id="appMobileDock" aria-label="Quick navigation">
 		<a href={ utils.URL("/dashboard") } class="app-mobile-dock__item" data-nav-path="/dashboard">
-			@NavIconBadge(NavIconDefault)
+			@NavIconBadge(NavIconHome)
 			<span>Home</span>
 		</a>
 		if role == auth.RoleTeacher {

@@ -350,7 +350,7 @@ func AppMobileDock(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = NavIconBadge(NavIconDefault).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = NavIconBadge(NavIconHome).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

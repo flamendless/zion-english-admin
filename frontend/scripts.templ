@@ -304,19 +304,30 @@ templ ScrFloatingTooltips() {
 				const rect = target.getBoundingClientRect();
 				const gap = 8;
 				const margin = 8;
+				const sidebarLink = target.closest('.app-sidebar [data-tooltip]');
+				let top;
+				let left;
 
-				let top = rect.top - tipRect.height - gap;
-				let left = rect.left + rect.width / 2 - tipRect.width / 2;
+				if (sidebarLink) {
+					left = rect.right + gap;
+					top = rect.top + rect.height / 2 - tipRect.height / 2;
+					const maxLeft = window.innerWidth - tipRect.width - margin;
+					left = Math.max(margin, Math.min(left, maxLeft));
+					top = Math.max(margin, Math.min(top, window.innerHeight - tipRect.height - margin));
+				} else {
+					top = rect.top - tipRect.height - gap;
+					left = rect.left + rect.width / 2 - tipRect.width / 2;
 
-				if (top < margin) {
-					top = rect.bottom + gap;
-				}
+					if (top < margin) {
+						top = rect.bottom + gap;
+					}
 
-				const maxLeft = window.innerWidth - tipRect.width - margin;
-				left = Math.max(margin, Math.min(left, maxLeft));
+					const maxLeft = window.innerWidth - tipRect.width - margin;
+					left = Math.max(margin, Math.min(left, maxLeft));
 
-				if (top + tipRect.height > window.innerHeight - margin) {
-					top = Math.max(margin, rect.top - tipRect.height - gap);
+					if (top + tipRect.height > window.innerHeight - margin) {
+						top = Math.max(margin, rect.top - tipRect.height - gap);
+					}
 				}
 
 				tip.style.left = left + 'px';
@@ -334,7 +345,15 @@ templ ScrFloatingTooltips() {
 			}
 
 			function tooltipTarget(node) {
-				return node && node.closest(
+				if (!node) return null;
+				const sidebarTip = node.closest('.app-sidebar [data-tooltip]');
+				if (sidebarTip) {
+					if (!document.documentElement.classList.contains('app-sidebar-collapsed')) {
+						return null;
+					}
+					return sidebarTip;
+				}
+				return node.closest(
 					'.table-wrapper [data-tooltip], .day-class-integrations [data-tooltip], .notification-panel [data-tooltip], .modal-body [data-tooltip], .ad-zone [data-tooltip], .affiliate-product-card-shop-row [data-tooltip]'
 				);
 			}

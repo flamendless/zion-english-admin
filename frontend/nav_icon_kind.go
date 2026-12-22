@@ -13,6 +13,7 @@ const (
 	NavIconStudents            NavIconKind = "students"
 	NavIconMyStudents          NavIconKind = "my-students"
 	NavIconHub                 NavIconKind = "hub"
+	NavIconHome                NavIconKind = "home"
 	NavIconClasses             NavIconKind = "classes"
 	NavIconSchedule            NavIconKind = "schedule"
 	NavIconScheduleSeries      NavIconKind = "schedule-series"
@@ -55,6 +56,7 @@ const (
 )
 
 var navIconByPath = map[string]NavIconKind{
+	"/dashboard":             NavIconHome,
 	"/profile":               NavIconProfile,
 	"/guides":                NavIconGuides,
 	"/learning-materials":    NavIconLibrary,
@@ -118,6 +120,7 @@ var navIconToneByKind = map[NavIconKind]NavIconTone{
 	NavIconStudents:            NavIconToneSuccess,
 	NavIconMyStudents:          NavIconToneSuccess,
 	NavIconHub:                 NavIconTonePrimary,
+	NavIconHome:                NavIconTonePrimary,
 	NavIconClasses:             NavIconTonePrimary,
 	NavIconSchedule:            NavIconTonePrimary,
 	NavIconScheduleSeries:      NavIconToneInfo,

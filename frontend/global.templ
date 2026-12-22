@@ -5686,12 +5686,10 @@ templ GlobalIncludes() {
 				padding-left: var(--space-2);
 			}
 
+			html:not(.app-sidebar-collapsed) .app-sidebar [data-tooltip]::after,
 			html.app-sidebar-collapsed .app-sidebar [data-tooltip]::after {
-				left: 100%;
-				top: 50%;
-				bottom: auto;
-				transform: translateY(-50%);
-				margin-left: var(--space-2);
+				content: none;
+				display: none;
 			}
 		}
 
