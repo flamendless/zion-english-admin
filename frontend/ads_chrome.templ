@@ -15,13 +15,13 @@ templ AdPlacementChrome() {
 	if fastRefreshSeconds > 0 {
 		@ScrAdFastRotation(fastRefreshSeconds)
 	}
-	if hasLeftRail || hasRightRail {
-		@ScrAdSideRailLayout(hasLeftRail, hasRightRail)
-	}
 	@AffiliateProductCardStyles()
 	@AdPlacementChromeStyles()
 	if len(slots.Top) > 0 || len(slots.Left) > 0 || len(slots.Right) > 0 {
 		@AdPlacementChromeInner(slots)
+	}
+	if hasLeftRail || hasRightRail {
+		@ScrAdSideRailLayout()
 	}
 }
 
@@ -73,7 +73,7 @@ templ AdPlacementBottomInner(slots ads.ResolvedSlots) {
 	</div>
 }
 
-templ ScrAdSideRailLayout(hasLeftRail, hasRightRail bool) {
+templ ScrAdSideRailLayout() {
 	<script>
 		(function () {
 			function syncAdRailClasses() {
@@ -97,17 +97,15 @@ templ ScrAdSideRailLayout(hasLeftRail, hasRightRail bool) {
 				var inset = Math.max(0, anchor.getBoundingClientRect().bottom);
 				document.documentElement.style.setProperty('--ad-side-rail-inset', inset + 'px');
 			}
-			var root = document.documentElement;
-			if ({ fmt.Sprintf("%t", hasLeftRail) }) {
-				root.classList.add('has-ad-rail-left');
+			function initAdSideRails() {
+				syncAdRailClasses();
+				syncAdSideRailOffset();
 			}
-			if ({ fmt.Sprintf("%t", hasRightRail) }) {
-				root.classList.add('has-ad-rail-right');
-			}
-			syncAdSideRailOffset();
+			initAdSideRails();
 			window.addEventListener('resize', syncAdSideRailOffset);
 			window.addEventListener('scroll', syncAdSideRailOffset, { passive: true });
 			window.syncAdRailClasses = syncAdRailClasses;
+			window.syncAdSideRailOffset = syncAdSideRailOffset;
 			if (typeof ResizeObserver !== 'undefined') {
 				var header = document.querySelector('.header-section');
 				var topbar = document.querySelector('.app-topbar');
@@ -172,7 +170,9 @@ templ ScrAdFastRotation(intervalSeconds int) {
 				if (typeof window.syncAdRailClasses === 'function') {
 					window.syncAdRailClasses();
 				}
-				syncAdSideRailOffset();
+				if (typeof window.syncAdSideRailOffset === 'function') {
+					window.syncAdSideRailOffset();
+				}
 			}
 			function refreshAds() {
 				fetch(buildURL('/ads/partials/chrome'), { credentials: 'same-origin' })
@@ -575,15 +575,19 @@ templ AdPlacementChromeStyles() {
 		.ad-zone [data-tooltip]::after {
 			content: none;
 		}
+		html:has(.ad-zone--left),
 		html.has-ad-rail-left {
 			--ad-rail-padding-left: var(--ad-rail-width);
 		}
+		html:has(.ad-zone--right),
 		html.has-ad-rail-right {
 			--ad-rail-padding-right: var(--ad-rail-width);
 		}
+		html:has(.ad-zone--left) body:not(.has-app-shell),
 		html.has-ad-rail-left body:not(.has-app-shell) {
 			padding-left: var(--ad-rail-width);
 		}
+		html:has(.ad-zone--right) body:not(.has-app-shell),
 		html.has-ad-rail-right body:not(.has-app-shell) {
 			padding-right: var(--ad-rail-width);
 		}
@@ -598,12 +602,15 @@ templ AdPlacementChromeStyles() {
 			body.has-app-shell .ad-zone--right {
 				z-index: 150;
 			}
+			html:has(.ad-zone--left) body.has-app-shell,
 			html.has-ad-rail-left body.has-app-shell {
 				padding-left: calc(var(--app-sidebar-width) + var(--ad-rail-width));
 			}
+			html:has(.ad-zone--left).app-sidebar-collapsed body.has-app-shell,
 			html.has-ad-rail-left.app-sidebar-collapsed body.has-app-shell {
 				padding-left: calc(var(--app-sidebar-width-collapsed) + var(--ad-rail-width));
 			}
+			html:has(.ad-zone--right) body.has-app-shell,
 			html.has-ad-rail-right body.has-app-shell {
 				padding-right: var(--ad-rail-width);
 			}
@@ -693,11 +700,15 @@ templ AdPlacementChromeStyles() {
 				overflow: visible;
 				height: auto;
 			}
+			html:has(.ad-zone--left) body,
+			html:has(.ad-zone--right) body,
 			html.has-ad-rail-left body,
 			html.has-ad-rail-right body {
 				padding-left: 0;
 				padding-right: 0;
 			}
+			html:has(.ad-zone--left),
+			html:has(.ad-zone--right),
 			html.has-ad-rail-left,
 			html.has-ad-rail-right {
 				--ad-rail-padding-left: 0px;
