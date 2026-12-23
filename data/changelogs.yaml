@@ -1,7 +1,6 @@
 unreleased:
   breaking_changes: []
-  new_features:
-    - text: "Superusers get a SQL console under Admin to run read-only SELECT queries with execution stats, saved queries, and query history."
+  new_features: []
   improvements: []
   bug_fixes: []
   removed: []
@@ -10,6 +9,77 @@ unreleased:
   internal: []
 
 versions:
+  - version: "2026.12.23"
+    date: "2026-12-23"
+    released: true
+    breaking_changes: []
+    new_features:
+      - text: "Superusers get a SQL console under Admin to run read-only SELECT queries with execution stats, saved queries, and query history."
+        commit: "e72b186"
+      - text: "Reports include a teacher summary export with per-teacher totals alongside existing report views."
+        commit: "a96a97d"
+      - text: "Student profiles support nationality and legal name; lists and avatars show inline country flags next to student names."
+        commit: "457a160"
+      - text: "Payroll runs as a guided session: step through teacher sends, parent receive payments, and verification, with per-teacher skip when someone is not in this cutoff."
+        commit: "ddc49fa"
+      - text: "The payroll receive step scans parent payment screenshots with on-server OCR, flags unknown students or parse failures for manual review, and supports stacked Korean banking receipt layouts."
+        commit: "aa94147"
+      - text: "Teachers with the Admin role can start and manage payroll sessions, not only superusers."
+        commit: "897aab5"
+      - text: "Superusers get an Access matrix under Admin to see and adjust which roles can open each admin page."
+        commit: "39403f6"
+      - text: "Teachers can request time off from the schedule; requests follow approval workflow and show on the calendar."
+        commit: "6a06bdf"
+      - text: "Superusers get Meeting link tracking under Admin to audit Zoom and Google Calendar meeting links used for classes."
+        commit: "9efc29b"
+      - text: "Superusers get Teacher activity under Admin for engagement metrics separate from the general audit log."
+        commit: "e2e5ba8"
+      - text: "Account recovery supports security questions and answers in addition to email-based flows."
+        commit: "2766e32"
+      - text: "The schedule uses an updated FullCalendar with week, month, and list views and Forma-style event cards."
+        commit: "66b921d"
+      - text: "The dashboard includes a client-side search bar to jump to nav destinations and quick actions."
+        commit: "ce3e311"
+      - text: "Superusers can set a server-wide banner message shown to signed-in users until cleared."
+        commit: "af73ce4"
+      - text: "After a payroll payment is marked sent, superusers can edit the sent receipt details without reopening the whole session."
+        commit: "614df08"
+    improvements:
+      - text: "Admin pages use a bolder app shell with clearer navigation grouping and updated layout on desktop and mobile."
+        commit: "71c4440"
+      - text: "Parent payment OCR uses Tesseract on the server instead of Google Vision, with ongoing accuracy tweaks for common receipt formats."
+        commit: "da98482"
+      - text: "Report views and exports show student legal names where configured."
+        commit: "0eac240"
+      - text: "Class and payment rows include View in reports to open matching filtered report history."
+        commit: "4e2e01f"
+      - text: "Payroll session steps show clearer per-teacher status subtitles under the step pills."
+        commit: "c6f0fe1"
+      - text: "You can record parent payments for a teacher even after their payroll session is finished, when corrections are needed."
+        commit: "f96af72"
+      - text: "Continued UI polish across payments, reports, schedule, and affiliate ads."
+        commit: "130a46f"
+    bug_fixes:
+      - text: "Fixed the payroll session list omitting sessions started by a superuser account."
+        commit: "956410f"
+      - text: "Fixed the Receive Payments modal so long OCR result lists scroll inside the dialog and batch image scan behaves reliably."
+        commit: "01b1026"
+      - text: "Fixed affiliate ad wizard product search when many products are already selected."
+        commit: "9735863"
+      - text: "Fixed nationality picker and display issues after flag assets moved inline."
+        commit: "ffcffcb"
+      - text: "Fixed schedule calendar styling so FullCalendar month and week grids show day numbers and table headers correctly."
+        commit: "3bf700b"
+      - text: "Fixed affiliate product fetching and several ad placement edge cases."
+        commit: "e8b7096"
+    removed: []
+    security: []
+    deprecated: []
+    internal:
+      - text: "Added a superuser-only parent payment OCR test page for tuning receipt parsing."
+        commit: "475ec4a"
+      - text: "Tightened automated schedule calendar layout checks in QA capture."
+        commit: "6136e60"
   - version: "2026.10.17"
     date: "2026-10-17"
     released: true
