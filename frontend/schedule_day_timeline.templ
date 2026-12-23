@@ -1,9 +1,6 @@
 package frontend
 
-import (
-	"fmt"
-	"zion-english/internal/utils"
-)
+import "fmt"
 
 const (
 	TimelineDayStartHour = 6
@@ -71,7 +68,7 @@ templ ScheduledClassDayTimeline(data ScheduledClassDayTimelineData) {
 templ ScheduledClassTeacherTimelineRowView(row ScheduledClassTeacherTimelineRow) {
 	<div class="day-timeline-row">
 		<div class="day-timeline-teacher" title={ row.TeacherName } aria-label={ row.TeacherName }>
-			@avatarViewTrigger(utils.URL("/teachers/"+formatEntityIDStr(row.TeacherID)+"/view"), "#teacherViewModalHost", AvatarForTimeline(row.TeacherAvatar))
+			@avatarViewTrigger(TeacherProfileViewURL(ctx, formatEntityIDStr(row.TeacherID)), "#teacherViewModalHost", AvatarForTimeline(row.TeacherAvatar))
 		</div>
 		<div class="day-timeline-track" aria-label={ fmt.Sprintf("%s schedule", row.TeacherName) }>
 			<div class="day-timeline-grid" aria-hidden="true"></div>

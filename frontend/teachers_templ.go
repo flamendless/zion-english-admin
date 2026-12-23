@@ -367,7 +367,7 @@ func Teachers(data TeacherData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = avatarViewTrigger(utils.URL("/teachers/"+teacher.ID+"/view"), "#teacherViewModalHost", teacher.Avatar).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = avatarViewTrigger(TeacherProfileViewURL(ctx, teacher.ID), "#teacherViewModalHost", teacher.Avatar).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

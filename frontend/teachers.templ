@@ -155,7 +155,7 @@ templ Teachers(data TeacherData) {
 								<tr class={ getTeacherRowClass(teacher.Status, teacher.Deleted) }>
 									<td data-label="Name">
 										<div class="teacher-name-cell">
-											@avatarViewTrigger(utils.URL("/teachers/"+teacher.ID+"/view"), "#teacherViewModalHost", teacher.Avatar)
+											@avatarViewTrigger(TeacherProfileViewURL(ctx, teacher.ID), "#teacherViewModalHost", teacher.Avatar)
 											<button
 												type="button"
 												class="name-link"

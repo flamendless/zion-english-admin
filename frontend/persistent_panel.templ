@@ -487,18 +487,58 @@ templ PersistentPanelScript() {
 			if (window._persistentPanelBound) return;
 			window._persistentPanelBound = true;
 
-			function setMinimized(panel, minimized) {
+			function persistentPanelMinimizedKey(panel) {
+				if (!panel) return '';
+				const key = panel.getAttribute('data-persistent-panel-key');
+				return key ? 'persistent-panel-minimized:' + key : '';
+			}
+
+			function readStoredMinimized(panel) {
+				const storageKey = persistentPanelMinimizedKey(panel);
+				if (!storageKey) return false;
+				try {
+					return sessionStorage.getItem(storageKey) === '1';
+				} catch (e) {
+					return false;
+				}
+			}
+
+			function writeStoredMinimized(panel, minimized) {
+				const storageKey = persistentPanelMinimizedKey(panel);
+				if (!storageKey) return;
+				try {
+					sessionStorage.setItem(storageKey, minimized ? '1' : '0');
+				} catch (e) {}
+			}
+
+			function persistentPanelStackHost(panel) {
+				if (!panel) return null;
+				return panel.closest(
+					'.persistent-panel-host, .persistent-client-jobs-host, .persistent-background-jobs-host, #persistentBackgroundJobsPoll'
+				);
+			}
+
+			function setMinimized(panel, minimized, options) {
 				if (!panel) return;
+				const persist = !options || options.persist !== false;
 				panel.classList.toggle('is-minimized', minimized);
 				const fab = panel.querySelector('[data-persistent-panel-expand]');
 				if (fab) {
 					fab.hidden = !minimized;
 				}
+				if (persist) {
+					writeStoredMinimized(panel, minimized);
+				}
+				const stack = document.querySelector('.persistent-panel-stack');
+				const host = persistentPanelStackHost(panel);
+				if (minimized && stack && host && host.parentElement === stack) {
+					stack.appendChild(host);
+				}
 			}
 
 			function initPanel(panel) {
 				if (!panel || !panel.hasAttribute('data-persistent-panel')) return;
-				setMinimized(panel, false);
+				setMinimized(panel, readStoredMinimized(panel), { persist: false });
 			}
 
 			function initPanels(root) {

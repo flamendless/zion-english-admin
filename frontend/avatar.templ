@@ -42,10 +42,7 @@ templ avatarViewTrigger(viewURL string, modalHostID string, avatar AvatarProps) 
 
 templ TeacherNameCell(name string, avatar AvatarProps, teacherID string) {
 	{{ displayName := utils.TeacherCompactDisplayName(name) }}
-	{{ viewURL := "" }}
-	if teacherID != "" {
-		{{ viewURL = utils.URL("/teachers/" + teacherID + "/view") }}
-	}
+	{{ viewURL := TeacherProfileViewURL(ctx, teacherID) }}
 	<div class="teacher-name-cell">
 		@avatarViewTrigger(viewURL, "#teacherViewModalHost", avatar)
 		<span class="teacher-name-cell-text" data-full-text={ name }>{ displayName }</span>

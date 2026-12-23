@@ -354,7 +354,7 @@ func ScheduledClassListItem(item ScheduledClassItemData, zoomLogoURL string, cal
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = avatarViewTrigger(utils.URL("/teachers/"+item.TeacherIDStr()+"/view"), "#teacherViewModalHost", item.TeacherAvatar).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = avatarViewTrigger(TeacherProfileViewURL(ctx, item.TeacherIDStr()), "#teacherViewModalHost", item.TeacherAvatar).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
