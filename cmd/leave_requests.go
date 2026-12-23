@@ -78,6 +78,7 @@ func mapLeaveRequestListRow(
 	name := utils.ComposePersonName(row.TeacherFirstName, row.TeacherMiddleName, row.TeacherLastName)
 	return frontend.LeaveRequestItem{
 		ID:          strconv.FormatInt(row.ID, 10),
+		TeacherID:   strconv.FormatInt(row.TeacherID, 10),
 		TeacherName: name,
 		TeacherAvatar: buildTeacherListAvatarProps(
 			row.TeacherID,

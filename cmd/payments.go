@@ -202,8 +202,44 @@ func loadPaymentRows(ctx context.Context, teacherID int64, startDate, endDate, q
 	return rows, nil
 }
 
+func formatTeacherIDParam(id sql.NullInt64) string {
+	if !id.Valid {
+		return ""
+	}
+	return strconv.FormatInt(id.Int64, 10)
+}
+
+func paymentSentByAvatar(row queries.GetTeacherPaymentsFilteredRow) frontend.AvatarProps {
+	if !row.SentByTeacherID.Valid {
+		if isSuperuserActorName(row.SentByName) {
+			return buildSuperuserListAvatarProps()
+		}
+		return frontend.AvatarProps{}
+	}
+	first, middle, last := "", "", ""
+	if row.SentByFirstName.Valid {
+		first = row.SentByFirstName.String
+	}
+	if row.SentByMiddleName.Valid {
+		middle = row.SentByMiddleName.String
+	}
+	if row.SentByLastName.Valid {
+		last = row.SentByLastName.String
+	}
+	return buildTeacherListAvatarProps(
+		row.SentByTeacherID.Int64,
+		first, middle, last,
+		constants.DefaultTeacherAssignedColor,
+		row.SentByProfilePicture,
+	)
+}
+
 func mapPaymentRow(row queries.GetTeacherPaymentsFilteredRow, rolesMap map[int64][]constants.TeacherRole, statusMap map[int64]constants.TeacherStatus, scopedTeacherID int64, allowAdminEdit bool) frontend.PaymentRowData {
 	teacherName := utils.ComposePersonName(row.TeacherFirstName, row.TeacherMiddleName, row.TeacherLastName)
+	sentByName := row.SentByName
+	if sentByName == "" && row.SentByFirstName.Valid {
+		sentByName = utils.ComposePersonName(row.SentByFirstName.String, nullStringValue(row.SentByMiddleName), nullStringValue(row.SentByLastName))
+	}
 	receivedAt := ""
 	if row.ReceivedAt.Valid {
 		receivedAt = formatPaymentTimestamp(row.ReceivedAt.String)
@@ -211,6 +247,7 @@ func mapPaymentRow(row queries.GetTeacherPaymentsFilteredRow, rolesMap map[int64
 	status := constants.PaymentStatus(row.Status)
 	return frontend.PaymentRowData{
 		ID:          strconv.FormatInt(row.ID, 10),
+		TeacherID:   strconv.FormatInt(row.TeacherID, 10),
 		TeacherName: teacherName,
 		TeacherAvatar: avatarWithTeacherRoles(
 			buildTeacherListAvatarProps(row.TeacherID, row.TeacherFirstName, row.TeacherMiddleName, row.TeacherLastName, constants.DefaultTeacherAssignedColor, row.TeacherProfilePicture),
@@ -225,7 +262,9 @@ func mapPaymentRow(row queries.GetTeacherPaymentsFilteredRow, rolesMap map[int64
 		Amount:             row.Amount,
 		Currency:           row.Currency,
 		Status:             status,
-		SentByName:         row.SentByName,
+		SentByName:         sentByName,
+		SentByTeacherID:    formatTeacherIDParam(row.SentByTeacherID),
+		SentByAvatar:       paymentSentByAvatar(row),
 		SentAt:             formatPaymentTimestamp(row.SentAt),
 		ReceivedAt:         receivedAt,
 		CanConfirmReceived: scopedTeacherID > 0 && status == constants.PaymentStatusPending,
@@ -258,6 +297,7 @@ func loadPaymentRow(ctx context.Context, paymentID int64, scopedTeacherID int64)
 	filteredRow := queries.GetTeacherPaymentsFilteredRow{
 		ID:                    payment.ID,
 		TeacherID:             payment.TeacherID,
+		SentByTeacherID:       payment.SentByTeacherID,
 		SentByName:            payment.SentByName,
 		PaymentMethod:         payment.PaymentMethod,
 		ReferenceNumber:       payment.ReferenceNumber,
@@ -272,6 +312,15 @@ func loadPaymentRow(ctx context.Context, paymentID int64, scopedTeacherID int64)
 		TeacherMiddleName:     profile.MiddleName,
 		TeacherLastName:       profile.LastName,
 		TeacherProfilePicture: profile.ProfilePicture,
+	}
+	if payment.SentByTeacherID.Valid {
+		sender, senderErr := dbRO.GetQueries().GetTeacherProfileByID(ctx, payment.SentByTeacherID.Int64)
+		if senderErr == nil {
+			filteredRow.SentByFirstName = sql.NullString{String: sender.FirstName, Valid: sender.FirstName != ""}
+			filteredRow.SentByMiddleName = sql.NullString{String: sender.MiddleName, Valid: sender.MiddleName != ""}
+			filteredRow.SentByLastName = sql.NullString{String: sender.LastName, Valid: sender.LastName != ""}
+			filteredRow.SentByProfilePicture = sender.ProfilePicture
+		}
 	}
 	statusMap := map[int64]constants.TeacherStatus{
 		payment.TeacherID: constants.TeacherStatus(profile.Status),
@@ -536,6 +585,8 @@ func handlePaymentView(w http.ResponseWriter, r *http.Request, paymentID int64) 
 		Currency:        row.Currency,
 		Status:          row.Status,
 		SentByName:      row.SentByName,
+		SentByTeacherID: row.SentByTeacherID,
+		SentByAvatar:    row.SentByAvatar,
 		SentAt:          row.SentAt,
 		ReceivedAt:      row.ReceivedAt,
 	}).Render(ctx, w); err != nil {

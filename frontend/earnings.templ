@@ -34,6 +34,7 @@ templ TeachersEarnings() {
 	<html lang="en">
 	<head>
 		@AdminPageHead("Teachers Earnings - Zion English Admin Tool")
+		@AvatarStyles()
 		<style>
 			.earnings-toolbar {
 				display: flex;
@@ -59,9 +60,10 @@ templ TeachersEarnings() {
 	<body>
 		@HeaderSimple()
 		<div class="app-page__body">
-			@HubHeaderWithDesc("Teachers Earnings", "Choose a teacher to view payroll cutoff earnings history.", "", "", false)
+			@HubHeaderWithDesc("Teachers Earnings", "All teachers' cutoff history when no teacher is selected. Pick a teacher to narrow the list.", "", "", false)
 			<div class="earnings-toolbar" id="teachersEarningsFilters">
 				@ClassesTeacherFilterSearch()
+				<input type="hidden" id="teachersEarningsPage" name="page" value="1"/>
 				@DataListViewToggle()
 				<button
 					type="button"
@@ -76,6 +78,7 @@ templ TeachersEarnings() {
 				<table class="table-stack-mobile earnings-cutoff-table">
 					<thead>
 						<tr>
+							<th>Teacher</th>
 							<th>Month</th>
 							<th>Cutoff</th>
 							<th>Period</th>
@@ -83,12 +86,21 @@ templ TeachersEarnings() {
 							<th>Conducted</th>
 						</tr>
 					</thead>
-					<tbody id="teachersEarningsTableBody" data-loading-label="Loading earnings...">
-						@EarningsCutoffTableBody(nil, "Select a teacher to view earnings history.")
+					<tbody
+						id="teachersEarningsTableBody"
+						data-loading-label="Loading earnings..."
+						hx-get={ utils.URL("/teachers-earnings/partials/rows") }
+						hx-include="#teachersEarningsFilters"
+						hx-trigger={ HxTriggerLoad }
+						hx-swap={ HxSwapInnerHTML }
+					>
+						@TableBodyLoadingRow(6, "Loading earnings...")
 					</tbody>
 				</table>
 			</div>
+			<div id="teachersEarningsPagination" class="pagination-bar"></div>
 		</div>
+		@LayoutEnd()
 	</body>
 	</html>
 }
@@ -105,25 +117,37 @@ templ EarningsCutoffTable(rows []EarningsCutoffRow, emptyMsg string) {
 			</tr>
 		</thead>
 		<tbody>
-			@EarningsCutoffTableBody(rows, emptyMsg)
+			@EarningsCutoffTableBody(rows, emptyMsg, false)
 		</tbody>
 	</table>
 }
 
-templ EarningsCutoffTableBody(rows []EarningsCutoffRow, emptyMsg string) {
+templ EarningsCutoffTableBody(rows []EarningsCutoffRow, emptyMsg string, showTeacherColumn bool) {
 	if len(rows) == 0 {
 		<tr>
-			<td colspan="5" class="empty-state">{ emptyMsg }</td>
+			<td colspan={ earningsCutoffColspan(showTeacherColumn) } class="empty-state">{ emptyMsg }</td>
 		</tr>
 	} else {
 		for _, row := range rows {
-			@EarningsCutoffTableRow(row)
+			@EarningsCutoffTableRow(row, showTeacherColumn)
 		}
 	}
 }
 
-templ EarningsCutoffTableRow(row EarningsCutoffRow) {
+templ TeachersEarningsPartial(rows []EarningsCutoffRow, emptyMsg string, page PaginationData, partialsURL string, includeSelector string, targetSelector string) {
+	@EarningsCutoffTableBody(rows, emptyMsg, true)
+	<div id="teachersEarningsPagination" hx-swap-oob={ HxSwapInnerHTML }>
+		@PaginationBarHTMX(partialsURL, includeSelector, targetSelector, page)
+	</div>
+}
+
+templ EarningsCutoffTableRow(row EarningsCutoffRow, showTeacherColumn bool) {
 	<tr>
+		if showTeacherColumn {
+			<td data-label="Teacher">
+				@TeacherNameCell(row.TeacherName, row.TeacherAvatar, row.TeacherID)
+			</td>
+		}
 		<td data-label="Month">{ row.MonthLabel }</td>
 		<td data-label="Cutoff">{ row.CutoffKind.Label() }</td>
 		<td data-label="Period">{ row.PeriodLabel }</td>

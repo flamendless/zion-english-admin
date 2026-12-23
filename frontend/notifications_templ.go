@@ -325,7 +325,7 @@ func NotificationPanelItem(item NotificationItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = TeacherNameCell(item.From, item.FromAvatar).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = TeacherNameCell(item.From, item.FromAvatar, "").Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -833,7 +833,7 @@ func NotificationListRow(item NotificationItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = TeacherNameCell(item.From, item.FromAvatar).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = TeacherNameCell(item.From, item.FromAvatar, "").Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

@@ -185,28 +185,20 @@ func StudentRelationships(data StudentRelationshipsData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "\" role=\"img\" aria-label=\"Student relationship diagram\"><p class=\"student-relationships-loading\">Loading diagram...</p></div><aside class=\"student-relationships-legend-overlay\" aria-label=\"Diagram legend\"><span class=\"student-relationships-legend-overlay__item\"><span class=\"student-relationships-legend-overlay__swatch student-relationships-legend-overlay__swatch--parent\" aria-hidden=\"true\"></span> Parent</span> <span class=\"student-relationships-legend-overlay__item\"><span class=\"student-relationships-legend-overlay__swatch student-relationships-legend-overlay__swatch--student\" aria-hidden=\"true\"></span> Student</span> <span class=\"student-relationships-legend-overlay__item\"><span class=\"student-relationships-legend-overlay__swatch student-relationships-legend-overlay__swatch--inactive\" aria-hidden=\"true\"></span> Inactive</span> <span class=\"student-relationships-legend-overlay__item\"><span class=\"student-relationships-legend-overlay__swatch student-relationships-legend-overlay__swatch--edge\" aria-hidden=\"true\"></span> Link</span></aside><aside class=\"student-relationships-controls-overlay\" aria-label=\"Diagram controls\"><p class=\"student-relationships-controls-overlay__title\">Controls</p><ul class=\"student-relationships-controls-overlay__list\"><li class=\"student-relationships-controls-overlay__item\"><span class=\"student-relationships-controls-overlay__key\">Drag box</span> <span>Move a node</span></li><li class=\"student-relationships-controls-overlay__item\"><span class=\"student-relationships-controls-overlay__key\">Scroll</span> <span>Zoom in or out</span></li><li class=\"student-relationships-controls-overlay__item\"><span class=\"student-relationships-controls-overlay__key\">Drag canvas</span> <span>Pan the diagram</span></li><li class=\"student-relationships-controls-overlay__item\"><span class=\"student-relationships-controls-overlay__key\">Click student</span> <span>Open student details</span></li></ul></aside></div></div><p id=\"student-relationships-empty\" class=\"student-relationships-empty\">No students with parent names or linked relationships yet. Add a parent name or relationship on a student profile to see them here.</p><div id=\"studentViewModalHost\"></div></div>")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = StudentViewModalScripts().Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<script type=\"text/javascript\" src=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "\" role=\"img\" aria-label=\"Student relationship diagram\"><p class=\"student-relationships-loading\">Loading diagram...</p></div><aside class=\"student-relationships-legend-overlay\" aria-label=\"Diagram legend\"><span class=\"student-relationships-legend-overlay__item\"><span class=\"student-relationships-legend-overlay__swatch student-relationships-legend-overlay__swatch--parent\" aria-hidden=\"true\"></span> Parent</span> <span class=\"student-relationships-legend-overlay__item\"><span class=\"student-relationships-legend-overlay__swatch student-relationships-legend-overlay__swatch--student\" aria-hidden=\"true\"></span> Student</span> <span class=\"student-relationships-legend-overlay__item\"><span class=\"student-relationships-legend-overlay__swatch student-relationships-legend-overlay__swatch--inactive\" aria-hidden=\"true\"></span> Inactive</span> <span class=\"student-relationships-legend-overlay__item\"><span class=\"student-relationships-legend-overlay__swatch student-relationships-legend-overlay__swatch--edge\" aria-hidden=\"true\"></span> Link</span></aside><aside class=\"student-relationships-controls-overlay\" aria-label=\"Diagram controls\"><p class=\"student-relationships-controls-overlay__title\">Controls</p><ul class=\"student-relationships-controls-overlay__list\"><li class=\"student-relationships-controls-overlay__item\"><span class=\"student-relationships-controls-overlay__key\">Drag box</span> <span>Move a node</span></li><li class=\"student-relationships-controls-overlay__item\"><span class=\"student-relationships-controls-overlay__key\">Scroll</span> <span>Zoom in or out</span></li><li class=\"student-relationships-controls-overlay__item\"><span class=\"student-relationships-controls-overlay__key\">Drag canvas</span> <span>Pan the diagram</span></li><li class=\"student-relationships-controls-overlay__item\"><span class=\"student-relationships-controls-overlay__key\">Click student</span> <span>Open student details</span></li></ul></aside></div></div><p id=\"student-relationships-empty\" class=\"student-relationships-empty\">No students with parent names or linked relationships yet. Add a parent name or relationship on a student profile to see them here.</p></div><script type=\"text/javascript\" src=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var9 string
 		templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/static/js/student-relationships-graph.js"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/student_relationships.templ`, Line: 403, Col: 93}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/student_relationships.templ`, Line: 401, Col: 93}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\"></script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "\"></script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -214,7 +206,7 @@ func StudentRelationships(data StudentRelationshipsData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

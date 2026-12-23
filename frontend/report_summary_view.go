@@ -24,12 +24,14 @@ type ParentsSummaryStudentBlock struct {
 }
 
 type ParentsSummaryTeacherBlock struct {
+	TeacherID   string
 	TeacherName string
 	Avatar      AvatarProps
 	Students    []ParentsSummaryStudentBlock
 }
 
 type TeachersPayrollSummaryRow struct {
+	TeacherID       string
 	TeacherName     string
 	TeacherAvatar   AvatarProps
 	CutoffLabel     string

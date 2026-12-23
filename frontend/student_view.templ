@@ -15,7 +15,7 @@ templ StudentViewModal(data EditStudentData) {
 				<div class="entity-view-layout entity-view-layout--split">
 					<div class="entity-view-card">
 						<div class="entity-view-identity">
-							@StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar)
+							@StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar, "")
 							@StatusPill(capitalizeStatus(data.Status), StudentStatusPillTone(data.Status), true)
 							<div class="entity-view-rate-block">
 								<div class="entity-view-rate-highlight">{ formatRatePerDurationDisplay(data.RatePerClass, data.Currency, data.RateDurationMinutes) }</div>
@@ -70,33 +70,38 @@ templ StudentViewModal(data EditStudentData) {
 
 templ StudentViewModalScripts() {
 	<script>
-		window.closeStudentViewModal = function () {
-			const host = document.getElementById('studentViewModalHost');
-			if (host) host.innerHTML = '';
-			document.body.classList.remove('modal-open');
-		};
+		(function () {
+			if (window.__studentViewModalScriptsBound) return;
+			window.__studentViewModalScriptsBound = true;
 
-		document.body.addEventListener('htmx:afterSwap', function (evt) {
-			if (evt.detail.target.id !== 'studentViewModalHost') return;
-			document.body.classList.add('modal-open');
-			const overlay = evt.detail.target.querySelector('#studentViewModal');
-			const closeBtn = overlay && overlay.querySelector('.student-view-close');
-			if (closeBtn) closeBtn.focus();
-		});
+			window.closeStudentViewModal = function () {
+				const host = document.getElementById('studentViewModalHost');
+				if (host) host.innerHTML = '';
+				document.body.classList.remove('modal-open');
+			};
 
-		document.body.addEventListener('click', function (e) {
-			if (e.target.closest('.student-view-close')) {
-				window.closeStudentViewModal();
-				return;
-			}
-			const overlay = e.target.closest('#studentViewModal');
-			if (overlay && e.target === overlay) window.closeStudentViewModal();
-		});
+			document.body.addEventListener('htmx:afterSwap', function (evt) {
+				if (evt.detail.target.id !== 'studentViewModalHost') return;
+				document.body.classList.add('modal-open');
+				const overlay = evt.detail.target.querySelector('#studentViewModal');
+				const closeBtn = overlay && overlay.querySelector('.student-view-close');
+				if (closeBtn) closeBtn.focus();
+			});
 
-		document.addEventListener('keydown', function (e) {
-			if (e.key === 'Escape' && document.getElementById('studentViewModal')) {
-				window.closeStudentViewModal();
-			}
-		});
+			document.body.addEventListener('click', function (e) {
+				if (e.target.closest('.student-view-close')) {
+					window.closeStudentViewModal();
+					return;
+				}
+				const overlay = e.target.closest('#studentViewModal');
+				if (overlay && e.target === overlay) window.closeStudentViewModal();
+			});
+
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape' && document.getElementById('studentViewModal')) {
+					window.closeStudentViewModal();
+				}
+			});
+		})();
 	</script>
 }

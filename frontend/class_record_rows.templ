@@ -19,7 +19,11 @@ templ ClassRecordStatusIcon(record ClassRecordRowData) {
 	}
 }
 
-templ ClassRecordRow(record ClassRecordRowData, showTeacher bool) {
+templ ClassRecordRow(record ClassRecordRowData, showTeacher bool, openStudentProfileView bool) {
+	{{ studentID := "" }}
+	if openStudentProfileView {
+		{{ studentID = record.StudentIDStr() }}
+	}
 	<tr class={ record.RowClass() }>
 		<td class="class-record-status-cell" data-label="Status">
 			@ClassRecordStatusIcon(record)
@@ -28,11 +32,11 @@ templ ClassRecordRow(record ClassRecordRowData, showTeacher bool) {
 		<td class="time-range-cell" data-label="Time" title={ record.TimeRangeDisplay() }>{ record.TimeRangeDisplay() }</td>
 		if showTeacher {
 			<td data-label="Teacher">
-				@TeacherNameCell(record.TeacherName, record.TeacherAvatar)
+				@TeacherNameCell(record.TeacherName, record.TeacherAvatar, record.TeacherIDStr())
 			</td>
 		}
 		<td data-label="Student">
-			@StudentNameCell(record.StudentName, record.StudentNumber, record.StudentLegalName, record.StudentAvatar)
+			@StudentNameCell(record.StudentName, record.StudentNumber, record.StudentLegalName, record.StudentAvatar, studentID)
 		</td>
 		<td data-label="Rate">@RatePill(record.Rate, record.Currency)</td>
 		<td class="table-truncate-cell" data-label="Note / Reason">
@@ -61,20 +65,20 @@ templ ClassRecordRow(record ClassRecordRowData, showTeacher bool) {
 	</tr>
 }
 
-templ ClassRecordTableRows(records []ClassRecordRowData, showTeacher bool, emptyColspan int, emptyMessage string) {
+templ ClassRecordTableRows(records []ClassRecordRowData, showTeacher bool, openStudentProfileView bool, emptyColspan int, emptyMessage string) {
 	if len(records) == 0 {
 		<tr>
 			<td colspan={ fmt.Sprintf("%d", emptyColspan) } class="empty-state">{ emptyMessage }</td>
 		</tr>
 	} else {
 		for _, record := range records {
-			@ClassRecordRow(record, showTeacher)
+			@ClassRecordRow(record, showTeacher, openStudentProfileView)
 		}
 	}
 }
 
-templ ClassRecordsPartial(records []ClassRecordRowData, showTeacher bool, emptyColspan int, emptyMessage string, page PaginationData, partialsURL string, includeSelector string, targetSelector string, paginationOOBID string) {
-	@ClassRecordTableRows(records, showTeacher, emptyColspan, emptyMessage)
+templ ClassRecordsPartial(records []ClassRecordRowData, showTeacher bool, openStudentProfileView bool, emptyColspan int, emptyMessage string, page PaginationData, partialsURL string, includeSelector string, targetSelector string, paginationOOBID string) {
+	@ClassRecordTableRows(records, showTeacher, openStudentProfileView, emptyColspan, emptyMessage)
 	<div id={ paginationOOBID } hx-swap-oob={ HxSwapInnerHTML }>
 		@PaginationBarHTMX(partialsURL, includeSelector, targetSelector, page)
 	</div>

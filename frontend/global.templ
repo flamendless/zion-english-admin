@@ -5614,24 +5614,48 @@ templ GlobalIncludes() {
 			width: 36px;
 			height: auto;
 			flex-shrink: 0;
+			object-fit: contain;
+		}
+
+		html:not(.app-sidebar-collapsed) .app-sidebar__logo {
+			width: auto;
+			max-width: 152px;
+			height: 40px;
+		}
+
+		html:not(.app-sidebar-collapsed) .app-sidebar__brand {
+			flex: 1;
+			min-width: 0;
 		}
 
 		.app-sidebar__collapse-btn {
 			display: none;
 			align-items: center;
 			justify-content: center;
-			width: 32px;
-			height: 32px;
+			width: 26px;
+			height: 26px;
+			min-height: 26px;
 			padding: 0;
 			margin: 0;
 			margin-top: 0;
 			border: 1px solid var(--color-border);
-			border-radius: var(--radius-md);
+			border-radius: var(--radius-sm);
 			background: var(--color-surface);
 			color: var(--color-muted-foreground);
 			cursor: pointer;
 			flex-shrink: 0;
 			line-height: 1;
+			font-size: inherit;
+		}
+
+		button.app-sidebar__collapse-btn {
+			min-height: 26px;
+			padding: 0;
+			background-color: var(--color-surface);
+		}
+
+		button.app-sidebar__collapse-btn:hover {
+			background-color: var(--color-muted);
 		}
 
 		.app-sidebar__collapse-btn:hover {
@@ -5640,7 +5664,7 @@ templ GlobalIncludes() {
 		}
 
 		.app-sidebar__collapse-icon {
-			font-size: 1.25rem;
+			font-size: 1rem;
 			line-height: 1;
 			transition: transform var(--transition-fast);
 		}
@@ -5865,7 +5889,7 @@ templ GlobalIncludes() {
 
 		.page-hero {
 			display: flex;
-			align-items: flex-start;
+			align-items: center;
 			justify-content: space-between;
 			gap: var(--space-5);
 			margin-bottom: var(--space-6);
@@ -6219,5 +6243,7 @@ templ GlobalIncludes() {
 	@NavDropdownScript()
 	@NavMobileScript()
 	@ScrAppShell()
+	@TeacherViewModalScripts()
+	@StudentViewModalScripts()
 	@ScrTeacherActivityTracking()
 }

@@ -216,7 +216,7 @@ func ScheduledClassSeriesTableRow(series ScheduledClassSeriesItem, showTeacher b
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = TeacherNameCell(series.Item.TeacherName, series.Item.TeacherAvatar).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = TeacherNameCell(series.Item.TeacherName, series.Item.TeacherAvatar, series.Item.TeacherIDStr()).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

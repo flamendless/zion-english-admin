@@ -6,6 +6,7 @@ import "zion-english/internal/utils"
 
 type LeaveRequestItem struct {
 	ID            string
+	TeacherID     string
 	TeacherName   string
 	TeacherAvatar AvatarProps
 	ShowTeacher   bool
@@ -69,7 +70,7 @@ templ LeaveRequestTableRow(item LeaveRequestItem, showActions bool) {
 	<tr>
 		if item.ShowTeacher {
 			<td data-label="Teacher">
-				@TeacherNameCell(item.TeacherName, item.TeacherAvatar)
+				@TeacherNameCell(item.TeacherName, item.TeacherAvatar, item.TeacherID)
 			</td>
 		}
 		<td data-label="Type">

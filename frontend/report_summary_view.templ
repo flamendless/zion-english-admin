@@ -22,7 +22,7 @@ templ ReportSummaryViewModal(data ReportSummaryViewData) {
 						for _, teacher := range data.Parents {
 							<section class="report-summary-teacher-section">
 								<div class="report-summary-teacher-heading">
-									@TeacherNameCell(teacher.TeacherName, teacher.Avatar)
+									@TeacherNameCell(teacher.TeacherName, teacher.Avatar, teacher.TeacherID)
 								</div>
 								for _, student := range teacher.Students {
 									<div class="report-summary-student-block">
@@ -85,7 +85,7 @@ templ ReportSummaryViewModal(data ReportSummaryViewData) {
 									for _, row := range data.Payroll {
 										<tr>
 											<td data-label="Teacher">
-												@TeacherNameCell(row.TeacherName, row.TeacherAvatar)
+												@TeacherNameCell(row.TeacherName, row.TeacherAvatar, row.TeacherID)
 											</td>
 											<td data-label="Cutoff">{ row.CutoffLabel }</td>
 											<td data-label="Total classes">{ row.ClassesLabel() }</td>

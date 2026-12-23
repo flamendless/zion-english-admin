@@ -84,6 +84,20 @@ func buildSuperuserAvatarProps(user auth.User) frontend.AvatarProps {
 	}
 }
 
+func buildSuperuserListAvatarProps() frontend.AvatarProps {
+	return frontend.WithSuperuserBadge(frontend.AvatarProps{
+		Size:          "sm",
+		Initials:      "SU",
+		AssignedColor: constants.DefaultAssignedColor,
+		HasPicture:    false,
+		Alt:           "Superuser avatar",
+	})
+}
+
+func isSuperuserActorName(name string) bool {
+	return strings.EqualFold(strings.TrimSpace(name), "superuser")
+}
+
 func buildHeaderAvatarProps(ctx context.Context, user auth.User, role auth.Role) (frontend.AvatarProps, error) {
 	if role == auth.RoleSuperuser {
 		props := frontend.WithSuperuserBadge(buildSuperuserAvatarProps(user))

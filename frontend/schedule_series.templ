@@ -80,7 +80,7 @@ templ ScheduledClassSeriesTableRow(series ScheduledClassSeriesItem, showTeacher 
 		<td data-label="Student">{ series.Item.StudentName }</td>
 		if showTeacher {
 			<td data-label="Teacher">
-				@TeacherNameCell(series.Item.TeacherName, series.Item.TeacherAvatar)
+				@TeacherNameCell(series.Item.TeacherName, series.Item.TeacherAvatar, series.Item.TeacherIDStr())
 			</td>
 		}
 		<td data-label="Time">

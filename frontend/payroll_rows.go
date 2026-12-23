@@ -8,16 +8,18 @@ import (
 )
 
 type PayrollSessionListItem struct {
-	ID            string
-	PeriodLabel   string
-	Status        constants.PayrollSessionStatus
-	RolesLabel    string
-	TeacherCount  int64
-	ProgressLabel string
-	StartedAt     string
-	FinishedAt    string
-	StartedByName string
-	IsActive      bool
+	ID              string
+	PeriodLabel     string
+	Status          constants.PayrollSessionStatus
+	RolesLabel      string
+	TeacherCount    int64
+	ProgressLabel   string
+	StartedAt       string
+	FinishedAt      string
+	StartedByName   string
+	StartedByID     string
+	StartedByAvatar AvatarProps
+	IsActive        bool
 }
 
 type PayrollListData struct {

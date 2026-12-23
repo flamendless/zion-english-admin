@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -51,36 +52,117 @@ func handleTeachersEarningsPartial(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	teacherIDStr := strings.TrimSpace(r.URL.Query().Get("teacherId"))
-	if teacherIDStr == "" {
-		renderHTMLComponent(r.Context(), w, "render teachers earnings partial", frontend.EarningsCutoffTableBody(nil, "Select a teacher to view earnings history."))
-		return
-	}
-
-	teacherID, err := strconv.ParseInt(teacherIDStr, 10, 64)
-	if err != nil || teacherID <= 0 {
-		HttpError(w, ErrInvalidTeacherID.Error(), http.StatusBadRequest)
-		return
-	}
-
 	ctx := r.Context()
-	_, err = dbRO.GetQueries().GetTeacherByID(ctx, teacherID)
-	if err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			HttpError(w, MsgTeacherNotFound, http.StatusNotFound)
+	page := utils.ParsePageQuery(r)
+	teacherIDStr := strings.TrimSpace(r.URL.Query().Get("teacherId"))
+
+	var allRows []frontend.EarningsCutoffRow
+	var emptyMsg string
+	var err error
+
+	if teacherIDStr == "" {
+		allRows, err = loadAllTeachersEarningsRows(ctx)
+		if err != nil {
+			HttpError(w, err.Error(), http.StatusInternalServerError)
 			return
 		}
-		HttpError(w, "Failed to load teacher", http.StatusInternalServerError)
-		return
+		if len(allRows) == 0 {
+			emptyMsg = "No class records yet."
+		}
+	} else {
+		teacherID, parseErr := strconv.ParseInt(teacherIDStr, 10, 64)
+		if parseErr != nil || teacherID <= 0 {
+			HttpError(w, ErrInvalidTeacherID.Error(), http.StatusBadRequest)
+			return
+		}
+		profile, loadErr := dbRO.GetQueries().GetTeacherProfileByID(ctx, teacherID)
+		if loadErr != nil {
+			if errors.Is(loadErr, sql.ErrNoRows) {
+				HttpError(w, MsgTeacherNotFound, http.StatusNotFound)
+				return
+			}
+			HttpError(w, "Failed to load teacher", http.StatusInternalServerError)
+			return
+		}
+		cutoffRows, msg, loadErr := loadEarningsCutoffRows(ctx, teacherID)
+		if loadErr != nil {
+			HttpError(w, loadErr.Error(), http.StatusInternalServerError)
+			return
+		}
+		emptyMsg = msg
+		name := utils.ComposePersonName(profile.FirstName, profile.MiddleName, profile.LastName)
+		rolesMap, _ := loadRolesByTeacherIDs(ctx, []int64{teacherID})
+		avatar := avatarWithTeacherRoles(
+			buildTeacherListAvatarProps(teacherID, profile.FirstName, profile.MiddleName, profile.LastName, profile.AssignedColor, profile.ProfilePicture),
+			rolesMap[teacherID],
+			constants.TeacherStatus(profile.Status),
+		)
+		tid := strconv.FormatInt(teacherID, 10)
+		for i := range cutoffRows {
+			cutoffRows[i].TeacherID = tid
+			cutoffRows[i].TeacherName = name
+			cutoffRows[i].TeacherAvatar = avatar
+		}
+		allRows = cutoffRows
 	}
 
-	rows, emptyMsg, err := loadEarningsCutoffRows(ctx, teacherID)
+	page.Total = int64(len(allRows))
+	rows := paginateSlice(allRows, page)
+
+	partialsURL := utils.URL("/teachers-earnings/partials/rows")
+	pagination := frontend.BuildPaginationData(page.Number, page.Size, page.Total)
+	renderHTMLComponent(ctx, w, "render teachers earnings partial", frontend.TeachersEarningsPartial(
+		rows, emptyMsg, pagination, partialsURL, "#teachersEarningsFilters", "#teachersEarningsTableBody",
+	))
+}
+
+func loadAllTeachersEarningsRows(ctx context.Context) ([]frontend.EarningsCutoffRow, error) {
+	teachers, err := dbRO.GetQueries().GetAllTeachers(ctx)
 	if err != nil {
-		HttpError(w, err.Error(), http.StatusInternalServerError)
-		return
+		return nil, fmt.Errorf("failed to load teachers")
+	}
+	teacherIDs := make([]int64, 0, len(teachers))
+	for _, t := range teachers {
+		teacherIDs = append(teacherIDs, t.ID)
+	}
+	rolesMap, err := loadRolesByTeacherIDs(ctx, teacherIDs)
+	if err != nil {
+		return nil, fmt.Errorf("failed to load teacher roles")
 	}
 
-	renderHTMLComponent(ctx, w, "render teachers earnings partial", frontend.EarningsCutoffTableBody(rows, emptyMsg))
+	var all []frontend.EarningsCutoffRow
+	for _, t := range teachers {
+		cutoffRows, _, rowErr := loadEarningsCutoffRows(ctx, t.ID)
+		if rowErr != nil {
+			return nil, rowErr
+		}
+		if len(cutoffRows) == 0 {
+			continue
+		}
+		name := utils.ComposePersonName(t.FirstName, t.MiddleName, t.LastName)
+		avatar := avatarWithTeacherRoles(
+			buildTeacherListAvatarProps(t.ID, t.FirstName, t.MiddleName, t.LastName, t.AssignedColor, sql.NullString{}),
+			rolesMap[t.ID],
+			constants.TeacherStatus(t.Status),
+		)
+		tid := strconv.FormatInt(t.ID, 10)
+		for i := range cutoffRows {
+			cutoffRows[i].TeacherID = tid
+			cutoffRows[i].TeacherName = name
+			cutoffRows[i].TeacherAvatar = avatar
+		}
+		all = append(all, cutoffRows...)
+	}
+	sort.Slice(all, func(i, j int) bool {
+		if c := strings.Compare(all[i].TeacherName, all[j].TeacherName); c != 0 {
+			return c < 0
+		}
+		if c := strings.Compare(all[i].MonthLabel, all[j].MonthLabel); c != 0 {
+			return c > 0
+		}
+		return all[i].CutoffKind.SortOrder() < all[j].CutoffKind.SortOrder()
+	})
+	return all, nil
 }
 
 func loadEarningsCutoffRows(ctx context.Context, teacherID int64) ([]frontend.EarningsCutoffRow, string, error) {

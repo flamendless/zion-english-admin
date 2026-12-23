@@ -14,11 +14,12 @@ templ Reports() {
 			}
 
 			.reports-header-actions {
-				display: flex;
-				flex-wrap: wrap;
+				display: grid;
+				grid-template-columns: repeat(2, auto);
 				gap: var(--space-2);
 				align-items: center;
-				justify-content: flex-end;
+				justify-content: end;
+				justify-items: end;
 				flex-shrink: 0;
 			}
 
@@ -28,11 +29,13 @@ templ Reports() {
 				display: inline-flex;
 				align-items: center;
 				justify-content: center;
-				height: 36px;
+				min-height: 40px;
+				height: auto;
 				padding: 0 var(--space-4);
 				font-size: 0.875rem;
-				line-height: 1;
+				line-height: 1.2;
 				box-sizing: border-box;
+				white-space: nowrap;
 			}
 
 			.hub-header > .btn,

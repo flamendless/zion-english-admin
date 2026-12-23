@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"net/http"
+	"strconv"
 	"strings"
 	"zion-english/frontend"
 	"zion-english/internal/constants"
@@ -154,6 +155,7 @@ func mapReportHistoryRow(ctx context.Context, row queries.GetReportGenerationsFi
 			nullStringValue(row.TeacherMiddleName),
 			nullStringValue(row.TeacherLastName),
 		)
+		item.TeacherID = strconv.FormatInt(teacherID, 10)
 		item.TeacherName = teacherName
 		item.TeacherAvatar = avatarWithTeacherRoles(
 			buildTeacherListAvatarProps(teacherID, nullStringValue(row.TeacherFirstName), nullStringValue(row.TeacherMiddleName), nullStringValue(row.TeacherLastName), constants.DefaultTeacherAssignedColor, row.TeacherProfilePicture),

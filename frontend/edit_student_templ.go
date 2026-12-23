@@ -117,7 +117,7 @@ func EditStudent(data EditStudentData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar, "").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -410,7 +410,7 @@ func EditStudent(data EditStudentData) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = TeacherNameCell(teacher.Name, teacher.Avatar).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = TeacherNameCell(teacher.Name, teacher.Avatar, teacher.ID).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -497,7 +497,7 @@ func EditStudent(data EditStudentData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar, "").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -839,7 +839,7 @@ func EditStudent(data EditStudentData) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar, "").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

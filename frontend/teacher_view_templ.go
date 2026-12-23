@@ -490,4 +490,33 @@ func TeacherViewProfileStyles() templ.Component {
 	})
 }
 
+func TeacherViewModalScripts() templ.Component {
+	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
+		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
+		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
+			return templ_7745c5c3_CtxErr
+		}
+		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
+		if !templ_7745c5c3_IsBuffer {
+			defer func() {
+				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
+				if templ_7745c5c3_Err == nil {
+					templ_7745c5c3_Err = templ_7745c5c3_BufErr
+				}
+			}()
+		}
+		ctx = templ.InitializeContext(ctx)
+		templ_7745c5c3_Var14 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var14 == nil {
+			templ_7745c5c3_Var14 = templ.NopComponent
+		}
+		ctx = templ.ClearChildren(ctx)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "<script>\r\n\t\t(function () {\r\n\t\t\tif (window.__teacherViewModalScriptsBound) return;\r\n\t\t\twindow.__teacherViewModalScriptsBound = true;\r\n\r\n\t\t\twindow.closeTeacherViewModal = function () {\r\n\t\t\t\tconst host = document.getElementById('teacherViewModalHost');\r\n\t\t\t\tif (host) host.innerHTML = '';\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t};\r\n\r\n\t\t\twindow.switchTeacherProfileTab = function (targetTab) {\r\n\t\t\t\tconst root = document.getElementById('teacherViewModal');\r\n\t\t\t\tif (!root || !targetTab) return;\r\n\t\t\t\troot.querySelectorAll('[data-profile-tab]').forEach(function (t) {\r\n\t\t\t\t\tconst active = t.getAttribute('data-profile-tab') === targetTab;\r\n\t\t\t\t\tt.classList.toggle('is-active', active);\r\n\t\t\t\t\tt.setAttribute('aria-selected', active ? 'true' : 'false');\r\n\t\t\t\t});\r\n\t\t\t\troot.querySelectorAll('[data-profile-panel]').forEach(function (panel) {\r\n\t\t\t\t\tconst active = panel.getAttribute('data-profile-panel') === targetTab;\r\n\t\t\t\t\tpanel.classList.toggle('is-active', active);\r\n\t\t\t\t});\r\n\t\t\t};\r\n\r\n\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\r\n\t\t\t\tif (evt.detail.target.id !== 'teacherViewModalHost') return;\r\n\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t\tconst overlay = evt.detail.target.querySelector('#teacherViewModal');\r\n\t\t\t\tconst closeBtn = overlay && overlay.querySelector('.teacher-view-close');\r\n\t\t\t\tif (closeBtn) closeBtn.focus();\r\n\t\t\t});\r\n\r\n\t\t\tdocument.body.addEventListener('click', function (e) {\r\n\t\t\t\tif (e.target.closest('.teacher-view-close')) {\r\n\t\t\t\t\twindow.closeTeacherViewModal();\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t\tconst overlay = e.target.closest('#teacherViewModal');\r\n\t\t\t\tif (overlay && e.target === overlay) window.closeTeacherViewModal();\r\n\t\t\t});\r\n\r\n\t\t\tdocument.addEventListener('keydown', function (e) {\r\n\t\t\t\tif (e.key === 'Escape' && document.getElementById('teacherViewModal')) {\r\n\t\t\t\t\twindow.closeTeacherViewModal();\r\n\t\t\t\t}\r\n\t\t\t});\r\n\t\t})();\r\n\t</script>")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		return nil
+	})
+}
+
 var _ = templruntime.GeneratedTemplate

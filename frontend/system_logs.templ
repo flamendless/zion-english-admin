@@ -72,7 +72,7 @@ templ SystemLogs(data SystemLogData) {
 									<td data-label="Message">{ log.Message }</td>
 									if !data.HideCreatedBy {
 										<td data-label="Created By">
-											@TeacherNameCell(getDisplayValue(log.CreatedBy), log.CreatedByAvatar)
+											@TeacherNameCell(getDisplayValue(log.CreatedBy), log.CreatedByAvatar, "")
 										</td>
 									}
 									<td class="date-cell" data-label="Created">{ log.CreatedAt }</td>

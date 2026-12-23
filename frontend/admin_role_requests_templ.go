@@ -51,7 +51,7 @@ func AdminRoleRequestTableRow(item AdminRoleRequestItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = TeacherNameCell(item.TargetName, item.TargetAvatar).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = TeacherNameCell(item.TargetName, item.TargetAvatar, "").Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -59,7 +59,7 @@ func AdminRoleRequestTableRow(item AdminRoleRequestItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = TeacherNameCell(item.RequesterName, item.RequesterAvatar).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = TeacherNameCell(item.RequesterName, item.RequesterAvatar, "").Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

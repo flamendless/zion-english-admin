@@ -76,7 +76,7 @@ templ EntityViewTeacherList(teachers []TeacherListItem) {
 		<ul class="entity-view-teacher-list">
 			for _, teacher := range teachers {
 				<li class="entity-view-teacher-item">
-					@TeacherNameCell(teacher.Name, teacher.Avatar)
+					@TeacherNameCell(teacher.Name, teacher.Avatar, teacher.ID)
 				</li>
 			}
 		</ul>
@@ -86,7 +86,7 @@ templ EntityViewTeacherList(teachers []TeacherListItem) {
 templ EntityViewTeacherStat(teacher TeacherListItem) {
 	<div class="entity-view-stat entity-view-stat--teacher">
 		<span class="entity-view-stat-label">Teacher</span>
-		@TeacherNameCell(teacher.Name, teacher.Avatar)
+		@TeacherNameCell(teacher.Name, teacher.Avatar, teacher.ID)
 	</div>
 }
 

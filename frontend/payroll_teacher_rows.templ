@@ -33,7 +33,7 @@ templ PayrollTeachersPartial(rows []PayrollTeacherRow, emptyMsg string, startDat
 templ PayrollTeacherTableRow(row PayrollTeacherRow, startDate string, endDate string, isActive bool, swapOOB bool) {
 	<tr data-teacher-id={ row.TeacherID } if swapOOB { hx-swap-oob={ HxSwapOuterHTML } }>
 		<td data-label="Teacher">
-			@TeacherNameCell(row.TeacherName, row.Avatar)
+			@TeacherNameCell(row.TeacherName, row.Avatar, row.TeacherID)
 		</td>
 		<td data-label="Status">
 			@PayrollTeacherStatusCell(row.Status)

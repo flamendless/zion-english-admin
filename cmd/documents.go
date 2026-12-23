@@ -54,14 +54,15 @@ func mapAllDocumentItems(ctx context.Context, rows []queries.GetAllTeacherDocume
 	for i, row := range rows {
 		teacherIDs[i] = row.TeacherID
 		items[i] = frontend.DocumentItem{
-			ID:         strconv.FormatInt(row.ID, 10),
-			Filename:   row.OriginalFilename,
-			Extension:  row.FileExtension,
-			Type:       row.Type,
-			FileSize:   utils.FormatFileSize(row.FileSize),
-			Status:     constants.TeacherDocumentStatus(row.Status),
-			UploadedAt: utils.FormatNullDateTimePHT(row.UploadedAt),
-			UploadedBy: row.TeacherName,
+			ID:                  strconv.FormatInt(row.ID, 10),
+			Filename:            row.OriginalFilename,
+			Extension:           row.FileExtension,
+			Type:                row.Type,
+			FileSize:            utils.FormatFileSize(row.FileSize),
+			Status:              constants.TeacherDocumentStatus(row.Status),
+			UploadedAt:          utils.FormatNullDateTimePHT(row.UploadedAt),
+			UploadedBy:          row.TeacherName,
+			UploadedByTeacherID: strconv.FormatInt(row.TeacherID, 10),
 			UploadedByAvatar: buildTeacherListAvatarProps(
 				row.TeacherID,
 				row.TeacherFirstName,

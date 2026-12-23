@@ -15,6 +15,7 @@ var ReportHistoryKindFilterOptions = []StatusOption{
 
 type ReportHistoryRowData struct {
 	Kind          constants.ReportGenerationKind
+	TeacherID     string
 	TeacherName   string
 	TeacherAvatar AvatarProps
 	PeriodStart   string

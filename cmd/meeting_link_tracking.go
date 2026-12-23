@@ -215,6 +215,7 @@ func mapMeetingLinkTrackingItem(row queries.ListTeacherMeetingLinkEventsFiltered
 	}
 	return frontend.MeetingLinkTrackingItem{
 		ID:               strconv.FormatInt(row.ID, 10),
+		TeacherID:        strconv.FormatInt(row.TeacherID, 10),
 		TeacherName:      utils.ComposePersonName(row.TeacherFirstName, row.TeacherMiddleName, row.TeacherLastName),
 		TeacherAvatar:    buildTeacherListAvatarProps(row.TeacherID, row.TeacherFirstName, row.TeacherMiddleName, row.TeacherLastName, row.TeacherAssignedColor, row.TeacherProfilePicture),
 		StudentName:      row.StudentName,

@@ -17,3 +17,10 @@ func (k EarningsCutoffKind) Label() string {
 		return ""
 	}
 }
+
+func (k EarningsCutoffKind) SortOrder() int {
+	if k == EarningsCutoffKindSecond {
+		return 0
+	}
+	return 1
+}

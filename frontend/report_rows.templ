@@ -9,7 +9,7 @@ import (
 templ ReportTableRow(row ReportRowData, startDate string, endDate string, swapOOB bool) {
 	<tr data-teacher-id={ row.TeacherID } if swapOOB { hx-swap-oob={ HxSwapOuterHTML } }>
 		<td data-label="Teacher">
-			@TeacherNameCell(row.TeacherName, row.TeacherAvatar)
+			@TeacherNameCell(row.TeacherName, row.TeacherAvatar, row.TeacherID)
 		</td>
 		<td data-label="Payment status">
 			if row.HasPaymentStatus() {

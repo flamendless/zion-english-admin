@@ -14,7 +14,8 @@ type DocumentItem struct {
 	FileSize         string
 	Status           constants.TeacherDocumentStatus
 	UploadedAt       string
-	UploadedBy       string
+	UploadedBy         string
+	UploadedByTeacherID string
 	UploadedByAvatar AvatarProps
 	ViewURL          string
 	CanReview        bool
@@ -132,7 +133,7 @@ templ DocumentTableRow(item DocumentItem, showUploader bool, showActions bool) {
 		</td>
 		if showUploader {
 			<td data-label="Uploaded by">
-				@TeacherNameCell(item.UploadedBy, item.UploadedByAvatar)
+				@TeacherNameCell(item.UploadedBy, item.UploadedByAvatar, item.UploadedByTeacherID)
 			</td>
 		}
 		<td data-label="Uploaded at">{ item.UploadedAt }</td>

@@ -273,7 +273,7 @@ templ AffiliateAdsReportsPage(data AffiliateAdsReportsPageData) {
 								<li class="affiliate-ads-reports-leaderboard-item">
 									<span class="affiliate-ads-reports-rank">{ fmt.Sprintf("%d", i+1) }</span>
 									<div class="affiliate-ads-reports-leaderboard-body affiliate-ads-reports-leaderboard-body--teacher">
-										@TeacherNameCell(item.TeacherName, item.Avatar)
+										@TeacherNameCell(item.TeacherName, item.Avatar, fmt.Sprintf("%d", item.TeacherID))
 									</div>
 									@Pill(fmt.Sprintf("%d clicks", item.ClickCount), PillToneInfo)
 								</li>

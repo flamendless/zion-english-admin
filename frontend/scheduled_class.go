@@ -18,6 +18,13 @@ const (
 	ZoomManualWarning  = "Classes longer than 40 minutes cannot receive an automatic Zoom meeting room on a Basic account. Please create your Zoom meeting manually and share the link with your student."
 )
 
+func formatEntityIDStr(id int64) string {
+	if id <= 0 {
+		return ""
+	}
+	return strconv.FormatInt(id, 10)
+}
+
 type ScheduledClassItemData struct {
 	ID                int64
 	StudentID         int64
@@ -42,6 +49,10 @@ type ScheduledClassItemData struct {
 	SeriesID          int64
 	SeriesTotalCount  int64
 	SeriesFutureCount int64
+}
+
+func (item ScheduledClassItemData) TeacherIDStr() string {
+	return formatEntityIDStr(item.TeacherID)
 }
 
 func ScheduledClassItemFromView(v models.ScheduledClassView, gracePeriodMinutes int64) ScheduledClassItemData {

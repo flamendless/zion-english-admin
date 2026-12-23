@@ -772,7 +772,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = TeacherNameCell(data.TeacherName, data.Avatar).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = TeacherNameCell(data.TeacherName, data.Avatar, data.TeacherID).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

@@ -210,6 +210,24 @@ func handlePayroll(w http.ResponseWriter, r *http.Request) {
 		logs.Log().Warn("load active payroll session", zap.Error(err))
 	}
 
+	startedByIDs := make([]int64, 0, len(rows))
+	for _, row := range rows {
+		if row.StartedByTeacherID > 0 {
+			startedByIDs = append(startedByIDs, row.StartedByTeacherID)
+		}
+	}
+	uniqueStartedBy := uniqueTeacherIDs(startedByIDs)
+	rolesMap, err := loadRolesByTeacherIDs(ctx, uniqueStartedBy)
+	if err != nil {
+		HttpError(w, "Failed to load payroll sessions", http.StatusInternalServerError)
+		return
+	}
+	statusMap, err := loadTeacherStatusesByIDs(ctx, uniqueStartedBy)
+	if err != nil {
+		HttpError(w, "Failed to load payroll sessions", http.StatusInternalServerError)
+		return
+	}
+
 	items := make([]frontend.PayrollSessionListItem, 0, len(rows))
 	for _, row := range rows {
 		startedBy := payrollSessionStartedByLabel(
@@ -218,21 +236,42 @@ func handlePayroll(w http.ResponseWriter, r *http.Request) {
 			row.StartedByMiddleName,
 			row.StartedByLastName,
 		)
+		startedByID := ""
+		var startedByAvatar frontend.AvatarProps
+		if row.StartedByTeacherID > 0 {
+			startedByID = strconv.FormatInt(row.StartedByTeacherID, 10)
+			startedByAvatar = avatarWithTeacherRoles(
+				buildTeacherListAvatarProps(
+					row.StartedByTeacherID,
+					row.StartedByFirstName,
+					row.StartedByMiddleName,
+					row.StartedByLastName,
+					constants.DefaultTeacherAssignedColor,
+					row.StartedByProfilePicture,
+				),
+				rolesMap[row.StartedByTeacherID],
+				teacherStatusFromMap(statusMap, row.StartedByTeacherID),
+			)
+		} else if isSuperuserActorName(startedBy) {
+			startedByAvatar = buildSuperuserListAvatarProps()
+		}
 		finishedAt := constants.DisplayNotSet
 		if row.FinishedAt.Valid && row.FinishedAt.String != "" {
 			finishedAt = formatPayrollTimestamp(row.FinishedAt.String)
 		}
 		items = append(items, frontend.PayrollSessionListItem{
-			ID:            strconv.FormatInt(row.ID, 10),
-			PeriodLabel:   payroll.CutoffLabel(row.PeriodStart, row.PeriodEnd),
-			Status:        constants.PayrollSessionStatus(row.Status),
-			RolesLabel:    frontend.ReportRolesFilterSummary(row.RoleTeacher == 1, row.RoleAdmin == 1),
-			TeacherCount:  row.TeacherCount,
-			ProgressLabel: fmt.Sprintf("%d/%d", row.SalaryReceivedCount, row.TeacherCount),
-			StartedAt:     formatPayrollTimestamp(row.StartedAt),
-			FinishedAt:    finishedAt,
-			StartedByName: startedBy,
-			IsActive:      row.Status == string(constants.PayrollSessionStatusActive),
+			ID:              strconv.FormatInt(row.ID, 10),
+			PeriodLabel:     payroll.CutoffLabel(row.PeriodStart, row.PeriodEnd),
+			Status:          constants.PayrollSessionStatus(row.Status),
+			RolesLabel:      frontend.ReportRolesFilterSummary(row.RoleTeacher == 1, row.RoleAdmin == 1),
+			TeacherCount:    row.TeacherCount,
+			ProgressLabel:   fmt.Sprintf("%d/%d", row.SalaryReceivedCount, row.TeacherCount),
+			StartedAt:       formatPayrollTimestamp(row.StartedAt),
+			FinishedAt:      finishedAt,
+			StartedByName:   startedBy,
+			StartedByID:     startedByID,
+			StartedByAvatar: startedByAvatar,
+			IsActive:        row.Status == string(constants.PayrollSessionStatusActive),
 		})
 	}
 

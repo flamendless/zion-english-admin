@@ -132,7 +132,9 @@ templ PayrollList(data PayrollListData) {
 								<td data-label="Progress">{ row.ProgressLabel }</td>
 								<td data-label="Started">{ row.StartedAt }</td>
 								<td data-label="Finished">{ row.FinishedAt }</td>
-								<td data-label="Started by">{ row.StartedByName }</td>
+								<td data-label="Started by">
+									@TeacherNameCell(row.StartedByName, row.StartedByAvatar, row.StartedByID)
+								</td>
 								<td data-label="Actions">
 									<a class="btn btn-secondary" href={ utils.URL("/payroll/sessions/" + row.ID) }>{ row.OpenLabel() }</a>
 								</td>

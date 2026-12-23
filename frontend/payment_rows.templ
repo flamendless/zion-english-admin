@@ -7,6 +7,7 @@ import (
 
 type PaymentRowData struct {
 	ID                 string
+	TeacherID          string
 	TeacherName        string
 	TeacherAvatar      AvatarProps
 	PeriodStart        string
@@ -18,6 +19,8 @@ type PaymentRowData struct {
 	Currency           string
 	Status             constants.PaymentStatus
 	SentByName         string
+	SentByTeacherID    string
+	SentByAvatar       AvatarProps
 	SentAt             string
 	ReceivedAt         string
 	CanConfirmReceived bool
@@ -28,7 +31,7 @@ templ PaymentTableRow(row PaymentRowData, showTeacherColumn bool, swapOOB bool) 
 	<tr id={ "payment-row-" + row.ID } class={ row.RowClass() } if swapOOB { hx-swap-oob={ HxSwapOuterHTML } }>
 		if showTeacherColumn {
 			<td data-label="Teacher">
-				@TeacherNameCell(row.TeacherName, row.TeacherAvatar)
+				@TeacherNameCell(row.TeacherName, row.TeacherAvatar, row.TeacherID)
 			</td>
 		}
 		<td data-label="Period">{ row.PeriodLabel }</td>
@@ -40,7 +43,9 @@ templ PaymentTableRow(row PaymentRowData, showTeacherColumn bool, swapOOB bool) 
 		<td data-label="Status">
 			@StatusPill(row.Status.Label(), PaymentStatusPillTone(row.Status), false)
 		</td>
-		<td data-label="Sent by">{ row.SentByName }</td>
+		<td data-label="Sent by">
+			@TeacherNameCell(row.SentByName, row.SentByAvatar, row.SentByTeacherID)
+		</td>
 		<td data-label="Sent at">{ row.SentAt }</td>
 		<td data-label="Received at">
 			if row.ReceivedAt != "" {

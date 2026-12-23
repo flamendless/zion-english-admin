@@ -191,7 +191,7 @@ func PlansTeacherRow(item PlansTeacherRowItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = TeacherNameCell(item.Name, item.Avatar).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = TeacherNameCell(item.Name, item.Avatar, item.ID).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -704,7 +704,7 @@ func PlansHistoryRow(item PlanTransactionItem, showTeacher bool) templ.Component
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = TeacherNameCell(item.TeacherName, item.TeacherAvatar).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = TeacherNameCell(item.TeacherName, item.TeacherAvatar, fmt.Sprintf("%d", item.TeacherID)).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

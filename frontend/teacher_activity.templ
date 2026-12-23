@@ -128,7 +128,7 @@ templ TeacherActivity(data TeacherActivityData) {
 							<tr>
 								<td data-label="When">{ row.CreatedAtLabel }</td>
 								<td data-label="Teacher">
-									@TeacherNameCell(row.TeacherName, row.TeacherAvatar)
+									@TeacherNameCell(row.TeacherName, row.TeacherAvatar, row.TeacherID)
 								</td>
 								<td data-label="Type">
 									@Pill(row.EventType.Label(), TeacherActivityEventTypePillTone(row.EventType))

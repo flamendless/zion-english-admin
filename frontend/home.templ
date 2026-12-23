@@ -139,12 +139,18 @@ templ Home(data DashboardData) {
 			}
 
 			.dashboard-search-toolbar {
-				max-width: 42rem;
+				width: 100%;
 				margin-bottom: var(--space-5);
 			}
 
 			.dashboard-search-toolbar .form-group {
 				margin-bottom: 0;
+				width: 100%;
+			}
+
+			.dashboard-search-toolbar input[type="search"] {
+				width: 100%;
+				box-sizing: border-box;
 			}
 
 			.dashboard-search-empty {

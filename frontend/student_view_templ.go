@@ -47,7 +47,7 @@ func StudentViewModal(data EditStudentData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar, "").Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -266,7 +266,7 @@ func StudentViewModalScripts() templ.Component {
 			templ_7745c5c3_Var8 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<script>\r\n\t\twindow.closeStudentViewModal = function () {\r\n\t\t\tconst host = document.getElementById('studentViewModalHost');\r\n\t\t\tif (host) host.innerHTML = '';\r\n\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t};\r\n\r\n\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\r\n\t\t\tif (evt.detail.target.id !== 'studentViewModalHost') return;\r\n\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\tconst overlay = evt.detail.target.querySelector('#studentViewModal');\r\n\t\t\tconst closeBtn = overlay && overlay.querySelector('.student-view-close');\r\n\t\t\tif (closeBtn) closeBtn.focus();\r\n\t\t});\r\n\r\n\t\tdocument.body.addEventListener('click', function (e) {\r\n\t\t\tif (e.target.closest('.student-view-close')) {\r\n\t\t\t\twindow.closeStudentViewModal();\r\n\t\t\t\treturn;\r\n\t\t\t}\r\n\t\t\tconst overlay = e.target.closest('#studentViewModal');\r\n\t\t\tif (overlay && e.target === overlay) window.closeStudentViewModal();\r\n\t\t});\r\n\r\n\t\tdocument.addEventListener('keydown', function (e) {\r\n\t\t\tif (e.key === 'Escape' && document.getElementById('studentViewModal')) {\r\n\t\t\t\twindow.closeStudentViewModal();\r\n\t\t\t}\r\n\t\t});\r\n\t</script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<script>\r\n\t\t(function () {\r\n\t\t\tif (window.__studentViewModalScriptsBound) return;\r\n\t\t\twindow.__studentViewModalScriptsBound = true;\r\n\r\n\t\t\twindow.closeStudentViewModal = function () {\r\n\t\t\t\tconst host = document.getElementById('studentViewModalHost');\r\n\t\t\t\tif (host) host.innerHTML = '';\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t};\r\n\r\n\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\r\n\t\t\t\tif (evt.detail.target.id !== 'studentViewModalHost') return;\r\n\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t\tconst overlay = evt.detail.target.querySelector('#studentViewModal');\r\n\t\t\t\tconst closeBtn = overlay && overlay.querySelector('.student-view-close');\r\n\t\t\t\tif (closeBtn) closeBtn.focus();\r\n\t\t\t});\r\n\r\n\t\t\tdocument.body.addEventListener('click', function (e) {\r\n\t\t\t\tif (e.target.closest('.student-view-close')) {\r\n\t\t\t\t\twindow.closeStudentViewModal();\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t\tconst overlay = e.target.closest('#studentViewModal');\r\n\t\t\t\tif (overlay && e.target === overlay) window.closeStudentViewModal();\r\n\t\t\t});\r\n\r\n\t\t\tdocument.addEventListener('keydown', function (e) {\r\n\t\t\t\tif (e.key === 'Escape' && document.getElementById('studentViewModal')) {\r\n\t\t\t\t\twindow.closeStudentViewModal();\r\n\t\t\t\t}\r\n\t\t\t});\r\n\t\t})();\r\n\t</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

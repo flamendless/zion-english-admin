@@ -178,7 +178,7 @@ templ ReceivePaymentsConfirmCardView(card ReceivePaymentsConfirmCard, sessionID 
 							if card.StudentID == "" { hidden }
 						>
 							if card.StudentID != "" {
-								@StudentNameCell(card.StudentName, card.StudentNumber, card.StudentLegal, card.Avatar)
+								@StudentNameCell(card.StudentName, card.StudentNumber, card.StudentLegal, card.Avatar, "")
 							}
 						</div>
 					</div>
@@ -227,7 +227,7 @@ templ ReceivePaymentsReviewSummary(rows []ReceivePaymentsReviewRow) {
 							<td data-label="Amount">{ row.Amount }</td>
 							<td data-label="Student">
 								if row.StudentName != "" {
-									@StudentNameCell(row.StudentName, row.StudentNumber, row.StudentLegal, row.Avatar)
+									@StudentNameCell(row.StudentName, row.StudentNumber, row.StudentLegal, row.Avatar, "")
 								} else {
 									{ constants.DisplayNotSet }
 								}
@@ -254,7 +254,7 @@ templ ReceivePaymentsStudentSearchResults(items []ReceivePaymentsStudentSearchIt
 				data-name={ item.Name }
 				data-row-id={ rowID }
 			>
-				@StudentNameCell(item.Name, "", "", item.Avatar)
+				@StudentNameCell(item.Name, "", "", item.Avatar, "")
 			</button>
 		}
 	</div>

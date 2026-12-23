@@ -785,6 +785,7 @@ SELECT
 	COALESCE(st.first_name, '') AS started_by_first_name,
 	COALESCE(st.middle_name, '') AS started_by_middle_name,
 	COALESCE(st.last_name, '') AS started_by_last_name,
+	st.profile_picture AS started_by_profile_picture,
 	(
 		SELECT COUNT(*)
 		FROM tbl_payroll_session_teachers pst
@@ -809,21 +810,22 @@ type ListPayrollSessionsParams struct {
 }
 
 type ListPayrollSessionsRow struct {
-	ID                    int64
-	PeriodStart           string
-	PeriodEnd             string
-	RoleTeacher           int64
-	RoleAdmin             int64
-	Status                string
-	ReceivePaymentsStatus string
-	StartedByTeacherID    int64
-	StartedAt             string
-	FinishedAt            sql.NullString
-	StartedByFirstName    string
-	StartedByMiddleName   string
-	StartedByLastName     string
-	TeacherCount          int64
-	SalaryReceivedCount   int64
+	ID                      int64
+	PeriodStart             string
+	PeriodEnd               string
+	RoleTeacher             int64
+	RoleAdmin               int64
+	Status                  string
+	ReceivePaymentsStatus   string
+	StartedByTeacherID      int64
+	StartedAt               string
+	FinishedAt              sql.NullString
+	StartedByFirstName      string
+	StartedByMiddleName     string
+	StartedByLastName       string
+	StartedByProfilePicture sql.NullString
+	TeacherCount            int64
+	SalaryReceivedCount     int64
 }
 
 func (q *Queries) ListPayrollSessions(ctx context.Context, arg ListPayrollSessionsParams) ([]ListPayrollSessionsRow, error) {
@@ -849,6 +851,7 @@ func (q *Queries) ListPayrollSessions(ctx context.Context, arg ListPayrollSessio
 			&i.StartedByFirstName,
 			&i.StartedByMiddleName,
 			&i.StartedByLastName,
+			&i.StartedByProfilePicture,
 			&i.TeacherCount,
 			&i.SalaryReceivedCount,
 		); err != nil {

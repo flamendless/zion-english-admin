@@ -40,7 +40,7 @@ func ScrSidebarCollapseEarly() templ.Component {
 	})
 }
 
-func SidebarLink(item NavItem) templ.Component {
+func SidebarNavItem(item NavItem) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -61,95 +61,149 @@ func SidebarLink(item NavItem) templ.Component {
 			templ_7745c5c3_Var2 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<a href=\"")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var3 templ.SafeURL
-		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL(item.Path))
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 20, Col: 29}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "\" id=\"")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var4 string
-		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.LinkID + "Sidebar")
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 21, Col: 30}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" class=\"app-sidebar__link\" data-nav-path=\"")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var5 string
-		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Path)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 23, Col: 27}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "\" data-tooltip=\"")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var6 string
-		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Title)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 24, Col: 27}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "\" aria-label=\"")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var7 string
-		templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Title)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 25, Col: 25}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = NavIconBadge(item.Icon).Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<span class=\"app-sidebar__link-text\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		var templ_7745c5c3_Var8 string
-		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(item.Title)
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 28, Col: 51}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</span></a>")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
+		if item.Action == NavItemActionRecordClasses {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<a href=\"#\" role=\"button\" class=\"app-sidebar__link\" data-open-record-classes-modal data-tooltip=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var3 string
+			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Title)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 25, Col: 28}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "\" aria-label=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var4 string
+			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Title)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 26, Col: 26}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = NavIconBadge(item.Icon).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<span class=\"app-sidebar__link-text\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var5 string
+			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(item.Title)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 29, Col: 52}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</span></a>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		} else {
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<a href=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var6 templ.SafeURL
+			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL(item.Path))
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 33, Col: 30}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "\" id=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var7 string
+			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.LinkID + "Sidebar")
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 34, Col: 31}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "\" class=\"app-sidebar__link\" data-nav-path=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var8 string
+			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Path)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 36, Col: 28}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "\" data-tooltip=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var9 string
+			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Title)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 37, Col: 28}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "\" aria-label=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var10 string
+			templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.ResolveAttributeValue(item.Title)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 38, Col: 26}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = NavIconBadge(item.Icon).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<span class=\"app-sidebar__link-text\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var11 string
+			templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.JoinStringErrs(item.Title)
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 41, Col: 52}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var11))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</span></a>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
 		}
 		return nil
 	})
@@ -171,79 +225,79 @@ func AppSidebar(role auth.Role) templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var9 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var9 == nil {
-			templ_7745c5c3_Var9 = templ.NopComponent
+		templ_7745c5c3_Var12 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var12 == nil {
+			templ_7745c5c3_Var12 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<aside class=\"app-sidebar\" id=\"appSidebar\" aria-label=\"Primary navigation\"><div class=\"app-sidebar__head\"><a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<aside class=\"app-sidebar\" id=\"appSidebar\" aria-label=\"Primary navigation\"><div class=\"app-sidebar__head\"><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var10 templ.SafeURL
-		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/dashboard"))
+		var templ_7745c5c3_Var13 templ.SafeURL
+		templ_7745c5c3_Var13, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/dashboard"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 36, Col: 34}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 50, Col: 34}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "\" class=\"app-sidebar__brand\" aria-label=\"Zion English\" data-tooltip=\"Zion English\"><img src=\"")
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var13))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var11 string
-		templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/static/logo.png"))
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 41, Col: 44}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var11)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "\" class=\"app-sidebar__brand\" aria-label=\"Zion English\" data-tooltip=\"Zion English\"><img src=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "\" alt=\"\" class=\"app-sidebar__logo\"></a> <button type=\"button\" class=\"app-sidebar__collapse-btn\" id=\"appSidebarCollapseBtn\" aria-controls=\"appSidebar\" aria-expanded=\"true\" aria-label=\"Collapse navigation\"><span class=\"app-sidebar__collapse-icon\" aria-hidden=\"true\">&lsaquo;</span></button></div><nav class=\"app-sidebar__nav\" id=\"appSidebarNav\">")
+		var templ_7745c5c3_Var14 string
+		templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/static/logo.png"))
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 55, Col: 44}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "\" alt=\"\" class=\"app-sidebar__logo\"></a> <button type=\"button\" class=\"app-sidebar__collapse-btn\" id=\"appSidebarCollapseBtn\" aria-controls=\"appSidebar\" aria-expanded=\"true\" aria-label=\"Collapse navigation\"><span class=\"app-sidebar__collapse-icon\" aria-hidden=\"true\">&lsaquo;</span></button></div><nav class=\"app-sidebar__nav\" id=\"appSidebarNav\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, entry := range NavBarEntries(role) {
 			switch entry.Kind {
 			case NavBarEntryLink:
-				templ_7745c5c3_Err = SidebarLink(entry.Item).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = SidebarNavItem(entry.Item).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			case NavBarEntryGroup:
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<div class=\"app-sidebar__group\"><p class=\"app-sidebar__group-label\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<div class=\"app-sidebar__group\"><p class=\"app-sidebar__group-label\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var12 string
-				templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinStringErrs(entry.Group.Label)
+				var templ_7745c5c3_Var15 string
+				templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.JoinStringErrs(entry.Group.Label)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 61, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 75, Col: 61}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var15))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				for _, item := range entry.Group.Items {
-					templ_7745c5c3_Err = SidebarLink(item).Render(ctx, templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = SidebarNavItem(item).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</nav></aside>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</nav></aside>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -267,12 +321,12 @@ func AppTopBar(role auth.Role) templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var13 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var13 == nil {
-			templ_7745c5c3_Var13 = templ.NopComponent
+		templ_7745c5c3_Var16 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var16 == nil {
+			templ_7745c5c3_Var16 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<header class=\"app-topbar\"><div class=\"app-topbar__left\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "<header class=\"app-topbar\"><div class=\"app-topbar__left\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -284,7 +338,7 @@ func AppTopBar(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "</div><div class=\"app-topbar__right\"><div class=\"app-topbar__tools\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</div><div class=\"app-topbar__right\"><div class=\"app-topbar__tools\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -296,7 +350,7 @@ func AppTopBar(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "</div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -304,7 +358,7 @@ func AppTopBar(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</div></header>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</div></header>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -328,25 +382,25 @@ func AppMobileDock(role auth.Role) templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var14 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var14 == nil {
-			templ_7745c5c3_Var14 = templ.NopComponent
+		templ_7745c5c3_Var17 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var17 == nil {
+			templ_7745c5c3_Var17 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "<nav class=\"app-mobile-dock\" id=\"appMobileDock\" aria-label=\"Quick navigation\"><a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<nav class=\"app-mobile-dock\" id=\"appMobileDock\" aria-label=\"Quick navigation\"><a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var15 templ.SafeURL
-		templ_7745c5c3_Var15, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/dashboard"))
+		var templ_7745c5c3_Var18 templ.SafeURL
+		templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/dashboard"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 90, Col: 35}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 104, Col: 35}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var15))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var18))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "\" class=\"app-mobile-dock__item\" data-nav-path=\"/dashboard\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "\" class=\"app-mobile-dock__item\" data-nav-path=\"/dashboard\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -354,25 +408,25 @@ func AppMobileDock(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "<span>Home</span></a> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "<span>Home</span></a> ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if role == auth.RoleTeacher {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<a href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<a href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var16 templ.SafeURL
-			templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/hub"))
+			var templ_7745c5c3_Var19 templ.SafeURL
+			templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/hub"))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 95, Col: 30}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 109, Col: 30}
 			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var16))
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var19))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "\" class=\"app-mobile-dock__item\" data-nav-path=\"/hub\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "\" class=\"app-mobile-dock__item\" data-nav-path=\"/hub\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -380,25 +434,25 @@ func AppMobileDock(role auth.Role) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<span>Hub</span></a> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<span>Hub</span></a> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "<a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var17 templ.SafeURL
-		templ_7745c5c3_Var17, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/schedule"))
+		var templ_7745c5c3_Var20 templ.SafeURL
+		templ_7745c5c3_Var20, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/schedule"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 100, Col: 34}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 114, Col: 34}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var17))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var20))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "\" class=\"app-mobile-dock__item\" data-nav-path=\"/schedule\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "\" class=\"app-mobile-dock__item\" data-nav-path=\"/schedule\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -406,20 +460,20 @@ func AppMobileDock(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<span>Schedule</span></a> <a href=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "<span>Schedule</span></a> <a href=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var18 templ.SafeURL
-		templ_7745c5c3_Var18, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/classes"))
+		var templ_7745c5c3_Var21 templ.SafeURL
+		templ_7745c5c3_Var21, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/classes"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 104, Col: 33}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 118, Col: 33}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var18))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var21))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "\" class=\"app-mobile-dock__item\" data-nav-path=\"/classes\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "\" class=\"app-mobile-dock__item\" data-nav-path=\"/classes\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -427,7 +481,7 @@ func AppMobileDock(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<span>Classes</span></a> <button type=\"button\" class=\"app-mobile-dock__item\" id=\"appMobileMenuBtn\" aria-controls=\"appMobileDrawer\" aria-expanded=\"false\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "<span>Classes</span></a> <button type=\"button\" class=\"app-mobile-dock__item\" id=\"appMobileMenuBtn\" aria-controls=\"appMobileDrawer\" aria-expanded=\"false\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -435,48 +489,48 @@ func AppMobileDock(role auth.Role) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 32, "<span>Menu</span></button></nav><div class=\"app-mobile-drawer\" id=\"appMobileDrawer\" hidden><div class=\"app-mobile-drawer__scrim\" id=\"appMobileDrawerScrim\"></div><div class=\"app-mobile-drawer__panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Navigation menu\"><div class=\"app-mobile-drawer__header\"><strong>Navigate</strong> <button type=\"button\" class=\"modal-close\" id=\"appMobileDrawerClose\" aria-label=\"Close\">&times;</button></div><div class=\"app-mobile-drawer__body\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<span>Menu</span></button></nav><div class=\"app-mobile-drawer\" id=\"appMobileDrawer\" hidden><div class=\"app-mobile-drawer__scrim\" id=\"appMobileDrawerScrim\"></div><div class=\"app-mobile-drawer__panel\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Navigation menu\"><div class=\"app-mobile-drawer__header\"><strong>Navigate</strong> <button type=\"button\" class=\"modal-close\" id=\"appMobileDrawerClose\" aria-label=\"Close\">&times;</button></div><div class=\"app-mobile-drawer__body\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		for _, entry := range NavBarEntries(role) {
 			switch entry.Kind {
 			case NavBarEntryLink:
-				templ_7745c5c3_Err = SidebarLink(entry.Item).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = SidebarNavItem(entry.Item).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			case NavBarEntryGroup:
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 33, "<div class=\"app-sidebar__group\"><p class=\"app-sidebar__group-label\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "<div class=\"app-sidebar__group\"><p class=\"app-sidebar__group-label\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				var templ_7745c5c3_Var19 string
-				templ_7745c5c3_Var19, templ_7745c5c3_Err = templ.JoinStringErrs(entry.Group.Label)
+				var templ_7745c5c3_Var22 string
+				templ_7745c5c3_Var22, templ_7745c5c3_Err = templ.JoinStringErrs(entry.Group.Label)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 127, Col: 62}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 141, Col: 62}
 				}
-				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var19))
+				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var22))
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 34, "</p>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "</p>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				for _, item := range entry.Group.Items {
-					templ_7745c5c3_Err = SidebarLink(item).Render(ctx, templ_7745c5c3_Buffer)
+					templ_7745c5c3_Err = SidebarNavItem(item).Render(ctx, templ_7745c5c3_Buffer)
 					if templ_7745c5c3_Err != nil {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "</div>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 40, "</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 36, "</div></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 41, "</div></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -500,12 +554,25 @@ func AppShellStart(role auth.Role) templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var20 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var20 == nil {
-			templ_7745c5c3_Var20 = templ.NopComponent
+		templ_7745c5c3_Var23 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var23 == nil {
+			templ_7745c5c3_Var23 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 37, "<script>\n\t\tdocument.body.classList.add('has-app-shell');\n\t</script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 42, "<script>\n\t\tdocument.body.classList.add('has-app-shell');\n\t</script><div id=\"appShellBasePath\" hidden data-base-path=\"")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		var templ_7745c5c3_Var24 string
+		templ_7745c5c3_Var24, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.BasePath())
+		if templ_7745c5c3_Err != nil {
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/app_shell.templ`, Line: 157, Col: 68}
+		}
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var24)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 43, "\" aria-hidden=\"true\"></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -522,6 +589,10 @@ func AppShellStart(role auth.Role) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		templ_7745c5c3_Err = PayrollSessionBanner().Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 44, "<div id=\"teacherViewModalHost\"></div><div id=\"studentViewModalHost\"></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -545,9 +616,9 @@ func AppShellEnd(role auth.Role) templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var21 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var21 == nil {
-			templ_7745c5c3_Var21 = templ.NopComponent
+		templ_7745c5c3_Var25 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var25 == nil {
+			templ_7745c5c3_Var25 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
 		templ_7745c5c3_Err = AppMobileDock(role).Render(ctx, templ_7745c5c3_Buffer)
@@ -574,12 +645,12 @@ func ScrAppShell() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var22 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var22 == nil {
-			templ_7745c5c3_Var22 = templ.NopComponent
+		templ_7745c5c3_Var26 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var26 == nil {
+			templ_7745c5c3_Var26 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 38, "<script>\n\t\t(function () {\n\t\t\tif (window._appShellBound) return;\n\t\t\twindow._appShellBound = true;\n\n\t\t\tfunction normalizePath(path) {\n\t\t\t\tvar base = document.getElementById('errorBanner');\n\t\t\t\tvar prefix = (base && base.dataset.basePath) || '';\n\t\t\t\tif (prefix && path.indexOf(prefix) === 0) {\n\t\t\t\t\tpath = path.slice(prefix.length) || '/';\n\t\t\t\t}\n\t\t\t\tif (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);\n\t\t\t\treturn path;\n\t\t\t}\n\n\t\t\tfunction markActiveNav() {\n\t\t\t\tvar path = normalizePath(window.location.pathname);\n\t\t\t\tdocument.querySelectorAll('[data-nav-path]').forEach(function (el) {\n\t\t\t\t\tvar target = el.getAttribute('data-nav-path') || '';\n\t\t\t\t\tvar active = target === path || (target !== '/' && path.indexOf(target + '/') === 0);\n\t\t\t\t\tel.classList.toggle('is-active', active);\n\t\t\t\t});\n\t\t\t}\n\n\t\t\tfunction setDrawerOpen(open) {\n\t\t\t\tvar drawer = document.getElementById('appMobileDrawer');\n\t\t\t\tvar btn = document.getElementById('appMobileMenuBtn');\n\t\t\t\tif (!drawer || !btn) return;\n\t\t\t\tdrawer.hidden = !open;\n\t\t\t\tbtn.setAttribute('aria-expanded', open ? 'true' : 'false');\n\t\t\t\tdocument.body.classList.toggle('app-mobile-drawer-open', open);\n\t\t\t}\n\n\t\t\tdocument.addEventListener('click', function (e) {\n\t\t\t\tif (e.target.closest && e.target.closest('#appMobileMenuBtn')) {\n\t\t\t\t\tsetDrawerOpen(true);\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tif (e.target.closest && e.target.closest('#appMobileDrawerClose') || e.target.closest('#appMobileDrawerScrim')) {\n\t\t\t\t\tsetDrawerOpen(false);\n\t\t\t\t}\n\t\t\t});\n\n\t\t\tdocument.addEventListener('keydown', function (e) {\n\t\t\t\tif (e.key === 'Escape') setDrawerOpen(false);\n\t\t\t});\n\n\t\t\tfunction setSidebarCollapsed(collapsed) {\n\t\t\t\tvar root = document.documentElement;\n\t\t\t\troot.classList.toggle('app-sidebar-collapsed', collapsed);\n\t\t\t\ttry {\n\t\t\t\t\tlocalStorage.setItem('zion-app-sidebar-collapsed', collapsed ? '1' : '0');\n\t\t\t\t} catch (e) {}\n\t\t\t\tvar btn = document.getElementById('appSidebarCollapseBtn');\n\t\t\t\tif (btn) {\n\t\t\t\t\tbtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');\n\t\t\t\t\tbtn.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tfunction initSidebarCollapse() {\n\t\t\t\tvar btn = document.getElementById('appSidebarCollapseBtn');\n\t\t\t\tif (!btn || !window.matchMedia('(min-width: 1025px)').matches) return;\n\t\t\t\tvar collapsed = document.documentElement.classList.contains('app-sidebar-collapsed');\n\t\t\t\tbtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');\n\t\t\t\tbtn.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');\n\t\t\t\tbtn.addEventListener('click', function () {\n\t\t\t\t\tvar next = !document.documentElement.classList.contains('app-sidebar-collapsed');\n\t\t\t\t\tsetSidebarCollapsed(next);\n\t\t\t\t});\n\t\t\t}\n\n\t\t\tfunction bootAppShellDOM() {\n\t\t\t\tvar body = document.body;\n\t\t\t\tif (body && !body.classList.contains('has-app-shell')) {\n\t\t\t\t\tbody.classList.add('has-app-shell');\n\t\t\t\t}\n\t\t\t\tinitSidebarCollapse();\n\t\t\t}\n\n\t\t\tmarkActiveNav();\n\t\t\twindow.addEventListener('popstate', markActiveNav);\n\t\t\tif (document.body) {\n\t\t\t\tbootAppShellDOM();\n\t\t\t} else {\n\t\t\t\tdocument.addEventListener('DOMContentLoaded', bootAppShellDOM);\n\t\t\t}\n\t\t})();\n\t</script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 45, "<script>\n\t\t(function () {\n\t\t\tif (window._appShellBound) return;\n\t\t\twindow._appShellBound = true;\n\n\t\t\tfunction appBasePathPrefix() {\n\t\t\t\tvar el = document.getElementById('appShellBasePath') || document.getElementById('errorBanner');\n\t\t\t\tvar prefix = (el && el.dataset.basePath) || '';\n\t\t\t\tif (prefix.length > 1 && prefix.endsWith('/')) {\n\t\t\t\t\tprefix = prefix.slice(0, -1);\n\t\t\t\t}\n\t\t\t\treturn prefix;\n\t\t\t}\n\n\t\t\tfunction normalizePath(path) {\n\t\t\t\tvar prefix = appBasePathPrefix();\n\t\t\t\tif (prefix && path.indexOf(prefix) === 0) {\n\t\t\t\t\tpath = path.slice(prefix.length) || '/';\n\t\t\t\t}\n\t\t\t\tif (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);\n\t\t\t\treturn path;\n\t\t\t}\n\n\t\t\tfunction markActiveNav() {\n\t\t\t\tvar path = normalizePath(window.location.pathname);\n\t\t\t\tvar links = document.querySelectorAll('[data-nav-path]');\n\t\t\t\tvar bestLen = -1;\n\t\t\t\tlinks.forEach(function (el) {\n\t\t\t\t\tel.classList.remove('is-active');\n\t\t\t\t});\n\t\t\t\tlinks.forEach(function (el) {\n\t\t\t\t\tvar target = el.getAttribute('data-nav-path') || '';\n\t\t\t\t\tvar active = target === path || (target !== '/' && path.indexOf(target + '/') === 0);\n\t\t\t\t\tif (!active) return;\n\t\t\t\t\tif (target.length > bestLen) {\n\t\t\t\t\t\tbestLen = target.length;\n\t\t\t\t\t}\n\t\t\t\t});\n\t\t\t\tif (bestLen < 0) return;\n\t\t\t\tlinks.forEach(function (el) {\n\t\t\t\t\tvar target = el.getAttribute('data-nav-path') || '';\n\t\t\t\t\tvar active = target === path || (target !== '/' && path.indexOf(target + '/') === 0);\n\t\t\t\t\tif (active && target.length === bestLen) {\n\t\t\t\t\t\tel.classList.add('is-active');\n\t\t\t\t\t}\n\t\t\t\t});\n\t\t\t}\n\n\t\t\tfunction setDrawerOpen(open) {\n\t\t\t\tvar drawer = document.getElementById('appMobileDrawer');\n\t\t\t\tvar btn = document.getElementById('appMobileMenuBtn');\n\t\t\t\tif (!drawer || !btn) return;\n\t\t\t\tdrawer.hidden = !open;\n\t\t\t\tbtn.setAttribute('aria-expanded', open ? 'true' : 'false');\n\t\t\t\tdocument.body.classList.toggle('app-mobile-drawer-open', open);\n\t\t\t}\n\n\t\t\tdocument.addEventListener('click', function (e) {\n\t\t\t\tif (e.target.closest && e.target.closest('#appMobileMenuBtn')) {\n\t\t\t\t\tsetDrawerOpen(true);\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tif (e.target.closest && e.target.closest('#appMobileDrawerClose') || e.target.closest('#appMobileDrawerScrim')) {\n\t\t\t\t\tsetDrawerOpen(false);\n\t\t\t\t}\n\t\t\t});\n\n\t\t\tdocument.addEventListener('keydown', function (e) {\n\t\t\t\tif (e.key === 'Escape') setDrawerOpen(false);\n\t\t\t});\n\n\t\t\tfunction setSidebarCollapsed(collapsed) {\n\t\t\t\tvar root = document.documentElement;\n\t\t\t\troot.classList.toggle('app-sidebar-collapsed', collapsed);\n\t\t\t\ttry {\n\t\t\t\t\tlocalStorage.setItem('zion-app-sidebar-collapsed', collapsed ? '1' : '0');\n\t\t\t\t} catch (e) {}\n\t\t\t\tvar btn = document.getElementById('appSidebarCollapseBtn');\n\t\t\t\tif (btn) {\n\t\t\t\t\tbtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');\n\t\t\t\t\tbtn.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tfunction initSidebarCollapse() {\n\t\t\t\tvar btn = document.getElementById('appSidebarCollapseBtn');\n\t\t\t\tif (!btn || !window.matchMedia('(min-width: 1025px)').matches) return;\n\t\t\t\tvar collapsed = document.documentElement.classList.contains('app-sidebar-collapsed');\n\t\t\t\tbtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');\n\t\t\t\tbtn.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');\n\t\t\t\tbtn.addEventListener('click', function () {\n\t\t\t\t\tvar next = !document.documentElement.classList.contains('app-sidebar-collapsed');\n\t\t\t\t\tsetSidebarCollapsed(next);\n\t\t\t\t});\n\t\t\t}\n\n\t\t\tvar sidebarScrollKey = 'zion-app-sidebar-nav-scroll';\n\n\t\t\tfunction saveSidebarScroll() {\n\t\t\t\tvar nav = document.getElementById('appSidebarNav');\n\t\t\t\tif (!nav) return;\n\t\t\t\ttry {\n\t\t\t\t\tsessionStorage.setItem(sidebarScrollKey, String(nav.scrollTop));\n\t\t\t\t} catch (e) {}\n\t\t\t}\n\n\t\t\tfunction restoreSidebarScroll() {\n\t\t\t\tvar nav = document.getElementById('appSidebarNav');\n\t\t\t\tif (!nav) return;\n\t\t\t\ttry {\n\t\t\t\t\tvar raw = sessionStorage.getItem(sidebarScrollKey);\n\t\t\t\t\tif (raw !== null) {\n\t\t\t\t\t\tnav.scrollTop = parseInt(raw, 10) || 0;\n\t\t\t\t\t}\n\t\t\t\t} catch (e) {}\n\t\t\t}\n\n\t\t\tfunction initSidebarScrollPersist() {\n\t\t\t\tvar nav = document.getElementById('appSidebarNav');\n\t\t\t\tif (!nav || nav.dataset.scrollPersistBound) return;\n\t\t\t\tnav.dataset.scrollPersistBound = '1';\n\t\t\t\trestoreSidebarScroll();\n\t\t\t\tvar timer = null;\n\t\t\t\tnav.addEventListener('scroll', function () {\n\t\t\t\t\tif (timer) clearTimeout(timer);\n\t\t\t\t\ttimer = setTimeout(saveSidebarScroll, 100);\n\t\t\t\t}, { passive: true });\n\t\t\t\twindow.addEventListener('pagehide', saveSidebarScroll);\n\t\t\t}\n\n\t\t\tfunction bootAppShellDOM() {\n\t\t\t\tvar body = document.body;\n\t\t\t\tif (body && !body.classList.contains('has-app-shell')) {\n\t\t\t\t\tbody.classList.add('has-app-shell');\n\t\t\t\t}\n\t\t\t\tinitSidebarCollapse();\n\t\t\t\tmarkActiveNav();\n\t\t\t\tinitSidebarScrollPersist();\n\t\t\t}\n\n\t\t\twindow.addEventListener('popstate', markActiveNav);\n\t\t\twindow.addEventListener('pageshow', function (event) {\n\t\t\t\tif (event.persisted) markActiveNav();\n\t\t\t});\n\t\t\tif (document.body) {\n\t\t\t\tbootAppShellDOM();\n\t\t\t} else {\n\t\t\t\tdocument.addEventListener('DOMContentLoaded', bootAppShellDOM);\n\t\t\t}\n\t\t})();\n\t</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

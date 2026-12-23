@@ -30,7 +30,7 @@ templ ReportAllTeachersModal(data ReportAllTeachersData) {
 								for _, row := range data.Rows {
 									<tr>
 										<td data-label="Teacher">
-											@TeacherNameCell(row.TeacherName, row.TeacherAvatar)
+											@TeacherNameCell(row.TeacherName, row.TeacherAvatar, row.TeacherID)
 										</td>
 										<td data-label="Total Earnings">
 											@templ.Raw(row.EarningsHTML())

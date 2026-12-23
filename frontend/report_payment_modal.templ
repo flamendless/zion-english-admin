@@ -60,7 +60,7 @@ templ ReportPaymentModal(data ReportPaymentFormData) {
 						<p class="report-payment-edit-hint">Saving resets status to Pending. The teacher must confirm receipt again.</p>
 					}
 					<div class="report-payment-teacher">
-						@TeacherNameCell(data.TeacherName, data.TeacherAvatar)
+						@TeacherNameCell(data.TeacherName, data.TeacherAvatar, data.TeacherID)
 					</div>
 					if !data.IsEdit {
 						<p class="report-payment-earnings">

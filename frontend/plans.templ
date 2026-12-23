@@ -234,7 +234,7 @@ templ PlansPage(data PlansPageData) {
 templ PlansTeacherRow(item PlansTeacherRowItem) {
 	<tr>
 		<td data-label="Teacher">
-			@TeacherNameCell(item.Name, item.Avatar)
+			@TeacherNameCell(item.Name, item.Avatar, item.ID)
 		</td>
 		<td data-label="Email">{ item.Email }</td>
 		<td data-label="Current plan">
@@ -468,7 +468,7 @@ templ PlansHistoryRow(item PlanTransactionItem, showTeacher bool) {
 	<tr>
 		if showTeacher {
 			<td data-label="Teacher">
-				@TeacherNameCell(item.TeacherName, item.TeacherAvatar)
+				@TeacherNameCell(item.TeacherName, item.TeacherAvatar, fmt.Sprintf("%d", item.TeacherID))
 			</td>
 		}
 		<td data-label="Billing">

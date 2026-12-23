@@ -8,11 +8,21 @@ import (
 )
 
 type EarningsCutoffRow struct {
-	MonthLabel  string
-	CutoffKind  EarningsCutoffKind
-	PeriodLabel string
-	Earnings    []CurrencyTotal
-	Conducted   int64
+	TeacherID     string
+	TeacherName   string
+	TeacherAvatar AvatarProps
+	MonthLabel    string
+	CutoffKind    EarningsCutoffKind
+	PeriodLabel   string
+	Earnings      []CurrencyTotal
+	Conducted     int64
+}
+
+func earningsCutoffColspan(showTeacherColumn bool) string {
+	if showTeacherColumn {
+		return "6"
+	}
+	return "5"
 }
 
 func (r EarningsCutoffRow) EarningsHTML() string {

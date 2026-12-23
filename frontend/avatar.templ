@@ -17,22 +17,49 @@ type AvatarProps struct {
 }
 
 type TeacherListItem struct {
+	ID     string
 	Name   string
 	Avatar AvatarProps
 }
 
-templ TeacherNameCell(name string, avatar AvatarProps) {
-	{{ displayName := utils.TeacherCompactDisplayName(name) }}
-	<div class="teacher-name-cell">
+templ avatarViewTrigger(viewURL string, modalHostID string, avatar AvatarProps) {
+	if viewURL != "" {
+		<button
+			type="button"
+			class="avatar-view-trigger"
+			data-tooltip="View profile"
+			aria-label="View profile"
+			hx-get={ viewURL }
+			hx-target={ modalHostID }
+			hx-swap={ HxSwapInnerHTML }
+		>
+			@Avatar(avatar)
+		</button>
+	} else {
 		@Avatar(avatar)
+	}
+}
+
+templ TeacherNameCell(name string, avatar AvatarProps, teacherID string) {
+	{{ displayName := utils.TeacherCompactDisplayName(name) }}
+	{{ viewURL := "" }}
+	if teacherID != "" {
+		{{ viewURL = utils.URL("/teachers/" + teacherID + "/view") }}
+	}
+	<div class="teacher-name-cell">
+		@avatarViewTrigger(viewURL, "#teacherViewModalHost", avatar)
 		<span class="teacher-name-cell-text" data-full-text={ name }>{ displayName }</span>
 	</div>
 }
 
-templ StudentNameCell(name string, studentNumber string, legalName string, avatar AvatarProps) {
+templ StudentNameCell(name string, studentNumber string, legalName string, avatar AvatarProps, studentID string) {
 	{{ displayName := utils.StudentDisplayName(name, studentNumber, legalName) }}
+	{{ viewURL := "" }}
+	if studentID != "" {
+		{{ viewURL = utils.URL("/students/" + studentID + "/view") }}
+	}
 	<div class="teacher-name-cell">
-		@Avatar(avatar)
+		@avatarViewTrigger(viewURL, "#studentViewModalHost", avatar)
 		<span class="teacher-name-cell-text" data-full-text={ displayName }>{ displayName }</span>
 	</div>
 }
@@ -195,6 +222,43 @@ templ AvatarStyles() {
 		}
 
 		.header-avatar-link:hover .avatar {
+			box-shadow: var(--shadow-md);
+		}
+
+		.avatar-view-trigger {
+			display: inline-flex;
+			padding: 0;
+			margin: 0;
+			margin-top: 0;
+			border: none;
+			border-radius: var(--radius-full);
+			background: transparent;
+			background-color: transparent;
+			cursor: pointer;
+			line-height: 0;
+			flex-shrink: 0;
+		}
+
+		button.avatar-view-trigger {
+			min-height: unset;
+			padding: 0;
+			gap: 0;
+			font-size: inherit;
+			font-weight: inherit;
+			box-shadow: none;
+		}
+
+		button.avatar-view-trigger:hover,
+		button.avatar-view-trigger:focus-visible {
+			background: transparent;
+			background-color: transparent;
+		}
+
+		button.avatar-view-trigger:active:not(:disabled) {
+			transform: none;
+		}
+
+		.avatar-view-trigger:hover .avatar {
 			box-shadow: var(--shadow-md);
 		}
 

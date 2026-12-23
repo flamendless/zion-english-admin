@@ -65,7 +65,6 @@ templ Students(data StudentData) {
 	<head>
 		@AdminPageHead("Students - Zion English Admin Tool")
 		@AvatarStyles()
-		@StudentViewModalScripts()
 		<style>
 			.student-deleted td {
 				color: var(--color-muted-foreground);
@@ -163,14 +162,14 @@ templ Students(data StudentData) {
 							for _, student := range data.Students {
 								<tr class={ getStudentRowClass(student.Status) }>
 									<td class="students-col-wrap" data-label="Name">
-										@StudentNameCell(student.Name, student.StudentNumber, student.LegalName, student.Avatar)
+										@StudentNameCell(student.Name, student.StudentNumber, student.LegalName, student.Avatar, student.ID)
 									</td>
 									<td class="students-col-wrap" data-label="Parent">{ getDisplayValue(student.ParentName) }</td>
 									<td class="students-col-wrap" data-label="Teacher">
 										if len(student.Teachers) > 0 {
 											<div class="student-teachers-cell">
 												for _, teacher := range student.Teachers {
-													@TeacherNameCell(teacher.Name, teacher.Avatar)
+													@TeacherNameCell(teacher.Name, teacher.Avatar, teacher.ID)
 												}
 											</div>
 										} else {
@@ -206,7 +205,6 @@ templ Students(data StudentData) {
 					<p>No students found.</p>
 				</div>
 			}
-			<div id="studentViewModalHost"></div>
 			@DeleteStudentModal()
 		</div>
 	@LayoutEnd()

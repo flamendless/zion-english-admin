@@ -690,7 +690,7 @@ func ReceivePaymentsConfirmCardView(card ReceivePaymentsConfirmCard, sessionID s
 			return templ_7745c5c3_Err
 		}
 		if card.StudentID != "" {
-			templ_7745c5c3_Err = StudentNameCell(card.StudentName, card.StudentNumber, card.StudentLegal, card.Avatar).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = StudentNameCell(card.StudentName, card.StudentNumber, card.StudentLegal, card.Avatar, "").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -833,7 +833,7 @@ func ReceivePaymentsReviewSummary(rows []ReceivePaymentsReviewRow) templ.Compone
 				return templ_7745c5c3_Err
 			}
 			if row.StudentName != "" {
-				templ_7745c5c3_Err = StudentNameCell(row.StudentName, row.StudentNumber, row.StudentLegal, row.Avatar).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = StudentNameCell(row.StudentName, row.StudentNumber, row.StudentLegal, row.Avatar, "").Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -949,7 +949,7 @@ func ReceivePaymentsStudentSearchResults(items []ReceivePaymentsStudentSearchIte
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = StudentNameCell(item.Name, "", "", item.Avatar).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = StudentNameCell(item.Name, "", "", item.Avatar, "").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

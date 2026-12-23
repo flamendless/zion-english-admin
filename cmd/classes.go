@@ -714,7 +714,9 @@ func handleClassRecordsPartial(w http.ResponseWriter, r *http.Request) {
 		)
 	}
 
-	showTeacher := auth.HasAdminAccess(auth.GetRole(ctx))
+	adminAccess := auth.HasAdminAccess(auth.GetRole(ctx))
+	openStudentProfileView := adminAccess
+	showTeacher := adminAccess
 	if r.URL.Query().Get("hideTeacherColumn") == "1" {
 		showTeacher = false
 	}
@@ -734,7 +736,7 @@ func handleClassRecordsPartial(w http.ResponseWriter, r *http.Request) {
 	if ts := strings.TrimSpace(r.URL.Query().Get("hxTarget")); ts != "" {
 		targetSelector = ts
 	}
-	renderHTMLComponent(ctx, w, "render class records partial", frontend.ClassRecordsPartial(rows, showTeacher, colspan, "No classes found for the selected criteria", pagination, partialsURL, includeSelector, targetSelector, paginationOOBID))
+	renderHTMLComponent(ctx, w, "render class records partial", frontend.ClassRecordsPartial(rows, showTeacher, openStudentProfileView, colspan, "No classes found for the selected criteria", pagination, partialsURL, includeSelector, targetSelector, paginationOOBID))
 }
 
 func handleClassRecord(w http.ResponseWriter, r *http.Request) {

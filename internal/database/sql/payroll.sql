@@ -94,6 +94,7 @@ SELECT
 	COALESCE(st.first_name, '') AS started_by_first_name,
 	COALESCE(st.middle_name, '') AS started_by_middle_name,
 	COALESCE(st.last_name, '') AS started_by_last_name,
+	st.profile_picture AS started_by_profile_picture,
 	(
 		SELECT COUNT(*)
 		FROM tbl_payroll_session_teachers pst

@@ -4,6 +4,7 @@ import "zion-english/internal/constants"
 
 type TeacherActivityItem struct {
 	ID             string
+	TeacherID      string
 	TeacherName    string
 	TeacherAvatar  AvatarProps
 	EventType      constants.TeacherActivityEventType

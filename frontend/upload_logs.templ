@@ -115,7 +115,7 @@ templ UploadLogs(data UploadLogData) {
 									<td data-label="Details">{ log.Summary }</td>
 									if !data.HideTeacher {
 										<td data-label="Teacher">
-											@TeacherNameCell(getDisplayValue(log.CreatedBy), log.CreatedByAvatar)
+											@TeacherNameCell(getDisplayValue(log.CreatedBy), log.CreatedByAvatar, "")
 										</td>
 									}
 									<td class="date-cell" data-label="Created">{ log.CreatedAt }</td>

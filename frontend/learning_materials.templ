@@ -20,6 +20,7 @@ type LearningMaterialListItem struct {
 	ThumbnailURL      string
 	Access            string
 	Status            string
+	OwnerID           string
 	OwnerName         string
 	OwnerAvatar       AvatarProps
 	CreatedAt         string
@@ -250,7 +251,7 @@ templ LearningMaterialCard(item LearningMaterialListItem) {
 			</div>
 		}
 		<div class="lm-card-owner">
-			@TeacherNameCell(item.OwnerName, item.OwnerAvatar)
+			@TeacherNameCell(item.OwnerName, item.OwnerAvatar, item.OwnerID)
 		</div>
 		<div class="lm-card-footer">
 			<div class="lm-card-actions">
@@ -344,7 +345,7 @@ templ LearningMaterialMetaItem(label string, value string) {
 templ LearningMaterialMetaOwner(name string, avatar AvatarProps) {
 	<div class="lm-meta-item lm-meta-item--owner">
 		<span class="lm-meta-label">Owner</span>
-		@TeacherNameCell(name, avatar)
+		@TeacherNameCell(name, avatar, "")
 	</div>
 }
 

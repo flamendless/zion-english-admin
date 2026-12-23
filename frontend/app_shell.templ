@@ -15,18 +15,32 @@ templ ScrSidebarCollapseEarly() {
 	</script>
 }
 
-templ SidebarLink(item NavItem) {
-	<a
-		href={ utils.URL(item.Path) }
-		id={ item.LinkID + "Sidebar" }
-		class="app-sidebar__link"
-		data-nav-path={ item.Path }
-		data-tooltip={ item.Title }
-		aria-label={ item.Title }
-	>
-		@NavIconBadge(item.Icon)
-		<span class="app-sidebar__link-text">{ item.Title }</span>
-	</a>
+templ SidebarNavItem(item NavItem) {
+	if item.Action == NavItemActionRecordClasses {
+		<a
+			href="#"
+			role="button"
+			class="app-sidebar__link"
+			data-open-record-classes-modal
+			data-tooltip={ item.Title }
+			aria-label={ item.Title }
+		>
+			@NavIconBadge(item.Icon)
+			<span class="app-sidebar__link-text">{ item.Title }</span>
+		</a>
+	} else {
+		<a
+			href={ utils.URL(item.Path) }
+			id={ item.LinkID + "Sidebar" }
+			class="app-sidebar__link"
+			data-nav-path={ item.Path }
+			data-tooltip={ item.Title }
+			aria-label={ item.Title }
+		>
+			@NavIconBadge(item.Icon)
+			<span class="app-sidebar__link-text">{ item.Title }</span>
+		</a>
+	}
 }
 
 templ AppSidebar(role auth.Role) {
@@ -55,12 +69,12 @@ templ AppSidebar(role auth.Role) {
 			for _, entry := range NavBarEntries(role) {
 				switch entry.Kind {
 				case NavBarEntryLink:
-					@SidebarLink(entry.Item)
+					@SidebarNavItem(entry.Item)
 				case NavBarEntryGroup:
 					<div class="app-sidebar__group">
 						<p class="app-sidebar__group-label">{ entry.Group.Label }</p>
 						for _, item := range entry.Group.Items {
-							@SidebarLink(item)
+							@SidebarNavItem(item)
 						}
 					</div>
 				}
@@ -121,12 +135,12 @@ templ AppMobileDock(role auth.Role) {
 				for _, entry := range NavBarEntries(role) {
 					switch entry.Kind {
 					case NavBarEntryLink:
-						@SidebarLink(entry.Item)
+						@SidebarNavItem(entry.Item)
 					case NavBarEntryGroup:
 						<div class="app-sidebar__group">
 							<p class="app-sidebar__group-label">{ entry.Group.Label }</p>
 							for _, item := range entry.Group.Items {
-								@SidebarLink(item)
+								@SidebarNavItem(item)
 							}
 						</div>
 					}
@@ -140,10 +154,13 @@ templ AppShellStart(role auth.Role) {
 	<script>
 		document.body.classList.add('has-app-shell');
 	</script>
+	<div id="appShellBasePath" hidden data-base-path={ utils.BasePath() } aria-hidden="true"></div>
 	@AppSidebar(role)
 	@AppTopBar(role)
 	@AnnouncementBanners()
 	@PayrollSessionBanner()
+	<div id="teacherViewModalHost"></div>
+	<div id="studentViewModalHost"></div>
 }
 
 templ AppShellEnd(role auth.Role) {
@@ -156,9 +173,17 @@ templ ScrAppShell() {
 			if (window._appShellBound) return;
 			window._appShellBound = true;
 
+			function appBasePathPrefix() {
+				var el = document.getElementById('appShellBasePath') || document.getElementById('errorBanner');
+				var prefix = (el && el.dataset.basePath) || '';
+				if (prefix.length > 1 && prefix.endsWith('/')) {
+					prefix = prefix.slice(0, -1);
+				}
+				return prefix;
+			}
+
 			function normalizePath(path) {
-				var base = document.getElementById('errorBanner');
-				var prefix = (base && base.dataset.basePath) || '';
+				var prefix = appBasePathPrefix();
 				if (prefix && path.indexOf(prefix) === 0) {
 					path = path.slice(prefix.length) || '/';
 				}
@@ -168,10 +193,26 @@ templ ScrAppShell() {
 
 			function markActiveNav() {
 				var path = normalizePath(window.location.pathname);
-				document.querySelectorAll('[data-nav-path]').forEach(function (el) {
+				var links = document.querySelectorAll('[data-nav-path]');
+				var bestLen = -1;
+				links.forEach(function (el) {
+					el.classList.remove('is-active');
+				});
+				links.forEach(function (el) {
 					var target = el.getAttribute('data-nav-path') || '';
 					var active = target === path || (target !== '/' && path.indexOf(target + '/') === 0);
-					el.classList.toggle('is-active', active);
+					if (!active) return;
+					if (target.length > bestLen) {
+						bestLen = target.length;
+					}
+				});
+				if (bestLen < 0) return;
+				links.forEach(function (el) {
+					var target = el.getAttribute('data-nav-path') || '';
+					var active = target === path || (target !== '/' && path.indexOf(target + '/') === 0);
+					if (active && target.length === bestLen) {
+						el.classList.add('is-active');
+					}
 				});
 			}
 
@@ -223,16 +264,54 @@ templ ScrAppShell() {
 				});
 			}
 
+			var sidebarScrollKey = 'zion-app-sidebar-nav-scroll';
+
+			function saveSidebarScroll() {
+				var nav = document.getElementById('appSidebarNav');
+				if (!nav) return;
+				try {
+					sessionStorage.setItem(sidebarScrollKey, String(nav.scrollTop));
+				} catch (e) {}
+			}
+
+			function restoreSidebarScroll() {
+				var nav = document.getElementById('appSidebarNav');
+				if (!nav) return;
+				try {
+					var raw = sessionStorage.getItem(sidebarScrollKey);
+					if (raw !== null) {
+						nav.scrollTop = parseInt(raw, 10) || 0;
+					}
+				} catch (e) {}
+			}
+
+			function initSidebarScrollPersist() {
+				var nav = document.getElementById('appSidebarNav');
+				if (!nav || nav.dataset.scrollPersistBound) return;
+				nav.dataset.scrollPersistBound = '1';
+				restoreSidebarScroll();
+				var timer = null;
+				nav.addEventListener('scroll', function () {
+					if (timer) clearTimeout(timer);
+					timer = setTimeout(saveSidebarScroll, 100);
+				}, { passive: true });
+				window.addEventListener('pagehide', saveSidebarScroll);
+			}
+
 			function bootAppShellDOM() {
 				var body = document.body;
 				if (body && !body.classList.contains('has-app-shell')) {
 					body.classList.add('has-app-shell');
 				}
 				initSidebarCollapse();
+				markActiveNav();
+				initSidebarScrollPersist();
 			}
 
-			markActiveNav();
 			window.addEventListener('popstate', markActiveNav);
+			window.addEventListener('pageshow', function (event) {
+				if (event.persisted) markActiveNav();
+			});
 			if (document.body) {
 				bootAppShellDOM();
 			} else {

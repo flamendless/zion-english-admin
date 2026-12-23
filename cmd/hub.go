@@ -382,7 +382,7 @@ func handleHubEarningsPartial(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	renderHTMLComponent(ctx, w, "render hub earnings partial", frontend.EarningsCutoffTableBody(rows, emptyMsg))
+	renderHTMLComponent(ctx, w, "render hub earnings partial", frontend.EarningsCutoffTableBody(rows, emptyMsg, false))
 }
 
 func handleHubUploadLogsPartial(w http.ResponseWriter, r *http.Request) {

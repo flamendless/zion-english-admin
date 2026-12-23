@@ -78,10 +78,10 @@ templ MeetingLinkTracking(data MeetingLinkTrackingData) {
 							<tr>
 								<td data-label="When">{ row.ClickedAtLabel }</td>
 								<td data-label="Teacher">
-									@TeacherNameCell(row.TeacherName, row.TeacherAvatar)
+									@TeacherNameCell(row.TeacherName, row.TeacherAvatar, row.TeacherID)
 								</td>
 								<td data-label="Student">
-									@StudentNameCell(row.StudentName, row.StudentNumber, "", AvatarProps{})
+									@StudentNameCell(row.StudentName, row.StudentNumber, "", AvatarProps{}, "")
 								</td>
 								<td data-label="Class">{ row.ClassWhenLabel }</td>
 								<td data-label="Class ID">{ row.ScheduledClassID }</td>

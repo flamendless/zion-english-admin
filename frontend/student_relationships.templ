@@ -397,9 +397,7 @@ templ StudentRelationships(data StudentRelationshipsData) {
 			<p id="student-relationships-empty" class="student-relationships-empty">
 				No students with parent names or linked relationships yet. Add a parent name or relationship on a student profile to see them here.
 			</p>
-			<div id="studentViewModalHost"></div>
 		</div>
-		@StudentViewModalScripts()
 		<script type="text/javascript" src={ utils.URL("/static/js/student-relationships-graph.js") }></script>
 	@LayoutEnd()
 	</body>

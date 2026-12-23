@@ -9,6 +9,7 @@ import (
 )
 
 type ReportAllTeachersRow struct {
+	TeacherID        string
 	TeacherName      string
 	TeacherAvatar    AvatarProps
 	ConductedClasses int64

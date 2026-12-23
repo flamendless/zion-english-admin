@@ -14,6 +14,8 @@ type PaymentViewData struct {
 	Currency        string
 	Status          constants.PaymentStatus
 	SentByName      string
+	SentByTeacherID string
+	SentByAvatar    AvatarProps
 	SentAt          string
 	ReceivedAt      string
 }
@@ -33,7 +35,7 @@ templ PaymentViewModal(data PaymentViewData) {
 						<div class="payment-receipt-row">
 							<dt>Teacher</dt>
 							<dd>
-								@TeacherNameCell(data.TeacherName, data.TeacherAvatar)
+								@TeacherNameCell(data.TeacherName, data.TeacherAvatar, "")
 							</dd>
 						</div>
 					}
@@ -63,7 +65,9 @@ templ PaymentViewModal(data PaymentViewData) {
 					</div>
 					<div class="payment-receipt-row">
 						<dt>Sent by</dt>
-						<dd>{ data.SentByName }</dd>
+						<dd>
+							@TeacherNameCell(data.SentByName, data.SentByAvatar, data.SentByTeacherID)
+						</dd>
 					</div>
 					<div class="payment-receipt-row">
 						<dt>Sent at</dt>

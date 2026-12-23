@@ -2,6 +2,7 @@ package frontend
 
 import (
 	"fmt"
+	"strconv"
 
 	"zion-english/internal/constants"
 	"zion-english/internal/models"
@@ -79,6 +80,20 @@ func ClassRecordRowFromViews(views []models.ClassRecordView) []ClassRecordRowDat
 		rows = append(rows, ClassRecordRowFromView(v))
 	}
 	return rows
+}
+
+func (r ClassRecordRowData) TeacherIDStr() string {
+	if r.TeacherID <= 0 {
+		return ""
+	}
+	return strconv.FormatInt(r.TeacherID, 10)
+}
+
+func (r ClassRecordRowData) StudentIDStr() string {
+	if r.StudentID <= 0 {
+		return ""
+	}
+	return strconv.FormatInt(r.StudentID, 10)
 }
 
 func (r ClassRecordRowData) IsScheduled() bool {

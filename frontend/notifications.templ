@@ -112,7 +112,7 @@ templ NotificationPanelItem(item NotificationItem) {
 		<div class="notification-item-body">
 			<p class="notification-item-message">{ item.Message }</p>
 			<p class="notification-item-meta">
-				<span class="notification-item-from">@TeacherNameCell(item.From, item.FromAvatar)</span>
+				<span class="notification-item-from">@TeacherNameCell(item.From, item.FromAvatar, "")</span>
 				<span>{ item.CreatedAt }</span>
 			</p>
 		</div>
@@ -261,7 +261,7 @@ templ NotificationFromFilterSummary(selected string, options []NotificationFromO
 templ NotificationListRow(item NotificationItem) {
 	<tr class={ notificationItemClass(item.Read, false) } id={ "notification-" + item.ID }>
 		<td data-label="Message" class="notification-message-cell">{ item.Message }</td>
-		<td data-label="From">@TeacherNameCell(item.From, item.FromAvatar)</td>
+		<td data-label="From">@TeacherNameCell(item.From, item.FromAvatar, "")</td>
 		<td data-label="Date">{ item.CreatedAt }</td>
 		<td data-label="Status">
 			if item.Read {

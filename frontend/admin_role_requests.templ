@@ -21,10 +21,10 @@ type AdminRoleRequestsPageData struct {
 templ AdminRoleRequestTableRow(item AdminRoleRequestItem) {
 	<tr>
 		<td data-label="Teacher">
-			@TeacherNameCell(item.TargetName, item.TargetAvatar)
+			@TeacherNameCell(item.TargetName, item.TargetAvatar, "")
 		</td>
 		<td data-label="Requested by">
-			@TeacherNameCell(item.RequesterName, item.RequesterAvatar)
+			@TeacherNameCell(item.RequesterName, item.RequesterAvatar, "")
 		</td>
 		<td data-label="Requested at">{ item.RequestedAt }</td>
 		if item.CanReview {

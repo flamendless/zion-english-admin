@@ -511,7 +511,7 @@ templ Hub(data HubData) {
 					}
 				</div>
 				<div class="hub-hero__identity">
-					@TeacherNameCell(data.TeacherName, data.Avatar)
+					@TeacherNameCell(data.TeacherName, data.Avatar, data.TeacherID)
 					@StatusPill(data.Status.Label(), TeacherStatusPillTone(data.Status, false), false)
 				</div>
 			</header>

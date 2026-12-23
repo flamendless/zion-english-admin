@@ -154,6 +154,7 @@ func handleReportsAllTeachers(w http.ResponseWriter, r *http.Request) {
 	modalRows := make([]frontend.ReportAllTeachersRow, 0, len(rows))
 	for _, row := range rows {
 		modalRows = append(modalRows, frontend.ReportAllTeachersRow{
+			TeacherID:        row.TeacherID,
 			TeacherName:      row.TeacherName,
 			TeacherAvatar:    row.TeacherAvatar,
 			ConductedClasses: row.ConductedClasses,
@@ -1182,15 +1183,24 @@ func formatPayrollCutoffPeriodLabel(startDate, endDate string) string {
 }
 
 func formatReportCutoffLabel(startDate, endDate string) string {
-	start, err := time.Parse("2006-01-02", startDate)
+	start, err := time.ParseInLocation(constants.DateLayout, startDate, constants.LocationPHT)
 	if err != nil {
-		return startDate + " – " + endDate
+		return startDate + " - " + endDate
 	}
-	end, err := time.Parse("2006-01-02", endDate)
+	end, err := time.ParseInLocation(constants.DateLayout, endDate, constants.LocationPHT)
 	if err != nil {
-		return startDate + " – " + endDate
+		return startDate + " - " + endDate
 	}
-	return fmt.Sprintf("%s – %s", start.Format("2 Jan 2006"), end.Format("2 Jan 2006"))
+	monthAbbr := func(t time.Time) string {
+		return t.Format("Jan") + "."
+	}
+	if start.Month() == end.Month() && start.Year() == end.Year() {
+		return fmt.Sprintf("%s %d - %d %d", monthAbbr(start), start.Day(), end.Day(), start.Year())
+	}
+	if start.Year() == end.Year() {
+		return fmt.Sprintf("%s %d - %s %d %d", monthAbbr(start), start.Day(), monthAbbr(end), end.Day(), end.Year())
+	}
+	return fmt.Sprintf("%s %d %d - %s %d %d", monthAbbr(start), start.Day(), start.Year(), monthAbbr(end), end.Day(), end.Year())
 }
 
 func formatReportTimeRange(startTime, endTime sql.NullString) string {
@@ -1253,7 +1263,12 @@ func buildParentsSummaryViewData(summaries []queries.GetReportTeacherSummariesRo
 			}
 			students = append(students, block)
 		}
+		teacherID := ""
+		if i < len(summaries) {
+			teacherID = strconv.FormatInt(summaries[i].TeacherID, 10)
+		}
 		teachers = append(teachers, frontend.ParentsSummaryTeacherBlock{
+			TeacherID:   teacherID,
 			TeacherName: sheet.TeacherName,
 			Avatar:      avatar,
 			Students:    students,
@@ -1272,6 +1287,7 @@ func buildTeachersPayrollSummaryViewData(rows []processor.TeachersPayrollRow, av
 	for _, row := range rows {
 		avatar := avatarByTeacher[row.TeacherID]
 		viewRows = append(viewRows, frontend.TeachersPayrollSummaryRow{
+			TeacherID:       strconv.FormatInt(row.TeacherID, 10),
 			TeacherName:     row.TeacherFullName,
 			TeacherAvatar:   avatar,
 			CutoffLabel:     row.CutoffLabel,

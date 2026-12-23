@@ -1665,7 +1665,7 @@ func TrainingMaterialsProgressReport(data TrainingMaterialsProgressData) templ.C
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = TeacherNameCell(item.TeacherName, item.TeacherAvatar).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = TeacherNameCell(item.TeacherName, item.TeacherAvatar, item.TeacherID).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

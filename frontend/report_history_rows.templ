@@ -6,7 +6,7 @@ templ ReportHistoryTableRow(row ReportHistoryRowData) {
 			if row.IsSummary() {
 				{ row.TeacherName }
 			} else {
-				@TeacherNameCell(row.TeacherName, row.TeacherAvatar)
+				@TeacherNameCell(row.TeacherName, row.TeacherAvatar, row.TeacherID)
 			}
 		</td>
 		<td data-label="Period">{ row.PeriodLabel }</td>

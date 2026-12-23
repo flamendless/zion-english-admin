@@ -43,7 +43,7 @@ func Reports() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\t\t\t.reports-filters {\n\t\t\t\tdisplay: contents;\n\t\t\t}\n\n\t\t\t.reports-header-actions {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\tgap: var(--space-2);\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: flex-end;\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.reports-header-actions .btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t\twidth: auto;\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\theight: 36px;\n\t\t\t\tpadding: 0 var(--space-4);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tline-height: 1;\n\t\t\t\tbox-sizing: border-box;\n\t\t\t}\n\n\t\t\t.hub-header > .btn,\n\t\t\t.hub-header > a.btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t\twidth: auto;\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.report-role-excluded {\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tcursor: not-allowed;\n\t\t\t}\n\t\t</style><script>\n\t\t\twindow.closeReportViewModal = function () {\n\t\t\t\tconst host = document.getElementById('reportViewModalHost');\n\t\t\t\tif (host) host.innerHTML = '';\n\t\t\t\tdocument.body.classList.remove('modal-open');\n\t\t\t};\n\n\t\t\twindow.closeReportPaymentModal = function () {\n\t\t\t\tconst host = document.getElementById('reportPaymentModalHost');\n\t\t\t\tif (host) host.innerHTML = '';\n\t\t\t\tdocument.body.classList.remove('modal-open');\n\t\t\t};\n\n\t\t\twindow.closeReportSummaryModal = function () {\n\t\t\t\tconst modal = document.getElementById('reportSummaryModal');\n\t\t\t\tif (modal) modal.hidden = true;\n\t\t\t\tdocument.body.classList.remove('modal-open');\n\t\t\t};\n\n\t\t\tfunction initReportsModalUI() {\n\t\t\t\tif (!document.body) return;\n\t\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\n\t\t\t\t\tif (evt.detail.target.id === 'reportViewModalHost') {\n\t\t\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t\t\t\tconst overlay = evt.detail.target.querySelector('.modal-overlay');\n\t\t\t\t\t\tconst closeBtn = overlay && overlay.querySelector('.report-view-close');\n\t\t\t\t\t\tif (closeBtn) closeBtn.focus();\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tif (evt.detail.target.id === 'reportPaymentModalHost') {\n\t\t\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t\t\t\tconst overlay = evt.detail.target.querySelector('.modal-overlay');\n\t\t\t\t\t\tconst closeBtn = overlay && overlay.querySelector('.report-payment-close');\n\t\t\t\t\t\tif (closeBtn) closeBtn.focus();\n\t\t\t\t\t}\n\t\t\t\t});\n\n\t\t\t\tdocument.body.addEventListener('click', function (e) {\n\t\t\t\t\tif (e.target.closest('.report-view-close')) {\n\t\t\t\t\t\twindow.closeReportViewModal();\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tif (e.target.closest('.report-payment-close')) {\n\t\t\t\t\t\twindow.closeReportPaymentModal();\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tif (e.target.closest('[data-open-report-summary-modal]')) {\n\t\t\t\t\t\tif (typeof window.openReportSummaryModal === 'function') {\n\t\t\t\t\t\t\twindow.openReportSummaryModal();\n\t\t\t\t\t\t}\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tif (e.target.closest('.report-summary-close')) {\n\t\t\t\t\t\twindow.closeReportSummaryModal();\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tconst viewOverlay = e.target.closest('#reportViewModal');\n\t\t\t\t\tif (viewOverlay && e.target === viewOverlay) window.closeReportViewModal();\n\t\t\t\t\tconst paymentOverlay = e.target.closest('#reportPaymentModal');\n\t\t\t\t\tif (paymentOverlay && e.target === paymentOverlay) window.closeReportPaymentModal();\n\t\t\t\t\tconst summaryOverlay = e.target.closest('#reportSummaryModal');\n\t\t\t\t\tif (summaryOverlay && e.target === summaryOverlay) window.closeReportSummaryModal();\n\t\t\t\t});\n\t\t\t}\n\n\t\t\tif (document.body) {\n\t\t\t\tinitReportsModalUI();\n\t\t\t} else {\n\t\t\t\tdocument.addEventListener('DOMContentLoaded', initReportsModalUI);\n\t\t\t}\n\n\t\t\tdocument.addEventListener('keydown', function (e) {\n\t\t\t\tif (e.key === 'Escape' && document.getElementById('reportViewModalHost')?.innerHTML) {\n\t\t\t\t\twindow.closeReportViewModal();\n\t\t\t\t}\n\t\t\t\tif (e.key === 'Escape' && document.getElementById('reportPaymentModalHost')?.innerHTML) {\n\t\t\t\t\twindow.closeReportPaymentModal();\n\t\t\t\t}\n\t\t\t\tconst summaryModal = document.getElementById('reportSummaryModal');\n\t\t\t\tif (e.key === 'Escape' && summaryModal && !summaryModal.hidden) {\n\t\t\t\t\twindow.closeReportSummaryModal();\n\t\t\t\t}\n\t\t\t});\n\t\t</script></head><body>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\t\t\t.reports-filters {\n\t\t\t\tdisplay: contents;\n\t\t\t}\n\n\t\t\t.reports-header-actions {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-columns: repeat(2, auto);\n\t\t\t\tgap: var(--space-2);\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: end;\n\t\t\t\tjustify-items: end;\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.reports-header-actions .btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t\twidth: auto;\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\tmin-height: 40px;\n\t\t\t\theight: auto;\n\t\t\t\tpadding: 0 var(--space-4);\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tline-height: 1.2;\n\t\t\t\tbox-sizing: border-box;\n\t\t\t\twhite-space: nowrap;\n\t\t\t}\n\n\t\t\t.hub-header > .btn,\n\t\t\t.hub-header > a.btn {\n\t\t\t\tmargin-top: 0;\n\t\t\t\twidth: auto;\n\t\t\t\tflex-shrink: 0;\n\t\t\t}\n\n\t\t\t.report-role-excluded {\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\tcursor: not-allowed;\n\t\t\t}\n\t\t</style><script>\n\t\t\twindow.closeReportViewModal = function () {\n\t\t\t\tconst host = document.getElementById('reportViewModalHost');\n\t\t\t\tif (host) host.innerHTML = '';\n\t\t\t\tdocument.body.classList.remove('modal-open');\n\t\t\t};\n\n\t\t\twindow.closeReportPaymentModal = function () {\n\t\t\t\tconst host = document.getElementById('reportPaymentModalHost');\n\t\t\t\tif (host) host.innerHTML = '';\n\t\t\t\tdocument.body.classList.remove('modal-open');\n\t\t\t};\n\n\t\t\twindow.closeReportSummaryModal = function () {\n\t\t\t\tconst modal = document.getElementById('reportSummaryModal');\n\t\t\t\tif (modal) modal.hidden = true;\n\t\t\t\tdocument.body.classList.remove('modal-open');\n\t\t\t};\n\n\t\t\tfunction initReportsModalUI() {\n\t\t\t\tif (!document.body) return;\n\t\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\n\t\t\t\t\tif (evt.detail.target.id === 'reportViewModalHost') {\n\t\t\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t\t\t\tconst overlay = evt.detail.target.querySelector('.modal-overlay');\n\t\t\t\t\t\tconst closeBtn = overlay && overlay.querySelector('.report-view-close');\n\t\t\t\t\t\tif (closeBtn) closeBtn.focus();\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tif (evt.detail.target.id === 'reportPaymentModalHost') {\n\t\t\t\t\t\tdocument.body.classList.add('modal-open');\n\t\t\t\t\t\tconst overlay = evt.detail.target.querySelector('.modal-overlay');\n\t\t\t\t\t\tconst closeBtn = overlay && overlay.querySelector('.report-payment-close');\n\t\t\t\t\t\tif (closeBtn) closeBtn.focus();\n\t\t\t\t\t}\n\t\t\t\t});\n\n\t\t\t\tdocument.body.addEventListener('click', function (e) {\n\t\t\t\t\tif (e.target.closest('.report-view-close')) {\n\t\t\t\t\t\twindow.closeReportViewModal();\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tif (e.target.closest('.report-payment-close')) {\n\t\t\t\t\t\twindow.closeReportPaymentModal();\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tif (e.target.closest('[data-open-report-summary-modal]')) {\n\t\t\t\t\t\tif (typeof window.openReportSummaryModal === 'function') {\n\t\t\t\t\t\t\twindow.openReportSummaryModal();\n\t\t\t\t\t\t}\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tif (e.target.closest('.report-summary-close')) {\n\t\t\t\t\t\twindow.closeReportSummaryModal();\n\t\t\t\t\t\treturn;\n\t\t\t\t\t}\n\t\t\t\t\tconst viewOverlay = e.target.closest('#reportViewModal');\n\t\t\t\t\tif (viewOverlay && e.target === viewOverlay) window.closeReportViewModal();\n\t\t\t\t\tconst paymentOverlay = e.target.closest('#reportPaymentModal');\n\t\t\t\t\tif (paymentOverlay && e.target === paymentOverlay) window.closeReportPaymentModal();\n\t\t\t\t\tconst summaryOverlay = e.target.closest('#reportSummaryModal');\n\t\t\t\t\tif (summaryOverlay && e.target === summaryOverlay) window.closeReportSummaryModal();\n\t\t\t\t});\n\t\t\t}\n\n\t\t\tif (document.body) {\n\t\t\t\tinitReportsModalUI();\n\t\t\t} else {\n\t\t\t\tdocument.addEventListener('DOMContentLoaded', initReportsModalUI);\n\t\t\t}\n\n\t\t\tdocument.addEventListener('keydown', function (e) {\n\t\t\t\tif (e.key === 'Escape' && document.getElementById('reportViewModalHost')?.innerHTML) {\n\t\t\t\t\twindow.closeReportViewModal();\n\t\t\t\t}\n\t\t\t\tif (e.key === 'Escape' && document.getElementById('reportPaymentModalHost')?.innerHTML) {\n\t\t\t\t\twindow.closeReportPaymentModal();\n\t\t\t\t}\n\t\t\t\tconst summaryModal = document.getElementById('reportSummaryModal');\n\t\t\t\tif (e.key === 'Escape' && summaryModal && !summaryModal.hidden) {\n\t\t\t\t\twindow.closeReportSummaryModal();\n\t\t\t\t}\n\t\t\t});\n\t\t</script></head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -66,7 +66,7 @@ func Reports() templ.Component {
 		var templ_7745c5c3_Var2 templ.SafeURL
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/reports/history"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 146, Col: 44}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 149, Col: 44}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
@@ -79,7 +79,7 @@ func Reports() templ.Component {
 		var templ_7745c5c3_Var3 templ.SafeURL
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/payments"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 147, Col: 37}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 150, Col: 37}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 		if templ_7745c5c3_Err != nil {
@@ -120,7 +120,7 @@ func Reports() templ.Component {
 		var templ_7745c5c3_Var4 string
 		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/reports/partials/rows"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 175, Col: 50}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 178, Col: 50}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 		if templ_7745c5c3_Err != nil {
@@ -133,7 +133,7 @@ func Reports() templ.Component {
 		var templ_7745c5c3_Var5 string
 		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 178, Col: 31}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 181, Col: 31}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 		if templ_7745c5c3_Err != nil {
@@ -154,7 +154,7 @@ func Reports() templ.Component {
 		var templ_7745c5c3_Var6 string
 		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/reports/partials/rows"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 198, Col: 50}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 201, Col: 50}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 		if templ_7745c5c3_Err != nil {
@@ -167,7 +167,7 @@ func Reports() templ.Component {
 		var templ_7745c5c3_Var7 string
 		templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxTriggerLoad)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 200, Col: 32}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 203, Col: 32}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
 		if templ_7745c5c3_Err != nil {
@@ -180,7 +180,7 @@ func Reports() templ.Component {
 		var templ_7745c5c3_Var8 string
 		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 201, Col: 31}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/reports.templ`, Line: 204, Col: 31}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 		if templ_7745c5c3_Err != nil {

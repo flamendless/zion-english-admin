@@ -90,7 +90,7 @@ templ EditStudent(data EditStudentData) {
 			if data.Readonly {
 				<div class="form-readonly">
 					<div class="form-group">
-						@StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar)
+						@StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar, "")
 					</div>
 					<div class="form-row">
 						<div class="form-group">
@@ -169,7 +169,7 @@ templ EditStudent(data EditStudentData) {
 						<div class="entity-view-teacher-list">
 							for _, teacher := range data.Teachers {
 								<div class="entity-view-teacher-item">
-									@TeacherNameCell(teacher.Name, teacher.Avatar)
+									@TeacherNameCell(teacher.Name, teacher.Avatar, teacher.ID)
 								</div>
 							}
 						</div>
@@ -198,7 +198,7 @@ templ EditStudent(data EditStudentData) {
 					hx-target="#logOutput"
 				>
 					<div class="form-group">
-						@StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar)
+						@StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar, "")
 					</div>
 					<div class="form-group">
 						<label for="name">Student Name *</label>
@@ -320,7 +320,7 @@ templ EditStudent(data EditStudentData) {
 					hx-target="#logOutput"
 				>
 					<div class="form-group">
-						@StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar)
+						@StudentNameCell(data.Name, data.StudentNumber, data.LegalName, data.Avatar, "")
 					</div>
 					<div class="form-group">
 						<label for="name">Student Name *</label>

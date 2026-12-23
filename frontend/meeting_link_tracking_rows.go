@@ -4,6 +4,7 @@ import "zion-english/internal/constants"
 
 type MeetingLinkTrackingItem struct {
 	ID               string
+	TeacherID        string
 	TeacherName      string
 	TeacherAvatar    AvatarProps
 	StudentName      string

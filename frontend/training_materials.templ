@@ -664,7 +664,7 @@ templ TrainingMaterialsProgressReport(data TrainingMaterialsProgressData) {
 						<tbody>
 							for _, item := range data.Items {
 								<tr>
-									<td>@TeacherNameCell(item.TeacherName, item.TeacherAvatar)</td>
+									<td>@TeacherNameCell(item.TeacherName, item.TeacherAvatar, item.TeacherID)</td>
 									<td>{ item.MaterialTitle }</td>
 									<td>
 										if item.IsCompleted {

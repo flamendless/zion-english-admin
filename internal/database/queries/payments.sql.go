@@ -257,9 +257,14 @@ SELECT
 	t.first_name AS teacher_first_name,
 	t.middle_name AS teacher_middle_name,
 	t.last_name AS teacher_last_name,
-	t.profile_picture AS teacher_profile_picture
+	t.profile_picture AS teacher_profile_picture,
+	sender.first_name AS sent_by_first_name,
+	sender.middle_name AS sent_by_middle_name,
+	sender.last_name AS sent_by_last_name,
+	sender.profile_picture AS sent_by_profile_picture
 FROM tbl_teacher_payments p
 INNER JOIN tbl_teachers t ON t.id = p.teacher_id
+LEFT JOIN tbl_teachers sender ON sender.id = p.sent_by_teacher_id
 WHERE t.deleted = 0
 	AND (? = '' OR p.period_start >= ?)
 	AND (? = '' OR p.period_end <= ?)
@@ -310,6 +315,10 @@ type GetTeacherPaymentsFilteredRow struct {
 	TeacherMiddleName     string
 	TeacherLastName       string
 	TeacherProfilePicture sql.NullString
+	SentByFirstName       sql.NullString
+	SentByMiddleName      sql.NullString
+	SentByLastName        sql.NullString
+	SentByProfilePicture  sql.NullString
 }
 
 func (q *Queries) GetTeacherPaymentsFiltered(ctx context.Context, arg GetTeacherPaymentsFilteredParams) ([]GetTeacherPaymentsFilteredRow, error) {
@@ -352,6 +361,10 @@ func (q *Queries) GetTeacherPaymentsFiltered(ctx context.Context, arg GetTeacher
 			&i.TeacherMiddleName,
 			&i.TeacherLastName,
 			&i.TeacherProfilePicture,
+			&i.SentByFirstName,
+			&i.SentByMiddleName,
+			&i.SentByLastName,
+			&i.SentByProfilePicture,
 		); err != nil {
 			return nil, err
 		}

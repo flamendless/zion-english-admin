@@ -16,7 +16,8 @@ type IntroVideoItem struct {
 	SourceType       constants.TeacherIntroVideoSourceType
 	Status           constants.TeacherIntroVideoStatus
 	UploadedAt       string
-	UploadedBy       string
+	UploadedBy         string
+	UploadedByTeacherID string
 	UploadedByAvatar AvatarProps
 	RejectReason     string
 	ViewURL          string
@@ -163,7 +164,7 @@ templ IntroVideoTableRow(item IntroVideoItem, showUploader bool, showViewAction 
 		</td>
 		if showUploader {
 			<td data-label="Uploaded by">
-				@TeacherNameCell(item.UploadedBy, item.UploadedByAvatar)
+				@TeacherNameCell(item.UploadedBy, item.UploadedByAvatar, item.UploadedByTeacherID)
 			</td>
 		}
 		<td data-label="Uploaded at">{ item.UploadedAt }</td>

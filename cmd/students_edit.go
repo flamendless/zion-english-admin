@@ -129,6 +129,7 @@ func studentEditStudentData(ctx context.Context, studentID int64, readonly bool)
 		teacherIDs[i] = strconv.FormatInt(t.ID, 10)
 		teacherNames[i] = name
 		teachers[i] = frontend.TeacherListItem{
+			ID:   teacherIDs[i],
 			Name: name,
 			Avatar: avatarWithTeacherRoles(
 				buildTeacherListAvatarProps(t.ID, t.FirstName, t.MiddleName, t.LastName, t.AssignedColor, t.ProfilePicture),
@@ -404,6 +405,7 @@ func handleStudents(w http.ResponseWriter, r *http.Request) {
 			name = utils.ComposePersonName(assignment.FirstName, assignment.MiddleName, assignment.LastName)
 		}
 		teachersByStudent[assignment.StudentID] = append(teachersByStudent[assignment.StudentID], frontend.TeacherListItem{
+			ID:   strconv.FormatInt(assignment.TeacherID, 10),
 			Name: name,
 			Avatar: avatarWithTeacherRoles(
 				buildTeacherListAvatarProps(

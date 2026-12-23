@@ -524,6 +524,10 @@ func buildLearningMaterialListItems(ctx context.Context, rows []learningMaterial
 				ownerAvatar = avatar
 			}
 		}
+		ownerID := ""
+		if row.OwnerID > 0 {
+			ownerID = strconv.FormatInt(row.OwnerID, 10)
+		}
 		items = append(items, frontend.LearningMaterialListItem{
 			ID:                strconv.FormatInt(row.ID, 10),
 			Title:             row.Title,
@@ -532,6 +536,7 @@ func buildLearningMaterialListItems(ctx context.Context, rows []learningMaterial
 			ThumbnailURL:      row.ThumbnailUrl,
 			Access:            row.Access,
 			Status:            row.Status,
+			OwnerID:           ownerID,
 			OwnerName:         ownerName,
 			OwnerAvatar:       ownerAvatar,
 			CreatedAt:         row.CreatedAt,
