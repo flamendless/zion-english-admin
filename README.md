@@ -8,7 +8,7 @@ Admin portal for Zion English teachers and administrators. Manage students, clas
 
 ## Setup
 
-**Requirements:** Go 1.26+, [ffmpeg](https://ffmpeg.org/) (intro video duration checks and upload compression), [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) (Reports payroll wizard parent payment image scan; on Ubuntu: `tesseract-ocr` and `tesseract-ocr-kor` for Korean legal names)
+**Requirements:** Go 1.26+, [ffmpeg](https://ffmpeg.org/) (intro video duration checks and upload compression), [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) (Reports payroll wizard parent payment image scan; on Ubuntu: `tesseract-ocr` and `tesseract-ocr-kor` for Korean legal names), [Node.js](https://nodejs.org/) 20+ (Learning Library book covers via [knigopis-pereplet](https://github.com/gurov/pereplet))
 
 1. Clone the repository and enter the project directory.
 2. Copy the environment file and fill in the required values:
@@ -19,12 +19,14 @@ Admin portal for Zion English teachers and administrators. Manage students, clas
 
    Set `SECRET`, `SUPERUSER_USERNAME`, and `SUPERUSER_PASSWORD` in `.env`.
 
-3. Install optional host tools (ffmpeg, Tesseract for intro video and parent payment OCR):
+3. Install optional host tools (ffmpeg, Tesseract, Node/npm for pereplet covers):
 
    ```bash
    chmod +x run.sh
    ./run.sh deps
    ```
+
+   `./run.sh deps` installs ffmpeg and Tesseract on supported OSes and runs `npm ci` in `tools/pereplet-cover/` (not committed; uses `package-lock.json`).
 
 4. Start the dev server:
 
@@ -35,6 +37,25 @@ Admin portal for Zion English teachers and administrators. Manage students, clas
    This generates SQL and templ code, runs database migrations, and starts the app.
 
 5. Open [http://localhost:8080/zion-english-admin](http://localhost:8080/zion-english-admin).
+
+### Learning Library covers (production / remote server)
+
+Cover SVGs are generated on the server with a small Node script (`tools/pereplet-cover/generate.mjs`). Font files ship in `static/pereplet/`; no npm step is needed for those.
+
+After each deploy or `git pull` on the host that runs the admin app:
+
+```bash
+cd /path/to/zion-english/tools/pereplet-cover
+npm ci
+```
+
+`node` must be on `PATH` for the same user or service that starts the web server (systemd, `scripts/linode-start.sh`, etc.). Quick check from the repo root:
+
+```bash
+node tools/pereplet-cover/generate.mjs "Test title" "Test author" | head -c 80
+```
+
+If Node or `node_modules` is missing, materials can still be saved but cards show the placeholder until covers generate successfully.
 
 ### Cloudflare R2 (optional)
 

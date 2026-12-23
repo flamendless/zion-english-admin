@@ -1,7 +1,6 @@
 unreleased:
   breaking_changes: []
-  new_features:
-    - text: "Superusers can enable Enforce onboarding on Feature Flags to block teachers until profile photo and ID documents are approved and Zoom or Google Calendar is connected when available."
+  new_features: []
   improvements: []
   bug_fixes: []
   removed: []
@@ -10,6 +9,21 @@ unreleased:
   internal: []
 
 versions:
+  - version: "2026.12.23.2"
+    date: "2026-12-23"
+    released: true
+    breaking_changes: []
+    new_features:
+      - text: "Superusers can enable Enforce onboarding on Feature Flags to block teachers until profile photo and ID documents are approved and Zoom or Google Calendar is connected when available."
+        commit: "e5fb672"
+    improvements:
+      - text: "Learning Library materials get auto-generated book-style cover art from the title; you can refresh a cover when editing a material."
+        commit: "e5fb672"
+    bug_fixes: []
+    removed: []
+    security: []
+    deprecated: []
+    internal: []
   - version: "2026.12.23"
     date: "2026-12-23"
     released: true

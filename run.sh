@@ -128,7 +128,28 @@ deps_verify() {
 			missing=1
 		fi
 	fi
+	if command -v node >/dev/null 2>&1; then
+		echo "ok: node"
+	else
+		echo "missing: node (Learning Library cover generation)"
+		missing=1
+	fi
+	if [[ -f tools/pereplet-cover/node_modules/knigopis-pereplet/package.json ]]; then
+		echo "ok: pereplet (knigopis-pereplet)"
+	else
+		echo "missing: pereplet npm deps (run: cd tools/pereplet-cover && npm ci)"
+		missing=1
+	fi
 	return "${missing}"
+}
+
+pereplet_deps() {
+	echo "Installing Learning Library cover generator (knigopis-pereplet)..."
+	if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+		echo "node and npm are required. Install Node.js 20+, then re-run ./run.sh deps"
+		return 1
+	fi
+	( cd tools/pereplet-cover && npm ci )
 }
 
 deps() {
@@ -156,6 +177,10 @@ deps() {
 		exit 1
 		;;
 	esac
+	echo ""
+	if ! pereplet_deps; then
+		exit 1
+	fi
 	echo ""
 	if deps_verify; then
 		echo "All host dependencies are ready."

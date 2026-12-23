@@ -540,14 +540,18 @@ func learningMaterialCoverAuthor(ctx context.Context, ownerID int64) (string, er
 	if ownerID == 0 {
 		return learningmaterials.CoverAuthorSuperuser, nil
 	}
-	name, err := resolveLearningMaterialOwnerName(ctx, ownerID)
+	teacher, err := dbRO.GetQueries().GetTeacherNameByID(ctx, ownerID)
 	if err != nil {
-		return "", err
+		if errors.Is(err, sql.ErrNoRows) {
+			return learningmaterials.CoverAuthorSuperuser, nil
+		}
+		return "", fmt.Errorf("failed to load owner: %w", err)
 	}
-	if name == "" || name == "Unknown" {
+	first := strings.TrimSpace(teacher.FirstName)
+	if first == "" {
 		return learningmaterials.CoverAuthorSuperuser, nil
 	}
-	return name, nil
+	return "Teacher " + first, nil
 }
 
 func loadLearningMaterialCoverSVG(ctx context.Context, materialID int64, thumbnailURL string) string {
