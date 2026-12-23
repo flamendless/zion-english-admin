@@ -271,12 +271,28 @@ templ AvatarStyles() {
 
 		.entity-view-identity .teacher-name-cell {
 			flex-direction: column;
-			align-items: flex-start;
+			align-items: center;
+			text-align: center;
+			width: 100%;
 			gap: var(--space-3);
+		}
+
+		.entity-view-identity .teacher-name-cell .avatar-with-role,
+		.entity-view-identity .teacher-name-cell .avatar-view-trigger {
+			margin-inline-end: 0;
+			margin-inline-start: 0;
 		}
 
 		.entity-view-identity .teacher-name-cell .avatar-with-role {
 			margin-bottom: var(--space-2);
+		}
+
+		.entity-view-identity .teacher-name-cell-text {
+			white-space: normal;
+			text-align: center;
+			font-size: 1rem;
+			font-weight: 600;
+			line-height: 1.35;
 		}
 
 		.entity-view-identity .teacher-name-cell h2 {
@@ -353,20 +369,20 @@ templ AvatarStyles() {
 
 		.avatar-nationality-flag svg {
 			display: block;
-			width: 18px;
-			height: 12px;
+			width: 22px;
+			height: 15px;
 		}
 
 		.avatar-with-role:has(.avatar-sm) .avatar-nationality-flag svg,
 		.avatar-with-role:has(.avatar-nav) .avatar-nationality-flag svg {
-			width: 14px;
-			height: 10px;
+			width: 18px;
+			height: 12px;
 		}
 
 		.avatar-with-role:has(.avatar-lg) .avatar-nationality-flag svg,
 		.avatar-with-role:has(.avatar-xl) .avatar-nationality-flag svg {
-			width: 24px;
-			height: 16px;
+			width: 30px;
+			height: 20px;
 		}
 
 		.avatar-with-role:has(.avatar-nationality-flag) .avatar-role-badge {

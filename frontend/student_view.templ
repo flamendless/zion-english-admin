@@ -73,37 +73,49 @@ templ StudentViewModal(data EditStudentData) {
 templ StudentViewModalScripts() {
 	<script>
 		(function () {
-			if (window.__studentViewModalScriptsBound) return;
-			window.__studentViewModalScriptsBound = true;
+			if (!window.__studentViewModalScriptsBound) {
+				window.__studentViewModalScriptsBound = true;
 
-			window.closeStudentViewModal = function () {
-				const host = document.getElementById('studentViewModalHost');
-				if (host) host.innerHTML = '';
-				document.body.classList.remove('modal-open');
-			};
+				window.closeStudentViewModal = function () {
+					const host = document.getElementById('studentViewModalHost');
+					if (host) host.innerHTML = '';
+					document.body.classList.remove('modal-open');
+				};
+			}
 
-			document.body.addEventListener('htmx:afterSwap', function (evt) {
-				if (evt.detail.target.id !== 'studentViewModalHost') return;
-				document.body.classList.add('modal-open');
-				const overlay = evt.detail.target.querySelector('#studentViewModal');
-				const closeBtn = overlay && overlay.querySelector('.student-view-close');
-				if (closeBtn) closeBtn.focus();
-			});
+			function bindStudentViewModalListeners() {
+				if (window.__studentViewModalListenersBound || !document.body) return;
+				window.__studentViewModalListenersBound = true;
 
-			document.body.addEventListener('click', function (e) {
-				if (e.target.closest('.student-view-close')) {
-					window.closeStudentViewModal();
-					return;
-				}
-				const overlay = e.target.closest('#studentViewModal');
-				if (overlay && e.target === overlay) window.closeStudentViewModal();
-			});
+				document.body.addEventListener('htmx:afterSwap', function (evt) {
+					if (evt.detail.target.id !== 'studentViewModalHost') return;
+					document.body.classList.add('modal-open');
+					const overlay = evt.detail.target.querySelector('#studentViewModal');
+					const closeBtn = overlay && overlay.querySelector('.student-view-close');
+					if (closeBtn) closeBtn.focus();
+				});
 
-			document.addEventListener('keydown', function (e) {
-				if (e.key === 'Escape' && document.getElementById('studentViewModal')) {
-					window.closeStudentViewModal();
-				}
-			});
+				document.body.addEventListener('click', function (e) {
+					if (e.target.closest('.student-view-close')) {
+						window.closeStudentViewModal();
+						return;
+					}
+					const overlay = e.target.closest('#studentViewModal');
+					if (overlay && e.target === overlay) window.closeStudentViewModal();
+				});
+
+				document.addEventListener('keydown', function (e) {
+					if (e.key === 'Escape' && document.getElementById('studentViewModal')) {
+						window.closeStudentViewModal();
+					}
+				});
+			}
+
+			if (document.body) {
+				bindStudentViewModalListeners();
+			} else {
+				document.addEventListener('DOMContentLoaded', bindStudentViewModalListeners, { once: true });
+			}
 		})();
 	</script>
 }

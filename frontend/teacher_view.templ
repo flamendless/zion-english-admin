@@ -311,51 +311,63 @@ templ TeacherViewProfileStyles() {
 templ TeacherViewModalScripts() {
 	<script>
 		(function () {
-			if (window.__teacherViewModalScriptsBound) return;
-			window.__teacherViewModalScriptsBound = true;
+			if (!window.__teacherViewModalScriptsBound) {
+				window.__teacherViewModalScriptsBound = true;
 
-			window.closeTeacherViewModal = function () {
-				const host = document.getElementById('teacherViewModalHost');
-				if (host) host.innerHTML = '';
-				document.body.classList.remove('modal-open');
-			};
+				window.closeTeacherViewModal = function () {
+					const host = document.getElementById('teacherViewModalHost');
+					if (host) host.innerHTML = '';
+					document.body.classList.remove('modal-open');
+				};
 
-			window.switchTeacherProfileTab = function (targetTab) {
-				const root = document.getElementById('teacherViewModal');
-				if (!root || !targetTab) return;
-				root.querySelectorAll('[data-profile-tab]').forEach(function (t) {
-					const active = t.getAttribute('data-profile-tab') === targetTab;
-					t.classList.toggle('is-active', active);
-					t.setAttribute('aria-selected', active ? 'true' : 'false');
+				window.switchTeacherProfileTab = function (targetTab) {
+					const root = document.getElementById('teacherViewModal');
+					if (!root || !targetTab) return;
+					root.querySelectorAll('[data-profile-tab]').forEach(function (t) {
+						const active = t.getAttribute('data-profile-tab') === targetTab;
+						t.classList.toggle('is-active', active);
+						t.setAttribute('aria-selected', active ? 'true' : 'false');
+					});
+					root.querySelectorAll('[data-profile-panel]').forEach(function (panel) {
+						const active = panel.getAttribute('data-profile-panel') === targetTab;
+						panel.classList.toggle('is-active', active);
+					});
+				};
+			}
+
+			function bindTeacherViewModalListeners() {
+				if (window.__teacherViewModalListenersBound || !document.body) return;
+				window.__teacherViewModalListenersBound = true;
+
+				document.body.addEventListener('htmx:afterSwap', function (evt) {
+					if (evt.detail.target.id !== 'teacherViewModalHost') return;
+					document.body.classList.add('modal-open');
+					const overlay = evt.detail.target.querySelector('#teacherViewModal');
+					const closeBtn = overlay && overlay.querySelector('.teacher-view-close');
+					if (closeBtn) closeBtn.focus();
 				});
-				root.querySelectorAll('[data-profile-panel]').forEach(function (panel) {
-					const active = panel.getAttribute('data-profile-panel') === targetTab;
-					panel.classList.toggle('is-active', active);
+
+				document.body.addEventListener('click', function (e) {
+					if (e.target.closest('.teacher-view-close')) {
+						window.closeTeacherViewModal();
+						return;
+					}
+					const overlay = e.target.closest('#teacherViewModal');
+					if (overlay && e.target === overlay) window.closeTeacherViewModal();
 				});
-			};
 
-			document.body.addEventListener('htmx:afterSwap', function (evt) {
-				if (evt.detail.target.id !== 'teacherViewModalHost') return;
-				document.body.classList.add('modal-open');
-				const overlay = evt.detail.target.querySelector('#teacherViewModal');
-				const closeBtn = overlay && overlay.querySelector('.teacher-view-close');
-				if (closeBtn) closeBtn.focus();
-			});
+				document.addEventListener('keydown', function (e) {
+					if (e.key === 'Escape' && document.getElementById('teacherViewModal')) {
+						window.closeTeacherViewModal();
+					}
+				});
+			}
 
-			document.body.addEventListener('click', function (e) {
-				if (e.target.closest('.teacher-view-close')) {
-					window.closeTeacherViewModal();
-					return;
-				}
-				const overlay = e.target.closest('#teacherViewModal');
-				if (overlay && e.target === overlay) window.closeTeacherViewModal();
-			});
-
-			document.addEventListener('keydown', function (e) {
-				if (e.key === 'Escape' && document.getElementById('teacherViewModal')) {
-					window.closeTeacherViewModal();
-				}
-			});
+			if (document.body) {
+				bindTeacherViewModalListeners();
+			} else {
+				document.addEventListener('DOMContentLoaded', bindTeacherViewModalListeners, { once: true });
+			}
 		})();
 	</script>
 }

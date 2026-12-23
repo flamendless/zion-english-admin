@@ -1305,53 +1305,65 @@ templ LearningMaterialViewModalStyles() {
 templ LearningMaterialViewModalScripts() {
 	<script>
 		(function () {
-			if (window._lmViewModalBound) return;
-			window._lmViewModalBound = true;
+			if (!window._lmViewModalBound) {
+				window._lmViewModalBound = true;
 
-			function isOpenModalOverlay(id) {
-				const el = document.getElementById(id);
-				return !!(el && !el.hidden);
+				function isOpenModalOverlay(id) {
+					const el = document.getElementById(id);
+					return !!(el && !el.hidden);
+				}
+
+				function hasOpenModalLayer() {
+					return (
+						isOpenModalOverlay('classViewModal') ||
+						isOpenModalOverlay('lmEditModal') ||
+						isOpenModalOverlay('lmFormModal') ||
+						isOpenModalOverlay('lmViewModal')
+					);
+				}
+
+				window.closeLearningMaterialViewModal = function () {
+					const host = document.getElementById('lmViewModalHost');
+					if (host) host.innerHTML = '';
+					if (!hasOpenModalLayer()) {
+						document.body.classList.remove('modal-open');
+					}
+				};
 			}
 
-			function hasOpenModalLayer() {
-				return (
-					isOpenModalOverlay('classViewModal') ||
-					isOpenModalOverlay('lmEditModal') ||
-					isOpenModalOverlay('lmFormModal') ||
-					isOpenModalOverlay('lmViewModal')
-				);
+			function bindLearningMaterialViewModalListeners() {
+				if (window._lmViewModalListenersBound || !document.body) return;
+				window._lmViewModalListenersBound = true;
+
+				document.body.addEventListener('click', function (e) {
+					if (e.target.closest('.lm-view-close')) {
+						window.closeLearningMaterialViewModal();
+						return;
+					}
+					const viewOverlay = e.target.closest('#lmViewModal');
+					if (viewOverlay && e.target === viewOverlay) {
+						window.closeLearningMaterialViewModal();
+					}
+				});
+
+				document.addEventListener('keydown', function (e) {
+					if (e.key !== 'Escape' || !document.getElementById('lmViewModal')) return;
+					window.closeLearningMaterialViewModal();
+				});
+
+				document.body.addEventListener('htmx:afterSwap', function (evt) {
+					if (evt.detail.target.id !== 'lmViewModalHost') return;
+					document.body.classList.add('modal-open');
+					const closeBtn = evt.detail.target.querySelector('.lm-view-close');
+					if (closeBtn) closeBtn.focus();
+				});
 			}
 
-			window.closeLearningMaterialViewModal = function () {
-				const host = document.getElementById('lmViewModalHost');
-				if (host) host.innerHTML = '';
-				if (!hasOpenModalLayer()) {
-					document.body.classList.remove('modal-open');
-				}
-			};
-
-			document.body.addEventListener('click', function (e) {
-				if (e.target.closest('.lm-view-close')) {
-					window.closeLearningMaterialViewModal();
-					return;
-				}
-				const viewOverlay = e.target.closest('#lmViewModal');
-				if (viewOverlay && e.target === viewOverlay) {
-					window.closeLearningMaterialViewModal();
-				}
-			});
-
-			document.addEventListener('keydown', function (e) {
-				if (e.key !== 'Escape' || !document.getElementById('lmViewModal')) return;
-				window.closeLearningMaterialViewModal();
-			});
-
-			document.body.addEventListener('htmx:afterSwap', function (evt) {
-				if (evt.detail.target.id !== 'lmViewModalHost') return;
-				document.body.classList.add('modal-open');
-				const closeBtn = evt.detail.target.querySelector('.lm-view-close');
-				if (closeBtn) closeBtn.focus();
-			});
+			if (document.body) {
+				bindLearningMaterialViewModalListeners();
+			} else {
+				document.addEventListener('DOMContentLoaded', bindLearningMaterialViewModalListeners, { once: true });
+			}
 		})();
 	</script>
 }
@@ -1366,6 +1378,9 @@ templ LearningMaterialsScripts() {
 	@templ.JSONScript("lmPreviewURL", utils.URL("/learning-materials/preview"))
 	<script>
 		(function () {
+			if (window._lmPageScriptsBound) return;
+			window._lmPageScriptsBound = true;
+
 			const MAX_TAGS = 7;
 			const MIN_TAGS = 1;
 			const previewURLScript = document.getElementById('lmPreviewURL');
