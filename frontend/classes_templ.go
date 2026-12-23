@@ -80,7 +80,7 @@ func Classes(data ClassesData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\t\t\t#classesTable .class-record-date-cell,\n\t\t\t#classesTable .time-range-cell,\n\t\t\t#hubClassesTable .class-record-date-cell,\n\t\t\t#hubClassesTable .time-range-cell {\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tfont-variant-numeric: tabular-nums;\n\t\t\t\tvertical-align: middle;\n\t\t\t}\n\n\t\t\t#classesTable td[data-label=\"Teacher\"],\n\t\t\t#classesTable td[data-label=\"Student\"] {\n\t\t\t\tmax-width: 220px;\n\t\t\t}\n\n\t\t\t#classesTable th.class-record-status-col,\n\t\t\t#classesTable td.class-record-status-cell,\n\t\t\t#hubClassesTable th.class-record-status-col,\n\t\t\t#hubClassesTable td.class-record-status-cell {\n\t\t\t\twidth: 2.75rem;\n\t\t\t\tmax-width: 2.75rem;\n\t\t\t\tpadding-left: 12px;\n\t\t\t\tpadding-right: 8px;\n\t\t\t\ttext-align: center;\n\t\t\t\tvertical-align: middle;\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\tline-height: 0;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon svg {\n\t\t\t\twidth: 1.125rem;\n\t\t\t\theight: 1.125rem;\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--conduct {\n\t\t\t\tcolor: var(--color-success);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--scheduled {\n\t\t\t\tcolor: var(--color-info);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--overdue {\n\t\t\t\tcolor: var(--color-destructive);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--cancel {\n\t\t\t\tcolor: var(--color-destructive);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--rescheduled {\n\t\t\t\tcolor: var(--color-warning);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--delete {\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--empty {\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tline-height: 1;\n\t\t\t}\n\n\t\t\t#classesTable .sr-only {\n\t\t\t\tposition: absolute;\n\t\t\t\twidth: 1px;\n\t\t\t\theight: 1px;\n\t\t\t\tpadding: 0;\n\t\t\t\tmargin: -1px;\n\t\t\t\toverflow: hidden;\n\t\t\t\tclip: rect(0, 0, 0, 0);\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tborder: 0;\n\t\t\t}\n\t\t</style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\n\t\t\t#classesTable .class-record-date-cell,\n\t\t\t#classesTable .time-range-cell,\n\t\t\t#hubClassesTable .class-record-date-cell,\n\t\t\t#hubClassesTable .time-range-cell {\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tfont-variant-numeric: tabular-nums;\n\t\t\t\tvertical-align: middle;\n\t\t\t}\n\n\t\t\t#classesTable .class-record-date-cell,\n\t\t\t#hubClassesTable .class-record-date-cell {\n\t\t\t\twidth: 6.25rem;\n\t\t\t\tmax-width: 6.25rem;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t}\n\n\t\t\t#classesTable .time-range-cell,\n\t\t\t#hubClassesTable .time-range-cell {\n\t\t\t\twidth: 7rem;\n\t\t\t\tmax-width: 7rem;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t}\n\n\t\t\t#classesTable .class-record-note-cell,\n\t\t\t#hubClassesTable .class-record-note-cell {\n\t\t\t\twidth: 11rem;\n\t\t\t\tmax-width: 11rem;\n\t\t\t\tfont-size: 0.8125rem;\n\t\t\t}\n\n\t\t\t#classesTable td[data-label=\"Teacher\"],\n\t\t\t#classesTable td[data-label=\"Student\"],\n\t\t\t#hubClassesTable td[data-label=\"Student\"] {\n\t\t\t\tmin-width: 8rem;\n\t\t\t}\n\n\t\t\t#classesTable th.class-record-status-col,\n\t\t\t#classesTable td.class-record-status-cell,\n\t\t\t#hubClassesTable th.class-record-status-col,\n\t\t\t#hubClassesTable td.class-record-status-cell {\n\t\t\t\twidth: 4.25rem;\n\t\t\t\tmax-width: 4.25rem;\n\t\t\t\tpadding-left: var(--space-2);\n\t\t\t\tpadding-right: var(--space-2);\n\t\t\t\ttext-align: center;\n\t\t\t\tvertical-align: middle;\n\t\t\t}\n\n\t\t\t#classesTable th.class-record-status-col,\n\t\t\t#hubClassesTable th.class-record-status-col {\n\t\t\t\tfont-size: 0.6875rem;\n\t\t\t\tfont-weight: 700;\n\t\t\t\tline-height: 1.2;\n\t\t\t\tletter-spacing: 0.02em;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t\twhite-space: normal;\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\tline-height: 0;\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon svg {\n\t\t\t\twidth: 1.125rem;\n\t\t\t\theight: 1.125rem;\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--conduct {\n\t\t\t\tcolor: var(--color-success);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--scheduled {\n\t\t\t\tcolor: var(--color-info);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--overdue {\n\t\t\t\tcolor: var(--color-destructive);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--cancel {\n\t\t\t\tcolor: var(--color-destructive);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--rescheduled {\n\t\t\t\tcolor: var(--color-warning);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--delete {\n\t\t\t\tcolor: var(--color-muted-foreground);\n\t\t\t}\n\n\t\t\t#classesTable .class-status-icon--empty {\n\t\t\t\tfont-size: 0.875rem;\n\t\t\t\tline-height: 1;\n\t\t\t}\n\n\t\t\t#classesTable .sr-only {\n\t\t\t\tposition: absolute;\n\t\t\t\twidth: 1px;\n\t\t\t\theight: 1px;\n\t\t\t\tpadding: 0;\n\t\t\t\tmargin: -1px;\n\t\t\t\toverflow: hidden;\n\t\t\t\tclip: rect(0, 0, 0, 0);\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tborder: 0;\n\t\t\t}\n\t\t</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -107,7 +107,7 @@ func Classes(data ClassesData) templ.Component {
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.ResolveAttributeValue(fmt.Sprintf("%t", data.ShowAllTeachers))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 125, Col: 94}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 157, Col: 94}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 		if templ_7745c5c3_Err != nil {
@@ -153,7 +153,7 @@ func Classes(data ClassesData) templ.Component {
 			var templ_7745c5c3_Var3 string
 			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.TeacherID)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 138, Col: 78}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 170, Col: 78}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 			if templ_7745c5c3_Err != nil {
@@ -166,7 +166,7 @@ func Classes(data ClassesData) templ.Component {
 			var templ_7745c5c3_Var4 string
 			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.TeacherName)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 141, Col: 49}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 173, Col: 49}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 			if templ_7745c5c3_Err != nil {
@@ -202,7 +202,7 @@ func Classes(data ClassesData) templ.Component {
 			var templ_7745c5c3_Var5 string
 			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.StartDate)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 153, Col: 80}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 185, Col: 80}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 			if templ_7745c5c3_Err != nil {
@@ -215,7 +215,7 @@ func Classes(data ClassesData) templ.Component {
 			var templ_7745c5c3_Var6 string
 			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.EndDate)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 154, Col: 74}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 186, Col: 74}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 			if templ_7745c5c3_Err != nil {
@@ -242,7 +242,7 @@ func Classes(data ClassesData) templ.Component {
 			var templ_7745c5c3_Var7 string
 			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.ResolveAttributeValue(opt.Value)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 161, Col: 32}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 193, Col: 32}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
 			if templ_7745c5c3_Err != nil {
@@ -265,7 +265,7 @@ func Classes(data ClassesData) templ.Component {
 			var templ_7745c5c3_Var8 string
 			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(opt.Label)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 161, Col: 93}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 193, Col: 93}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 			if templ_7745c5c3_Err != nil {
@@ -299,7 +299,7 @@ func Classes(data ClassesData) templ.Component {
 		var templ_7745c5c3_Var9 string
 		templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/classes/partials/rows"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 171, Col: 49}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 203, Col: 49}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
 		if templ_7745c5c3_Err != nil {
@@ -312,7 +312,7 @@ func Classes(data ClassesData) templ.Component {
 		var templ_7745c5c3_Var10 string
 		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 174, Col: 30}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 206, Col: 30}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
 		if templ_7745c5c3_Err != nil {
@@ -326,7 +326,7 @@ func Classes(data ClassesData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</div><div class=\"table-wrapper data-list-view-root\"><table id=\"classesTable\" class=\"table-stack-mobile\"><thead><tr><th class=\"class-record-status-col\" scope=\"col\"><span class=\"sr-only\">Status</span></th><th>Date</th><th>Time</th>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</div><div class=\"table-wrapper data-list-view-root\"><table id=\"classesTable\" class=\"table-stack-mobile\"><thead><tr><th class=\"class-record-status-col\" scope=\"col\" title=\"Check = conducted, X = cancelled\">Conducted?</th><th class=\"class-record-date-col\">Date</th><th class=\"class-record-time-col\">Time</th>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -336,14 +336,14 @@ func Classes(data ClassesData) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<th>Student</th><th>Rate</th><th>Note / Reason</th><th>Actions</th></tr></thead> <tbody id=\"classesTableBody\" data-loading-label=\"Loading classes...\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<th>Student</th><th>Rate</th><th class=\"class-record-note-col\">Note / Reason</th><th>Actions</th></tr></thead> <tbody id=\"classesTableBody\" data-loading-label=\"Loading classes...\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		var templ_7745c5c3_Var11 string
 		templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/classes/partials/rows"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 198, Col: 49}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 230, Col: 49}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var11)
 		if templ_7745c5c3_Err != nil {
@@ -356,7 +356,7 @@ func Classes(data ClassesData) templ.Component {
 		var templ_7745c5c3_Var12 string
 		templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 201, Col: 30}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/classes.templ`, Line: 233, Col: 30}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var12)
 		if templ_7745c5c3_Err != nil {

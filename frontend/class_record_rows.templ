@@ -25,7 +25,7 @@ templ ClassRecordRow(record ClassRecordRowData, showTeacher bool, openStudentPro
 		{{ studentID = record.StudentIDStr() }}
 	}
 	<tr class={ record.RowClass() }>
-		<td class="class-record-status-cell" data-label="Status">
+		<td class="class-record-status-cell" data-label="Conducted?">
 			@ClassRecordStatusIcon(record)
 		</td>
 		<td class="class-record-date-cell" data-label="Date">{ record.Date }</td>
@@ -39,7 +39,7 @@ templ ClassRecordRow(record ClassRecordRowData, showTeacher bool, openStudentPro
 			@StudentNameCell(record.StudentName, record.StudentNumber, record.StudentLegalName, record.StudentAvatar, studentID)
 		</td>
 		<td data-label="Rate">@RatePill(record.Rate, record.Currency)</td>
-		<td class="table-truncate-cell" data-label="Note / Reason">
+		<td class="table-truncate-cell class-record-note-cell" data-label="Note / Reason">
 			@TableTruncatedText(record.NoteOrReasonDisplay())
 		</td>
 		<td data-label="Actions">

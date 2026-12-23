@@ -56,9 +56,10 @@ func handleTeacherAdminRoleRequests(w http.ResponseWriter, r *http.Request) {
 		targetName := utils.ComposePersonName(row.TargetFirstName, row.TargetMiddleName, row.TargetLastName)
 		requesterName := utils.ComposePersonName(row.RequesterFirstName, row.RequesterMiddleName, row.RequesterLastName)
 		items[i] = frontend.AdminRoleRequestItem{
-			ID:          strconv.FormatInt(row.ID, 10),
-			RequestedAt: utils.FormatPlanDateTimePHT(row.CreatedAt),
-			TargetName:  targetName,
+			ID:              strconv.FormatInt(row.ID, 10),
+			RequestedAt:     utils.FormatPlanDateTimePHT(row.CreatedAt),
+			TargetName:      targetName,
+			TargetTeacherID: strconv.FormatInt(row.TargetTeacherID, 10),
 			TargetAvatar: buildTeacherListAvatarProps(
 				row.TargetTeacherID,
 				row.TargetFirstName,
@@ -67,7 +68,8 @@ func handleTeacherAdminRoleRequests(w http.ResponseWriter, r *http.Request) {
 				row.TargetAssignedColor,
 				row.TargetProfilePicture,
 			),
-			RequesterName: requesterName,
+			RequesterName:      requesterName,
+			RequesterTeacherID: strconv.FormatInt(row.RequestedByTeacherID, 10),
 			RequesterAvatar: buildTeacherListAvatarProps(
 				row.RequestedByTeacherID,
 				row.RequesterFirstName,

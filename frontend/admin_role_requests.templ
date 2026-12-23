@@ -4,11 +4,13 @@ import "zion-english/internal/constants"
 import "zion-english/internal/utils"
 
 type AdminRoleRequestItem struct {
-	ID              string
-	TargetName      string
-	TargetAvatar    AvatarProps
-	RequesterName   string
-	RequesterAvatar AvatarProps
+	ID                string
+	TargetName        string
+	TargetTeacherID   string
+	TargetAvatar      AvatarProps
+	RequesterName     string
+	RequesterTeacherID string
+	RequesterAvatar   AvatarProps
 	RequestedAt     string
 	CanReview       bool
 }
@@ -21,10 +23,10 @@ type AdminRoleRequestsPageData struct {
 templ AdminRoleRequestTableRow(item AdminRoleRequestItem) {
 	<tr>
 		<td data-label="Teacher">
-			@TeacherNameCell(item.TargetName, item.TargetAvatar, "")
+			@TeacherNameCell(item.TargetName, item.TargetAvatar, item.TargetTeacherID)
 		</td>
 		<td data-label="Requested by">
-			@TeacherNameCell(item.RequesterName, item.RequesterAvatar, "")
+			@TeacherNameCell(item.RequesterName, item.RequesterAvatar, item.RequesterTeacherID)
 		</td>
 		<td data-label="Requested at">{ item.RequestedAt }</td>
 		if item.CanReview {

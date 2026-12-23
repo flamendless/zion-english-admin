@@ -76,7 +76,7 @@ templ ScheduledClassListItem(item ScheduledClassItemData, zoomLogoURL string, ca
 	<li class={ scheduledClassItemClass(item.Overdue) }>
 		<div class="day-class-info">
 			<div class="day-class-header">
-				@Avatar(item.TeacherAvatar)
+				@avatarViewTrigger(utils.URL("/teachers/"+item.TeacherIDStr()+"/view"), "#teacherViewModalHost", item.TeacherAvatar)
 				<strong>{ utils.TeacherCompactDisplayName(item.TeacherName) } - { item.StudentName }</strong>
 			</div>
 			<div class="day-class-pills">

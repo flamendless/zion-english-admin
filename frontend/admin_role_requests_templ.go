@@ -12,13 +12,15 @@ import "zion-english/internal/constants"
 import "zion-english/internal/utils"
 
 type AdminRoleRequestItem struct {
-	ID              string
-	TargetName      string
-	TargetAvatar    AvatarProps
-	RequesterName   string
-	RequesterAvatar AvatarProps
-	RequestedAt     string
-	CanReview       bool
+	ID                 string
+	TargetName         string
+	TargetTeacherID    string
+	TargetAvatar       AvatarProps
+	RequesterName      string
+	RequesterTeacherID string
+	RequesterAvatar    AvatarProps
+	RequestedAt        string
+	CanReview          bool
 }
 
 type AdminRoleRequestsPageData struct {
@@ -51,7 +53,7 @@ func AdminRoleRequestTableRow(item AdminRoleRequestItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = TeacherNameCell(item.TargetName, item.TargetAvatar, "").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = TeacherNameCell(item.TargetName, item.TargetAvatar, item.TargetTeacherID).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -59,7 +61,7 @@ func AdminRoleRequestTableRow(item AdminRoleRequestItem) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = TeacherNameCell(item.RequesterName, item.RequesterAvatar, "").Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = TeacherNameCell(item.RequesterName, item.RequesterAvatar, item.RequesterTeacherID).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -70,7 +72,7 @@ func AdminRoleRequestTableRow(item AdminRoleRequestItem) templ.Component {
 		var templ_7745c5c3_Var2 string
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinStringErrs(item.RequestedAt)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/admin_role_requests.templ`, Line: 29, Col: 50}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/admin_role_requests.templ`, Line: 31, Col: 50}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
@@ -88,7 +90,7 @@ func AdminRoleRequestTableRow(item AdminRoleRequestItem) templ.Component {
 			var templ_7745c5c3_Var3 templ.SafeURL
 			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/admin-role-requests/" + item.ID + "/approve"))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/admin_role_requests.templ`, Line: 33, Col: 91}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/admin_role_requests.templ`, Line: 35, Col: 91}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 			if templ_7745c5c3_Err != nil {
@@ -109,7 +111,7 @@ func AdminRoleRequestTableRow(item AdminRoleRequestItem) templ.Component {
 			var templ_7745c5c3_Var4 templ.SafeURL
 			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/admin-role-requests/" + item.ID + "/reject"))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/admin_role_requests.templ`, Line: 36, Col: 90}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/admin_role_requests.templ`, Line: 38, Col: 90}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 			if templ_7745c5c3_Err != nil {
@@ -188,7 +190,7 @@ func AdminRoleRequestsPage(data AdminRoleRequestsPageData) templ.Component {
 		var templ_7745c5c3_Var6 templ.SafeURL
 		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/admin-role-requests"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/admin_role_requests.templ`, Line: 60, Col: 64}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/admin_role_requests.templ`, Line: 62, Col: 64}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 		if templ_7745c5c3_Err != nil {

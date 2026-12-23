@@ -79,6 +79,7 @@ type LearningMaterialViewData struct {
 	Access       string
 	Status      string
 	OwnerName   string
+	OwnerID     string
 	OwnerAvatar AvatarProps
 	CreatedAt   string
 	UpdatedAt   string
@@ -318,7 +319,7 @@ templ LearningMaterialViewModal(data LearningMaterialViewData) {
 					</div>
 				}
 				<div class="lm-view-meta">
-					@LearningMaterialMetaOwner(data.OwnerName, data.OwnerAvatar)
+					@LearningMaterialMetaOwner(data.OwnerName, data.OwnerAvatar, data.OwnerID)
 					@LearningMaterialMetaItem("Created", data.CreatedAt)
 					@LearningMaterialMetaItem("Updated", data.UpdatedAt)
 					if data.DeletedAt != "" {
@@ -342,10 +343,10 @@ templ LearningMaterialMetaItem(label string, value string) {
 	</div>
 }
 
-templ LearningMaterialMetaOwner(name string, avatar AvatarProps) {
+templ LearningMaterialMetaOwner(name string, avatar AvatarProps, ownerID string) {
 	<div class="lm-meta-item lm-meta-item--owner">
 		<span class="lm-meta-label">Owner</span>
-		@TeacherNameCell(name, avatar, "")
+		@TeacherNameCell(name, avatar, ownerID)
 	</div>
 }
 

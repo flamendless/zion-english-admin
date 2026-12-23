@@ -46,21 +46,53 @@ templ Classes(data ClassesData) {
 				vertical-align: middle;
 			}
 
+			#classesTable .class-record-date-cell,
+			#hubClassesTable .class-record-date-cell {
+				width: 6.25rem;
+				max-width: 6.25rem;
+				font-size: 0.8125rem;
+			}
+
+			#classesTable .time-range-cell,
+			#hubClassesTable .time-range-cell {
+				width: 7rem;
+				max-width: 7rem;
+				font-size: 0.8125rem;
+			}
+
+			#classesTable .class-record-note-cell,
+			#hubClassesTable .class-record-note-cell {
+				width: 11rem;
+				max-width: 11rem;
+				font-size: 0.8125rem;
+			}
+
 			#classesTable td[data-label="Teacher"],
-			#classesTable td[data-label="Student"] {
-				max-width: 220px;
+			#classesTable td[data-label="Student"],
+			#hubClassesTable td[data-label="Student"] {
+				min-width: 8rem;
 			}
 
 			#classesTable th.class-record-status-col,
 			#classesTable td.class-record-status-cell,
 			#hubClassesTable th.class-record-status-col,
 			#hubClassesTable td.class-record-status-cell {
-				width: 2.75rem;
-				max-width: 2.75rem;
-				padding-left: 12px;
-				padding-right: 8px;
+				width: 4.25rem;
+				max-width: 4.25rem;
+				padding-left: var(--space-2);
+				padding-right: var(--space-2);
 				text-align: center;
 				vertical-align: middle;
+			}
+
+			#classesTable th.class-record-status-col,
+			#hubClassesTable th.class-record-status-col {
+				font-size: 0.6875rem;
+				font-weight: 700;
+				line-height: 1.2;
+				letter-spacing: 0.02em;
+				color: var(--color-muted-foreground);
+				white-space: normal;
 			}
 
 			#classesTable .class-status-icon {
@@ -180,15 +212,15 @@ templ Classes(data ClassesData) {
 			<table id="classesTable" class="table-stack-mobile">
 				<thead>
 					<tr>
-						<th class="class-record-status-col" scope="col"><span class="sr-only">Status</span></th>
-						<th>Date</th>
-						<th>Time</th>
+						<th class="class-record-status-col" scope="col" title="Check = conducted, X = cancelled">Conducted?</th>
+						<th class="class-record-date-col">Date</th>
+						<th class="class-record-time-col">Time</th>
 						if data.ShowAllTeachers {
 							@AdminOnlyTableHeader("Teacher")
 						}
 						<th>Student</th>
 						<th>Rate</th>
-						<th>Note / Reason</th>
+						<th class="class-record-note-col">Note / Reason</th>
 						<th>Actions</th>
 					</tr>
 				</thead>

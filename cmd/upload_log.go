@@ -82,17 +82,18 @@ func mapUploadLogFields(
 	}
 
 	return frontend.UploadLogItem{
-		ID:              strconv.FormatInt(id, 10),
-		Module:          module,
-		Outcome:         outcomeEnum,
-		Kind:            kindEnum,
-		Summary:         summary,
-		Filename:        filenameDisplay,
-		FileSizeDisplay: formatUploadLogFileSize(fileSize),
-		PresetDisplay:   formatUploadLogCompressPreset(compressPreset),
-		CreatedBy:       createdBy,
-		CreatedByAvatar: avatarForLogCreator(createdByID, createdBy, cache),
-		CreatedAt:       createdAt,
+		ID:                 strconv.FormatInt(id, 10),
+		Module:             module,
+		Outcome:            outcomeEnum,
+		Kind:               kindEnum,
+		Summary:            summary,
+		Filename:           filenameDisplay,
+		FileSizeDisplay:    formatUploadLogFileSize(fileSize),
+		PresetDisplay:      formatUploadLogCompressPreset(compressPreset),
+		CreatedBy:          createdBy,
+		CreatedByTeacherID: formatTeacherIDParam(createdByID),
+		CreatedByAvatar:    avatarForLogCreator(createdByID, createdBy, cache),
+		CreatedAt:          createdAt,
 	}
 }
 

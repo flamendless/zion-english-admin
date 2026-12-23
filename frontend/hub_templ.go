@@ -1222,7 +1222,7 @@ func Hub(data HubData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 94, "</div><div class=\"table-wrapper data-list-view-root\"><table id=\"hubClassesTable\" class=\"table-stack-mobile\"><thead><tr><th class=\"class-record-status-col\" scope=\"col\"><span class=\"sr-only\">Status</span></th><th>Date</th><th>Time</th><th>Student</th><th>Rate</th><th>Note / Reason</th><th>Actions</th></tr></thead> <tbody id=\"hubClassesTableBody\" data-loading-label=\"Loading classes...\" hx-get=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 94, "</div><div class=\"table-wrapper data-list-view-root\"><table id=\"hubClassesTable\" class=\"table-stack-mobile\"><thead><tr><th class=\"class-record-status-col\" scope=\"col\" title=\"Check = conducted, X = cancelled\">Conducted?</th><th class=\"class-record-date-col\">Date</th><th class=\"class-record-time-col\">Time</th><th>Student</th><th>Rate</th><th class=\"class-record-note-col\">Note / Reason</th><th>Actions</th></tr></thead> <tbody id=\"hubClassesTableBody\" data-loading-label=\"Loading classes...\" hx-get=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

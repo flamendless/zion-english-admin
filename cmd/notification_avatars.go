@@ -64,14 +64,13 @@ func notificationFromAvatars(ctx context.Context, rows []queries.TblNotification
 }
 
 func notificationNameAvatar(name string) frontend.AvatarProps {
-	color := constants.DefaultTeacherAssignedColor
-	if strings.EqualFold(name, "superuser") {
-		color = constants.DefaultAssignedColor
+	if isSuperuserActorName(name) {
+		return buildSuperuserListAvatarProps()
 	}
 	return frontend.AvatarProps{
 		Size:          "sm",
 		Initials:      utils.PersonInitials("", "", "", name),
-		AssignedColor: color,
+		AssignedColor: constants.DefaultTeacherAssignedColor,
 		HasPicture:    false,
 		Alt:           name + " avatar",
 	}
@@ -112,14 +111,20 @@ func notificationItems(rows []queries.TblNotification, avatars map[string]fronte
 		if avatar.Size == "" {
 			avatar = notificationNameAvatar(fromName)
 		}
+		fromTeacherID := sqlNumericToInt64(row.FromTeacherID)
+		fromTeacherIDWire := ""
+		if fromTeacherID > 0 {
+			fromTeacherIDWire = strconv.FormatInt(fromTeacherID, 10)
+		}
 		items = append(items, frontend.NotificationItem{
-			ID:         strconv.FormatInt(row.ID, 10),
-			From:       fromName,
-			FromAvatar: avatar,
-			To:         row.ToName,
-			Message:    row.Message,
-			CreatedAt:  formatNotificationCreatedAt(row.CreatedAt),
-			Read:       row.Read == 1,
+			ID:            strconv.FormatInt(row.ID, 10),
+			From:          fromName,
+			FromTeacherID: fromTeacherIDWire,
+			FromAvatar:    avatar,
+			To:            row.ToName,
+			Message:       row.Message,
+			CreatedAt:     formatNotificationCreatedAt(row.CreatedAt),
+			Read:          row.Read == 1,
 		})
 	}
 	return items

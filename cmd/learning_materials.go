@@ -234,6 +234,7 @@ func handleLearningMaterialView(w http.ResponseWriter, r *http.Request, material
 		Access:       material.Access,
 		Status:       material.Status,
 		OwnerName:    ownerName,
+		OwnerID:      strconv.FormatInt(material.OwnerID, 10),
 		OwnerAvatar:  ownerAvatar,
 		CreatedAt:    material.CreatedAt,
 		UpdatedAt:    material.UpdatedAt,

@@ -309,12 +309,13 @@ func systemLogItemsFromAllRows(ctx context.Context, rows []queries.GetAllLogsFil
 	viewLogs := make([]frontend.SystemLogItem, len(rows))
 	for i, l := range rows {
 		viewLogs[i] = frontend.SystemLogItem{
-			ID:              strconv.FormatInt(l.ID, 10),
-			Module:          l.Module,
-			Message:         l.Message,
-			CreatedBy:       l.CreatedByName,
-			CreatedByAvatar: avatarForLogCreator(l.CreatedBy, l.CreatedByName, cache),
-			CreatedAt:       l.CreatedAt,
+			ID:                 strconv.FormatInt(l.ID, 10),
+			Module:             l.Module,
+			Message:            l.Message,
+			CreatedBy:          l.CreatedByName,
+			CreatedByTeacherID: formatTeacherIDParam(l.CreatedBy),
+			CreatedByAvatar:    avatarForLogCreator(l.CreatedBy, l.CreatedByName, cache),
+			CreatedAt:          l.CreatedAt,
 		}
 	}
 	return viewLogs
@@ -325,12 +326,13 @@ func systemLogItemsFromTeacherRows(ctx context.Context, rows []queries.GetLogsBy
 	viewLogs := make([]frontend.SystemLogItem, len(rows))
 	for i, l := range rows {
 		viewLogs[i] = frontend.SystemLogItem{
-			ID:              strconv.FormatInt(l.ID, 10),
-			Module:          l.Module,
-			Message:         l.Message,
-			CreatedBy:       l.CreatedByName,
-			CreatedByAvatar: avatarForLogCreator(l.CreatedBy, l.CreatedByName, cache),
-			CreatedAt:       l.CreatedAt,
+			ID:                 strconv.FormatInt(l.ID, 10),
+			Module:             l.Module,
+			Message:            l.Message,
+			CreatedBy:          l.CreatedByName,
+			CreatedByTeacherID: formatTeacherIDParam(l.CreatedBy),
+			CreatedByAvatar:    avatarForLogCreator(l.CreatedBy, l.CreatedByName, cache),
+			CreatedAt:          l.CreatedAt,
 		}
 	}
 	return viewLogs

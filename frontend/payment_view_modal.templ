@@ -6,6 +6,7 @@ import "zion-english/internal/utils"
 type PaymentViewData struct {
 	ShowTeacher     bool
 	TeacherName     string
+	TeacherID       string
 	TeacherAvatar   AvatarProps
 	PeriodLabel     string
 	PaymentMethod   constants.PaymentMethod
@@ -35,7 +36,7 @@ templ PaymentViewModal(data PaymentViewData) {
 						<div class="payment-receipt-row">
 							<dt>Teacher</dt>
 							<dd>
-								@TeacherNameCell(data.TeacherName, data.TeacherAvatar, "")
+								@TeacherNameCell(data.TeacherName, data.TeacherAvatar, data.TeacherID)
 							</dd>
 						</div>
 					}

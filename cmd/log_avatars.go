@@ -54,6 +54,9 @@ func avatarForLogCreator(createdBy sql.NullInt64, displayName string, cache map[
 			return props
 		}
 	}
+	if isSuperuserActorName(displayName) {
+		return buildSuperuserListAvatarProps()
+	}
 	return notificationNameAvatar(displayName)
 }
 

@@ -30,9 +30,10 @@ type UploadLogItem struct {
 	Filename        string
 	FileSizeDisplay string
 	PresetDisplay   string
-	CreatedBy       string
-	CreatedByAvatar AvatarProps
-	CreatedAt       string
+	CreatedBy          string
+	CreatedByTeacherID string
+	CreatedByAvatar    AvatarProps
+	CreatedAt          string
 }
 
 func uploadLogOutcomeLabel(outcome constants.UploadLogOutcome) string {
@@ -115,7 +116,7 @@ templ UploadLogs(data UploadLogData) {
 									<td data-label="Details">{ log.Summary }</td>
 									if !data.HideTeacher {
 										<td data-label="Teacher">
-											@TeacherNameCell(getDisplayValue(log.CreatedBy), log.CreatedByAvatar, "")
+											@TeacherNameCell(getDisplayValue(log.CreatedBy), log.CreatedByAvatar, log.CreatedByTeacherID)
 										</td>
 									}
 									<td class="date-cell" data-label="Created">{ log.CreatedAt }</td>

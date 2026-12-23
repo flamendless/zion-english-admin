@@ -577,6 +577,7 @@ func handlePaymentView(w http.ResponseWriter, r *http.Request, paymentID int64) 
 	if err := frontend.PaymentViewModal(frontend.PaymentViewData{
 		ShowTeacher:     auth.HasAdminAccess(role),
 		TeacherName:     row.TeacherName,
+		TeacherID:       row.TeacherID,
 		TeacherAvatar:   row.TeacherAvatar,
 		PeriodLabel:     row.PeriodLabel,
 		PaymentMethod:   row.PaymentMethod,
