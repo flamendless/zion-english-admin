@@ -8,6 +8,7 @@ import (
 	"unicode/utf8"
 
 	"zion-english/frontend"
+	"zion-english/internal/avatars"
 	"zion-english/internal/database/queries"
 	"zion-english/internal/nationalities"
 )
@@ -78,8 +79,11 @@ func parseStudentNationalityID(ctx context.Context, raw string) (sql.NullString,
 	return sql.NullString{String: string(iso), Valid: true}, nil
 }
 
-func buildStudentAvatarProps(name, assignedColor string, isTestSeed bool, size string, nationalityID sql.NullString) frontend.AvatarProps {
+func buildStudentAvatarProps(studentID int64, name, assignedColor string, isTestSeed bool, size string, nationalityID sql.NullString) frontend.AvatarProps {
 	props := frontend.StudentAvatarProps(name, assignedColor, isTestSeed, size)
+	if !props.HasPicture {
+		props.GeneratedSVG = avatars.BeamSVGForAvatarSize(avatars.StudentSeed(studentID, name), size)
+	}
 	if nationalityID.Valid && nationalityID.String != "" {
 		props.NationalityISO = string(nationalities.NormalizeISO(nationalityID.String))
 	}

@@ -12,13 +12,14 @@ func studentTestSeedFilterTriplet(filter string) (string, string, string) {
 	return filter, filter, filter
 }
 
-func studentAvatarView(name, assignedColor string, isTestSeed int64, nationalityID sql.NullString) models.AvatarView {
-	props := buildStudentAvatarProps(name, assignedColor, isTestSeed == 1, "sm", nationalityID)
+func studentAvatarView(studentID int64, name, assignedColor string, isTestSeed int64, nationalityID sql.NullString) models.AvatarView {
+	props := buildStudentAvatarProps(studentID, name, assignedColor, isTestSeed == 1, "sm", nationalityID)
 	return models.AvatarView{
 		Initials:       props.Initials,
 		AssignedColor:  props.AssignedColor,
 		PictureURL:     props.PictureURL,
 		HasPicture:     props.HasPicture,
+		GeneratedSVG:   props.GeneratedSVG,
 		Alt:            props.Alt,
 		RoleBadge:      props.RoleBadge,
 		NationalityISO: props.NationalityISO,

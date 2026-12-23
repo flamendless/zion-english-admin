@@ -193,6 +193,7 @@ type AvatarView struct {
 	AssignedColor        string `json:"assignedColor"`
 	HasPicture           bool   `json:"hasPicture"`
 	PictureURL           string `json:"pictureURL"`
+	GeneratedSVG         string `json:"generatedSVG,omitempty"`
 	Alt                  string `json:"alt"`
 	RoleBadge            string `json:"roleBadge,omitempty"`
 	NationalityISO       string `json:"nationalityISO,omitempty"`

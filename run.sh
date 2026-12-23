@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# @Brandon Blanker Lim-it
+# @flamendless
 
 set -euf -o pipefail
 

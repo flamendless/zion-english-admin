@@ -354,7 +354,7 @@ func loadMyStudentsPage(ctx context.Context, teacherID int64, q, status string, 
 			ParentName:          s.ParentName.String,
 			AssignedColor:       s.AssignedColor,
 			Status:              constants.StudentStatus(s.Status),
-			Avatar:              buildStudentAvatarProps(s.Name, s.AssignedColor, false, "sm", s.NationalityID),
+			Avatar:              buildStudentAvatarProps(s.ID, s.Name, s.AssignedColor, false, "sm", s.NationalityID),
 		}
 	}
 	return viewStudents, page, nil

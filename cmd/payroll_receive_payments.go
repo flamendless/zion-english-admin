@@ -307,7 +307,7 @@ func receivePaymentsReviewRowFromImportRow(ctx context.Context, row queries.TblP
 	item.StudentName = student.Name
 	item.StudentNumber = student.StudentNumber.String
 	item.StudentLegal = student.LegalName.String
-	item.Avatar = buildStudentAvatarProps(student.Name, student.AssignedColor, student.IsTestSeed == 1, "sm", student.NationalityID)
+	item.Avatar = buildStudentAvatarProps(student.ID, student.Name, student.AssignedColor, student.IsTestSeed == 1, "sm", student.NationalityID)
 	return item, nil
 }
 
@@ -333,7 +333,7 @@ func receivePaymentsConfirmCardFromRow(ctx context.Context, sessionID int64, row
 		card.StudentName = student.Name
 		card.StudentNumber = student.StudentNumber.String
 		card.StudentLegal = student.LegalName.String
-		card.Avatar = buildStudentAvatarProps(student.Name, student.AssignedColor, student.IsTestSeed == 1, "sm", student.NationalityID)
+		card.Avatar = buildStudentAvatarProps(student.ID, student.Name, student.AssignedColor, student.IsTestSeed == 1, "sm", student.NationalityID)
 	}
 	return card, nil
 }
@@ -364,7 +364,7 @@ func handleReceivePaymentsStudentSearch(w http.ResponseWriter, r *http.Request, 
 		items = append(items, frontend.ReceivePaymentsStudentSearchItem{
 			ID:     s.ID,
 			Name:   utils.StudentDisplayNameFromNull(s.Name, s.StudentNumber, s.LegalName),
-			Avatar: buildStudentAvatarProps(s.Name, s.AssignedColor, s.IsTestSeed == 1, "sm", s.NationalityID),
+			Avatar: buildStudentAvatarProps(s.ID, s.Name, s.AssignedColor, s.IsTestSeed == 1, "sm", s.NationalityID),
 		})
 	}
 	if err := frontend.ReceivePaymentsStudentSearchResults(items, rowID).Render(ctx, w); err != nil {

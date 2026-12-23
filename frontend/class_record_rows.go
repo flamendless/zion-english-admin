@@ -46,6 +46,7 @@ func ClassRecordRowFromView(v models.ClassRecordView) ClassRecordRowData {
 			AssignedColor:  v.StudentAvatar.AssignedColor,
 			PictureURL:     v.StudentAvatar.PictureURL,
 			HasPicture:     v.StudentAvatar.HasPicture,
+			GeneratedSVG:   v.StudentAvatar.GeneratedSVG,
 			Alt:            v.StudentAvatar.Alt,
 			RoleBadge:      v.StudentAvatar.RoleBadge,
 			NationalityISO: v.StudentAvatar.NationalityISO,

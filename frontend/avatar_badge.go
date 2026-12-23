@@ -40,6 +40,13 @@ func AvatarRoleBadgeTone(label string) PillTone {
 	return TeacherRolePillTone(constants.TeacherRole(label))
 }
 
+func avatarCircleBackgroundCSS(props AvatarProps) string {
+	if props.HasPicture || props.GeneratedSVG != "" {
+		return ""
+	}
+	return "background-color: " + props.AssignedColor + ";"
+}
+
 func StudentAvatarProps(name, assignedColor string, isTestSeed bool, size string) AvatarProps {
 	if assignedColor == "" {
 		assignedColor = constants.DefaultAssignedColor

@@ -9,6 +9,7 @@ type AvatarProps struct {
 	AssignedColor string `json:"assignedColor"`
 	PictureURL    string `json:"pictureURL"`
 	HasPicture    bool   `json:"hasPicture"`
+	GeneratedSVG  string `json:"generatedSVG,omitempty"`
 	Alt           string `json:"alt"`
 	RoleBadge            string                    `json:"roleBadge,omitempty"`
 	NationalityISO       string                    `json:"nationalityISO,omitempty"`
@@ -63,12 +64,18 @@ templ StudentNameCell(name string, studentNumber string, legalName string, avata
 
 templ avatarCircle(props AvatarProps) {
 	<div
-		class={ "avatar", "avatar-" + props.Size, templ.KV("avatar-on-leave", props.OnLeaveToday) }
-		style={ templ.SafeCSS("background-color: " + props.AssignedColor + ";") }
+		class={ "avatar", "avatar-" + props.Size, templ.KV("avatar-on-leave", props.OnLeaveToday), templ.KV("avatar--generated", props.GeneratedSVG != "") }
+		if avatarCircleBackgroundCSS(props) != "" {
+			style={ templ.SafeCSS(avatarCircleBackgroundCSS(props)) }
+		}
 		aria-label={ props.Alt }
 	>
 		if props.HasPicture {
 			<img src={ props.PictureURL } alt={ props.Alt } class="avatar-image"/>
+		} else if props.GeneratedSVG != "" {
+			<span class="avatar-boring" aria-hidden="true">
+				@templ.Raw(props.GeneratedSVG)
+			</span>
 		} else {
 			<span class="avatar-initials" aria-hidden="true">{ props.Initials }</span>
 		}
@@ -166,8 +173,26 @@ templ AvatarStyles() {
 			display: block;
 		}
 
+		.avatar-boring {
+			display: block;
+			width: 100%;
+			height: 100%;
+			line-height: 0;
+		}
+
+		.avatar-boring svg {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+
+		.avatar--generated {
+			background-color: transparent;
+		}
+
 		.avatar-on-leave .avatar-image,
-		.avatar-on-leave .avatar-initials {
+		.avatar-on-leave .avatar-initials,
+		.avatar-on-leave .avatar-boring {
 			opacity: 0.42;
 		}
 

@@ -12,12 +12,12 @@ const (
 )
 
 type Request struct {
-	Title        string
-	Description  string
-	URL          string
-	Access       string
-	Status       string
-	TagLabels    []string
+	Title       string
+	Description string
+	URL         string
+	Access      string
+	Status      string
+	TagLabels   []string
 }
 
 func NormalizeTagLabels(labels []string) []string {
