@@ -41,15 +41,6 @@ func avatarSizePx(size string) int {
 	}
 }
 
-func beamSizeWarrantsSVG(size string) bool {
-	switch size {
-	case "nav", "lg", "xl":
-		return true
-	default:
-		return false
-	}
-}
-
 func BeamSVG(seed string, sizePx int) string {
 	seed = strings.TrimSpace(seed)
 	if seed == "" || sizePx <= 0 {
@@ -65,8 +56,5 @@ func BeamSVG(seed string, sizePx int) string {
 }
 
 func BeamSVGForAvatarSize(seed, size string) string {
-	if !beamSizeWarrantsSVG(size) {
-		return ""
-	}
 	return BeamSVG(seed, avatarSizePx(size))
 }

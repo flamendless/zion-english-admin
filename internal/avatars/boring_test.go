@@ -23,15 +23,9 @@ func TestBeamSVGStable(t *testing.T) {
 	}
 }
 
-func TestBeamSVGForAvatarSizeGating(t *testing.T) {
+func TestBeamSVGForAvatarSizeSm(t *testing.T) {
 	seed := StudentSeed(1, "Test Student")
-	if BeamSVGForAvatarSize(seed, "sm") != "" {
-		t.Fatal("sm must not get beam SVG")
-	}
-	if BeamSVGForAvatarSize(seed, "md") != "" {
-		t.Fatal("md must not get beam SVG")
-	}
-	if BeamSVGForAvatarSize(seed, "lg") == "" {
-		t.Fatal("lg must get beam SVG")
+	if BeamSVGForAvatarSize(seed, "sm") == "" {
+		t.Fatal("sm must get beam SVG for table rows")
 	}
 }
