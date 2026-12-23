@@ -26,6 +26,7 @@ import (
 	"zion-english/internal/metatags"
 	"zion-english/internal/models"
 	"zion-english/internal/notifications"
+	"zion-english/internal/onboardingenforce"
 	"zion-english/internal/payroll"
 	"zion-english/internal/processor"
 	"zion-english/internal/securityqa"
@@ -258,7 +259,6 @@ var cmdWeb = &cobra.Command{
 		authMux.HandleFunc(basePath+"/exports", auth.RequireRole(auth.RoleTeacher)(handleExports))
 		authMux.HandleFunc(basePath+"/affiliate-ads/reports", affiliatesRole(handleAffiliateAdsReports))
 		lmRole := auth.RequireRole(auth.RoleSuperuser, auth.RoleAdmin, auth.RoleTeacher)
-		authMux.HandleFunc(basePath+"/learning-materials/preview", lmRole(handleLearningMaterialURLPreview))
 		authMux.HandleFunc(basePath+"/learning-materials/create", lmRole(handleLearningMaterialCreate))
 		authMux.HandleFunc(basePath+"/learning-materials/", lmRole(handleLearningMaterialsPath))
 		authMux.HandleFunc(basePath+"/learning-materials", lmRole(handleLearningMaterials))
@@ -276,7 +276,7 @@ var cmdWeb = &cobra.Command{
 		authMux.HandleFunc(basePath+"/notifications/read-all", notificationsRole(handleNotificationsReadAll))
 		authMux.HandleFunc(basePath+"/notifications/", notificationsRole(handleNotificationsPath))
 
-		authHandler := auth.Middleware(cfg, dbRO.GetQueries(), auth.CSRFMiddleware(cfg, securityqa.Middleware(dbRO, payroll.Middleware(dbRO.GetQueries(), announcements.Middleware(dbRO.GetQueries(), authMux)))))
+		authHandler := auth.Middleware(cfg, dbRO.GetQueries(), auth.CSRFMiddleware(cfg, securityqa.Middleware(dbRO, onboardingenforce.Middleware(dbRO, onboardingConnector, payroll.Middleware(dbRO.GetQueries(), announcements.Middleware(dbRO.GetQueries(), authMux))))))
 
 		rootMux := http.NewServeMux()
 

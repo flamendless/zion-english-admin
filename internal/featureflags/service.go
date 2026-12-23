@@ -179,6 +179,11 @@ func PersistentOnboardingEnabled(ctx context.Context, db database.Service) bool 
 	return err == nil && enabled
 }
 
+func EnforceOnboardingEnabled(ctx context.Context, db database.Service) bool {
+	enabled, _, err := GetFlagDefault(ctx, db, constants.FeatureFlagEnforceOnboarding, false)
+	return err == nil && enabled
+}
+
 func SecurityQACollectionEnabled(ctx context.Context, db database.Service) bool {
 	enabled, _, err := GetFlagDefault(ctx, db, constants.FeatureFlagSecurityQACollection, false)
 	return err == nil && enabled

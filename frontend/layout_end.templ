@@ -2,6 +2,7 @@ package frontend
 
 import (
 	"zion-english/internal/auth"
+	"zion-english/internal/onboardingenforce"
 	"zion-english/internal/securityqa"
 )
 
@@ -13,7 +14,9 @@ templ LayoutEnd() {
 	if loggedIn {
 		@AppShellEnd(role)
 	}
-	if securityqa.Pending(ctx) {
+	if onboardingenforce.ShowBlockingModal(ctx) {
+		@OnboardingBlockingModal(onboardingenforce.IncompleteItems(ctx))
+	} else if securityqa.Pending(ctx) {
 		@SecurityQABlockingModal()
 	}
 	@AnnouncementModals()

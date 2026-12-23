@@ -583,3 +583,19 @@ func (q *Queries) UpdateLearningMaterial(ctx context.Context, arg UpdateLearning
 	)
 	return err
 }
+
+const updateLearningMaterialThumbnail = `-- name: UpdateLearningMaterialThumbnail :exec
+UPDATE tbl_learning_materials
+SET thumbnail_url = ?, updated_at = datetime('now')
+WHERE id = ?
+`
+
+type UpdateLearningMaterialThumbnailParams struct {
+	ThumbnailUrl string
+	ID           int64
+}
+
+func (q *Queries) UpdateLearningMaterialThumbnail(ctx context.Context, arg UpdateLearningMaterialThumbnailParams) error {
+	_, err := q.db.ExecContext(ctx, updateLearningMaterialThumbnail, arg.ThumbnailUrl, arg.ID)
+	return err
+}

@@ -6,6 +6,7 @@ tmp/
 data/*
 !data/changelogs.yaml
 e2e/node_modules/
+tools/pereplet-cover/node_modules/
 e2e/.data/
 e2e/.auth-credentials.json
 e2e/.artifacts/

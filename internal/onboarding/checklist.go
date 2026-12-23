@@ -27,6 +27,7 @@ const (
 	ItemIDTraining       ItemID = "training"
 	ItemIDZoom           ItemID = "zoom"
 	ItemIDGoogleCalendar ItemID = "google_calendar"
+	ItemIDIntegration    ItemID = "integration"
 )
 
 type Item struct {
@@ -39,7 +40,7 @@ type Item struct {
 
 type Input struct {
 	TeacherStatus             constants.TeacherStatus
-	HasProfilePhoto           bool
+	AvatarStatus              string
 	DocsStatus                string
 	ResumeStatus              string
 	IntroVideoStatus          string
@@ -55,7 +56,7 @@ type Input struct {
 func Build(input Input) []Item {
 	items := []Item{
 		accountItem(input.TeacherStatus),
-		profilePhotoItem(input.HasProfilePhoto),
+		profilePhotoItem(input.AvatarStatus),
 		documentsItem(input.DocsStatus),
 		resumeItem(input.ResumeStatus),
 	}
@@ -130,16 +131,23 @@ func accountItem(status constants.TeacherStatus) Item {
 	return item
 }
 
-func profilePhotoItem(hasPhoto bool) Item {
+func profilePhotoItem(status string) Item {
 	item := Item{
 		ID:         ItemIDProfilePhoto,
 		Label:      "Profile photo",
 		ActionPath: "/profile",
 	}
-	if hasPhoto {
+	switch constants.TeacherDocumentStatus(status) {
+	case constants.TeacherDocumentStatusApproved:
 		item.Status = ItemStatusComplete
-		item.Detail = "Uploaded"
-	} else {
+		item.Detail = "Approved"
+	case constants.TeacherDocumentStatusSubmitted:
+		item.Status = ItemStatusInProgress
+		item.Detail = "Submitted, awaiting review"
+	case constants.TeacherDocumentStatusRejected:
+		item.Status = ItemStatusRejected
+		item.Detail = "Rejected, re-upload required"
+	default:
 		item.Status = ItemStatusNotStarted
 		item.Detail = "Upload a profile photo"
 	}
@@ -269,4 +277,47 @@ func googleCalendarItem(connected bool) Item {
 
 func formatCount(n int64) string {
 	return fmt.Sprintf("%d", n)
+}
+
+func EnforceComplete(input Input) bool {
+	return len(EnforceIncompleteItems(input)) == 0
+}
+
+func EnforceIncompleteItems(input Input) []Item {
+	incomplete := make([]Item, 0, 3)
+	photo := profilePhotoItem(input.AvatarStatus)
+	if photo.Status != ItemStatusComplete {
+		incomplete = append(incomplete, photo)
+	}
+	docs := documentsItem(input.DocsStatus)
+	if docs.Status != ItemStatusComplete {
+		incomplete = append(incomplete, docs)
+	}
+	if integrationEnforceRequired(input) {
+		integration := integrationEnforceItem(input)
+		if integration.Status != ItemStatusComplete {
+			incomplete = append(incomplete, integration)
+		}
+	}
+	return incomplete
+}
+
+func integrationEnforceRequired(input Input) bool {
+	return input.ZoomShow || input.GoogleShow
+}
+
+func integrationEnforceItem(input Input) Item {
+	item := Item{
+		ID:         ItemIDIntegration,
+		Label:      "Zoom or Google Calendar",
+		ActionPath: "/profile",
+	}
+	if input.ZoomConnected || input.GoogleConnected {
+		item.Status = ItemStatusComplete
+		item.Detail = "Connected"
+		return item
+	}
+	item.Status = ItemStatusNotStarted
+	item.Detail = "Connect Zoom or Google Calendar on your profile"
+	return item
 }

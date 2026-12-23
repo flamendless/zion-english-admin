@@ -1,6 +1,7 @@
 unreleased:
   breaking_changes: []
-  new_features: []
+  new_features:
+    - text: "Superusers can enable Enforce onboarding on Feature Flags to block teachers until profile photo and ID documents are approved and Zoom or Google Calendar is connected when available."
   improvements: []
   bug_fixes: []
   removed: []

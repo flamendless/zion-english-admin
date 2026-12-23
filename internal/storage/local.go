@@ -36,6 +36,7 @@ func (s *LocalStorage) EnsureDirs() error {
 		CategoryTeacherDocuments,
 		CategoryIntroVideos,
 		CategoryReports,
+		CategoryLearningMaterialCovers,
 	} {
 		dir, ok := s.categoryRoot(category)
 		if !ok {
@@ -157,6 +158,8 @@ func localCategoryDir(category Category) (string, bool) {
 		return "data/teacher-intro-videos", true
 	case CategoryReports:
 		return "tmp", true
+	case CategoryLearningMaterialCovers:
+		return "data/learning-material-covers", true
 	case CategoryBackups:
 		return "", false
 	default:

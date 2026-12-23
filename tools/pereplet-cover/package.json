@@ -1,0 +1,8 @@
+{
+  "name": "zion-pereplet-cover",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "knigopis-pereplet": "0.2.1"
+  }
+}

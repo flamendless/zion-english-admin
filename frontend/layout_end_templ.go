@@ -10,6 +10,7 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import (
 	"zion-english/internal/auth"
+	"zion-english/internal/onboardingenforce"
 	"zion-english/internal/securityqa"
 )
 
@@ -42,7 +43,12 @@ func LayoutEnd() templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		if securityqa.Pending(ctx) {
+		if onboardingenforce.ShowBlockingModal(ctx) {
+			templ_7745c5c3_Err = OnboardingBlockingModal(onboardingenforce.IncompleteItems(ctx)).Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+		} else if securityqa.Pending(ctx) {
 			templ_7745c5c3_Err = SecurityQABlockingModal().Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err

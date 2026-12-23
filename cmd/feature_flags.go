@@ -49,6 +49,7 @@ func handleFeatureFlagsGet(w http.ResponseWriter, r *http.Request) {
 	introVideoEnabled, introVideoVisibleRoles, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagIntroVideoUploads, false)
 	introVideoCompressPreset := featureflags.IntroVideoCompressPreset(ctx, dbRO)
 	persistentOnboardingEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagPersistentOnboarding, false)
+	enforceOnboardingEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagEnforceOnboarding, false)
 	securityQAEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagSecurityQACollection, false)
 	securityQACampaign := featureflags.SecurityQACampaign(ctx, dbRO)
 	adsDisplayEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagAdsDisplay, true)
@@ -68,6 +69,13 @@ func handleFeatureFlagsGet(w http.ResponseWriter, r *http.Request) {
 			Description:   "Show a sticky onboarding panel for teachers with incomplete setup steps across all pages.",
 			Enabled:       persistentOnboardingEnabled,
 			FormFieldName: "persistent_onboarding_enabled",
+			ToggleLabel:   "Enabled",
+		},
+		EnforceOnboarding: frontend.FeatureFlagBooleanItem{
+			Name:          "Enforce onboarding",
+			Description:   "Block teachers from using the portal until their profile photo and ID documents are approved and they connect Zoom or Google Calendar when those integrations are available.",
+			Enabled:       enforceOnboardingEnabled,
+			FormFieldName: "enforce_onboarding_enabled",
 			ToggleLabel:   "Enabled",
 		},
 		SecurityQACollection: frontend.FeatureFlagSecurityQAItem{
@@ -155,6 +163,7 @@ func handleFeatureFlagsUpdate(w http.ResponseWriter, r *http.Request) {
 	googleEnabled := r.FormValue("google_calendar_enabled") == "on"
 	introVideoEnabled := r.FormValue("intro_video_uploads_enabled") == "on"
 	persistentOnboardingEnabled := r.FormValue("persistent_onboarding_enabled") == "on"
+	enforceOnboardingEnabled := r.FormValue("enforce_onboarding_enabled") == "on"
 	securityQAEnabled := r.FormValue("security_qa_collection_enabled") == "on"
 	adsDisplayEnabled := r.FormValue("ads_display_enabled") == "on"
 
@@ -182,6 +191,7 @@ func handleFeatureFlagsUpdate(w http.ResponseWriter, r *http.Request) {
 	prevIntroVideoEnabled, prevIntroVideoRoles, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagIntroVideoUploads, false)
 	prevIntroVideoCompressPreset := featureflags.IntroVideoCompressPreset(ctx, dbRO)
 	prevPersistentOnboardingEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagPersistentOnboarding, false)
+	prevEnforceOnboardingEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagEnforceOnboarding, false)
 	prevSecurityQAEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagSecurityQACollection, false)
 	prevAdsDisplayEnabled, _, _ := featureflags.GetFlagDefault(ctx, dbRO, constants.FeatureFlagAdsDisplay, true)
 	prevGracePeriod := classOverdueGracePeriodMinutes(ctx)
@@ -217,6 +227,11 @@ func handleFeatureFlagsUpdate(w http.ResponseWriter, r *http.Request) {
 	}
 	if err := featureflags.SetFlag(ctx, dbRW, constants.FeatureFlagPersistentOnboarding, persistentOnboardingEnabled, featureflags.DefaultVisibleRoles()); err != nil {
 		setErrorFlash(w, fmt.Sprintf("Failed to update persistent onboarding flag: %v", err))
+		HttpRedirect(w, r, "/feature-flags")
+		return
+	}
+	if err := featureflags.SetFlag(ctx, dbRW, constants.FeatureFlagEnforceOnboarding, enforceOnboardingEnabled, featureflags.DefaultVisibleRoles()); err != nil {
+		setErrorFlash(w, fmt.Sprintf("Failed to update enforce onboarding flag: %v", err))
 		HttpRedirect(w, r, "/feature-flags")
 		return
 	}
@@ -277,6 +292,13 @@ func handleFeatureFlagsUpdate(w http.ResponseWriter, r *http.Request) {
 			insertAuditLogAs(ctx, user, "feature-flags", "enabled persistent onboarding")
 		} else {
 			insertAuditLogAs(ctx, user, "feature-flags", "disabled persistent onboarding")
+		}
+	}
+	if prevEnforceOnboardingEnabled != enforceOnboardingEnabled {
+		if enforceOnboardingEnabled {
+			insertAuditLogAs(ctx, user, "feature-flags", "enabled enforce onboarding")
+		} else {
+			insertAuditLogAs(ctx, user, "feature-flags", "disabled enforce onboarding")
 		}
 	}
 	if prevSecurityQAEnabled != securityQAEnabled {

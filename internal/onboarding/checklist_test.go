@@ -9,7 +9,7 @@ import (
 func TestBuildSummaryComplete(t *testing.T) {
 	items := Build(Input{
 		TeacherStatus:             constants.TeacherStatusApproved,
-		HasProfilePhoto:           true,
+		AvatarStatus:              string(constants.TeacherDocumentStatusApproved),
 		DocsStatus:                string(constants.TeacherDocumentStatusApproved),
 		ResumeStatus:              string(constants.TeacherDocumentStatusApproved),
 		IntroVideoRequired:        true,
@@ -50,7 +50,7 @@ func TestDocumentsRejected(t *testing.T) {
 func TestBuildOmitsTrainingWhenNoRequiredPublished(t *testing.T) {
 	items := Build(Input{
 		TeacherStatus:             constants.TeacherStatusApproved,
-		HasProfilePhoto:           true,
+		AvatarStatus:              string(constants.TeacherDocumentStatusApproved),
 		DocsStatus:                string(constants.TeacherDocumentStatusApproved),
 		TrainingRequiredTotal:     0,
 		TrainingRequiredCompleted: 0,
@@ -66,7 +66,7 @@ func TestBuildOmitsTrainingWhenNoRequiredPublished(t *testing.T) {
 func TestIncompleteItems(t *testing.T) {
 	items := Build(Input{
 		TeacherStatus:      constants.TeacherStatusApproved,
-		HasProfilePhoto:    false,
+		AvatarStatus:       "",
 		DocsStatus:         string(constants.TeacherDocumentStatusApproved),
 		ResumeStatus:       string(constants.TeacherDocumentStatusApproved),
 		IntroVideoRequired: false,
@@ -84,7 +84,7 @@ func TestIncompleteItems(t *testing.T) {
 func TestBuildOmitsIntroVideoWhenNotRequired(t *testing.T) {
 	items := Build(Input{
 		TeacherStatus:      constants.TeacherStatusApproved,
-		HasProfilePhoto:    true,
+		AvatarStatus:       string(constants.TeacherDocumentStatusApproved),
 		DocsStatus:         string(constants.TeacherDocumentStatusApproved),
 		IntroVideoRequired: false,
 	})
@@ -93,5 +93,55 @@ func TestBuildOmitsIntroVideoWhenNotRequired(t *testing.T) {
 		if item.ID == ItemIDIntroVideo {
 			t.Fatal("expected intro video item to be omitted when not required")
 		}
+	}
+}
+
+func TestEnforceCompleteAllDone(t *testing.T) {
+	in := Input{
+		AvatarStatus:    string(constants.TeacherDocumentStatusApproved),
+		DocsStatus:      string(constants.TeacherDocumentStatusApproved),
+		ZoomShow:        true,
+		ZoomConnected:   true,
+		GoogleConnected: false,
+	}
+	if !EnforceComplete(in) {
+		t.Fatal("expected enforce complete")
+	}
+}
+
+func TestEnforceIncompleteDocsPending(t *testing.T) {
+	in := Input{
+		AvatarStatus: string(constants.TeacherDocumentStatusApproved),
+		DocsStatus:   string(constants.TeacherDocumentStatusSubmitted),
+	}
+	incomplete := EnforceIncompleteItems(in)
+	if len(incomplete) != 1 || incomplete[0].ID != ItemIDDocuments {
+		t.Fatalf("expected documents incomplete, got %#v", incomplete)
+	}
+}
+
+func TestEnforceIntegrationWaivedWhenHidden(t *testing.T) {
+	in := Input{
+		AvatarStatus:    string(constants.TeacherDocumentStatusApproved),
+		DocsStatus:      string(constants.TeacherDocumentStatusApproved),
+		ZoomShow:        false,
+		GoogleShow:      false,
+		ZoomConnected:   false,
+		GoogleConnected: false,
+	}
+	if !EnforceComplete(in) {
+		t.Fatal("expected integration waived when neither integration shown")
+	}
+}
+
+func TestEnforceIntegrationZoomOnly(t *testing.T) {
+	in := Input{
+		AvatarStatus:  string(constants.TeacherDocumentStatusApproved),
+		DocsStatus:    string(constants.TeacherDocumentStatusApproved),
+		ZoomShow:      true,
+		ZoomConnected: true,
+	}
+	if !EnforceComplete(in) {
+		t.Fatal("expected complete when zoom connected")
 	}
 }

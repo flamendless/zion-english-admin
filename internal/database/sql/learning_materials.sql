@@ -33,6 +33,11 @@ INSERT INTO tbl_learning_materials (owner_id, title, description, url, thumbnail
 VALUES (?, ?, ?, ?, ?, ?, ?)
 RETURNING id;
 
+-- name: UpdateLearningMaterialThumbnail :exec
+UPDATE tbl_learning_materials
+SET thumbnail_url = ?, updated_at = datetime('now')
+WHERE id = ?;
+
 -- name: UpdateLearningMaterial :exec
 UPDATE tbl_learning_materials
 SET

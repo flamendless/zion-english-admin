@@ -29,6 +29,7 @@ type FeatureFlagSecurityQAItem struct {
 type FeatureFlagsData struct {
 	ClassOverdueGracePeriodMinutes int64
 	PersistentOnboarding           FeatureFlagBooleanItem
+	EnforceOnboarding              FeatureFlagBooleanItem
 	SecurityQACollection           FeatureFlagSecurityQAItem
 	IntroVideoUploads              FeatureFlagRoleGatedItem
 	IntroVideoCompressPreset       FeatureFlagSelectItem
@@ -341,6 +342,7 @@ templ FeatureFlags(data FeatureFlagsData) {
 					<h2 class="feature-flags-section-title">Teacher profile</h2>
 					<div class="integration-list">
 						@FeatureFlagBooleanRow(data.PersistentOnboarding)
+						@FeatureFlagBooleanRow(data.EnforceOnboarding)
 						@FeatureFlagSecurityQARow(data.SecurityQACollection)
 						@FeatureFlagRoleGatedRow(data.IntroVideoUploads)
 						@FeatureFlagSelectRow(data.IntroVideoCompressPreset)

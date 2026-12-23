@@ -18,6 +18,7 @@ type LearningMaterialListItem struct {
 	Description       string
 	URL               string
 	ThumbnailURL      string
+	CoverSVG          string
 	Access            string
 	Status            string
 	OwnerID           string
@@ -32,6 +33,7 @@ type LearningMaterialListItem struct {
 	AccessTone        PillTone
 	IsDeleted         bool
 	CanEdit           bool
+	CanRefreshCover   bool
 }
 
 type LearningMaterialsData struct {
@@ -60,7 +62,6 @@ type LearningMaterialFormData struct {
 	Title        string
 	Description  string
 	URL          string
-	ThumbnailURL string
 	Access       string
 	Status       string
 	SelectedTags []LearningMaterialTag
@@ -76,6 +77,7 @@ type LearningMaterialViewData struct {
 	Description  string
 	URL          string
 	ThumbnailURL string
+	CoverSVG     string
 	Access       string
 	Status      string
 	OwnerName   string
@@ -150,6 +152,7 @@ templ LearningMaterials(data LearningMaterialsData) {
 	<html lang="en">
 	<head>
 		@AdminPageHead("Learning Library - Zion English Admin")
+		<link rel="stylesheet" href={ utils.URL("/static/pereplet/fonts/fonts.css") }/>
 		@AvatarStyles()
 		@LearningMaterialsStyles()
 	</head>
@@ -235,7 +238,7 @@ templ LearningMaterials(data LearningMaterialsData) {
 
 templ LearningMaterialCard(item LearningMaterialListItem) {
 	<article class={ learningMaterialCardClass(item.Status) } role="listitem">
-		@LearningMaterialThumbnail(item.ThumbnailURL, item.Title, LearningMaterialThumbSizeCard)
+		@LearningMaterialThumbnail(item.ThumbnailURL, item.CoverSVG, item.Title, LearningMaterialThumbSizeCard)
 		<h3 class="lm-card-title">{ item.Title }</h3>
 		if learningMaterialDescriptionPreview(item.Description) != "" {
 			<p class="lm-card-description">{ learningMaterialDescriptionPreview(item.Description) }</p>
@@ -270,7 +273,14 @@ templ LearningMaterialCard(item LearningMaterialListItem) {
 					@IconActionButton("Edit", IconKindEdit, templ.Attributes{
 						"hx-get":    utils.URL("/learning-materials/" + item.ID + "/edit"),
 						"hx-target": "#lmEditModalHost",
-						"hx-swap":   "innerHTML",
+						"hx-swap":   HxSwapInnerHTML,
+					})
+				}
+				if item.CanRefreshCover {
+					@IconActionButton("Refresh cover", IconKindRegenerate, templ.Attributes{
+						"hx-post":    utils.URL("/learning-materials/" + item.ID + "/refresh-cover"),
+						"hx-target":  "closest article",
+						"hx-swap":    HxSwapOuterHTML,
 					})
 				}
 			</div>
@@ -292,7 +302,7 @@ templ LearningMaterialViewModal(data LearningMaterialViewData) {
 				<button type="button" class="modal-close lm-view-close" data-tooltip="Close" aria-label="Close">&times;</button>
 			</div>
 			<div class="modal-body lm-view-body">
-				@LearningMaterialThumbnail(data.ThumbnailURL, data.Title, LearningMaterialThumbSizeCompact)
+				@LearningMaterialThumbnail(data.ThumbnailURL, data.CoverSVG, data.Title, LearningMaterialThumbSizeCompact)
 				<div class="lm-view-section">
 					<h4 class="lm-view-label">Description</h4>
 					<p class="lm-view-text">{ data.Description }</p>
@@ -397,32 +407,6 @@ templ LearningMaterialFormModal(data LearningMaterialFormData) {
 						value={ data.URL }
 						placeholder="https://..."
 					/>
-					<div
-						id="lmUrlPreview"
-						class="lm-thumb lm-thumb--compact lm-url-preview"
-						hidden?={ data.ThumbnailURL == "" }
-					>
-						<img
-							id="lmUrlPreviewImg"
-							class="lm-thumb-img"
-							alt="Link preview"
-							referrerpolicy="no-referrer"
-							hidden?={ data.ThumbnailURL == "" }
-							if data.ThumbnailURL != "" {
-								src={ data.ThumbnailURL }
-							}
-						/>
-						<div
-							id="lmUrlPreviewPlaceholder"
-							class="lm-thumb-placeholder"
-							hidden?={ data.ThumbnailURL != "" }
-							aria-hidden="true"
-						>
-							@LearningMaterialBookIcon()
-						</div>
-						<span class="lm-url-preview-loading">Fetching preview…</span>
-					</div>
-					<input type="hidden" id="lmThumbnailURL" class="lm-form-thumbnail-url" name="thumbnail_url" value={ data.ThumbnailURL }/>
 				</div>
 
 				<div class="form-group">
@@ -550,9 +534,13 @@ func learningMaterialThumbClass(size LearningMaterialThumbSize) string {
 	}
 }
 
-templ LearningMaterialThumbnail(thumbnailURL string, title string, size LearningMaterialThumbSize) {
+templ LearningMaterialThumbnail(thumbnailURL string, coverSVG string, title string, size LearningMaterialThumbSize) {
 	<div class={ learningMaterialThumbClass(size) }>
-		if thumbnailURL != "" {
+		if coverSVG != "" {
+			<div class="lm-thumb-svg" role="img" aria-label={ "Cover for " + title }>
+				@templ.Raw(coverSVG)
+			</div>
+		} else if thumbnailURL != "" {
 			<img
 				src={ thumbnailURL }
 				class="lm-thumb-img"
@@ -643,7 +631,18 @@ templ LearningMaterialsStyles() {
 		}
 
 		.lm-thumb--card {
-			aspect-ratio: 2 / 1;
+			aspect-ratio: 2 / 3;
+		}
+
+		.lm-thumb-svg {
+			width: 100%;
+			height: 100%;
+		}
+
+		.lm-thumb-svg svg {
+			display: block;
+			width: 100%;
+			height: 100%;
 		}
 
 		.lm-thumb--compact {
@@ -1375,7 +1374,6 @@ templ LearningMaterialViewModalSupport() {
 }
 
 templ LearningMaterialsScripts() {
-	@templ.JSONScript("lmPreviewURL", utils.URL("/learning-materials/preview"))
 	<script>
 		(function () {
 			if (window._lmPageScriptsBound) return;
@@ -1383,8 +1381,6 @@ templ LearningMaterialsScripts() {
 
 			const MAX_TAGS = 7;
 			const MIN_TAGS = 1;
-			const previewURLScript = document.getElementById('lmPreviewURL');
-			const PREVIEW_URL = previewURLScript ? JSON.parse(previewURLScript.textContent) : '/learning-materials/preview';
 			let activeModal = null;
 
 			function normalizeTag(value) {
@@ -1501,142 +1497,6 @@ templ LearningMaterialsScripts() {
 				return true;
 			}
 
-			function bindUrlPreview(form) {
-				const urlInput = form.querySelector('.lm-form-url');
-				const preview = form.querySelector('.lm-url-preview');
-				const previewImg = preview ? preview.querySelector('.lm-thumb-img') : null;
-				const thumbHidden = form.querySelector('.lm-form-thumbnail-url');
-				if (!urlInput || !preview || !previewImg || !thumbHidden || urlInput.dataset.lmUrlBound === '1') {
-					return;
-				}
-				urlInput.dataset.lmUrlBound = '1';
-
-				let debounceTimer = null;
-				let fetchRequestID = 0;
-				let lastFetchedUrl = '';
-
-				function setPreviewLoading(loading) {
-					preview.classList.toggle('lm-url-preview--loading', loading);
-				}
-
-				function getPreviewPlaceholder() {
-					return preview.querySelector('.lm-thumb-placeholder');
-				}
-
-				function clearPreview() {
-					preview.hidden = true;
-					previewImg.removeAttribute('src');
-					previewImg.hidden = true;
-					const placeholder = getPreviewPlaceholder();
-					if (placeholder) placeholder.hidden = false;
-					thumbHidden.value = '';
-					lastFetchedUrl = '';
-					setPreviewLoading(false);
-				}
-
-				function showFallbackPreview() {
-					preview.hidden = false;
-					previewImg.removeAttribute('src');
-					previewImg.hidden = true;
-					const placeholder = getPreviewPlaceholder();
-					if (placeholder) placeholder.hidden = false;
-					thumbHidden.value = '';
-					setPreviewLoading(false);
-				}
-
-				function showPreview(thumbnailURL) {
-					if (!thumbnailURL) {
-						showFallbackPreview();
-						return;
-					}
-					preview.hidden = false;
-					previewImg.hidden = false;
-					previewImg.referrerPolicy = 'no-referrer';
-					previewImg.onerror = function () {
-						showFallbackPreview();
-					};
-					const placeholder = getPreviewPlaceholder();
-					if (placeholder) placeholder.hidden = true;
-					previewImg.src = thumbnailURL;
-				}
-
-				async function fetchPreview(rawURL) {
-					const normalized = (rawURL || '').trim();
-					if (!normalized || !/^https?:\/\//i.test(normalized)) {
-						clearPreview();
-						return;
-					}
-					if (normalized === lastFetchedUrl) {
-						if (thumbHidden.value) {
-							showPreview(thumbHidden.value);
-						} else {
-							showFallbackPreview();
-						}
-						return;
-					}
-
-					const requestID = ++fetchRequestID;
-					preview.hidden = false;
-					setPreviewLoading(true);
-					previewImg.hidden = true;
-					const placeholder = getPreviewPlaceholder();
-					if (placeholder) placeholder.hidden = false;
-					try {
-						const resp = await fetch(PREVIEW_URL + '?url=' + encodeURIComponent(normalized), {
-							credentials: 'same-origin',
-						});
-						if (requestID !== fetchRequestID) {
-							return;
-						}
-						if (!resp.ok) {
-							lastFetchedUrl = normalized;
-							showFallbackPreview();
-							return;
-						}
-						const data = await resp.json();
-						if (requestID !== fetchRequestID) {
-							return;
-						}
-						lastFetchedUrl = normalized;
-						if (data.thumbnail_url) {
-							thumbHidden.value = data.thumbnail_url;
-							showPreview(data.thumbnail_url);
-						} else {
-							showFallbackPreview();
-						}
-					} catch (err) {
-						if (requestID !== fetchRequestID) {
-							return;
-						}
-						lastFetchedUrl = normalized;
-						showFallbackPreview();
-					} finally {
-						if (requestID === fetchRequestID) {
-							setPreviewLoading(false);
-						}
-					}
-				}
-
-				function schedulePreview() {
-					clearTimeout(debounceTimer);
-					debounceTimer = setTimeout(function () {
-						fetchPreview(urlInput.value);
-					}, 400);
-				}
-
-				urlInput.addEventListener('input', schedulePreview);
-				urlInput.addEventListener('paste', function () {
-					setTimeout(function () {
-						fetchPreview(urlInput.value);
-					}, 0);
-				});
-
-				if (thumbHidden.value && urlInput.value.trim()) {
-					lastFetchedUrl = urlInput.value.trim();
-					showPreview(thumbHidden.value);
-				}
-			}
-
 			function initModalForm(modal, initialTags) {
 				activeModal = modal;
 				const form = modal.querySelector('form');
@@ -1647,7 +1507,6 @@ templ LearningMaterialsScripts() {
 				syncHiddenTagInputs(form);
 				renderTagChips(form);
 				bindTagInput(form);
-				bindUrlPreview(form);
 
 				if (form.dataset.lmSubmitBound !== '1') {
 					form.dataset.lmSubmitBound = '1';

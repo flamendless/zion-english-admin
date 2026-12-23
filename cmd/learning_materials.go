@@ -3,7 +3,6 @@ package cmd
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -14,7 +13,11 @@ import (
 	"zion-english/internal/constants"
 	"zion-english/internal/database/queries"
 	"zion-english/internal/learningmaterials"
+	"zion-english/internal/logs"
+	"zion-english/internal/storage"
 	"zion-english/internal/utils"
+
+	"go.uber.org/zap"
 )
 
 type learningMaterialRow struct {
@@ -131,6 +134,14 @@ func handleLearningMaterials(w http.ResponseWriter, r *http.Request) {
 }
 
 func handleLearningMaterialsPath(w http.ResponseWriter, r *http.Request) {
+	if id, ok := extractPathID(r, "learning-materials", "/refresh-cover"); ok {
+		handleLearningMaterialRefreshCover(w, r, id)
+		return
+	}
+	if id, ok := extractPathID(r, "learning-materials", "/cover"); ok {
+		handleLearningMaterialCover(w, r, id)
+		return
+	}
 	if id, ok := extractPathID(r, "learning-materials", "/view"); ok {
 		handleLearningMaterialView(w, r, id)
 		return
@@ -171,12 +182,16 @@ func handleLearningMaterialCreate(w http.ResponseWriter, r *http.Request) {
 		ownerID = 0
 	}
 
+	title := strings.TrimSpace(req.Title)
+	description := strings.TrimSpace(req.Description)
+	url := strings.TrimSpace(req.URL)
+
 	id, err := dbRW.GetQueries().InsertLearningMaterial(ctx, queries.InsertLearningMaterialParams{
 		OwnerID:      ownerID,
-		Title:        strings.TrimSpace(req.Title),
-		Description:  strings.TrimSpace(req.Description),
-		Url:          strings.TrimSpace(req.URL),
-		ThumbnailUrl: resolveLearningMaterialThumbnail(ctx, req),
+		Title:        title,
+		Description:  description,
+		Url:          url,
+		ThumbnailUrl: "",
 		Access:       req.Access,
 		Status:       req.Status,
 	})
@@ -184,6 +199,21 @@ func handleLearningMaterialCreate(w http.ResponseWriter, r *http.Request) {
 		setErrorFlash(w, fmt.Sprintf("Failed to create material: %v", err))
 		HttpRedirect(w, r, "/learning-materials")
 		return
+	}
+
+	if coverURL, err := ensureLearningMaterialCover(ctx, id, title, ownerID); err != nil {
+		logs.Log().Warn("learning material cover generate failed",
+			zap.Int64("material_id", id),
+			zap.Error(err),
+		)
+	} else if err := dbRW.GetQueries().UpdateLearningMaterialThumbnail(ctx, queries.UpdateLearningMaterialThumbnailParams{
+		ThumbnailUrl: coverURL,
+		ID:           id,
+	}); err != nil {
+		logs.Log().Warn("learning material cover thumbnail update failed",
+			zap.Int64("material_id", id),
+			zap.Error(err),
+		)
 	}
 
 	if err := learningmaterials.ReplaceMaterialTags(ctx, dbRW.GetQueries(), id, req.TagLabels); err != nil {
@@ -231,6 +261,7 @@ func handleLearningMaterialView(w http.ResponseWriter, r *http.Request, material
 		Description:  material.Description,
 		URL:          material.Url,
 		ThumbnailURL: material.ThumbnailUrl,
+		CoverSVG:     loadLearningMaterialCoverSVG(ctx, materialID, material.ThumbnailUrl),
 		Access:       material.Access,
 		Status:       material.Status,
 		OwnerName:    ownerName,
@@ -289,7 +320,6 @@ func handleLearningMaterialEdit(w http.ResponseWriter, r *http.Request, material
 			Title:        material.Title,
 			Description:  material.Description,
 			URL:          material.Url,
-			ThumbnailURL: material.ThumbnailUrl,
 			Access:       material.Access,
 			Status:       material.Status,
 			SelectedTags: mapLearningMaterialTags(tags),
@@ -318,11 +348,23 @@ func handleLearningMaterialEdit(w http.ResponseWriter, r *http.Request, material
 			HttpRedirect(w, r, "/learning-materials")
 			return
 		}
+		title := strings.TrimSpace(req.Title)
+		description := strings.TrimSpace(req.Description)
+		url := strings.TrimSpace(req.URL)
+		thumbURL := material.ThumbnailUrl
+		if coverURL, err := ensureLearningMaterialCover(ctx, materialID, title, material.OwnerID); err != nil {
+			logs.Log().Warn("learning material cover generate failed",
+				zap.Int64("material_id", materialID),
+				zap.Error(err),
+			)
+		} else {
+			thumbURL = coverURL
+		}
 		if err := dbRW.GetQueries().UpdateLearningMaterial(ctx, queries.UpdateLearningMaterialParams{
-			Title:        strings.TrimSpace(req.Title),
-			Description:  strings.TrimSpace(req.Description),
-			Url:          strings.TrimSpace(req.URL),
-			ThumbnailUrl: resolveLearningMaterialThumbnail(ctx, req),
+			Title:        title,
+			Description:  description,
+			Url:          url,
+			ThumbnailUrl: thumbURL,
 			Access:       req.Access,
 			Status:       req.Status,
 			ID:           materialID,
@@ -372,6 +414,12 @@ func handleLearningMaterialDelete(w http.ResponseWriter, r *http.Request, materi
 		HttpRedirect(w, r, "/learning-materials")
 		return
 	}
+	if err := learningmaterials.DeleteMaterialCover(ctx, storage.Default(), materialID); err != nil {
+		logs.Log().Warn("learning material cover delete failed",
+			zap.Int64("material_id", materialID),
+			zap.Error(err),
+		)
+	}
 
 	insertAuditLogAs(ctx, user, "learning-materials", fmt.Sprintf("Deleted learning material #%d", materialID))
 	setSuccessFlash(w, "Learning material deleted successfully")
@@ -388,41 +436,129 @@ func parseLearningMaterialRequest(r *http.Request) learningmaterials.Request {
 		access = learningmaterials.AccessPublic
 	}
 	return learningmaterials.Request{
-		Title:        r.FormValue("title"),
-		Description:  r.FormValue("description"),
-		URL:          r.FormValue("url"),
-		ThumbnailURL: r.FormValue("thumbnail_url"),
-		Access:       access,
-		Status:       status,
-		TagLabels:    r.Form["tags"],
+		Title:       r.FormValue("title"),
+		Description: r.FormValue("description"),
+		URL:         r.FormValue("url"),
+		Access:      access,
+		Status:      status,
+		TagLabels:   r.Form["tags"],
 	}
 }
 
-func resolveLearningMaterialThumbnail(ctx context.Context, req learningmaterials.Request) string {
-	thumb := learningmaterials.NormalizeThumbnailURL(req.ThumbnailURL)
-	if thumb != "" {
-		return thumb
-	}
-	fetched, err := learningmaterials.ResolveThumbnailURL(ctx, req.URL)
-	if err != nil || fetched == "" {
-		return ""
-	}
-	return fetched
-}
-
-func handleLearningMaterialURLPreview(w http.ResponseWriter, r *http.Request) {
+func handleLearningMaterialCover(w http.ResponseWriter, r *http.Request, materialID int64) {
 	if !requireMethod(w, r, http.MethodGet) {
 		return
 	}
-
-	rawURL := strings.TrimSpace(r.URL.Query().Get("url"))
-	thumb, err := learningmaterials.ResolveThumbnailURL(r.Context(), rawURL)
-	writeJSON(w)
+	ctx := r.Context()
+	user := auth.GetUser(ctx)
+	material, err := dbRO.GetQueries().GetLearningMaterialByID(ctx, materialID)
 	if err != nil {
-		_ = json.NewEncoder(w).Encode(map[string]string{"thumbnail_url": ""})
+		HttpError(w, "Learning material not found", http.StatusNotFound)
 		return
 	}
-	_ = json.NewEncoder(w).Encode(map[string]string{"thumbnail_url": thumb})
+	if !learningmaterials.CanView(user, material.OwnerID, material.Status, material.Access) {
+		HttpError(w, MsgForbidden, http.StatusForbidden)
+		return
+	}
+	obj, err := storage.Default().Get(ctx, storage.CategoryLearningMaterialCovers, learningmaterials.CoverFilename(materialID))
+	if err != nil {
+		if errors.Is(err, storage.ErrObjectNotFound) {
+			HttpError(w, MsgNotFound, http.StatusNotFound)
+			return
+		}
+		HttpError(w, fmt.Sprintf("Failed to load cover: %v", err), http.StatusInternalServerError)
+		return
+	}
+	serveStorageObject(w, obj, "image/svg+xml", map[string]string{
+		"Cache-Control": "private, max-age=3600",
+	})
+}
+
+func handleLearningMaterialRefreshCover(w http.ResponseWriter, r *http.Request, materialID int64) {
+	if !requireMethod(w, r, http.MethodPost) {
+		return
+	}
+	ctx := r.Context()
+	user := auth.GetUser(ctx)
+	if user.Role != auth.RoleSuperuser {
+		HttpError(w, MsgForbidden, http.StatusForbidden)
+		return
+	}
+
+	material, err := dbRO.GetQueries().GetLearningMaterialByID(ctx, materialID)
+	if err != nil {
+		HttpError(w, "Learning material not found", http.StatusNotFound)
+		return
+	}
+
+	coverURL, err := ensureLearningMaterialCover(ctx, materialID, material.Title, material.OwnerID)
+	if err != nil {
+		HttpError(w, fmt.Sprintf("Failed to generate cover: %v", err), http.StatusInternalServerError)
+		return
+	}
+	if err := dbRW.GetQueries().UpdateLearningMaterialThumbnail(ctx, queries.UpdateLearningMaterialThumbnailParams{
+		ThumbnailUrl: coverURL,
+		ID:           materialID,
+	}); err != nil {
+		HttpError(w, fmt.Sprintf("Failed to update cover: %v", err), http.StatusInternalServerError)
+		return
+	}
+
+	insertAuditLogAs(ctx, user, "learning-materials", fmt.Sprintf("Refreshed cover for learning material #%d", materialID))
+
+	row := learningMaterialRow{
+		ID:           material.ID,
+		OwnerID:      material.OwnerID,
+		Title:        material.Title,
+		Description:  material.Description,
+		Url:          material.Url,
+		ThumbnailUrl: coverURL,
+		Access:       material.Access,
+		Status:       material.Status,
+		CreatedAt:    material.CreatedAt,
+		UpdatedAt:    material.UpdatedAt,
+	}
+	items, err := buildLearningMaterialListItems(ctx, []learningMaterialRow{row}, user)
+	if err != nil || len(items) == 0 {
+		HttpError(w, "Failed to render material card", http.StatusInternalServerError)
+		return
+	}
+	if err := frontend.LearningMaterialCard(items[0]).Render(ctx, w); err != nil {
+		HttpError(w, err.Error(), http.StatusInternalServerError)
+	}
+}
+
+func ensureLearningMaterialCover(ctx context.Context, materialID int64, title string, ownerID int64) (string, error) {
+	author, err := learningMaterialCoverAuthor(ctx, ownerID)
+	if err != nil {
+		return "", err
+	}
+	return learningmaterials.EnsureMaterialCover(ctx, storage.Default(), materialID, title, author)
+}
+
+func learningMaterialCoverAuthor(ctx context.Context, ownerID int64) (string, error) {
+	if ownerID == 0 {
+		return learningmaterials.CoverAuthorSuperuser, nil
+	}
+	name, err := resolveLearningMaterialOwnerName(ctx, ownerID)
+	if err != nil {
+		return "", err
+	}
+	if name == "" || name == "Unknown" {
+		return learningmaterials.CoverAuthorSuperuser, nil
+	}
+	return name, nil
+}
+
+func loadLearningMaterialCoverSVG(ctx context.Context, materialID int64, thumbnailURL string) string {
+	if !learningmaterials.IsAppCoverURL(thumbnailURL) {
+		return ""
+	}
+	svg, err := learningmaterials.LoadMaterialCoverSVG(ctx, storage.Default(), materialID)
+	if err != nil {
+		return ""
+	}
+	return string(svg)
 }
 
 func loadLearningMaterialWithTags(ctx context.Context, materialID int64) (queries.GetLearningMaterialByIDRow, []queries.TblLearningMaterialTag, error) {
@@ -535,6 +671,7 @@ func buildLearningMaterialListItems(ctx context.Context, rows []learningMaterial
 			Description:       row.Description,
 			URL:               row.Url,
 			ThumbnailURL:      row.ThumbnailUrl,
+			CoverSVG:          loadLearningMaterialCoverSVG(ctx, row.ID, row.ThumbnailUrl),
 			Access:            row.Access,
 			Status:            row.Status,
 			OwnerID:           ownerID,
@@ -549,6 +686,7 @@ func buildLearningMaterialListItems(ctx context.Context, rows []learningMaterial
 			AccessTone:        learningMaterialAccessTone(row.Access),
 			IsDeleted:         row.Status == learningmaterials.StatusDeleted,
 			CanEdit:           learningmaterials.CanEdit(user, row.OwnerID, row.Status),
+			CanRefreshCover:   user.Role == auth.RoleSuperuser,
 		})
 	}
 	return items, nil

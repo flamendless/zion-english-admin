@@ -15,7 +15,6 @@ type Request struct {
 	Title        string
 	Description  string
 	URL          string
-	ThumbnailURL string
 	Access       string
 	Status       string
 	TagLabels    []string
