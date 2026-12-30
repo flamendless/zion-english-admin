@@ -206,14 +206,14 @@ func handleLeaveRequestsList(w http.ResponseWriter, r *http.Request) {
 		teacherID := int64(0)
 		if tid := strings.TrimSpace(r.URL.Query().Get("teacherId")); tid != "" {
 			parsed, err := strconv.ParseInt(tid, 10, 64)
-			if err != nil || parsed <= 0 {
+			if err != nil || parsed < 0 {
 				HttpError(w, ErrInvalidTeacherID.Error(), http.StatusBadRequest)
 				return
 			}
 			teacherID = parsed
 		}
-		data.TeacherFilterID = strconv.FormatInt(teacherID, 10)
 		if teacherID > 0 {
+			data.TeacherFilterID = strconv.FormatInt(teacherID, 10)
 			data.TeacherFilterName = teacherNameByID(ctx, teacherID)
 		}
 		rows, err := dbRO.GetQueries().ListTeacherLeaveRequests(ctx, queries.ListTeacherLeaveRequestsParams{
