@@ -581,9 +581,9 @@ func parseClassRecordsQuery(r *http.Request) (classRecordsQuery, error) {
 		return classRecordsQuery{}, err
 	}
 
-	teacherIDStr := strings.TrimSpace(r.URL.Query().Get("teacherId"))
-	if teacherIDStr == "" {
-		teacherIDStr = strings.TrimSpace(r.URL.Query().Get("teacher"))
+	teacherIDRaw := strings.TrimSpace(r.URL.Query().Get("teacherId"))
+	if teacherIDRaw == "" {
+		teacherIDRaw = strings.TrimSpace(r.URL.Query().Get("teacher"))
 	}
 	statusFilter := r.URL.Query().Get("status")
 	nameFilter := firstQueryParam(r, "studentQ", "q")
@@ -595,21 +595,28 @@ func parseClassRecordsQuery(r *http.Request) (classRecordsQuery, error) {
 	role := auth.GetRole(r.Context())
 	var teacherID int64
 	showAll := false
-	if teacherIDStr == "" {
+	if teacherIDRaw == "" {
 		if !auth.HasAdminAccess(role) {
 			return classRecordsQuery{}, ErrMissingRequiredParameters
 		}
 		showAll = true
 	} else {
-		parsedID, err := strconv.ParseInt(teacherIDStr, 10, 64)
+		parsedID, err := parseOptionalTeacherFilterID(teacherIDRaw)
 		if err != nil {
-			return classRecordsQuery{}, ErrInvalidTeacherID
+			return classRecordsQuery{}, err
 		}
-		teacherID = parsedID
-		if auth.IsTeacherScoped(role) {
-			user := auth.GetUser(r.Context())
-			if teacherID != user.ID {
-				return classRecordsQuery{}, ErrForbidden
+		if parsedID == 0 {
+			if !auth.HasAdminAccess(role) {
+				return classRecordsQuery{}, ErrMissingRequiredParameters
+			}
+			showAll = true
+		} else {
+			teacherID = parsedID
+			if auth.IsTeacherScoped(role) {
+				user := auth.GetUser(r.Context())
+				if teacherID != user.ID {
+					return classRecordsQuery{}, ErrForbidden
+				}
 			}
 		}
 	}
