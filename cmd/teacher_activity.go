@@ -152,7 +152,11 @@ func handleTeacherActivity(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx := r.Context()
 	page := utils.ParsePageQuery(r)
-	filters := parseTeacherActivityFilters(r)
+	filters, err := parseTeacherActivityFilters(r)
+	if err != nil {
+		HttpError(w, err.Error(), http.StatusBadRequest)
+		return
+	}
 
 	filterParams := teacherActivityFilterParams(filters)
 	total, err := dbRO.GetQueries().CountTeacherActivityEventsFiltered(ctx, filterParams.count)
@@ -298,10 +302,10 @@ func teacherActivityFilterParams(f teacherActivityFilters) teacherActivityQueryB
 	return teacherActivityQueryBundle{count: count, summary: summary, list: list, aggregate: aggregate}
 }
 
-func parseTeacherActivityFilters(r *http.Request) teacherActivityFilters {
-	var teacherID int64
-	if raw := strings.TrimSpace(r.URL.Query().Get("teacherId")); raw != "" {
-		teacherID, _ = strconv.ParseInt(raw, 10, 64)
+func parseTeacherActivityFilters(r *http.Request) (teacherActivityFilters, error) {
+	teacherID, err := parseOptionalTeacherFilterID(r.URL.Query().Get("teacherId"))
+	if err != nil {
+		return teacherActivityFilters{}, err
 	}
 	return teacherActivityFilters{
 		teacherID: teacherID,
@@ -309,7 +313,7 @@ func parseTeacherActivityFilters(r *http.Request) teacherActivityFilters {
 		pagePathQ: strings.TrimSpace(r.URL.Query().Get("pagePath")),
 		startDate: utils.NormalizeDatePHT(r.URL.Query().Get("startDate")),
 		endDate:   utils.NormalizeDatePHT(r.URL.Query().Get("endDate")),
-	}
+	}, nil
 }
 
 func mapTeacherActivityItem(row queries.ListTeacherActivityEventsFilteredRow) frontend.TeacherActivityItem {

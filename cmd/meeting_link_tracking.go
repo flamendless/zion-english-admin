@@ -109,7 +109,11 @@ func handleMeetingLinkTracking(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx := r.Context()
 	page := utils.ParsePageQuery(r)
-	filters := parseMeetingLinkEventFilters(r)
+	filters, err := parseMeetingLinkEventFilters(r)
+	if err != nil {
+		HttpError(w, err.Error(), http.StatusBadRequest)
+		return
+	}
 
 	countParams, listParams := meetingLinkEventQueryParams(filters, int64(page.Size), int64((page.Number-1)*page.Size))
 	total, err := dbRO.GetQueries().CountTeacherMeetingLinkEventsFiltered(ctx, countParams)
@@ -155,10 +159,10 @@ func handleMeetingLinkTracking(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func parseMeetingLinkEventFilters(r *http.Request) meetingLinkEventFilters {
-	var teacherID int64
-	if raw := strings.TrimSpace(r.URL.Query().Get("teacherId")); raw != "" {
-		teacherID, _ = strconv.ParseInt(raw, 10, 64)
+func parseMeetingLinkEventFilters(r *http.Request) (meetingLinkEventFilters, error) {
+	teacherID, err := parseOptionalTeacherFilterID(r.URL.Query().Get("teacherId"))
+	if err != nil {
+		return meetingLinkEventFilters{}, err
 	}
 	return meetingLinkEventFilters{
 		teacherID: teacherID,
@@ -166,7 +170,7 @@ func parseMeetingLinkEventFilters(r *http.Request) meetingLinkEventFilters {
 		action:    strings.TrimSpace(r.URL.Query().Get("action")),
 		startDate: utils.NormalizeDatePHT(r.URL.Query().Get("startDate")),
 		endDate:   utils.NormalizeDatePHT(r.URL.Query().Get("endDate")),
-	}
+	}, nil
 }
 
 func meetingLinkEventQueryParams(f meetingLinkEventFilters, limit, offset int64) (queries.CountTeacherMeetingLinkEventsFilteredParams, queries.ListTeacherMeetingLinkEventsFilteredParams) {
