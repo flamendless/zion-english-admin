@@ -54,13 +54,17 @@ func handleTeachersEarningsPartial(w http.ResponseWriter, r *http.Request) {
 
 	ctx := r.Context()
 	page := utils.ParsePageQuery(r)
-	teacherIDStr := strings.TrimSpace(r.URL.Query().Get("teacherId"))
+	teacherID, parseErr := parseOptionalTeacherFilterID(r.URL.Query().Get("teacherId"))
+	if parseErr != nil {
+		HttpError(w, parseErr.Error(), http.StatusBadRequest)
+		return
+	}
 
 	var allRows []frontend.EarningsCutoffRow
 	var emptyMsg string
 	var err error
 
-	if teacherIDStr == "" {
+	if teacherID == 0 {
 		allRows, err = loadAllTeachersEarningsRows(ctx)
 		if err != nil {
 			HttpError(w, err.Error(), http.StatusInternalServerError)
@@ -70,11 +74,6 @@ func handleTeachersEarningsPartial(w http.ResponseWriter, r *http.Request) {
 			emptyMsg = "No class records yet."
 		}
 	} else {
-		teacherID, parseErr := strconv.ParseInt(teacherIDStr, 10, 64)
-		if parseErr != nil || teacherID <= 0 {
-			HttpError(w, ErrInvalidTeacherID.Error(), http.StatusBadRequest)
-			return
-		}
 		profile, loadErr := dbRO.GetQueries().GetTeacherProfileByID(ctx, teacherID)
 		if loadErr != nil {
 			if errors.Is(loadErr, sql.ErrNoRows) {

@@ -216,14 +216,11 @@ func parseDocumentFilters(r *http.Request) (documentFilters, error) {
 	if filters.Status != "" && !constants.ValidTeacherDocumentStatus(filters.Status) {
 		return documentFilters{}, ErrInvalidDocumentStatus
 	}
-	teacherIDStr := strings.TrimSpace(r.URL.Query().Get("teacherId"))
-	if teacherIDStr != "" {
-		teacherID, err := strconv.ParseInt(teacherIDStr, 10, 64)
-		if err != nil {
-			return documentFilters{}, ErrInvalidTeacherID
-		}
-		filters.TeacherID = teacherID
+	teacherID, err := parseOptionalTeacherFilterID(r.URL.Query().Get("teacherId"))
+	if err != nil {
+		return documentFilters{}, err
 	}
+	filters.TeacherID = teacherID
 	return filters, nil
 }
 

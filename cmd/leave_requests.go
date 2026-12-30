@@ -203,17 +203,13 @@ func handleLeaveRequestsList(w http.ResponseWriter, r *http.Request) {
 		}
 		data.ActiveLeaveRanges = buildActiveLeaveRanges(allRows)
 	case auth.RoleSuperuser, auth.RoleAdmin:
-		teacherID := int64(0)
-		if tid := strings.TrimSpace(r.URL.Query().Get("teacherId")); tid != "" {
-			parsed, err := strconv.ParseInt(tid, 10, 64)
-			if err != nil || parsed < 0 {
-				HttpError(w, ErrInvalidTeacherID.Error(), http.StatusBadRequest)
-				return
-			}
-			teacherID = parsed
+		teacherID, err := parseOptionalTeacherFilterID(r.URL.Query().Get("teacherId"))
+		if err != nil {
+			HttpError(w, err.Error(), http.StatusBadRequest)
+			return
 		}
 		if teacherID > 0 {
-			data.TeacherFilterID = strconv.FormatInt(teacherID, 10)
+			data.TeacherFilterID = formatOptionalTeacherFilterID(teacherID)
 			data.TeacherFilterName = teacherNameByID(ctx, teacherID)
 		}
 		rows, err := dbRO.GetQueries().ListTeacherLeaveRequests(ctx, queries.ListTeacherLeaveRequestsParams{

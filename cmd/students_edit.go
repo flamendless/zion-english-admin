@@ -463,7 +463,7 @@ func handleStudents(w http.ResponseWriter, r *http.Request) {
 		ParentFilter:            parentFilter,
 		TeacherAssignmentFilter: teacherAssignmentFilter,
 		TestSeedFilter:          testSeedFilter,
-		TeacherID:               strconv.FormatInt(teacherID, 10),
+		TeacherID:               formatOptionalTeacherFilterID(teacherID),
 		TeacherName:             teacherName,
 		SortBy:                  sort.By,
 		SortOrder:               string(sort.Order),
