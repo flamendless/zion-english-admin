@@ -9,6 +9,27 @@ import (
 	"zion-english/internal/utils"
 )
 
+// parseOptionalTeacherFilterID parses teacherId for optional admin list filters.
+// Empty string and "0" mean all teachers. Malformed or negative values are invalid.
+func parseOptionalTeacherFilterID(raw string) (int64, error) {
+	tid := strings.TrimSpace(raw)
+	if tid == "" || tid == "0" {
+		return 0, nil
+	}
+	parsed, err := strconv.ParseInt(tid, 10, 64)
+	if err != nil || parsed < 0 {
+		return 0, ErrInvalidTeacherID
+	}
+	return parsed, nil
+}
+
+func formatOptionalTeacherFilterID(teacherID int64) string {
+	if teacherID <= 0 {
+		return ""
+	}
+	return strconv.FormatInt(teacherID, 10)
+}
+
 func extractPathID(r *http.Request, segment, suffix string) (int64, bool) {
 	cfg := conf.Conf()
 	prefix := strings.TrimSuffix(cfg.BasePath, "/") + "/" + segment + "/"

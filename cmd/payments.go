@@ -111,13 +111,12 @@ func handlePaymentsPartial(w http.ResponseWriter, r *http.Request) {
 
 	scopeTeacherID := paymentsTeacherScope(role, auth.GetUser(r.Context()).ID)
 	if auth.HasAdminAccess(role) {
-		teacherIDStr := strings.TrimSpace(r.URL.Query().Get("teacherId"))
-		if teacherIDStr != "" {
-			parsedID, parseErr := strconv.ParseInt(teacherIDStr, 10, 64)
-			if parseErr != nil || parsedID <= 0 {
-				HttpError(w, ErrInvalidTeacherID.Error(), http.StatusBadRequest)
-				return
-			}
+		parsedID, parseErr := parseOptionalTeacherFilterID(r.URL.Query().Get("teacherId"))
+		if parseErr != nil {
+			HttpError(w, parseErr.Error(), http.StatusBadRequest)
+			return
+		}
+		if parsedID > 0 {
 			scopeTeacherID = parsedID
 		}
 	}

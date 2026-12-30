@@ -262,14 +262,11 @@ func parseIntroVideoFilters(r *http.Request) (introVideoFilters, error) {
 	if filters.Status != "" && !constants.ValidTeacherIntroVideoStatus(filters.Status) {
 		return introVideoFilters{}, ErrInvalidIntroVideoStatus
 	}
-	teacherIDStr := strings.TrimSpace(r.URL.Query().Get("teacherId"))
-	if teacherIDStr != "" {
-		teacherID, err := strconv.ParseInt(teacherIDStr, 10, 64)
-		if err != nil {
-			return introVideoFilters{}, ErrInvalidTeacherID
-		}
-		filters.TeacherID = teacherID
+	teacherID, err := parseOptionalTeacherFilterID(r.URL.Query().Get("teacherId"))
+	if err != nil {
+		return introVideoFilters{}, err
 	}
+	filters.TeacherID = teacherID
 	return filters, nil
 }
 
