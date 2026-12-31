@@ -25,8 +25,13 @@ templ ClassRecordRow(record ClassRecordRowData, showTeacher bool, openStudentPro
 		{{ studentID = record.StudentIDStr() }}
 	}
 	<tr class={ record.RowClass() }>
-		<td class="class-record-status-cell" data-label="Conducted?">
-			@ClassRecordStatusIcon(record)
+		<td class="class-record-status-cell" data-label="Status">
+			<div class="class-record-status-value">
+				@ClassRecordStatusIcon(record)
+				if record.IsTrialClass {
+					@TrialClassPill()
+				}
+			</div>
 		</td>
 		<td class="class-record-date-cell" data-label="Date">{ record.Date }</td>
 		<td class="time-range-cell" data-label="Time" title={ record.TimeRangeDisplay() }>{ record.TimeRangeDisplay() }</td>

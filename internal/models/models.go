@@ -169,6 +169,7 @@ type ClassRecordView struct {
 	DurationMinutes  int64      `json:"durationMinutes"`
 	Rate             float64    `json:"rate"`
 	Currency         string     `json:"currency"`
+	IsTrialClass     bool       `json:"isTrialClass"`
 	Status           string     `json:"status"`
 	Reason           string     `json:"reason"`
 	Notes            string     `json:"notes"`

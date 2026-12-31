@@ -1773,6 +1773,10 @@ templ GlobalIncludes() {
 			background-color: var(--color-warning-bg) !important;
 		}
 
+		tr.row-trial-class:not(.row-cancelled):not(.row-rescheduled):not(.row-deleted) {
+			background-color: var(--color-info-bg) !important;
+		}
+
 		tr.row-cutoff-first:not(.row-cancelled):not(.row-rescheduled):not(.row-deleted) {
 			background-color: var(--color-warning-bg) !important;
 		}
@@ -4893,6 +4897,10 @@ templ GlobalIncludes() {
 				background: var(--color-success-bg);
 			}
 
+			html.list-view-cards .data-list-view-root .table-stack-mobile tbody tr.row-trial-class:not(.row-cancelled):not(.row-rescheduled):not(.row-deleted) {
+				background: var(--color-info-bg);
+			}
+
 			html.list-view-cards .data-list-view-root .table-stack-mobile tbody tr:hover {
 				background-color: var(--color-surface);
 			}
@@ -4906,6 +4914,12 @@ templ GlobalIncludes() {
 			html.list-view-cards .data-list-view-root .table-stack-mobile tbody tr.teacher-deleted:hover, 
 			html.list-view-cards .data-list-view-root .table-stack-mobile tbody tr.row-cancelled:hover {
 				background: var(--color-error-bg);
+			}
+
+			html.list-view-cards .data-list-view-root .table-stack-mobile tbody tr.row-cutoff-first:not(.row-cancelled):not(.row-rescheduled):not(.row-deleted):hover,
+			html.list-view-cards .data-list-view-root .table-stack-mobile tbody tr.row-cutoff-second:not(.row-cancelled):not(.row-rescheduled):not(.row-deleted):hover,
+			html.list-view-cards .data-list-view-root .table-stack-mobile tbody tr.row-trial-class:not(.row-cancelled):not(.row-rescheduled):not(.row-deleted):hover {
+				background: inherit;
 			}
 
 			html.list-view-cards .data-list-view-root .table-stack-mobile td {
@@ -5043,6 +5057,60 @@ templ GlobalIncludes() {
 				display: block;
 				text-align: right;
 				line-height: 1.4;
+			}
+
+			html.list-view-cards #classesTable td.class-record-status-cell,
+			html.list-view-cards #hubClassesTable td.class-record-status-cell {
+				width: auto;
+				max-width: none;
+				text-align: right;
+			}
+
+			html.list-view-cards #classesTable td[data-label="Student"],
+			html.list-view-cards #hubClassesTable td[data-label="Student"],
+			html.list-view-cards #classesTable td[data-label="Teacher"],
+			html.list-view-cards #hubClassesTable td[data-label="Teacher"] {
+				display: block;
+				border-bottom: 1px solid var(--color-border-subtle);
+				padding-bottom: var(--space-3);
+				margin-bottom: var(--space-1);
+				text-align: left;
+			}
+
+			html.list-view-cards #classesTable td[data-label="Student"]::before,
+			html.list-view-cards #hubClassesTable td[data-label="Student"]::before,
+			html.list-view-cards #classesTable td[data-label="Teacher"]::before,
+			html.list-view-cards #hubClassesTable td[data-label="Teacher"]::before {
+				content: none;
+				display: none;
+			}
+
+			html.list-view-cards #classesTable .class-record-status-value,
+			html.list-view-cards #hubClassesTable .class-record-status-value {
+				display: inline-flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: flex-end;
+				gap: var(--space-2);
+				margin-left: auto;
+			}
+
+			html.list-view-cards #classesTable .class-record-date-cell,
+			html.list-view-cards #hubClassesTable .class-record-date-cell,
+			html.list-view-cards #classesTable .time-range-cell,
+			html.list-view-cards #hubClassesTable .time-range-cell {
+				white-space: nowrap;
+			}
+
+			html.list-view-cards #classesTable .class-record-note-cell,
+			html.list-view-cards #hubClassesTable .class-record-note-cell {
+				min-width: 0;
+			}
+
+			html.list-view-cards #classesTable .class-record-note-cell .table-truncate-text,
+			html.list-view-cards #hubClassesTable .class-record-note-cell .table-truncate-text {
+				white-space: normal;
+				text-align: right;
 			}
 
 		/* ============================= */

@@ -127,15 +127,21 @@ func ClassViewModal(data EditClassData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "</div></div><div class=\"class-view-hero-badges\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
+		}
+		if data.IsTrialClass {
+			templ_7745c5c3_Err = TrialClassPill().Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
 		}
 		templ_7745c5c3_Err = StatusPill(capitalizeStatus(data.Status), ClassStatusPillTone(data.Status), true).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -172,7 +178,7 @@ func ClassViewModal(data EditClassData) templ.Component {
 				var templ_7745c5c3_Var4 string
 				templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(data.Notes)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/class_view.templ`, Line: 58, Col: 57}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/class_view.templ`, Line: 63, Col: 57}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 				if templ_7745c5c3_Err != nil {
@@ -295,7 +301,7 @@ func ClassViewMetaPill(kind, value string, tone PillTone) templ.Component {
 		var templ_7745c5c3_Var7 string
 		templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.ResolveAttributeValue(kind + ": " + value)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/class_view.templ`, Line: 95, Col: 68}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/class_view.templ`, Line: 100, Col: 68}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var7)
 		if templ_7745c5c3_Err != nil {
@@ -308,7 +314,7 @@ func ClassViewMetaPill(kind, value string, tone PillTone) templ.Component {
 		var templ_7745c5c3_Var8 string
 		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.ResolveAttributeValue(kind)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/class_view.templ`, Line: 95, Col: 83}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/class_view.templ`, Line: 100, Col: 83}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 		if templ_7745c5c3_Err != nil {
@@ -358,7 +364,7 @@ func ClassViewRateMetaPill(rate float64, currency string) templ.Component {
 		var templ_7745c5c3_Var10 string
 		templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.ResolveAttributeValue("Rate: " + formatRate(rate, currency))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/class_view.templ`, Line: 101, Col: 113}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/class_view.templ`, Line: 106, Col: 113}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
 		if templ_7745c5c3_Err != nil {
@@ -401,7 +407,7 @@ func ClassViewModalStyles() templ.Component {
 			templ_7745c5c3_Var11 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<style>\r\n\t\t.class-view-body .entity-view-hero-main {\r\n\t\t\tmin-width: 0;\r\n\t\t\tflex: 1;\r\n\t\t}\r\n\r\n\t\t.class-view-meta-row {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-wrap: nowrap;\r\n\t\t\tgap: var(--space-1);\r\n\t\t\twidth: 100%;\r\n\t\t\tmax-width: 100%;\r\n\t\t}\r\n\r\n\t\t.class-view-meta-pill {\r\n\t\t\tflex: 1 1 0;\r\n\t\t\tmin-width: 0;\r\n\t\t\tdisplay: flex;\r\n\t\t}\r\n\r\n\t\t.class-view-meta-pill .pill {\r\n\t\t\twidth: 100%;\r\n\t\t\tjustify-content: center;\r\n\t\t\tpadding: 6px 8px;\r\n\t\t\tfont-size: 0.75rem;\r\n\t\t\tline-height: 1.3;\r\n\t\t\tfont-variant-numeric: tabular-nums;\r\n\t\t\toverflow: hidden;\r\n\t\t\ttext-overflow: ellipsis;\r\n\t\t\twhite-space: nowrap;\r\n\t\t}\r\n\r\n\t\t.class-view-meta-pill--rate .rate-pill {\r\n\t\t\twidth: 100%;\r\n\t\t\tjustify-content: center;\r\n\t\t\tpadding: 6px 8px;\r\n\t\t\tfont-size: 0.75rem;\r\n\t\t}\r\n\r\n\t\t.class-view-meta-pill--duration .duration-pill {\r\n\t\t\twidth: 100%;\r\n\t\t\tjustify-content: center;\r\n\t\t\tpadding: 6px 8px;\r\n\t\t\tfont-size: 0.75rem;\r\n\t\t}\r\n\r\n\t\t.class-view-note {\r\n\t\t\tpadding: 0;\r\n\t\t\tborder: none;\r\n\t\t\tbackground: none;\r\n\t\t}\r\n\r\n\t\t#classViewModalHost .modal-overlay {\r\n\t\t\tz-index: 1100;\r\n\t\t}\r\n\r\n\t\t.class-view-footer {\r\n\t\t\tjustify-content: flex-end;\r\n\t\t\tpadding: var(--space-4);\r\n\t\t\tborder-top: 1px solid var(--color-border-subtle);\r\n\t\t}\r\n\r\n\t\t.class-view-footer-actions {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-wrap: wrap;\r\n\t\t\talign-items: center;\r\n\t\t\tjustify-content: flex-end;\r\n\t\t\tgap: var(--space-2);\r\n\t\t}\r\n\r\n\t\t.class-view-footer-actions .scheduled-class-actions,\r\n\t\t.class-view-footer-actions .icon-action-btn {\r\n\t\t\tmargin-top: 0;\r\n\t\t}\r\n\t</style>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "<style>\r\n\t\t.class-view-body .entity-view-hero-main {\r\n\t\t\tmin-width: 0;\r\n\t\t\tflex: 1;\r\n\t\t}\r\n\r\n\t\t.class-view-hero-badges {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-direction: column;\r\n\t\t\talign-items: flex-end;\r\n\t\t\tgap: var(--space-2);\r\n\t\t\tflex-shrink: 0;\r\n\t\t}\r\n\r\n\t\t.class-view-meta-row {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-wrap: nowrap;\r\n\t\t\tgap: var(--space-1);\r\n\t\t\twidth: 100%;\r\n\t\t\tmax-width: 100%;\r\n\t\t}\r\n\r\n\t\t.class-view-meta-pill {\r\n\t\t\tflex: 1 1 0;\r\n\t\t\tmin-width: 0;\r\n\t\t\tdisplay: flex;\r\n\t\t}\r\n\r\n\t\t.class-view-meta-pill .pill {\r\n\t\t\twidth: 100%;\r\n\t\t\tjustify-content: center;\r\n\t\t\tpadding: 6px 8px;\r\n\t\t\tfont-size: 0.75rem;\r\n\t\t\tline-height: 1.3;\r\n\t\t\tfont-variant-numeric: tabular-nums;\r\n\t\t\toverflow: hidden;\r\n\t\t\ttext-overflow: ellipsis;\r\n\t\t\twhite-space: nowrap;\r\n\t\t}\r\n\r\n\t\t.class-view-meta-pill--rate .rate-pill {\r\n\t\t\twidth: 100%;\r\n\t\t\tjustify-content: center;\r\n\t\t\tpadding: 6px 8px;\r\n\t\t\tfont-size: 0.75rem;\r\n\t\t}\r\n\r\n\t\t.class-view-meta-pill--duration .duration-pill {\r\n\t\t\twidth: 100%;\r\n\t\t\tjustify-content: center;\r\n\t\t\tpadding: 6px 8px;\r\n\t\t\tfont-size: 0.75rem;\r\n\t\t}\r\n\r\n\t\t.class-view-note {\r\n\t\t\tpadding: 0;\r\n\t\t\tborder: none;\r\n\t\t\tbackground: none;\r\n\t\t}\r\n\r\n\t\t#classViewModalHost .modal-overlay {\r\n\t\t\tz-index: 1100;\r\n\t\t}\r\n\r\n\t\t.class-view-footer {\r\n\t\t\tjustify-content: flex-end;\r\n\t\t\tpadding: var(--space-4);\r\n\t\t\tborder-top: 1px solid var(--color-border-subtle);\r\n\t\t}\r\n\r\n\t\t.class-view-footer-actions {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-wrap: wrap;\r\n\t\t\talign-items: center;\r\n\t\t\tjustify-content: flex-end;\r\n\t\t\tgap: var(--space-2);\r\n\t\t}\r\n\r\n\t\t.class-view-footer-actions .scheduled-class-actions,\r\n\t\t.class-view-footer-actions .icon-action-btn {\r\n\t\t\tmargin-top: 0;\r\n\t\t}\r\n\t</style>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

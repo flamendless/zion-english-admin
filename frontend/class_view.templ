@@ -39,7 +39,12 @@ templ ClassViewModal(data EditClassData) {
 							@ClassViewRateMetaPill(data.Rate, data.Currency)
 						</div>
 					</div>
-					@StatusPill(capitalizeStatus(data.Status), ClassStatusPillTone(data.Status), true)
+					<div class="class-view-hero-badges">
+						if data.IsTrialClass {
+							@TrialClassPill()
+						}
+						@StatusPill(capitalizeStatus(data.Status), ClassStatusPillTone(data.Status), true)
+					</div>
 				</div>
 				if len(data.LearningMaterials) > 0 {
 					<div class="entity-view-card">
@@ -108,6 +113,14 @@ templ ClassViewModalStyles() {
 		.class-view-body .entity-view-hero-main {
 			min-width: 0;
 			flex: 1;
+		}
+
+		.class-view-hero-badges {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			gap: var(--space-2);
+			flex-shrink: 0;
 		}
 
 		.class-view-meta-row {
