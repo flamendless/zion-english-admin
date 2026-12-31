@@ -44,7 +44,7 @@ func PayrollSession(data PayrollSessionData) templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\r\n\t\t\t.payroll-session-header-actions {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-wrap: wrap;\r\n\t\t\t\tgap: var(--space-2);\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tjustify-content: flex-end;\r\n\t\t\t}\r\n\t\t\t.payroll-session-header-actions .btn {\r\n\t\t\t\tmargin-top: 0;\r\n\t\t\t\theight: 36px;\r\n\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tpadding: 0 var(--space-4);\r\n\t\t\t\tfont-size: 0.875rem;\r\n\t\t\t}\r\n\t\t\t.payroll-session-back {\r\n\t\t\t\tmargin: 0 0 var(--space-3);\r\n\t\t\t\tfont-size: 0.875rem;\r\n\t\t\t}\r\n\t\t\t.payroll-session-back a {\r\n\t\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\t\ttext-decoration: none;\r\n\t\t\t}\r\n\t\t\t.payroll-session-back a:hover {\r\n\t\t\t\tcolor: var(--color-primary);\r\n\t\t\t}\r\n\t\t\t.payroll-teacher-status-cell {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-direction: column;\r\n\t\t\t\talign-items: flex-start;\r\n\t\t\t\tgap: var(--space-1);\r\n\t\t\t\tmax-width: 16rem;\r\n\t\t\t}\r\n\t\t\t.payroll-teacher-status-desc {\r\n\t\t\t\tmargin: 0;\r\n\t\t\t\tfont-size: 0.8125rem;\r\n\t\t\t\tline-height: 1.4;\r\n\t\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\t}\r\n\t\t</style><script>\r\n\t\t\twindow.closeReportViewModal = function () {\r\n\t\t\t\tconst host = document.getElementById('reportViewModalHost');\r\n\t\t\t\tif (host) host.innerHTML = '';\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t};\r\n\t\t\twindow.closeReportPaymentModal = function () {\r\n\t\t\t\tconst host = document.getElementById('reportPaymentModalHost');\r\n\t\t\t\tif (host) host.innerHTML = '';\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t};\r\n\t\t\twindow.closeReportSummaryModal = function () {\r\n\t\t\t\tconst modal = document.getElementById('reportSummaryModal');\r\n\t\t\t\tif (modal) modal.hidden = true;\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t};\r\n\t\t\twindow.openReportSummaryModal = function () {\r\n\t\t\t\tconst modal = document.getElementById('reportSummaryModal');\r\n\t\t\t\tif (!modal) return;\r\n\t\t\t\tconst monthInput = document.getElementById('summaryReportMonth');\r\n\t\t\t\tconst presetSelect = document.getElementById('summaryDatePreset');\r\n\t\t\t\tconst roleTeacher = document.querySelector('#reportSummaryForm input[name=\"roleTeacher\"]');\r\n\t\t\t\tconst roleAdmin = document.querySelector('#reportSummaryForm input[name=\"roleAdmin\"]');\r\n\t\t\t\tconst sessionMonth = document.getElementById('payrollSessionMonth');\r\n\t\t\t\tconst sessionPreset = document.getElementById('payrollSessionPreset');\r\n\t\t\t\tconst sessionRoleTeacher = document.getElementById('payrollSessionRoleTeacher');\r\n\t\t\t\tconst sessionRoleAdmin = document.getElementById('payrollSessionRoleAdmin');\r\n\t\t\t\tif (monthInput && sessionMonth) monthInput.value = sessionMonth.value;\r\n\t\t\t\tif (presetSelect && sessionPreset) presetSelect.value = sessionPreset.value;\r\n\t\t\t\tif (roleTeacher && sessionRoleTeacher) roleTeacher.checked = sessionRoleTeacher.value === '1';\r\n\t\t\t\tif (roleAdmin && sessionRoleAdmin) roleAdmin.checked = sessionRoleAdmin.value === '1';\r\n\t\t\t\tmodal.hidden = false;\r\n\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t};\r\n\t\t\tdocument.addEventListener('DOMContentLoaded', function () {\r\n\t\t\t\tdocument.body.addEventListener('click', function (e) {\r\n\t\t\t\t\tif (e.target.closest('[data-open-report-summary-modal]')) {\r\n\t\t\t\t\t\twindow.openReportSummaryModal();\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif (e.target.closest('.report-summary-close')) window.closeReportSummaryModal();\r\n\t\t\t\t\tif (e.target.closest('.report-view-close')) window.closeReportViewModal();\r\n\t\t\t\t\tif (e.target.closest('.report-payment-close')) window.closeReportPaymentModal();\r\n\t\t\t\t\tconst auditTrigger = e.target.closest('[data-open-payroll-audit-modal]');\r\n\t\t\t\t\tif (auditTrigger && window.openPayrollAuditModal) {\r\n\t\t\t\t\t\te.preventDefault();\r\n\t\t\t\t\t\twindow.openPayrollAuditModal(\r\n\t\t\t\t\t\t\tauditTrigger.getAttribute('data-audit-url'),\r\n\t\t\t\t\t\t\tauditTrigger.getAttribute('data-teacher-name'),\r\n\t\t\t\t\t\t);\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif (e.target.closest('.payroll-audit-close')) window.closePayrollAuditModal();\r\n\t\t\t\t});\r\n\t\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\r\n\t\t\t\t\tif (evt.detail.target.id === 'payrollTeachersTableBody' && window.closePayrollAuditModal) {\r\n\t\t\t\t\t\twindow.closePayrollAuditModal();\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif (evt.detail.target.id === 'payrollTeacherEditModalHost') {\r\n\t\t\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif (evt.detail.target.id === 'payrollTeachersTableBody') {\r\n\t\t\t\t\t\tconst host = document.getElementById('payrollTeacherEditModalHost');\r\n\t\t\t\t\t\tif (host) host.innerHTML = '';\r\n\t\t\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif (evt.detail.target.id === 'reportViewModalHost' || evt.detail.target.id === 'reportPaymentModalHost') {\r\n\t\t\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t\t\t}\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t</script></head><body>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<style>\r\n\t\t\t.payroll-session-header-actions {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-wrap: wrap;\r\n\t\t\t\tgap: var(--space-2);\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tjustify-content: flex-end;\r\n\t\t\t}\r\n\t\t\t.payroll-session-header-actions .btn {\r\n\t\t\t\tmargin-top: 0;\r\n\t\t\t\theight: 36px;\r\n\t\t\t\tdisplay: inline-flex;\r\n\t\t\t\talign-items: center;\r\n\t\t\t\tpadding: 0 var(--space-4);\r\n\t\t\t\tfont-size: 0.875rem;\r\n\t\t\t}\r\n\t\t\t.payroll-session-header-actions .icon-action-btn {\r\n\t\t\t\tmargin-top: 0;\r\n\t\t\t}\r\n\t\t\t.payroll-session-back {\r\n\t\t\t\tmargin: 0 0 var(--space-3);\r\n\t\t\t\tfont-size: 0.875rem;\r\n\t\t\t}\r\n\t\t\t.payroll-session-back a {\r\n\t\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\t\ttext-decoration: none;\r\n\t\t\t}\r\n\t\t\t.payroll-session-back a:hover {\r\n\t\t\t\tcolor: var(--color-primary);\r\n\t\t\t}\r\n\t\t\t.payroll-teacher-status-cell {\r\n\t\t\t\tdisplay: flex;\r\n\t\t\t\tflex-direction: column;\r\n\t\t\t\talign-items: flex-start;\r\n\t\t\t\tgap: var(--space-1);\r\n\t\t\t\tmax-width: 16rem;\r\n\t\t\t}\r\n\t\t\t.payroll-teacher-status-desc {\r\n\t\t\t\tmargin: 0;\r\n\t\t\t\tfont-size: 0.8125rem;\r\n\t\t\t\tline-height: 1.4;\r\n\t\t\t\tcolor: var(--color-muted-foreground);\r\n\t\t\t}\r\n\t\t</style><script>\r\n\t\t\twindow.closeReportViewModal = function () {\r\n\t\t\t\tconst host = document.getElementById('reportViewModalHost');\r\n\t\t\t\tif (host) host.innerHTML = '';\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t};\r\n\t\t\twindow.closeReportPaymentModal = function () {\r\n\t\t\t\tconst host = document.getElementById('reportPaymentModalHost');\r\n\t\t\t\tif (host) host.innerHTML = '';\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t};\r\n\t\t\twindow.closeReportSummaryModal = function () {\r\n\t\t\t\tconst modal = document.getElementById('reportSummaryModal');\r\n\t\t\t\tif (modal) modal.hidden = true;\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t};\r\n\t\t\twindow.openReportSummaryModal = function () {\r\n\t\t\t\tconst modal = document.getElementById('reportSummaryModal');\r\n\t\t\t\tif (!modal) return;\r\n\t\t\t\tconst monthInput = document.getElementById('summaryReportMonth');\r\n\t\t\t\tconst presetSelect = document.getElementById('summaryDatePreset');\r\n\t\t\t\tconst roleTeacher = document.querySelector('#reportSummaryForm input[name=\"roleTeacher\"]');\r\n\t\t\t\tconst roleAdmin = document.querySelector('#reportSummaryForm input[name=\"roleAdmin\"]');\r\n\t\t\t\tconst sessionMonth = document.getElementById('payrollSessionMonth');\r\n\t\t\t\tconst sessionPreset = document.getElementById('payrollSessionPreset');\r\n\t\t\t\tconst sessionRoleTeacher = document.getElementById('payrollSessionRoleTeacher');\r\n\t\t\t\tconst sessionRoleAdmin = document.getElementById('payrollSessionRoleAdmin');\r\n\t\t\t\tif (monthInput && sessionMonth) monthInput.value = sessionMonth.value;\r\n\t\t\t\tif (presetSelect && sessionPreset) presetSelect.value = sessionPreset.value;\r\n\t\t\t\tif (roleTeacher && sessionRoleTeacher) roleTeacher.checked = sessionRoleTeacher.value === '1';\r\n\t\t\t\tif (roleAdmin && sessionRoleAdmin) roleAdmin.checked = sessionRoleAdmin.value === '1';\r\n\t\t\t\tmodal.hidden = false;\r\n\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t};\r\n\t\t\tdocument.addEventListener('DOMContentLoaded', function () {\r\n\t\t\t\tdocument.body.addEventListener('click', function (e) {\r\n\t\t\t\t\tif (e.target.closest('[data-open-report-summary-modal]')) {\r\n\t\t\t\t\t\twindow.openReportSummaryModal();\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif (e.target.closest('.report-summary-close')) window.closeReportSummaryModal();\r\n\t\t\t\t\tif (e.target.closest('.report-view-close')) window.closeReportViewModal();\r\n\t\t\t\t\tif (e.target.closest('.report-payment-close')) window.closeReportPaymentModal();\r\n\t\t\t\t\tconst auditTrigger = e.target.closest('[data-open-payroll-audit-modal]');\r\n\t\t\t\t\tif (auditTrigger && window.openPayrollAuditModal) {\r\n\t\t\t\t\t\te.preventDefault();\r\n\t\t\t\t\t\twindow.openPayrollAuditModal(\r\n\t\t\t\t\t\t\tauditTrigger.getAttribute('data-audit-url'),\r\n\t\t\t\t\t\t\tauditTrigger.getAttribute('data-teacher-name'),\r\n\t\t\t\t\t\t);\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif (e.target.closest('.payroll-audit-close')) window.closePayrollAuditModal();\r\n\t\t\t\t});\r\n\t\t\t\tdocument.body.addEventListener('htmx:afterSwap', function (evt) {\r\n\t\t\t\t\tif (evt.detail.target.id === 'payrollTeachersTableBody' && window.closePayrollAuditModal) {\r\n\t\t\t\t\t\twindow.closePayrollAuditModal();\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif (evt.detail.target.id === 'payrollTeacherEditModalHost') {\r\n\t\t\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif (evt.detail.target.id === 'payrollTeachersTableBody') {\r\n\t\t\t\t\t\tconst host = document.getElementById('payrollTeacherEditModalHost');\r\n\t\t\t\t\t\tif (host) host.innerHTML = '';\r\n\t\t\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif (evt.detail.target.id === 'reportViewModalHost' || evt.detail.target.id === 'reportPaymentModalHost') {\r\n\t\t\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t\t\t}\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t</script></head><body>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -71,7 +71,7 @@ func PayrollSession(data PayrollSessionData) templ.Component {
 		var templ_7745c5c3_Var2 templ.SafeURL
 		templ_7745c5c3_Var2, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/payroll"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 129, Col: 66}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 132, Col: 66}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var2))
 		if templ_7745c5c3_Err != nil {
@@ -84,7 +84,7 @@ func PayrollSession(data PayrollSessionData) templ.Component {
 		var templ_7745c5c3_Var3 string
 		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.SessionMonth())
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 130, Col: 76}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 133, Col: 76}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 		if templ_7745c5c3_Err != nil {
@@ -97,7 +97,7 @@ func PayrollSession(data PayrollSessionData) templ.Component {
 		var templ_7745c5c3_Var4 string
 		templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.SessionPreset())
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 131, Col: 78}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 134, Col: 78}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var4)
 		if templ_7745c5c3_Err != nil {
@@ -110,7 +110,7 @@ func PayrollSession(data PayrollSessionData) templ.Component {
 		var templ_7745c5c3_Var5 string
 		templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.RoleTeacherWire())
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 132, Col: 85}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 135, Col: 85}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 		if templ_7745c5c3_Err != nil {
@@ -123,7 +123,7 @@ func PayrollSession(data PayrollSessionData) templ.Component {
 		var templ_7745c5c3_Var6 string
 		templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.RoleAdminWire())
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 133, Col: 81}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 136, Col: 81}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var6)
 		if templ_7745c5c3_Err != nil {
@@ -136,7 +136,7 @@ func PayrollSession(data PayrollSessionData) templ.Component {
 		var templ_7745c5c3_Var7 string
 		templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs(data.PeriodLabel)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 136, Col: 45}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 139, Col: 45}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
 		if templ_7745c5c3_Err != nil {
@@ -149,18 +149,30 @@ func PayrollSession(data PayrollSessionData) templ.Component {
 		var templ_7745c5c3_Var8 string
 		templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(data.Status.Label())
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 137, Col: 69}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 140, Col: 69}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</p></div><div class=\"payroll-session-header-actions\"><button type=\"button\" class=\"btn\" data-open-report-summary-modal>Generate Report</button> ")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</p></div><div class=\"payroll-session-header-actions\">")
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = IconActionButton("Refresh teachers", IconKindRegenerate, templ.Attributes{
+			"hx-get":    utils.URL("/payroll/sessions/" + data.SessionID + "/partials/teachers"),
+			"hx-target": "#payrollTeachersTableBody",
+			"hx-swap":   HxSwapInnerHTML,
+		}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<button type=\"button\" class=\"btn\" data-open-report-summary-modal>Generate Report</button> ")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
 		if data.ShowReceivePayments {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<div class=\"payroll-session-receive-toolbar\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<div class=\"payroll-session-receive-toolbar\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -171,97 +183,61 @@ func PayrollSession(data PayrollSessionData) templ.Component {
 						return templ_7745c5c3_Err
 					}
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, " <button type=\"button\" class=\"btn\" data-open-receive-payments-wizard>Receive Payments</button>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, " <button type=\"button\" class=\"btn\" data-open-receive-payments-wizard>Receive Payments</button>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else if data.IsActive && data.ReceivePaymentsStatus == constants.PayrollReceivePaymentsStatusCompleted {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "<span data-tooltip=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "<span data-tooltip=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var9 string
 				templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.ReceivePaymentsCompletedTip)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 149, Col: 61}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 157, Col: 61}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "\"><button type=\"button\" class=\"btn\" disabled>Receive Payments</button></span>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "\"><button type=\"button\" class=\"btn\" disabled>Receive Payments</button></span>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 		}
 		if data.IsActive {
 			if data.CanFinish {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 17, "<button type=\"button\" class=\"btn btn-danger\" id=\"openPayrollFinishModal\">Finish payroll</button>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<button type=\"button\" class=\"btn btn-danger\" id=\"openPayrollFinishModal\">Finish payroll</button>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			} else {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 18, "<span data-tooltip=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "<span data-tooltip=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 				var templ_7745c5c3_Var10 string
 				templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.ResolveAttributeValue(data.FinishBlockedReason)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 159, Col: 52}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 167, Col: 52}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var10)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 19, "\"><button type=\"button\" class=\"btn btn-danger\" disabled>Finish payroll</button></span>")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "\"><button type=\"button\" class=\"btn btn-danger\" disabled>Finish payroll</button></span>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "</div></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Teacher</th><th>Status</th><th>Total Classes</th><th>Total Earnings</th><th>Actions</th></tr></thead> <tbody id=\"payrollTeachersTableBody\"")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		if data.IsActive {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, " hx-get=\"")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var11 string
-			templ_7745c5c3_Var11, templ_7745c5c3_Err = templ.ResolveAttributeValue(utils.URL("/payroll/sessions/" + data.SessionID + "/partials/teachers"))
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 180, Col: 87}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var11)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "\" hx-trigger=\"every 30s\" hx-swap=\"")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			var templ_7745c5c3_Var12 string
-			templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
-			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 182, Col: 32}
-			}
-			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var12)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "\"")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, ">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "</div></div><div class=\"table-wrapper data-list-view-root\"><table class=\"table-stack-mobile\"><thead><tr><th>Teacher</th><th>Status</th><th>Total Classes</th><th>Total Earnings</th><th>Actions</th></tr></thead> <tbody id=\"payrollTeachersTableBody\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -271,7 +247,7 @@ func PayrollSession(data PayrollSessionData) templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "</tbody></table></div><div id=\"reportViewModalHost\"></div><div id=\"reportPaymentModalHost\"></div><div id=\"payrollTeacherEditModalHost\"></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 22, "</tbody></table></div><div id=\"reportViewModalHost\"></div><div id=\"reportPaymentModalHost\"></div><div id=\"payrollTeacherEditModalHost\"></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -297,7 +273,7 @@ func PayrollSession(data PayrollSessionData) templ.Component {
 				}
 			}
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "</div></body></html>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 23, "</div></body></html>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -321,25 +297,25 @@ func PayrollFinishModal(sessionID string) templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var13 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var13 == nil {
-			templ_7745c5c3_Var13 = templ.NopComponent
+		templ_7745c5c3_Var11 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var11 == nil {
+			templ_7745c5c3_Var11 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "<div class=\"modal-overlay\" id=\"payrollFinishModal\" hidden role=\"presentation\"><div class=\"modal-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"payrollFinishTitle\"><form method=\"POST\" action=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 24, "<div class=\"modal-overlay\" id=\"payrollFinishModal\" hidden role=\"presentation\"><div class=\"modal-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"payrollFinishTitle\"><form method=\"POST\" action=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var14 templ.SafeURL
-		templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/payroll/sessions/" + sessionID + "/finish"))
+		var templ_7745c5c3_Var12 templ.SafeURL
+		templ_7745c5c3_Var12, templ_7745c5c3_Err = templ.JoinURLErrs(utils.URL("/payroll/sessions/" + sessionID + "/finish"))
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 212, Col: 87}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 213, Col: 87}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var14))
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var12))
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 28, "\"><div class=\"modal-header\"><h3 id=\"payrollFinishTitle\">Finish payroll</h3><button type=\"button\" class=\"modal-close payroll-finish-close\" aria-label=\"Close\">&times;</button></div><div class=\"modal-body\"><p>Mark this payroll session as finished? All teachers have confirmed salary received.</p></div><div class=\"modal-footer\" style=\"display: flex; gap: var(--space-2);\"><button type=\"button\" class=\"btn btn-secondary payroll-finish-close\" style=\"margin-top: 0;\">Cancel</button> <button type=\"submit\" class=\"btn btn-danger\" style=\"margin-top: 0;\">Finish payroll</button></div></form></div></div><script>\r\n\t\t(function () {\r\n\t\t\tconst openBtn = document.getElementById('openPayrollFinishModal');\r\n\t\t\tconst overlay = document.getElementById('payrollFinishModal');\r\n\t\t\tif (!openBtn || !overlay) return;\r\n\t\t\topenBtn.addEventListener('click', () => {\r\n\t\t\t\toverlay.hidden = false;\r\n\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t});\r\n\t\t\toverlay.querySelectorAll('.payroll-finish-close').forEach((el) => {\r\n\t\t\t\tel.addEventListener('click', () => {\r\n\t\t\t\t\toverlay.hidden = true;\r\n\t\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t})();\r\n\t</script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 25, "\"><div class=\"modal-header\"><h3 id=\"payrollFinishTitle\">Finish payroll</h3><button type=\"button\" class=\"modal-close payroll-finish-close\" aria-label=\"Close\">&times;</button></div><div class=\"modal-body\"><p>Mark this payroll session as finished? All teachers have confirmed salary received.</p></div><div class=\"modal-footer\" style=\"display: flex; gap: var(--space-2);\"><button type=\"button\" class=\"btn btn-secondary payroll-finish-close\" style=\"margin-top: 0;\">Cancel</button> <button type=\"submit\" class=\"btn btn-danger\" style=\"margin-top: 0;\">Finish payroll</button></div></form></div></div><script>\r\n\t\t(function () {\r\n\t\t\tconst openBtn = document.getElementById('openPayrollFinishModal');\r\n\t\t\tconst overlay = document.getElementById('payrollFinishModal');\r\n\t\t\tif (!openBtn || !overlay) return;\r\n\t\t\topenBtn.addEventListener('click', () => {\r\n\t\t\t\toverlay.hidden = false;\r\n\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t});\r\n\t\t\toverlay.querySelectorAll('.payroll-finish-close').forEach((el) => {\r\n\t\t\t\tel.addEventListener('click', () => {\r\n\t\t\t\t\toverlay.hidden = true;\r\n\t\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t\t});\r\n\t\t\t});\r\n\t\t})();\r\n\t</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -363,25 +339,25 @@ func PayrollAuditConfirmModal() templ.Component {
 			}()
 		}
 		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var15 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var15 == nil {
-			templ_7745c5c3_Var15 = templ.NopComponent
+		templ_7745c5c3_Var13 := templ.GetChildren(ctx)
+		if templ_7745c5c3_Var13 == nil {
+			templ_7745c5c3_Var13 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<div class=\"modal-overlay\" id=\"payrollAuditModal\" hidden role=\"presentation\"><div class=\"modal-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"payrollAuditTitle\"><div class=\"modal-header\"><h3 id=\"payrollAuditTitle\">Confirm audit</h3><button type=\"button\" class=\"modal-close payroll-audit-close\" aria-label=\"Close\">&times;</button></div><div class=\"modal-body\"><p>Mark daily logs as audited for <strong id=\"payrollAuditTeacherName\"></strong>? They can receive salary after you send payment.</p></div><div class=\"modal-footer payroll-audit-modal-footer\"><button type=\"button\" class=\"btn btn-secondary payroll-audit-close\">Cancel</button> <button type=\"button\" class=\"btn\" id=\"payrollAuditConfirmBtn\" hx-target=\"#payrollTeachersTableBody\" hx-swap=\"")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 26, "<div class=\"modal-overlay\" id=\"payrollAuditModal\" hidden role=\"presentation\"><div class=\"modal-dialog\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"payrollAuditTitle\"><div class=\"modal-header\"><h3 id=\"payrollAuditTitle\">Confirm audit</h3><button type=\"button\" class=\"modal-close payroll-audit-close\" aria-label=\"Close\">&times;</button></div><div class=\"modal-body\"><p>Mark daily logs as audited for <strong id=\"payrollAuditTeacherName\"></strong>? They can receive salary after you send payment.</p></div><div class=\"modal-footer payroll-audit-modal-footer\"><button type=\"button\" class=\"btn btn-secondary payroll-audit-close\">Cancel</button> <button type=\"button\" class=\"btn\" id=\"payrollAuditConfirmBtn\" hx-target=\"#payrollTeachersTableBody\" hx-swap=\"")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var16 string
-		templ_7745c5c3_Var16, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
+		var templ_7745c5c3_Var14 string
+		templ_7745c5c3_Var14, templ_7745c5c3_Err = templ.ResolveAttributeValue(HxSwapInnerHTML)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 263, Col: 30}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `frontend/payroll_session.templ`, Line: 264, Col: 30}
 		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var16)
+		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var14)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "\">Confirm audit</button></div></div></div><style>\r\n\t\t.payroll-audit-modal-footer {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-wrap: wrap;\r\n\t\t\tgap: var(--space-2);\r\n\t\t\talign-items: center;\r\n\t\t}\r\n\t\t.payroll-audit-modal-footer .btn {\r\n\t\t\tmargin-top: 0;\r\n\t\t}\r\n\t</style><script>\r\n\t\t(function () {\r\n\t\t\tconst modal = document.getElementById('payrollAuditModal');\r\n\t\t\tconst nameEl = document.getElementById('payrollAuditTeacherName');\r\n\t\t\tconst confirmBtn = document.getElementById('payrollAuditConfirmBtn');\r\n\t\t\tif (!modal || !nameEl || !confirmBtn) return;\r\n\r\n\t\t\twindow.openPayrollAuditModal = function (auditURL, teacherName) {\r\n\t\t\t\tconfirmBtn.setAttribute('hx-post', auditURL || '');\r\n\t\t\t\tif (typeof htmx !== 'undefined') {\r\n\t\t\t\t\thtmx.process(confirmBtn);\r\n\t\t\t\t}\r\n\t\t\t\tnameEl.textContent = teacherName || '-';\r\n\t\t\t\tmodal.hidden = false;\r\n\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t\tconfirmBtn.focus();\r\n\t\t\t};\r\n\r\n\t\t\twindow.closePayrollAuditModal = function () {\r\n\t\t\t\tmodal.hidden = true;\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t\tnameEl.textContent = '';\r\n\t\t\t\tconfirmBtn.removeAttribute('hx-post');\r\n\t\t\t};\r\n\t\t})();\r\n\t</script>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 27, "\">Confirm audit</button></div></div></div><style>\r\n\t\t.payroll-audit-modal-footer {\r\n\t\t\tdisplay: flex;\r\n\t\t\tflex-wrap: wrap;\r\n\t\t\tgap: var(--space-2);\r\n\t\t\talign-items: center;\r\n\t\t}\r\n\t\t.payroll-audit-modal-footer .btn {\r\n\t\t\tmargin-top: 0;\r\n\t\t}\r\n\t</style><script>\r\n\t\t(function () {\r\n\t\t\tconst modal = document.getElementById('payrollAuditModal');\r\n\t\t\tconst nameEl = document.getElementById('payrollAuditTeacherName');\r\n\t\t\tconst confirmBtn = document.getElementById('payrollAuditConfirmBtn');\r\n\t\t\tif (!modal || !nameEl || !confirmBtn) return;\r\n\r\n\t\t\twindow.openPayrollAuditModal = function (auditURL, teacherName) {\r\n\t\t\t\tconfirmBtn.setAttribute('hx-post', auditURL || '');\r\n\t\t\t\tif (typeof htmx !== 'undefined') {\r\n\t\t\t\t\thtmx.process(confirmBtn);\r\n\t\t\t\t}\r\n\t\t\t\tnameEl.textContent = teacherName || '-';\r\n\t\t\t\tmodal.hidden = false;\r\n\t\t\t\tdocument.body.classList.add('modal-open');\r\n\t\t\t\tconfirmBtn.focus();\r\n\t\t\t};\r\n\r\n\t\t\twindow.closePayrollAuditModal = function () {\r\n\t\t\t\tmodal.hidden = true;\r\n\t\t\t\tdocument.body.classList.remove('modal-open');\r\n\t\t\t\tnameEl.textContent = '';\r\n\t\t\t\tconfirmBtn.removeAttribute('hx-post');\r\n\t\t\t};\r\n\t\t})();\r\n\t</script>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
