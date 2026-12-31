@@ -197,6 +197,10 @@ templ PayrollStartModal() {
 					@MonthPickerTarget("payrollStartMonth", utils.URL("/payroll/partials/date-preset"), "payrollDatePresetGroup")
 					@DatePresetForMonthScoped(utils.CurrentMonthPHT(), true, "payrollDatePresetGroup", "payrollDatePreset")
 					@ReportRolesFilterDropdownScoped(true, false, "payrollRolesFilterLabel")
+					<label class="checkbox-label">
+						<input type="checkbox" name="skipZeroClass" value="1"/>
+						Skip 0 class
+					</label>
 				</div>
 				<div class="modal-footer payroll-start-modal-footer">
 					<button type="button" class="btn btn-secondary payroll-start-close">Cancel</button>

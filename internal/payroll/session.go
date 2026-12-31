@@ -17,6 +17,11 @@ type RoleFilters struct {
 	Admin   bool
 }
 
+type StartSessionOptions struct {
+	SkipZeroClassTeachers bool
+	ClassCountByTeacherID map[int64]int64
+}
+
 func sessionAllowsReceivePayments(status string) bool {
 	switch constants.PayrollSessionStatus(status) {
 	case constants.PayrollSessionStatusActive, constants.PayrollSessionStatusFinished:
@@ -33,6 +38,7 @@ func StartSession(
 	filters RoleFilters,
 	startedByTeacherID int64,
 	rosterTeacherIDs []int64,
+	opts StartSessionOptions,
 ) (int64, error) {
 	if startDate == "" || endDate == "" {
 		return 0, ErrInvalidPeriod
@@ -76,8 +82,21 @@ func StartSession(
 		}); err != nil {
 			return 0, fmt.Errorf("insert payroll session teacher: %w", err)
 		}
+		addedStatus := string(constants.PayrollTeacherStatusAccomplishDailyLogs)
 		if err := RecordTeacherStatusEvent(ctx, q, sessionID, teacherID, startedByTeacherID, "", "", constants.PayrollTeacherStatusAccomplishDailyLogs, StatusEventAddedToSession); err != nil {
 			return 0, fmt.Errorf("record payroll teacher status: %w", err)
+		}
+		if opts.SkipZeroClassTeachers && opts.ClassCountByTeacherID[teacherID] == 0 {
+			if err := q.SetPayrollSessionTeacherStatusDirect(ctx, queries.SetPayrollSessionTeacherStatusDirectParams{
+				Status:    string(constants.PayrollTeacherStatusSkip),
+				SessionID: sessionID,
+				TeacherID: teacherID,
+			}); err != nil {
+				return 0, fmt.Errorf("skip payroll teacher with no classes: %w", err)
+			}
+			if err := RecordTeacherStatusEvent(ctx, q, sessionID, teacherID, startedByTeacherID, "", addedStatus, constants.PayrollTeacherStatusSkip, StatusEventSkipNoClass); err != nil {
+				return 0, fmt.Errorf("record skip no class status: %w", err)
+			}
 		}
 	}
 	return sessionID, nil
