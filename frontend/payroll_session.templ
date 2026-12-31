@@ -25,6 +25,9 @@ templ PayrollSession(data PayrollSessionData) {
 				padding: 0 var(--space-4);
 				font-size: 0.875rem;
 			}
+			.payroll-session-header-actions .icon-action-btn {
+				margin-top: 0;
+			}
 			.payroll-session-back {
 				margin: 0 0 var(--space-3);
 				font-size: 0.875rem;
@@ -137,6 +140,11 @@ templ PayrollSession(data PayrollSessionData) {
 					<p class="hub-subtitle">Payroll session · { data.Status.Label() }</p>
 				</div>
 				<div class="payroll-session-header-actions">
+					@IconActionButton("Refresh teachers", IconKindRegenerate, templ.Attributes{
+						"hx-get":    utils.URL("/payroll/sessions/" + data.SessionID + "/partials/teachers"),
+						"hx-target": "#payrollTeachersTableBody",
+						"hx-swap":   HxSwapInnerHTML,
+					})
 					<button type="button" class="btn" data-open-report-summary-modal>Generate Report</button>
 					if data.ShowReceivePayments {
 						<div class="payroll-session-receive-toolbar">
@@ -174,14 +182,7 @@ templ PayrollSession(data PayrollSessionData) {
 							<th>Actions</th>
 						</tr>
 					</thead>
-					<tbody
-						id="payrollTeachersTableBody"
-						if data.IsActive {
-							hx-get={ utils.URL("/payroll/sessions/" + data.SessionID + "/partials/teachers") }
-							hx-trigger="every 30s"
-							hx-swap={ HxSwapInnerHTML }
-						}
-					>
+					<tbody id="payrollTeachersTableBody">
 						for _, row := range data.Teachers {
 							@PayrollTeacherTableRow(row, data.StartDate, data.EndDate, data.IsActive, false)
 						}
