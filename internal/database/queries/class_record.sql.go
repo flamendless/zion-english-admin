@@ -673,7 +673,7 @@ func (q *Queries) GetClassRecordsFiltered(ctx context.Context, arg GetClassRecor
 }
 
 const getClassesListFiltered = `-- name: GetClassesListFiltered :many
-SELECT id, source, student_id, teacher_id, date, start_time, end_time, duration_minutes, rate, currency, status, reason, notes, created_at, student_name, student_number, student_legal_name, student_nationality_id, student_assigned_color, student_is_test_seed, teacher_name, teacher_first_name, teacher_middle_name, teacher_last_name, teacher_assigned_color, teacher_profile_picture FROM (
+SELECT id, source, student_id, teacher_id, date, start_time, end_time, duration_minutes, rate, currency, is_trial_class, status, reason, notes, created_at, student_name, student_number, student_legal_name, student_nationality_id, student_assigned_color, student_is_test_seed, teacher_name, teacher_first_name, teacher_middle_name, teacher_last_name, teacher_assigned_color, teacher_profile_picture FROM (
 	SELECT
 		cr.id,
 	'record' AS source,
@@ -683,9 +683,10 @@ SELECT id, source, student_id, teacher_id, date, start_time, end_time, duration_
 	cr.start_time,
 	cr.end_time,
 	cr.duration_minutes,
-	cr.rate,
-	cr.currency,
-	CAST(CASE WHEN cr.deleted_at IS NOT NULL THEN 'deleted' ELSE cr.status END AS TEXT) AS status,
+		cr.rate,
+		cr.currency,
+		cr.is_trial_class,
+		CAST(CASE WHEN cr.deleted_at IS NOT NULL THEN 'deleted' ELSE cr.status END AS TEXT) AS status,
 	cr.reason,
 	cr.notes,
 	cr.created_at,
@@ -730,9 +731,10 @@ SELECT id, source, student_id, teacher_id, date, start_time, end_time, duration_
 	sc.start_time,
 	NULL AS end_time,
 	sc.duration_minutes,
-	sc.rate,
-	sc.currency,
-	CAST(CASE WHEN sc.deleted_at IS NOT NULL THEN 'deleted' ELSE sc.status END AS TEXT) AS status,
+		sc.rate,
+		sc.currency,
+		sc.is_trial_class,
+		CAST(CASE WHEN sc.deleted_at IS NOT NULL THEN 'deleted' ELSE sc.status END AS TEXT) AS status,
 	sc.reason,
 	NULL AS notes,
 	sc.created_at,
@@ -833,6 +835,7 @@ type GetClassesListFilteredRow struct {
 	DurationMinutes       int64
 	Rate                  float64
 	Currency              string
+	IsTrialClass          int64
 	Status                string
 	Reason                sql.NullString
 	Notes                 sql.NullString
@@ -910,6 +913,7 @@ func (q *Queries) GetClassesListFiltered(ctx context.Context, arg GetClassesList
 			&i.DurationMinutes,
 			&i.Rate,
 			&i.Currency,
+			&i.IsTrialClass,
 			&i.Status,
 			&i.Reason,
 			&i.Notes,

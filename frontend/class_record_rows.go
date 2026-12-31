@@ -25,6 +25,7 @@ type ClassRecordRowData struct {
 	DurationMinutes  int64
 	Rate             float64
 	Currency         string
+	IsTrialClass     bool
 	Status           constants.ClassListFilterStatus
 	Overdue          bool
 	Reason           string
@@ -68,6 +69,7 @@ func ClassRecordRowFromView(v models.ClassRecordView) ClassRecordRowData {
 		DurationMinutes: v.DurationMinutes,
 		Rate:            v.Rate,
 		Currency:        v.Currency,
+		IsTrialClass:    v.IsTrialClass,
 		Status:          constants.ClassListFilterStatus(v.Status),
 		Reason:          v.Reason,
 		Notes:           v.Notes,
@@ -116,6 +118,9 @@ func (r ClassRecordRowData) RowClass() string {
 		classes = append(classes, "row-rescheduled")
 	case r.IsScheduled():
 		classes = append(classes, "row-scheduled")
+	}
+	if r.IsTrialClass {
+		classes = append(classes, "row-trial-class")
 	}
 	if c := rowClassForCutoffDate(r.Date); c != "" {
 		classes = append(classes, c)

@@ -430,6 +430,7 @@ func classesListViewFromRow(row queries.GetClassesListFilteredRow) models.ClassR
 		DurationMinutes:  row.DurationMinutes,
 		Rate:             row.Rate,
 		Currency:         row.Currency,
+		IsTrialClass:     row.IsTrialClass != 0,
 		Status:           row.Status,
 		Reason:           reason,
 		Notes:            notes,
