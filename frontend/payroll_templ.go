@@ -415,7 +415,7 @@ func PayrollStartModal() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "</div><div class=\"modal-footer payroll-start-modal-footer\"><button type=\"button\" class=\"btn btn-secondary payroll-start-close\">Cancel</button> <button type=\"submit\" class=\"btn\" id=\"payrollStartSubmit\" disabled>Start payroll</button></div></form></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 35, "<label class=\"checkbox-label\"><input type=\"checkbox\" name=\"skipZeroClass\" value=\"1\"> Skip 0 class</label></div><div class=\"modal-footer payroll-start-modal-footer\"><button type=\"button\" class=\"btn btn-secondary payroll-start-close\">Cancel</button> <button type=\"submit\" class=\"btn\" id=\"payrollStartSubmit\" disabled>Start payroll</button></div></form></div></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

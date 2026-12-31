@@ -330,17 +330,27 @@ func handlePayrollStart(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	user := auth.GetUser(ctx)
 
-	teacherIDs, err := payrollRosterTeacherIDs(ctx, startDate, endDate, filters)
+	summaries, err := payrollRosterSummaries(ctx, startDate, endDate, filters)
 	if err != nil {
 		setErrorFlash(w, "Failed to build payroll roster")
 		HttpRedirect(w, r, "/payroll")
 		return
 	}
+	teacherIDs := make([]int64, 0, len(summaries))
+	classCountByTeacherID := make(map[int64]int64, len(summaries))
+	for _, summary := range summaries {
+		teacherIDs = append(teacherIDs, summary.TeacherID)
+		classCountByTeacherID[summary.TeacherID] = summary.TotalClasses
+	}
+	skipZeroClass := parseConnectionCheckboxFilter(r, "skipZeroClass")
 
 	sessionID, err := payroll.StartSession(ctx, dbRW.GetQueries(), startDate, endDate, payroll.RoleFilters{
 		Teacher: filters.Teacher,
 		Admin:   filters.Admin,
-	}, user.ID, teacherIDs)
+	}, user.ID, teacherIDs, payroll.StartSessionOptions{
+		SkipZeroClassTeachers: skipZeroClass,
+		ClassCountByTeacherID: classCountByTeacherID,
+	})
 	if err != nil {
 		setErrorFlash(w, err.Error())
 		HttpRedirect(w, r, "/payroll")
@@ -571,16 +581,8 @@ func handlePayrollDailyLogsDefer(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-func payrollRosterTeacherIDs(ctx context.Context, startDate, endDate string, filters reportRoleFilters) ([]int64, error) {
-	summaries, err := dbRO.GetQueries().GetReportTeacherSummaries(ctx, reportSearchParams("", startDate, endDate, filters))
-	if err != nil {
-		return nil, err
-	}
-	ids := make([]int64, 0, len(summaries))
-	for _, summary := range summaries {
-		ids = append(ids, summary.TeacherID)
-	}
-	return ids, nil
+func payrollRosterSummaries(ctx context.Context, startDate, endDate string, filters reportRoleFilters) ([]queries.GetReportTeacherSummariesRow, error) {
+	return dbRO.GetQueries().GetReportTeacherSummaries(ctx, reportSearchParams("", startDate, endDate, filters))
 }
 
 func buildPayrollSessionData(ctx context.Context, sessionID int64) (frontend.PayrollSessionData, error) {
