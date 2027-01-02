@@ -4,11 +4,17 @@ import { addDaysPHT, todayPHT } from "../helpers/dates";
 import { loginAsSuperuser } from "../helpers/login";
 import { teacherCompactDisplayName } from "../helpers/display-names";
 import { expectTeachersListReady } from "../helpers/teachers-admin";
+import { restoreE2ETeacherPassword } from "../helpers/restore-teacher";
 
 const creds = loadCredentials();
 const announcementTitle = `E2E Announcement ${Date.now()}`;
+const e2eAdminSetPassword = "E2eAdminSetPass1!";
 
 test.describe.configure({ mode: "serial" });
+
+test.afterAll(() => {
+	restoreE2ETeacherPassword();
+});
 
 test.beforeEach(async ({ page }) => {
 	await loginAsSuperuser(page, creds);
@@ -34,6 +40,22 @@ test("superuser views seeded teacher row", async ({ page }) => {
 	await row.getByRole("button", { name: teacherCompactDisplayName("E2E Teacher") }).click();
 	await expect(page.locator("#teacherViewModalHost .modal-dialog")).toBeVisible({
 		timeout: 20_000,
+	});
+});
+
+test("superuser sets teacher password from view modal", async ({ page }) => {
+	page.on("dialog", (dialog) => dialog.accept());
+	await page.goto("teachers");
+	await expectTeachersListReady(page);
+	const row = page.locator("#teachersTable tbody tr", { hasText: creds.email });
+	await row.getByRole("button", { name: teacherCompactDisplayName("E2E Teacher") }).click();
+	await expect(page.locator("#teacherViewModal")).toBeVisible({ timeout: 20_000 });
+	await page.getByRole("tab", { name: "Account security" }).click();
+	await page.locator("#teacherAdminNewPassword").fill(e2eAdminSetPassword);
+	await page.locator("#teacherAdminConfirmPassword").fill(e2eAdminSetPassword);
+	await page.getByRole("button", { name: "Update password" }).click();
+	await expect(page.locator(".teacher-security-password-success")).toContainText(/password updated/i, {
+		timeout: 15_000,
 	});
 });
 
