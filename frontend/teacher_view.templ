@@ -47,6 +47,9 @@ type TeacherViewData struct {
 	SecurityQuestion                 string
 	HasSecurityAnswer                bool
 	CanResetSecurityQA               bool
+	CanChangeTeacherPassword         bool
+	PasswordChangeSuccess            string
+	PasswordChangeError              string
 	InitialTab                       string
 }
 
@@ -155,6 +158,64 @@ templ TeacherViewModal(data TeacherViewData) {
 										Reset security Q&amp;A
 									</button>
 								</form>
+							}
+							if data.CanChangeTeacherPassword {
+								<div class="teacher-security-password-block">
+									<h3 class="teacher-security-password-title">Password</h3>
+									<p class="field-hint">Set a new login password for this teacher. You do not need their current password. The teacher's self-service password change cooldown still applies after you update it.</p>
+									if data.PasswordChangeSuccess != "" {
+										<p class="teacher-security-password-success" role="status">{ data.PasswordChangeSuccess }</p>
+									}
+									if data.PasswordChangeError != "" {
+										<p class="teacher-security-password-error" role="status">{ data.PasswordChangeError }</p>
+									}
+									<form
+										class="teacher-security-password-form"
+										hx-post={ utils.URL("/teachers/" + data.ID + "/password") }
+										hx-target="#teacherViewModalHost"
+										hx-swap={ HxSwapInnerHTML }
+									>
+										<div class="form-group">
+											<label for="teacherAdminNewPassword">New password</label>
+											<div class="password-wrapper">
+												<input
+													type="password"
+													id="teacherAdminNewPassword"
+													name="newPassword"
+													required
+													minlength="8"
+													maxlength="32"
+													autocomplete="new-password"
+												/>
+												@ShowPassword("teacherAdminNewPassword")
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="teacherAdminConfirmPassword">Confirm new password</label>
+											<div class="password-wrapper">
+												<input
+													type="password"
+													id="teacherAdminConfirmPassword"
+													name="confirmPassword"
+													required
+													minlength="8"
+													maxlength="32"
+													autocomplete="new-password"
+												/>
+												@ShowPassword("teacherAdminConfirmPassword")
+											</div>
+										</div>
+										<div class="teacher-security-password-actions">
+											<button
+												type="submit"
+												class="btn"
+												onclick="return confirm('Set a new login password for this teacher?');"
+											>
+												Update password
+											</button>
+										</div>
+									</form>
+								</div>
 							}
 						</div>
 						<div class="profile-tab-panel" role="tabpanel" data-profile-panel="contact">
@@ -346,6 +407,59 @@ templ TeacherViewProfileStyles() {
 		}
 
 		.teacher-security-reset-actions .btn {
+			margin-top: 0;
+		}
+
+		.teacher-security-password-block {
+			margin-top: var(--space-5);
+			padding-top: var(--space-4);
+			border-top: 1px solid var(--color-border-subtle);
+		}
+
+		.teacher-security-password-title {
+			margin: 0 0 var(--space-2);
+			font-size: 1rem;
+			font-weight: 600;
+		}
+
+		.teacher-security-password-success {
+			margin: var(--space-3) 0 0;
+			padding: var(--space-3);
+			font-size: 0.875rem;
+			line-height: 1.45;
+			color: var(--color-success);
+			background: var(--color-success-bg);
+			border: 1px solid var(--color-success);
+			border-radius: var(--radius-md);
+		}
+
+		.teacher-security-password-error {
+			margin: var(--space-3) 0 0;
+			padding: var(--space-3);
+			font-size: 0.875rem;
+			line-height: 1.45;
+			color: var(--color-destructive);
+			background: var(--color-warning-bg);
+			border: 1px solid var(--color-destructive);
+			border-radius: var(--radius-md);
+		}
+
+		.teacher-security-password-form {
+			margin-top: var(--space-4);
+		}
+
+		.teacher-security-password-form .form-group {
+			margin-bottom: var(--space-4);
+		}
+
+		.teacher-security-password-actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--space-2);
+		}
+
+		.teacher-security-password-actions .btn {
 			margin-top: 0;
 		}
 	</style>

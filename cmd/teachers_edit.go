@@ -159,6 +159,10 @@ func handleTeachersPath(w http.ResponseWriter, r *http.Request) {
 		handleTeacherSecurityQAReset(w, r, id)
 		return
 	}
+	if id, ok := extractPathID(r, "teachers", "/password"); ok {
+		handleTeacherPassword(w, r, id)
+		return
+	}
 	if id, ok := extractPathID(r, "teachers", "/view"); ok {
 		handleTeacherView(w, r, id)
 		return
@@ -341,6 +345,7 @@ func buildTeacherViewData(ctx context.Context, teacherID int64, viewerRole auth.
 		SecurityQuestion:                 securityQuestion,
 		HasSecurityAnswer:                hasSecurityAnswer,
 		CanResetSecurityQA:               auth.HasAdminAccess(viewerRole),
+		CanChangeTeacherPassword:         auth.HasAdminAccess(viewerRole),
 		InitialTab:                       initialTab,
 	}, nil
 }
