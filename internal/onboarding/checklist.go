@@ -158,7 +158,7 @@ func documentsItem(status string) Item {
 	item := Item{
 		ID:         ItemIDDocuments,
 		Label:      "ID documents",
-		ActionPath: "/documents",
+		ActionPath: "/profile?tab=files",
 	}
 	switch constants.TeacherDocumentStatus(status) {
 	case constants.TeacherDocumentStatusApproved:

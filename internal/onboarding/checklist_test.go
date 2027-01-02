@@ -45,6 +45,16 @@ func TestDocumentsRejected(t *testing.T) {
 	if item.Status != ItemStatusRejected {
 		t.Fatalf("expected rejected, got %s", item.Status)
 	}
+	if item.ActionPath != "/profile?tab=files" {
+		t.Fatalf("ActionPath = %q, want /profile?tab=files", item.ActionPath)
+	}
+}
+
+func TestDocumentsNotStartedActionPath(t *testing.T) {
+	item := documentsItem("")
+	if item.ActionPath != "/profile?tab=files" {
+		t.Fatalf("ActionPath = %q, want /profile?tab=files", item.ActionPath)
+	}
 }
 
 func TestBuildOmitsTrainingWhenNoRequiredPublished(t *testing.T) {
