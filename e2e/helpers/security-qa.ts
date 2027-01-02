@@ -35,6 +35,23 @@ export async function completeForgotPasswordSecurityStep(page: Page, answer: str
 	]);
 }
 
+export const e2eProfileSecurityQuestion = "What is your E2E profile recovery question?";
+export const e2eProfileSecurityAnswer = "profile1a";
+
+export async function updateProfileSecurityQA(
+	page: Page,
+	currentPassword: string,
+	question = e2eProfileSecurityQuestion,
+	answer = e2eProfileSecurityAnswer,
+) {
+	await page.getByRole("tab", { name: "Security" }).click();
+	await page.locator("#profileSecurityCurrentPassword").fill(currentPassword);
+	await page.locator("#profileSecurityQuestion").fill(question);
+	await page.locator("#profileSecurityAnswer").fill(answer);
+	await page.locator("#profileSecurityConfirm").fill(answer);
+	await page.getByRole("button", { name: "Update security question and answer" }).click();
+}
+
 export async function completeSecurityQABlockingModal(
 	page: Page,
 	question = e2eSecurityQuestion,

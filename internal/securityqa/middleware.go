@@ -63,7 +63,7 @@ func mutationAllowed(path string) bool {
 		path = "/"
 	}
 	switch path {
-	case "/security-qa", "/auth/logout":
+	case "/security-qa", "/profile/security-qa", "/auth/logout":
 		return true
 	default:
 		return false

@@ -573,7 +573,7 @@ func (q *Queries) GetTeacherPasswordByID(ctx context.Context, id int64) (string,
 }
 
 const getTeacherProfileByID = `-- name: GetTeacherProfileByID :one
-SELECT id, first_name, middle_name, last_name, birthdate, address, joining_date, mobile_number, email, certifications, assigned_color, rate_per_class, rate_duration_minutes, currency, drive_url, sex, template, status, profile_picture, password_changed_at, mobile_changed_at, created_at, updated_at, resigned_at, resigned_reason
+SELECT id, first_name, middle_name, last_name, birthdate, address, joining_date, mobile_number, email, certifications, assigned_color, rate_per_class, rate_duration_minutes, currency, drive_url, sex, template, status, profile_picture, password_changed_at, mobile_changed_at, security_qa_changed_at, created_at, updated_at, resigned_at, resigned_reason
 FROM tbl_teachers
 WHERE id = ?
 `
@@ -600,6 +600,7 @@ type GetTeacherProfileByIDRow struct {
 	ProfilePicture      sql.NullString
 	PasswordChangedAt   sql.NullTime
 	MobileChangedAt     sql.NullTime
+	SecurityQaChangedAt sql.NullTime
 	CreatedAt           sql.NullTime
 	UpdatedAt           sql.NullTime
 	ResignedAt          sql.NullString
@@ -631,6 +632,7 @@ func (q *Queries) GetTeacherProfileByID(ctx context.Context, id int64) (GetTeach
 		&i.ProfilePicture,
 		&i.PasswordChangedAt,
 		&i.MobileChangedAt,
+		&i.SecurityQaChangedAt,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.ResignedAt,
@@ -1291,7 +1293,7 @@ func (q *Queries) UpdateTeacherProfilePicture(ctx context.Context, arg UpdateTea
 
 const updateTeacherSecurityQA = `-- name: UpdateTeacherSecurityQA :exec
 UPDATE tbl_teachers
-SET security_question = ?, security_answer_hash = ?, security_qa_campaign = ?, updated_at = CURRENT_TIMESTAMP
+SET security_question = ?, security_answer_hash = ?, security_qa_campaign = ?, security_qa_changed_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
 WHERE id = ?
 `
 

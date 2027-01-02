@@ -491,6 +491,7 @@ type TblTeacher struct {
 	SecurityQuestion    string
 	SecurityAnswerHash  string
 	SecurityQaCampaign  string
+	SecurityQaChangedAt sql.NullTime
 }
 
 type TblTeacherActivityEvent struct {

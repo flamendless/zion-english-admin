@@ -22,6 +22,7 @@ import (
 	"zion-english/internal/entitlements"
 	"zion-english/internal/logs"
 	"zion-english/internal/notifications"
+	"zion-english/internal/securityqa"
 	"zion-english/internal/storage"
 	"zion-english/internal/utils"
 
@@ -168,6 +169,7 @@ func handleProfile(w http.ResponseWriter, r *http.Request) {
 
 	canChangeMobile, mobileDays := utils.SensitiveChangeAllowed(row.MobileChangedAt, now)
 	canChangePassword, passwordDays := utils.SensitiveChangeAllowed(row.PasswordChangedAt, now)
+	canChangeSecurityQA, securityQADays := utils.SensitiveChangeAllowed(row.SecurityQaChangedAt, now)
 	blockingDocs, err := dbRO.GetQueries().HasBlockingTeacherDocument(ctx, queries.HasBlockingTeacherDocumentParams{
 		TeacherID: user.ID,
 		Type:      string(constants.TeacherDocumentTypeDocument),
@@ -246,6 +248,8 @@ func handleProfile(w http.ResponseWriter, r *http.Request) {
 		MobileDaysRemaining:       mobileDays,
 		CanChangePassword:         canChangePassword,
 		PasswordDaysRemaining:     passwordDays,
+		CanChangeSecurityQA:       canChangeSecurityQA,
+		SecurityQADaysRemaining:   securityQADays,
 		CanEditFirstName:          utils.ProfileNameEditable(row.FirstName),
 		CanEditMiddleName:         utils.ProfileNameEditable(row.MiddleName),
 		CanEditLastName:           utils.ProfileNameEditable(row.LastName),
@@ -255,6 +259,10 @@ func handleProfile(w http.ResponseWriter, r *http.Request) {
 		HasResume:                 hasResume,
 		ResumeFilename:            resumeFilename,
 		ResumeViewURL:             resumeViewURL,
+	}
+	if sqRow, sqErr := dbRO.GetQueries().GetTeacherSecurityQAByID(ctx, user.ID); sqErr == nil {
+		data.SecurityQuestion = sqRow.SecurityQuestion
+		data.HasSecurityAnswer = securityqa.Configured(sqRow.SecurityQuestion, sqRow.SecurityAnswerHash)
 	}
 	if introVideo, err := dbRO.GetQueries().GetLatestTeacherIntroVideoByTeacherID(ctx, user.ID); err == nil {
 		data.HasIntroVideo = true

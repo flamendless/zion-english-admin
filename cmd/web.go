@@ -180,6 +180,7 @@ var cmdWeb = &cobra.Command{
 		authMux.HandleFunc(basePath+"/profile/mobile", auth.RequireRole(auth.RoleTeacher, auth.RoleAdmin, auth.RoleTester)(handleProfileMobile))
 		authMux.HandleFunc(basePath+"/profile/names", auth.RequireRole(auth.RoleTeacher, auth.RoleAdmin, auth.RoleTester)(handleProfileNames))
 		authMux.HandleFunc(basePath+"/profile/password", auth.RequireRole(auth.RoleTeacher, auth.RoleAdmin, auth.RoleTester)(handleProfilePassword))
+		authMux.HandleFunc(basePath+"/profile/security-qa", auth.RequireRole(auth.RoleTeacher, auth.RoleAdmin, auth.RoleTester)(handleProfileSecurityQA))
 		authMux.HandleFunc(basePath+"/profile/avatar", auth.RequireRole(auth.RoleTeacher, auth.RoleAdmin, auth.RoleTester)(handleProfileAvatar))
 		authMux.HandleFunc(basePath+"/profile/picture", auth.RequireRole(auth.RoleTeacher, auth.RoleAdmin, auth.RoleTester)(handleProfilePicture))
 		authMux.HandleFunc(basePath+"/profile/document", auth.RequireRole(auth.RoleTeacher, auth.RoleAdmin, auth.RoleTester)(handleProfileDocument))

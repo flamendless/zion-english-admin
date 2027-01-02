@@ -89,7 +89,7 @@ UPDATE tbl_teachers SET template = ? WHERE id = ?;
 UPDATE tbl_teachers SET password = ?, password_changed_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP WHERE id = ?;
 
 -- name: GetTeacherProfileByID :one
-SELECT id, first_name, middle_name, last_name, birthdate, address, joining_date, mobile_number, email, certifications, assigned_color, rate_per_class, rate_duration_minutes, currency, drive_url, sex, template, status, profile_picture, password_changed_at, mobile_changed_at, created_at, updated_at, resigned_at, resigned_reason
+SELECT id, first_name, middle_name, last_name, birthdate, address, joining_date, mobile_number, email, certifications, assigned_color, rate_per_class, rate_duration_minutes, currency, drive_url, sex, template, status, profile_picture, password_changed_at, mobile_changed_at, security_qa_changed_at, created_at, updated_at, resigned_at, resigned_reason
 FROM tbl_teachers
 WHERE id = ?;
 
@@ -108,7 +108,7 @@ WHERE email = ? AND deleted = 0;
 
 -- name: UpdateTeacherSecurityQA :exec
 UPDATE tbl_teachers
-SET security_question = ?, security_answer_hash = ?, security_qa_campaign = ?, updated_at = CURRENT_TIMESTAMP
+SET security_question = ?, security_answer_hash = ?, security_qa_campaign = ?, security_qa_changed_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
 WHERE id = ?;
 
 -- name: UpdateTeacherMobile :exec

@@ -6,7 +6,7 @@ import { loginAsSuperuser, loginAsTeacher } from "../helpers/login";
 import { logout } from "../helpers/logout";
 import { expectPageLoads } from "../helpers/nav";
 import { restoreE2ETeacherPassword } from "../helpers/restore-teacher";
-import { completeSecurityQABlockingModal } from "../helpers/security-qa";
+import { completeSecurityQABlockingModal, updateProfileSecurityQA } from "../helpers/security-qa";
 
 const creds = loadCredentials();
 
@@ -26,6 +26,15 @@ test.afterAll(async ({ browser }) => {
 test("guides security Q&A page loads", async ({ page }) => {
 	await loginAsTeacher(page, creds);
 	await expectPageLoads(page, "guides/security-qa", "Security question and answer");
+});
+
+test("profile security tab updates security Q&A", async ({ page }) => {
+	await loginAsTeacher(page, creds);
+	await expectPageLoads(page, "profile", "My Profile");
+	await updateProfileSecurityQA(page, creds.password);
+	await expect(page.locator("#successBanner")).toContainText(/security question and answer updated/i, {
+		timeout: 15_000,
+	});
 });
 
 test("feature flag request-all shows blocking modal", async ({ page }) => {

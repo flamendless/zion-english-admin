@@ -31,6 +31,10 @@ type ProfileData struct {
 	MobileDaysRemaining  int
 	CanChangePassword    bool
 	PasswordDaysRemaining int
+	SecurityQuestion      string
+	HasSecurityAnswer     bool
+	CanChangeSecurityQA   bool
+	SecurityQADaysRemaining int
 	CanEditFirstName     bool
 	CanEditMiddleName    bool
 	CanEditLastName      bool
@@ -386,6 +390,18 @@ templ Profile(data ProfileData) {
 
 			.profile-security-block h2 {
 				margin-top: 0;
+			}
+
+			.profile-security-qa-fieldset {
+				border: none;
+				margin: 0;
+				padding: 0;
+				min-width: 0;
+			}
+
+			.profile-security-qa-fieldset:disabled .profile-form-actions button {
+				opacity: 0.6;
+				cursor: not-allowed;
 			}
 
 			#myProfileRoot .profile-tab-panel .profile-card {
@@ -921,6 +937,42 @@ templ Profile(data ProfileData) {
 										<div class="profile-form-actions">
 											<button type="submit" disabled?={ !data.CanChangePassword }>Update password</button>
 										</div>
+									</form>
+								</div>
+								<div class="profile-security-block">
+									<h2>Account recovery</h2>
+									<p class="profile-section-desc">Set a security question and answer for self-service password recovery. Changes are limited to once every 7 days.</p>
+									if !data.CanChangeSecurityQA {
+										@CooldownNotice(data.SecurityQADaysRemaining, "security question and answer")
+									}
+									<form method="POST" action={ utils.URL("/profile/security-qa") }>
+										<fieldset class="profile-security-qa-fieldset" disabled?={ !data.CanChangeSecurityQA }>
+											<div class="form-group">
+												<label for="profileSecurityCurrentPassword">Current password</label>
+												<div class="password-wrapper">
+													<input
+														type="password"
+														id="profileSecurityCurrentPassword"
+														name="currentPassword"
+														required
+														autocomplete="current-password"
+													/>
+													@ShowPassword("profileSecurityCurrentPassword")
+												</div>
+											</div>
+											@SecurityQAFormFields(SecurityQAFormParams{
+												QuestionValue:    data.SecurityQuestion,
+												RequireQuestion:  true,
+												RequireAnswer:    true,
+												ShowRecoveryHint: true,
+												QuestionFieldID:  "profileSecurityQuestion",
+												AnswerFieldID:    "profileSecurityAnswer",
+												ConfirmFieldID:   "profileSecurityConfirm",
+											})
+											<div class="profile-form-actions">
+												<button type="submit">Update security question and answer</button>
+											</div>
+										</fieldset>
 									</form>
 								</div>
 							</div>
