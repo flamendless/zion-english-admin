@@ -51,13 +51,20 @@ templ ReceivePaymentsWizard(data ReceivePaymentsWizardData) {
 
 					<div class="wizard-step" data-step="2">
 						<p class="wizard-step-lead">Review OCR errors and parsed rows. Fix issues or continue to map students.</p>
-						<div id="receivePaymentsStep2Host">
-							if data.HasImport {
-								@ReceivePaymentsStep2Host(data.SessionID, data.ImportID, data.Step2)
-							} else {
+						if data.HasImport {
+							<div
+								id="receivePaymentsStep2Host"
+								hx-get={ utils.URL("/payroll/sessions/" + data.SessionID + "/receive-payments/step2") }
+								hx-trigger="receivePaymentsLoadStep2 from:body"
+								hx-swap={ HxSwapInnerHTML }
+							>
+								<p class="empty-state receive-payments-step-placeholder">Loading scan results…</p>
+							</div>
+						} else {
+							<div id="receivePaymentsStep2Host">
 								<p class="empty-state">Scan an image in step 1 to see results here.</p>
-							}
-						</div>
+							</div>
+						}
 					</div>
 
 					<div class="wizard-step" data-step="3">
@@ -67,10 +74,10 @@ templ ReceivePaymentsWizard(data ReceivePaymentsWizardData) {
 							hx-get={ utils.URL("/payroll/sessions/" + data.SessionID + "/receive-payments/step3") }
 							hx-trigger="receivePaymentsRefreshStep3 from:body"
 							hx-swap={ HxSwapInnerHTML }
-							data-all-resolved={ fmt.Sprintf("%t", data.Step3.AllResolved) }
+							data-all-resolved="false"
 						>
 							if data.HasImport {
-								@ReceivePaymentsStep3Panel(data.Step3)
+								<p class="empty-state receive-payments-step-placeholder">Go to step 3 to load payment rows.</p>
 							} else {
 								<p class="empty-state">No rows to confirm yet.</p>
 							}
@@ -432,12 +439,23 @@ templ ReceivePaymentsWizardScript() {
 				if (finish) finish.disabled = !step3Resolved();
 			}
 
+			function loadStep2IfNeeded() {
+				const host = document.getElementById('receivePaymentsStep2Host');
+				if (!host || !hasImport()) return;
+				if (!host.querySelector('.receive-payments-step-placeholder')) return;
+				htmx.process(host);
+				document.body.dispatchEvent(new Event('receivePaymentsLoadStep2', { bubbles: true }));
+			}
+
 			function goToStep(step) {
 				currentStep = Math.max(1, Math.min(totalSteps, step));
 				steps().forEach(function (el) {
 					const n = parseInt(el.getAttribute('data-step'), 10);
 					el.classList.toggle('is-active', n === currentStep);
 				});
+				if (currentStep === 2) {
+					loadStep2IfNeeded();
+				}
 				if (currentStep === 3) {
 					htmx.process(document.getElementById('receivePaymentsStep3Host'));
 					document.getElementById('receivePaymentsStep3Host')?.dispatchEvent(new Event('receivePaymentsRefreshStep3', { bubbles: true }));
@@ -447,9 +465,12 @@ templ ReceivePaymentsWizardScript() {
 			}
 
 			function openReceivePaymentsWizard() {
-				goToStep(form.getAttribute('data-has-import') === 'true' && hasImport() ? 1 : 1);
+				goToStep(1);
 				modal.hidden = false;
 				document.body.classList.add('modal-open');
+				if (form.getAttribute('data-has-import') === 'true' && hasImport()) {
+					loadStep2IfNeeded();
+				}
 				updateNav();
 			}
 

@@ -554,18 +554,32 @@ func loadReportRows(ctx context.Context, startDate, endDate, q string, roleFilte
 	return response, nil
 }
 
+func reportRowsByTeacherID(ctx context.Context, startDate, endDate, q string, roleFilters reportRoleFilters) (map[int64]frontend.ReportRowData, error) {
+	rows, err := loadReportRows(ctx, startDate, endDate, q, roleFilters)
+	if err != nil {
+		return nil, err
+	}
+	out := make(map[int64]frontend.ReportRowData, len(rows))
+	for _, row := range rows {
+		teacherID, err := strconv.ParseInt(row.TeacherID, 10, 64)
+		if err != nil || teacherID <= 0 {
+			continue
+		}
+		out[teacherID] = row
+	}
+	return out, nil
+}
+
 func loadReportRow(ctx context.Context, teacherID int64, startDate, endDate string) (frontend.ReportRowData, error) {
-	rows, err := loadReportRows(ctx, startDate, endDate, "", reportRoleFilters{})
+	byID, err := reportRowsByTeacherID(ctx, startDate, endDate, "", reportRoleFilters{})
 	if err != nil {
 		return frontend.ReportRowData{}, err
 	}
-	id := strconv.FormatInt(teacherID, 10)
-	for _, row := range rows {
-		if row.TeacherID == id {
-			return row, nil
-		}
+	row, ok := byID[teacherID]
+	if !ok {
+		return frontend.ReportRowData{}, ErrTeacherNotFoundInReportSummaries
 	}
-	return frontend.ReportRowData{}, ErrTeacherNotFoundInReportSummaries
+	return row, nil
 }
 
 func aggregateReportEarnings(rows []frontend.ReportRowData) []frontend.CurrencyTotal {

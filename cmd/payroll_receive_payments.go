@@ -498,12 +498,12 @@ func payrollSessionAllowsReceivePaymentsWizard(session queries.GetPayrollSession
 }
 
 func receivePaymentsWizardDataForOCR(ctx context.Context, session queries.GetPayrollSessionByIDRow) frontend.ReceivePaymentsWizardData {
-	data := receivePaymentsWizardData(ctx, session)
+	data := receivePaymentsWizardShellData(ctx, session)
 	data.CanOpenReceivePayments = payrollSessionAllowsReceivePaymentsWizard(session)
 	return data
 }
 
-func receivePaymentsWizardData(ctx context.Context, session queries.GetPayrollSessionByIDRow) frontend.ReceivePaymentsWizardData {
+func receivePaymentsWizardShellData(ctx context.Context, session queries.GetPayrollSessionByIDRow) frontend.ReceivePaymentsWizardData {
 	data := frontend.ReceivePaymentsWizardData{
 		SessionID:              strconv.FormatInt(session.ID, 10),
 		TesseractInstalled:     parentpaymentocr.TesseractInstalled(),
@@ -514,12 +514,6 @@ func receivePaymentsWizardData(ctx context.Context, session queries.GetPayrollSe
 	if imp, err := dbRO.GetQueries().GetPayrollParentPaymentImportBySessionID(ctx, session.ID); err == nil {
 		data.HasImport = true
 		data.ImportID = strconv.FormatInt(imp.ID, 10)
-		if step2, err := buildReceivePaymentsStep2FromImport(ctx, imp); err == nil {
-			data.Step2 = step2
-		}
-		if step3, err := buildReceivePaymentsStep3Data(ctx, session.ID); err == nil {
-			data.Step3 = step3
-		}
 	}
 	return data
 }
