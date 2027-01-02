@@ -622,7 +622,7 @@ func buildPayrollSessionData(ctx context.Context, sessionID int64) (frontend.Pay
 		EndDate:                     session.PeriodEnd,
 		Status:                      sessionStatus,
 		ReceivePaymentsStatus:       rpStatus,
-		ReceivePaymentsWizard:       receivePaymentsWizardData(ctx, sessionRow),
+		ReceivePaymentsWizard:       receivePaymentsWizardShellData(ctx, sessionRow),
 		CanOpenReceivePayments:      canOpenRP,
 		ReceivePaymentsCompletedTip: "Parent payments already recorded for this session.",
 		RoleTeacher:                 session.RoleTeacher == 1,
@@ -656,13 +656,9 @@ func buildPayrollTeacherRows(ctx context.Context, session queries.TblPayrollSess
 		Teacher: session.RoleTeacher == 1,
 		Admin:   session.RoleAdmin == 1,
 	}
-	classCounts, err := dbRO.GetQueries().GetReportTeacherSummaries(ctx, reportSearchParams("", session.PeriodStart, session.PeriodEnd, filters))
+	reportByTeacher, err := reportRowsByTeacherID(ctx, session.PeriodStart, session.PeriodEnd, "", filters)
 	if err != nil {
 		return nil, err
-	}
-	classesByTeacher := map[int64]int64{}
-	for _, row := range classCounts {
-		classesByTeacher[row.TeacherID] = row.TotalClasses
 	}
 
 	teacherIDs := make([]int64, 0, len(pstRows))
@@ -682,7 +678,7 @@ func buildPayrollTeacherRows(ctx context.Context, session queries.TblPayrollSess
 	for _, row := range pstRows {
 		name := utils.ComposePersonName(row.TeacherFirstName, row.TeacherMiddleName, row.TeacherLastName)
 		status := constants.PayrollTeacherStatus(row.Status)
-		reportRow, _ := loadReportRow(ctx, row.TeacherID, session.PeriodStart, session.PeriodEnd)
+		reportRow := reportByTeacher[row.TeacherID]
 		earningsHTML := reportRow.EarningsHTML()
 		payrollRow := frontend.PayrollTeacherRow{
 			TeacherID:   strconv.FormatInt(row.TeacherID, 10),
@@ -693,7 +689,7 @@ func buildPayrollTeacherRows(ctx context.Context, session queries.TblPayrollSess
 				statusMap[row.TeacherID],
 			),
 			Status:          status,
-			TotalClasses:    classesByTeacher[row.TeacherID],
+			TotalClasses:    reportRow.TotalClasses,
 			EarningsHTML:    earningsHTML,
 			SessionID:       strconv.FormatInt(session.ID, 10),
 			StartDate:       session.PeriodStart,
