@@ -3,6 +3,7 @@ package cmd
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"net/http"
 	"slices"
@@ -13,6 +14,7 @@ import (
 	"zion-english/internal/calendar"
 	"zion-english/internal/constants"
 	"zion-english/internal/database/queries"
+	"zion-english/internal/logs"
 	"zion-english/internal/meetings"
 	"zion-english/internal/notifications"
 	"zion-english/internal/onboarding"
@@ -20,6 +22,8 @@ import (
 	"zion-english/internal/securityqa"
 	"zion-english/internal/teachers"
 	"zion-english/internal/utils"
+
+	"go.uber.org/zap"
 )
 
 func teacherFilterParams(q, status, docsStatus, resumeStatus string, connectionZoom, connectionGoogle bool, connectionFilter, profilePictureFilter string) queries.CountTeachersFilteredParams {
@@ -151,6 +155,10 @@ func handleTeachersPath(w http.ResponseWriter, r *http.Request) {
 		handleTeacherFinalReport(w, r, id)
 		return
 	}
+	if id, ok := extractPathID(r, "teachers", "/security-qa/reset"); ok {
+		handleTeacherSecurityQAReset(w, r, id)
+		return
+	}
 	if id, ok := extractPathID(r, "teachers", "/view"); ok {
 		handleTeacherView(w, r, id)
 		return
@@ -183,10 +191,26 @@ func handleTeacherView(w http.ResponseWriter, r *http.Request, teacherID int64) 
 	}
 
 	ctx := r.Context()
+	data, err := buildTeacherViewData(ctx, teacherID, auth.GetRole(ctx), "")
+	if err != nil {
+		if errors.Is(err, ErrTeacherNotFound) {
+			HttpError(w, MsgTeacherNotFound, http.StatusNotFound)
+			return
+		}
+		if errors.Is(err, ErrFailedToLoadTeacherRoles) {
+			HttpError(w, MsgFailedToLoadTeacherRoles, http.StatusInternalServerError)
+			return
+		}
+		HttpError(w, MsgSomethingWrong, http.StatusInternalServerError)
+		return
+	}
+	renderTeacherViewModal(w, r, data)
+}
+
+func buildTeacherViewData(ctx context.Context, teacherID int64, viewerRole auth.Role, initialTab string) (frontend.TeacherViewData, error) {
 	row, err := dbRO.GetQueries().GetTeacherProfileByID(ctx, teacherID)
 	if err != nil {
-		HttpError(w, MsgTeacherNotFound, http.StatusNotFound)
-		return
+		return frontend.TeacherViewData{}, ErrTeacherNotFound
 	}
 
 	certifications := ""
@@ -200,8 +224,7 @@ func handleTeacherView(w http.ResponseWriter, r *http.Request, teacherID int64) 
 
 	roleStrings, err := loadTeacherRoles(ctx, teacherID)
 	if err != nil {
-		HttpError(w, MsgFailedToLoadTeacherRoles, http.StatusInternalServerError)
-		return
+		return frontend.TeacherViewData{}, ErrFailedToLoadTeacherRoles
 	}
 
 	teacherName := utils.ComposePersonName(row.FirstName, row.MiddleName, row.LastName)
@@ -268,8 +291,15 @@ func handleTeacherView(w http.ResponseWriter, r *http.Request, teacherID int64) 
 			}
 		}
 	}
-	writeHTML(w)
-	frontend.TeacherViewModal(frontend.TeacherViewData{
+
+	securityQuestion := ""
+	hasSecurityAnswer := false
+	if sqRow, sqErr := dbRO.GetQueries().GetTeacherSecurityQAByID(ctx, teacherID); sqErr == nil {
+		securityQuestion = sqRow.SecurityQuestion
+		hasSecurityAnswer = securityqa.Configured(sqRow.SecurityQuestion, sqRow.SecurityAnswerHash)
+	}
+
+	return frontend.TeacherViewData{
 		ID:                               strconv.FormatInt(teacherID, 10),
 		Name:                             teacherName,
 		Email:                            row.Email,
@@ -308,25 +338,18 @@ func handleTeacherView(w http.ResponseWriter, r *http.Request, teacherID int64) 
 		CanDownloadFinalReport:           canDownloadFinalReport,
 		FinalReportUnavailableMessage:    finalReportUnavailableMessage,
 		ShowFinalReportDisabledButton:    showFinalReportDisabledButton,
-		SecurityQuestion:                 securityQuestionFromRow(ctx, teacherID),
-		HasSecurityAnswer:                hasSecurityAnswerFromRow(ctx, teacherID),
-	}).Render(ctx, w)
+		SecurityQuestion:                 securityQuestion,
+		HasSecurityAnswer:                hasSecurityAnswer,
+		CanResetSecurityQA:               auth.HasAdminAccess(viewerRole),
+		InitialTab:                       initialTab,
+	}, nil
 }
 
-func securityQuestionFromRow(ctx context.Context, teacherID int64) string {
-	row, err := dbRO.GetQueries().GetTeacherSecurityQAByID(ctx, teacherID)
-	if err != nil {
-		return ""
+func renderTeacherViewModal(w http.ResponseWriter, r *http.Request, data frontend.TeacherViewData) {
+	writeHTML(w)
+	if err := frontend.TeacherViewModal(data).Render(r.Context(), w); err != nil {
+		logs.Log().Error("render teacher view modal", zap.Error(err))
 	}
-	return row.SecurityQuestion
-}
-
-func hasSecurityAnswerFromRow(ctx context.Context, teacherID int64) bool {
-	row, err := dbRO.GetQueries().GetTeacherSecurityQAByID(ctx, teacherID)
-	if err != nil {
-		return false
-	}
-	return securityqa.Configured(row.SecurityQuestion, row.SecurityAnswerHash)
 }
 
 func handleTeachers(w http.ResponseWriter, r *http.Request) {

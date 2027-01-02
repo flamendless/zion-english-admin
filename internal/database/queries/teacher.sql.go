@@ -20,6 +20,23 @@ func (q *Queries) ApproveTeacher(ctx context.Context, id int64) error {
 	return err
 }
 
+const clearTeacherSecurityQA = `-- name: ClearTeacherSecurityQA :exec
+UPDATE tbl_teachers
+SET
+	security_question = '',
+	security_answer_hash = '',
+	security_qa_campaign = '',
+	security_qa_changed_at = NULL,
+	updated_at = CURRENT_TIMESTAMP
+WHERE id = ?
+	AND deleted = 0
+`
+
+func (q *Queries) ClearTeacherSecurityQA(ctx context.Context, id int64) error {
+	_, err := q.db.ExecContext(ctx, clearTeacherSecurityQA, id)
+	return err
+}
+
 const countTeachersByStatus = `-- name: CountTeachersByStatus :one
 SELECT COUNT(*) as count FROM tbl_teachers WHERE status = ? AND deleted = 0
 `

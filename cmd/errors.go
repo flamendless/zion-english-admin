@@ -114,12 +114,15 @@ var (
 	ErrFailedToReadUploadedImage    = errors.New("[AVATAR] Failed to read uploaded image")
 	ErrUnsupportedAvatarImageFormat = errors.New("[AVATAR] Unsupported image format. Please upload a JPEG or PNG image.")
 
+	ErrTeacherNotFound                  = errors.New(MsgTeacherNotFound)
+	ErrFailedToLoadTeacherRoles         = errors.New(MsgFailedToLoadTeacherRoles)
 	ErrTeacherNotFoundInReportSummaries = errors.New("[REPORTS] teacher not found in report summaries")
 
 	ErrTeacherResignationDateRequired   = errors.New("[TEACHERS] resignation date is required when status is resigned")
 	ErrTeacherResignationReasonRequired = errors.New("[TEACHERS] resignation reason is required when status is resigned")
 	ErrTeacherNotResigned               = errors.New("[TEACHERS] teacher is not resigned")
 	ErrTeacherResignationDateMissing    = errors.New("[TEACHERS] resignation date is not set")
+	ErrTeacherSecurityQANotConfigured   = errors.New(MsgTeacherSecurityQANotConfigured)
 
 	ErrReportNoRecords = errors.New(MsgReportNoRecords)
 

@@ -111,6 +111,17 @@ UPDATE tbl_teachers
 SET security_question = ?, security_answer_hash = ?, security_qa_campaign = ?, security_qa_changed_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
 WHERE id = ?;
 
+-- name: ClearTeacherSecurityQA :exec
+UPDATE tbl_teachers
+SET
+	security_question = '',
+	security_answer_hash = '',
+	security_qa_campaign = '',
+	security_qa_changed_at = NULL,
+	updated_at = CURRENT_TIMESTAMP
+WHERE id = ?
+	AND deleted = 0;
+
 -- name: UpdateTeacherMobile :exec
 UPDATE tbl_teachers SET mobile_number = ?, mobile_changed_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP WHERE id = ?;
 

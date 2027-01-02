@@ -1,14 +1,15 @@
 package cmd
 
 const (
-	MsgMethodNotAllowed = "Method not allowed"
-	MsgNotFound         = "Not found"
-	MsgForbidden        = "Forbidden"
-	MsgAccessDenied     = "Access denied"
-	MsgUnauthorized     = "Unauthorized"
-	MsgTeacherNotFound  = "Teacher not found"
-	MsgStudentNotFound  = "Student not found"
-	MsgSomethingWrong   = "Something went wrong"
+	MsgMethodNotAllowed               = "Method not allowed"
+	MsgNotFound                       = "Not found"
+	MsgForbidden                      = "Forbidden"
+	MsgAccessDenied                   = "Access denied"
+	MsgUnauthorized                   = "Unauthorized"
+	MsgTeacherNotFound                = "Teacher not found"
+	MsgTeacherSecurityQANotConfigured = "Teacher has no security question and answer to reset"
+	MsgStudentNotFound                = "Student not found"
+	MsgSomethingWrong                 = "Something went wrong"
 
 	MsgInvalidEmailOrPassword    = "Invalid email or password"
 	MsgInvalidOrExpiredResetLink = "Invalid or expired reset link. Please request a new password reset."

@@ -48,3 +48,7 @@ func PersistWithExistingHash(ctx context.Context, db database.Service, teacherID
 	}
 	return Persist(ctx, db, teacherID, question, answer, confirm, campaign)
 }
+
+func Clear(ctx context.Context, db database.Service, teacherID int64) error {
+	return db.GetQueries().ClearTeacherSecurityQA(ctx, teacherID)
+}

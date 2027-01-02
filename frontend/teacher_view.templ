@@ -46,6 +46,8 @@ type TeacherViewData struct {
 	ShowFinalReportDisabledButton    bool
 	SecurityQuestion                 string
 	HasSecurityAnswer                bool
+	CanResetSecurityQA               bool
+	InitialTab                       string
 }
 
 templ TeacherViewModal(data TeacherViewData) {
@@ -135,6 +137,25 @@ templ TeacherViewModal(data TeacherViewData) {
 									@ProfileDetailField("Security answer", constants.DisplayNotSet)
 								}
 							</div>
+							if data.CanResetSecurityQA && (data.SecurityQuestion != "" || data.HasSecurityAnswer) {
+								<p class="field-hint teacher-security-reset-hint">
+									Reset clears this teacher's recovery question and answer. They must set new credentials before forgot password works.
+								</p>
+								<form
+									class="teacher-security-reset-actions"
+									hx-post={ utils.URL("/teachers/" + data.ID + "/security-qa/reset") }
+									hx-target="#teacherViewModalHost"
+									hx-swap={ HxSwapInnerHTML }
+								>
+									<button
+										type="submit"
+										class="btn btn-danger"
+										onclick="return confirm('Clear this teacher security question and answer? They must set new recovery credentials before using forgot password.');"
+									>
+										Reset security Q&amp;A
+									</button>
+								</form>
+							}
 						</div>
 						<div class="profile-tab-panel" role="tabpanel" data-profile-panel="contact">
 							<h2>Contact & work</h2>
@@ -181,6 +202,13 @@ templ TeacherViewModal(data TeacherViewData) {
 			</div>
 		</div>
 	</div>
+	if data.InitialTab != "" {
+		<script>
+			if (window.switchTeacherProfileTab) {
+				window.switchTeacherProfileTab({ templ.JSONString(data.InitialTab) });
+			}
+		</script>
+	}
 }
 
 templ ProfileDetailField(label, value string) {
@@ -304,6 +332,21 @@ templ TeacherViewProfileStyles() {
 			opacity: 0.55;
 			cursor: not-allowed;
 			pointer-events: none;
+		}
+
+		.teacher-security-reset-hint {
+			margin: var(--space-4) 0 var(--space-2);
+		}
+
+		.teacher-security-reset-actions {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--space-2);
+		}
+
+		.teacher-security-reset-actions .btn {
+			margin-top: 0;
 		}
 	</style>
 }
