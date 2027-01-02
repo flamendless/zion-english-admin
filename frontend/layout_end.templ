@@ -14,10 +14,10 @@ templ LayoutEnd() {
 	if loggedIn {
 		@AppShellEnd(role)
 	}
-	if onboardingenforce.ShowBlockingModal(ctx) {
-		@OnboardingBlockingModal(onboardingenforce.IncompleteItems(ctx))
-	} else if securityqa.Pending(ctx) {
+	if securityqa.Pending(ctx) {
 		@SecurityQABlockingModal()
+	} else if onboardingenforce.ShowBlockingModal(ctx) {
+		@OnboardingBlockingModal(onboardingenforce.IncompleteItems(ctx))
 	}
 	@AnnouncementModals()
 	@AdPlacementBottom()

@@ -37,7 +37,7 @@ func setupPath(path string) bool {
 func mutationAllowed(path string) bool {
 	path = normalizeAppPath(path)
 	switch path {
-	case "/auth/logout":
+	case "/security-qa", "/auth/logout":
 		return true
 	default:
 	}

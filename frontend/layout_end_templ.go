@@ -43,13 +43,13 @@ func LayoutEnd() templ.Component {
 				return templ_7745c5c3_Err
 			}
 		}
-		if onboardingenforce.ShowBlockingModal(ctx) {
-			templ_7745c5c3_Err = OnboardingBlockingModal(onboardingenforce.IncompleteItems(ctx)).Render(ctx, templ_7745c5c3_Buffer)
+		if securityqa.Pending(ctx) {
+			templ_7745c5c3_Err = SecurityQABlockingModal().Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-		} else if securityqa.Pending(ctx) {
-			templ_7745c5c3_Err = SecurityQABlockingModal().Render(ctx, templ_7745c5c3_Buffer)
+		} else if onboardingenforce.ShowBlockingModal(ctx) {
+			templ_7745c5c3_Err = OnboardingBlockingModal(onboardingenforce.IncompleteItems(ctx)).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
